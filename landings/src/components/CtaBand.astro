@@ -1,0 +1,20 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+  heading?: string;
+  copy?: string;
+}
+const {
+  heading = 'Spending time together matters.',
+  copy = 'Everything else here is just plumbing. Pick a spot, say when you are going, and let the people who would have come anyway find you.',
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="container">
+    <h2>{heading}</h2>
+    <p>{copy}</p>
+    <a class="btn btn-primary btn-lg" href={SITE.botUrl} data-track="cta-band-get">{SITE.cta}</a>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+---
+/**
+ * The Open Graph card, rendered as a real page at 1200x630 and screenshotted
+ * into public/og/*.jpg by scripts/make-og.mjs.
+ *
+ * Why a page and not a hand-authored SVG: this way the card uses the site's own
+ * fonts and design tokens, so it cannot quietly drift from the brand. Why a
+ * designed card and not a screenshot of the homepage: at the ~360px a Slack
+ * card actually renders, a shrunken page is unreadable mush. Social previewers
+ * never screenshot for you — they fetch og:image or show nothing.
+ */
+import { Image } from 'astro:assets';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { SITE } from '../config';
+
+interface Props {
+  title: string;
+  tagline: string;
+  photo: { src: ImageMetadata; alt: string };
+  /** Small line above the title, e.g. the category. */
+  kicker?: string;
+}
+const { title, tagline, photo, kicker } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OG card</title>
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body style="margin: 0; background: var(--pine-deep);">
+    <div id="og-card">
+      <Image src={photo.src} alt="" widths={[1200]} sizes="1200px" format="webp" quality={82} class="og-photo" />
+      <div class="og-scrim"></div>
+      <div class="og-body">
+        <p class="og-brand">To<span style="color: var(--gold);">G</span>ethered{
+          kicker && <span class="og-kicker"> · {kicker}</span>
+        }</p>
+        <h1 class="og-title">{title}</h1>
+        <p class="og-tagline">{tagline}</p>
+      </div>
+    </div>
+
+    <style is:inline>
+      #og-card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #072e2a;
+      }
+      .og-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .og-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(7, 46, 42, 0.96) 8%,
+          rgba(7, 46, 42, 0.7) 48%,
+          rgba(7, 46, 42, 0.34) 100%
+        );
+      }
+      .og-body {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 0 68px 58px;
+      }
+      .og-brand {
+        font-family: 'Fraunces Variable', serif;
+        font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 40, 'wght' 700;
+        font-size: 2rem;
+        color: #fbf7f0;
+        margin: 0 0 18px;
+        letter-spacing: -0.03em;
+      }
+      .og-kicker {
+        font-family: 'Figtree Variable', sans-serif;
+        font-variation-settings: 'wght' 600;
+        font-size: 1.35rem;
+        color: rgba(251, 247, 240, 0.72);
+        letter-spacing: 0;
+      }
+      .og-title {
+        font-family: 'Fraunces Variable', serif;
+        font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 144, 'wght' 620;
+        font-size: 4.4rem;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        color: #fbf7f0;
+        margin: 0 0 16px;
+        max-width: 19ch;
+      }
+      .og-tagline {
+        font-family: 'Figtree Variable', sans-serif;
+        font-variation-settings: 'wght' 500;
+        font-size: 1.7rem;
+        color: #f8d59a;
+        margin: 0;
+        max-width: 44ch;
+      }
+    </style>
+  </body>
+</html>

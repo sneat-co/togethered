@@ -1,0 +1,40 @@
+---
+/**
+ * A photographic page hero: people above the fold, title over the photo.
+ *
+ * The same rule as the homepage — the subject is always the gathering, never
+ * the software. Shorter than the homepage hero (it has no selector to make room
+ * for), and its photo is the LCP image on these pages, so it loads eagerly.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** Plain eyebrow text. For richer content (a breadcrumb), use the `eyebrow` slot. */
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  photo: { src: ImageMetadata; alt: string };
+}
+const { eyebrow, title, lede, photo } = Astro.props;
+const hasEyebrowSlot = Astro.slots.has('eyebrow');
+---
+
+<section class="photo-hero">
+  <div class="photo-hero-media">
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      widths={[640, 960, 1440, 2000]}
+      sizes="100vw"
+      format="webp"
+      quality={72}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="container photo-hero-body">
+    {hasEyebrowSlot ? <p class="eyebrow"><slot name="eyebrow" /></p> : eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+</section>

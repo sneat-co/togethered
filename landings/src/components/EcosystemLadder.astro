@@ -1,0 +1,73 @@
+---
+/**
+ * The escalation ladder. ToGethered is rung one and stays rung one — the whole
+ * point is that the other rungs are optional. Copy must not imply that a
+ * gathering is expected to become an event.
+ */
+import { ecosystem } from '../data/ecosystem';
+
+const rungs = [
+  {
+    step: '01',
+    name: 'ToGethered',
+    emoji: '🤝',
+    role: 'assembles the people',
+    blurb:
+      'Say where you will be and roughly when. Enough people show up. Nobody had to organise anything.',
+    carries: ['no host', 'no guest list', 'no admin'],
+    href: null as string | null,
+    first: true,
+  },
+  ...[ecosystem.gameboard, ecosystem.rsvp, ecosystem.eventius].map((p, i) => ({
+    step: `0${i + 2}`,
+    name: p.name,
+    emoji: p.emoji,
+    role: p.role,
+    blurb: p.blurb,
+    carries: p.carries,
+    href: p.href,
+    first: false,
+  })),
+];
+---
+
+<section class="section section-tint">
+  <div class="container">
+    <p class="eyebrow">If it grows</p>
+    <h2 class="section-title">Start light. Add structure only if you need it.</h2>
+    <p class="lede" style="margin-bottom: 40px;">
+      Most gatherings never need more than the first rung — and that is the design, not a
+      limitation. But when one does grow, the people, the place and the plan travel with it instead
+      of being retyped somewhere else.
+    </p>
+
+    <div class="ladder">
+      {
+        rungs.map((r) => (
+          <div class:list={['rung', r.first && 'rung-first']}>
+            <div class="rung-step">{r.step}</div>
+            <div>
+              <h3>
+                <span aria-hidden="true">{r.emoji}</span>{' '}
+                {r.href ? (
+                  <a href={r.href} rel="noopener" style="text-decoration-color: var(--gold);">
+                    {r.name}
+                  </a>
+                ) : (
+                  r.name
+                )}{' '}
+                {r.role}
+              </h3>
+              <p>{r.blurb}</p>
+              <ul class="rung-carries">
+                {r.carries.map((c) => (
+                  <li>{r.first ? c : `carries ${c}`}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

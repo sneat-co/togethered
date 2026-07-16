@@ -1,0 +1,17 @@
+{
+  "name": "ToGethered",
+  "short_name": "ToGethered",
+  "description": "Less coordination. More together.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#072e2a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

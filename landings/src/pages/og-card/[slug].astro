@@ -1,0 +1,58 @@
+---
+/**
+ * One OG card per shareable page. `default` is the site-wide card; every
+ * activity gets its own, so sharing /activities/kitesurfing/ shows kitesurfing
+ * rather than the homepage's walking football.
+ *
+ * These are render sources, not pages: noindexed, excluded from the sitemap,
+ * and screenshotted into public/og/<slug>.jpg by scripts/make-og.mjs.
+ */
+import type { GetStaticPaths } from 'astro';
+import OgCard from '../../components/OgCard.astro';
+import { SITE } from '../../config';
+import { activities, getCategory, categories } from '../../data/activities';
+
+// A `type`, not an `interface`: interfaces get no implicit index signature, so
+// they do not satisfy Astro's GetStaticPaths props constraint.
+type CardProps = {
+  title: string;
+  tagline: string;
+  photo: { src: ImageMetadata; alt: string };
+  kicker?: string;
+};
+
+export const getStaticPaths = (() => {
+  // Typed explicitly: SITE is `as const`, so inferring from the first entry
+  // narrows title/tagline to the literal headline and nothing else fits.
+  const paths: { params: { slug: string }; props: CardProps }[] = [
+    {
+      params: { slug: 'default' },
+      props: {
+        title: SITE.headline,
+        tagline: SITE.tagline,
+        photo: categories[0].photos[0],
+      },
+    },
+  ];
+
+  for (const a of activities) {
+    const cat = getCategory(a.category)!;
+    paths.push({
+      params: { slug: a.slug },
+      props: {
+        title: a.name,
+        // The activity's own promise, not the site's — this card is about it.
+        tagline: a.tagline,
+        photo: cat.photos[0],
+        kicker: cat.name,
+      },
+    });
+  }
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { title, tagline, photo, kicker } = Astro.props;
+---
+
+<OgCard title={title} tagline={tagline} photo={photo} kicker={kicker} />

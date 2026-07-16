@@ -1,0 +1,129 @@
+---
+/**
+ * Chat bots — the channel story.
+ *
+ * Three claims at three very different levels of truth, so each carries its own
+ * honest label rather than being blurred into one hopeful "soon":
+ *
+ *   Telegram — LIVE.        Works today. The only thing here that does.
+ *   AI        — COMING SOON. Not built. Founder confirms it is definitely next.
+ *   WhatsApp  — IN PLANS.    Aspiration. Deliberately a weaker word than "soon",
+ *                            because there is no date behind it.
+ *
+ * If any of those states changes, change the badge — do not quietly upgrade the
+ * language. The point of having three words is that they mean different things.
+ *
+ * The AI claim sits a scroll away from "you decide who knows where you'll be",
+ * so it says what it reads, that you add it deliberately, and that it proposes
+ * rather than decides. See backstage spec/ideas/togethered.md.
+ */
+import { Image } from 'astro:assets';
+import { pagePhotos } from '../data/page-photos';
+
+type Status = 'live' | 'soon' | 'planned';
+
+const statusLabel: Record<Status, string> = {
+  live: 'Live now',
+  soon: 'Coming soon',
+  planned: 'In plans',
+};
+
+const channels: { icon: string; name: string; status: Status; line: string }[] = [
+  {
+    icon: '✈️',
+    name: 'Telegram',
+    status: 'live',
+    line: 'Working today. Follow a spot, say you are going, and hear when someone else is — without leaving the chat.',
+  },
+  {
+    icon: '💬',
+    name: 'WhatsApp',
+    status: 'planned',
+    line: 'Where most groups actually argue about kick-off time. Same bot, same account — we want it, and it is not built yet.',
+  },
+  {
+    // A different shape from the two above: not our bot in your chat app, but
+    // your agent driving ToGethered. It still belongs here — ChatGPT and Claude
+    // are chat apps, so "lives in the chat you're already in" covers it.
+    icon: '🧩',
+    name: 'AI skill',
+    status: 'planned',
+    line: 'Add ToGethered to ChatGPT, Claude or whichever agent you already talk to, and make the plan from there.',
+  },
+];
+---
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Chat bots</p>
+    <h2 class="section-title" style="max-width: 20ch;">
+      No new app for the Tuesday game. <span class="step-emoji" aria-hidden="true">💬</span>
+    </h2>
+    <p class="lede">
+      The hardest part of a gathering tool is not the software — it is getting eight people to
+      install something. So don't. ToGethered lives in the chat your group is already in.
+    </p>
+
+    <div class="grid grid-2" style="margin-top: 40px;">
+      {
+        channels.map((c) => (
+          <div class="card channel-card">
+            <div class="channel-head">
+              <span class="card-emoji" aria-hidden="true" style="margin: 0;">
+                {c.icon}
+              </span>
+              <h3 style="margin: 0;">{c.name}</h3>
+              <span class:list={['status', `status-${c.status}`]}>{statusLabel[c.status]}</span>
+            </div>
+            <p>{c.line}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- The AI beat: bigger claim, so more room and more caveats. -->
+    <div class="ai-band">
+      <div class="ai-copy">
+        <span class="status status-soon">{statusLabel.soon}</span>
+        <p class="ai-kicker">AI assistant</p>
+        <h3 class="ai-title">Just say it. No commands to remember.</h3>
+        <p>
+          Two ways to use it. <strong>Add it to the group</strong> and it follows along with the
+          thread everyone is already having. Or <strong>message the bot on its own</strong> and just
+          tell it what you are doing — "at the courts Saturday around six, probably" — the way you
+          would tell a person.
+        </p>
+        <p>
+          Half the coordination already happens in the chat: <em>"can't do Thursday"</em>,
+          <em>"Friday works"</em>, <em>"I can take three in the car"</em>. Today someone has to
+          notice that and update the plan. Soon it will notice, and offer to move the session, drop
+          you off the list, or attach the lift.
+        </p>
+        <ul class="ai-rules">
+          <li>
+            <strong>It proposes; you decide.</strong> Nothing changes until somebody taps yes. An AI
+            that quietly edits your Saturday because it misread a message is worse than no AI.
+          </li>
+          <li>
+            <strong>Only chats you add it to.</strong> It is a bot in a group — it reads that group,
+            because you put it there, and nothing else.
+          </li>
+        </ul>
+      </div>
+      <Image
+        src={pagePhotos.telegram.src}
+        alt={pagePhotos.telegram.alt}
+        widths={[400, 700, 1000]}
+        sizes="(max-width: 900px) 100vw, 42vw"
+        format="webp"
+        quality={70}
+        loading="lazy"
+        class="ai-photo"
+      />
+    </div>
+
+    <p style="margin-top: 30px;">
+      <a class="link-arrow" href="/chat-bots/">More about the bot →</a>
+    </p>
+  </div>
+</section>

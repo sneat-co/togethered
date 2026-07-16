@@ -1,0 +1,142 @@
+---
+/**
+ * ToGethered Moments.
+ *
+ * Not a competition, not a leaderboard, not user-generated marketing. Moments
+ * celebrates what actually happened because people got together — and the
+ * rotation is keyed to the same categories as the hero selector.
+ *
+ * The cards here are concept examples. The section says so, out loud, because
+ * the feature does not exist yet and dressing invented stories up as real
+ * community content would be a lie told to the exact people we want to trust us.
+ */
+import { Image } from 'astro:assets';
+import { categories } from '../data/activities';
+import { momentsIn, momentKindLabel } from '../data/moments';
+
+interface Props {
+  /** The moments page uses its own heading, the homepage uses this one. */
+  heading?: string;
+  showNote?: boolean;
+}
+const { heading = 'ToGethered Moments', showNote = true } = Astro.props;
+---
+
+<section class="section section-dark" id="moments">
+  <div class="container">
+    <div class="moments-head">
+      <div>
+        <p class="eyebrow">Coming with the app</p>
+        <h2 class="section-title">{heading}</h2>
+        <p class="lede">
+          The point was never the app. It was the evening you nearly skipped, the swell that showed
+          up, the table that finally formed. Moments is where those get kept — photos, clips,
+          stories, scorecards and routes, contributed by the people who were there.
+        </p>
+      </div>
+    </div>
+
+    <div class="moments-tabs" role="tablist" aria-label="Moments by activity">
+      {
+        categories.map((cat, i) => (
+          <button
+            class="chip"
+            role="tab"
+            type="button"
+            id={`mtab-${cat.slug}`}
+            aria-controls={`mpanel-${cat.slug}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-mcat={cat.slug}
+          >
+            <span class="chip-emoji" aria-hidden="true">{cat.emoji}</span>
+            {cat.name}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      categories.map((cat, i) => (
+        <div
+          class:list={['moments-panel', i === 0 && 'is-active']}
+          id={`mpanel-${cat.slug}`}
+          role="tabpanel"
+          aria-labelledby={`mtab-${cat.slug}`}
+          tabindex="0"
+        >
+          {momentsIn(cat.slug).map((m) => {
+            // Each moment carries its OWN photo, named for its activity — see
+            // the note in data/moments.ts. Borrowing one from the category by
+            // index is what put a football photo on the Hockey card.
+            const photo = m.photo;
+            return (
+              <article class="moment" style={`transform: rotate(${m.tilt}deg)`}>
+                <div class="moment-frame">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[300, 560]}
+                    sizes="(max-width: 720px) 90vw, 320px"
+                    format="webp"
+                    quality={70}
+                    loading="lazy"
+                    class="moment-photo"
+                  />
+                  <span class="moment-kind">{momentKindLabel[m.kind]}</span>
+                </div>
+                <h3 class="moment-activity">{m.activity}</h3>
+                <p class="moment-caption">{m.caption}</p>
+                <p class="moment-meta">{m.meta}</p>
+              </article>
+            );
+          })}
+        </div>
+      ))
+    }
+
+    {
+      showNote && (
+        <p class="moments-note">
+          These are illustrations of the idea, not real contributions — Moments ships with the app,
+          and we would rather show you the concept honestly than invent a community that does not
+          exist yet.
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.moments-tabs .chip'));
+
+  function select(slug: string) {
+    for (const tab of tabs) {
+      const on = tab.dataset.mcat === slug;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    }
+    for (const panel of document.querySelectorAll<HTMLElement>('.moments-panel')) {
+      panel.classList.toggle('is-active', panel.id === `mpanel-${slug}`);
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      const slug = tab.dataset.mcat;
+      if (slug) select(slug);
+    });
+    tab.addEventListener('keydown', (e) => {
+      let next = -1;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      const slug = tabs[next].dataset.mcat;
+      if (slug) select(slug);
+      tabs[next].focus();
+    });
+  });
+</script>

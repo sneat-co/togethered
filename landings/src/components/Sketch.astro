@@ -1,0 +1,45 @@
+---
+/**
+ * The "illustration, not a screenshot" placeholder.
+ *
+ * Stands in for product UI that does not exist yet. It must stay visibly
+ * schematic: a photograph sits underneath, but the diagonal stripes lie ON TOP
+ * of it, so the thing reads as a diagram over a scene rather than as a shipped
+ * interface. The label is not decoration — it is the promise that we are not
+ * passing a mock off as a product.
+ *
+ * The photo is optional; without it the stripes fall back to plain paper.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  photo?: { src: ImageMetadata; alt: string };
+  /** Small print under the rows. */
+  note?: string;
+  label?: string;
+}
+const { photo, note, label = 'Illustration · not a screenshot' } = Astro.props;
+---
+
+<div class="sketch">
+  {
+    photo && (
+      <div class="sketch-bg" aria-hidden="true">
+        <Image
+          src={photo.src}
+          alt=""
+          widths={[400, 700, 1000]}
+          sizes="(max-width: 900px) 100vw, 46vw"
+          format="webp"
+          quality={60}
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+  <div class="sketch-body">
+    <span class="sketch-tag">{label}</span>
+    <slot />
+    {note && <p class="sketch-note">{note}</p>}
+  </div>
+</div>

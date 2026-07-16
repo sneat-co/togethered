@@ -1,0 +1,129 @@
+---
+/**
+ * Everything on the homepage below the hero. Split out so index.astro stays a
+ * page (metadata + composition) rather than a wall of markup.
+ */
+import EcosystemLadder from './EcosystemLadder.astro';
+import Moments from './Moments.astro';
+import CtaBand from './CtaBand.astro';
+import Sketch from './Sketch.astro';
+import PlanPrivacy from './PlanPrivacy.astro';
+import ChatBots from './ChatBots.astro';
+import { getCategory } from '../data/activities';
+
+// A scene behind each illustration: the gathering the UI would be about.
+const gatheringPhoto = getCategory('field-games')!.photos[1];
+const liftPhoto = getCategory('watersports')!.photos[2];
+---
+
+<!-- Why this exists. Stated plainly, before any mechanics. -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2 class="section-title">The game was never the hard part.</h2>
+          <p class="lede">
+            Twenty messages to find out four people are free. A poll nobody answers. One person
+            quietly doing all the organising until they stop, and then it just… stops happening.
+          </p>
+          <p style="color: var(--ink-soft); max-width: 52ch;">
+            Recurring informal gatherings do not need a project. They need a shared place to say
+            <em>I'll probably be there around six</em> — and to see that five other people said the
+            same thing.
+          </p>
+        </div>
+        <Sketch photo={gatheringPhoto} note="That is the whole product. Everything else is optional.">
+          <div class="sketch-row">
+            <span class="sketch-avatar" /> Saturday · the usual spot
+          </div>
+          <div class="sketch-row"><span class="sketch-avatar" /> 6 likely · 2 maybe</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> 2 seats going from Northside</div>
+        </Sketch>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works, in three moves. -->
+  <section class="section section-dark">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Three things. That's it.</h2>
+      <p class="lede" style="margin-bottom: 52px;">
+        No host. No guest list. No invitations to chase. You are not organising an event — you are
+        telling the people who already care where you will be.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Follow a spot <span class="step-emoji" aria-hidden="true">📍</span></h3>
+          <p>
+            The court, the beach, the café, the trailhead. A spot is permanent — it outlives any one
+            session, and the regulars are already there.
+          </p>
+        </div>
+        <div class="step">
+          <h3>Say you're going <span class="step-emoji" aria-hidden="true">🙋</span></h3>
+          <p>
+            A date, roughly when, and how likely you are — from <em>maybe</em> to <em>yes</em>.
+            Honest beats definite. Change it whenever you like.
+          </p>
+        </div>
+        <div class="step">
+          <h3>See who else is in <span class="step-emoji" aria-hidden="true">👀</span></h3>
+          <p>
+            Everyone following that spot finds out. Enough people say yes, and the thing happens —
+            without anyone having run it.
+          </p>
+        </div>
+      </div>
+
+      <p style="margin-top: 44px;">
+        <a class="link-arrow" href="/how-it-works/">The longer version →</a>
+      </p>
+    </div>
+  </section>
+
+  <ChatBots />
+
+  <!-- Lift: in the MVP, and deliberately dumb. -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
+        <div>
+          <p class="eyebrow">Lifts</p>
+          <h2 class="section-title">Getting there is half of whether you go. <span class="step-emoji" aria-hidden="true">🚗</span></h2>
+          <p style="color: var(--ink-soft); max-width: 52ch;">
+            A board that will not fit in a hatchback. A trailhead with no bus. Three bikes and one
+            rack. Say <strong>I need a lift</strong> or <strong>I can offer one</strong>, add the
+            area you are leaving from, how many seats, and a note if it helps.
+          </p>
+          <p style="color: var(--ink-soft); max-width: 52ch;">
+            Then two humans sort it out between themselves — which they were always going to do
+            better than an algorithm.
+          </p>
+          <p class="overlay-label" style="margin: 26px 0 10px;">This is not a ride-share app</p>
+          <ul class="panel-examples">
+            <li>🚫 Nothing pairs you up automatically</li>
+            <li>🚫 No routes or directions</li>
+            <li>🚫 No payments — petrol money is between you two</li>
+          </ul>
+        </div>
+        <Sketch photo={liftPhoto}>
+          <div class="sketch-row">
+            <span class="sketch-emoji" aria-hidden="true">🚗</span> Can offer a lift · 3 seats · from
+            Northside
+          </div>
+          <div class="sketch-row">
+            <span class="sketch-emoji" aria-hidden="true">🙋</span> Need a lift · board + kite · near
+            the station
+          </div>
+        </Sketch>
+      </div>
+    </div>
+  </section>
+
+  <PlanPrivacy />
+  <EcosystemLadder />
+  <Moments />
+  <CtaBand />

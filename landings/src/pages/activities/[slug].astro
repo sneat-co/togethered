@@ -1,0 +1,134 @@
+---
+/**
+ * One page per activity, generated from src/data/activities.ts.
+ *
+ * This is the SEO surface, and it is meant to scale: adding /activities/padel/
+ * is adding one object to the `activities` array. No new file, no new route, no
+ * new component. The page reuses its category's photography and handoffs, so a
+ * new activity in an existing category costs nothing but copy.
+ */
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+import { activities, getCategory, activitiesIn } from '../../data/activities';
+
+export const getStaticPaths = (() =>
+  activities.map((activity) => ({
+    params: { slug: activity.slug },
+    props: { activity },
+  }))) satisfies GetStaticPaths;
+
+const { activity } = Astro.props;
+const category = getCategory(activity.category)!;
+const siblings = activitiesIn(activity.category).filter((a) => a.slug !== activity.slug);
+
+const jsonld = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Activities', item: `${SITE.url}/activities/` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: activity.name,
+        item: `${SITE.url}/activities/${activity.slug}/`,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={activity.seoTitle}
+  description={activity.seoDescription}
+  jsonld={jsonld}
+  transparentNav
+  ogImage={`/og/${activity.slug}.jpg`}
+>
+  <PhotoHero title={activity.name} lede={activity.tagline} photo={category.photos[0]}>
+    <Fragment slot="eyebrow">
+      <a class="crumb" href="/activities/">Activities</a>
+      <span aria-hidden="true"> / </span>
+      <a class="crumb" href={`/activities/#${category.slug}`}>{category.name}</a>
+    </Fragment>
+  </PhotoHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: start; gap: clamp(32px, 5vw, 72px);">
+        <div class="prose">
+          <p class="lede" style="color: var(--ink);">{activity.intro}</p>
+
+          <h2>Why ToGethered fits</h2>
+          <ul>
+            {activity.why.map((w) => <li>{w}</li>)}
+          </ul>
+
+          <p style="margin-top: 30px;">
+            <a class="btn btn-ink" href={SITE.botUrl} data-track={`activity-get-${activity.slug}`}>
+              {SITE.cta}
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <Image
+            src={category.photos[2].src}
+            alt={category.photos[2].alt}
+            widths={[400, 700, 1000]}
+            sizes="(max-width: 900px) 100vw, 46vw"
+            format="webp"
+            quality={72}
+            loading="lazy"
+            style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto;"
+          />
+
+          <div class="panel-handoffs" style="margin-top: 30px;">
+            <p class="overlay-label">If it gets serious</p>
+            {
+              category.handoffs.map((h) => (
+                <p class="handoff-line">
+                  <strong>
+                    <a href={h.href} rel="noopener" style="color: var(--pine);">
+                      {h.name}
+                    </a>
+                  </strong>{' '}
+                  {h.role} — {h.blurb}
+                </p>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    siblings.length > 0 && (
+      <section class="section section-tint">
+        <div class="container">
+          <p class="eyebrow">Also in {category.name}</p>
+          <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">
+            The same idea, somewhere else.
+          </h2>
+          <div class="grid grid-3" style="margin-top: 28px;">
+            {siblings.map((s) => (
+              <a class="card" href={`/activities/${s.slug}/`}>
+                <span class="card-emoji" aria-hidden="true">
+                  {s.emoji}
+                </span>
+                <h3>{s.name}</h3>
+                <p>{s.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</BaseLayout>

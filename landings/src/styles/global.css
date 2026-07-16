@@ -1,26 +1,63 @@
+/* =========================================================================
+   ToGethered — design language
+   -------------------------------------------------------------------------
+   Register: warm, editorial, photographic. The subject is always people, and
+   the page should feel like a good weekend rather than a good SaaS product.
+
+   Three commitments drive every token below:
+     1. Photography leads. Type and chrome sit on top of it and stay quiet.
+     2. Warm paper, deep pine. Not a white/blue product site.
+     3. Human geometry — soft radii, slight tilts, nothing mechanical.
+   ========================================================================= */
+
 :root {
-  /* Mapped onto brand tokens (tokens.css) */
-  --color-bg: var(--brand-bg);
-  --color-surface: var(--brand-surface);
-  --color-soft: var(--brand-soft);
-  --color-border: var(--brand-border);
-  --color-text: var(--brand-ink);
-  --color-text-muted: var(--brand-muted);
-  --color-accent: var(--brand-primary);
-  --color-accent-strong: var(--brand-primary-strong);
-  --color-danger: var(--brand-danger);
+  /* Ink — a green-black, so text on paper reads warm rather than cold. */
+  --ink: #101f1c;
+  --ink-soft: #3f534e;
+  /* 5.01:1 on --canvas. The obvious lighter grey (#6d817b) is 3.87:1 and fails
+     WCAG AA for the small print it is used on. */
+  --ink-faint: #5b6f69;
 
-  --font-sans: var(--brand-font-sans);
-  --maxw: 1120px;
-  --radius: var(--brand-radius);
-  --shadow: var(--brand-shadow);
+  /* Paper */
+  --canvas: #fbf7f0;
+  --canvas-2: #f2ece0;
+  --canvas-3: #e6ddcd;
 
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
-  --space-5: 4rem;
+  /* Brand */
+  --pine: #0d4a44; /* deep, calm, outdoors */
+  --pine-deep: #072e2a;
+  --gold: #f0a830; /* golden hour — the hour people gather */
+  --gold-soft: #f8d59a;
+  /* Gold is a joy on dark (4.98:1 on --pine, 7.22:1 on --pine-deep) and
+     unreadable on paper (2.03:1 on white — fails even the large-text 3:1 bar).
+     Use this on light backgrounds instead: 4.99:1 on white, 4.68:1 on canvas. */
+  --gold-deep: #9a6410;
+  --clay: #c9503a; /* warmth + urgency, used sparingly */
+
+  --white: #ffffff;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Geometry */
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 34px;
+  --radius-pill: 999px;
+
+  --container: min(1200px, calc(100vw - 44px));
+  --container-narrow: min(760px, calc(100vw - 44px));
+
+  --shadow-sm: 0 2px 8px rgba(16, 31, 28, 0.08);
+  --shadow-md: 0 14px 40px -12px rgba(16, 31, 28, 0.28);
+  --shadow-lg: 0 30px 80px -24px rgba(7, 46, 42, 0.45);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+
+/* ---------- reset-ish ---------------------------------------------------- */
 
 *,
 *::before,
@@ -30,38 +67,19 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  background: var(--color-bg);
-  color: var(--color-text);
-  line-height: 1.6;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  font-variation-settings: 'wght' 400;
   -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.12;
-  margin: 0 0 var(--space-2);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-p {
-  margin: 0 0 var(--space-2);
-  color: var(--color-text-muted);
-}
-
-a {
-  color: var(--color-accent-strong);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
+  text-rendering: optimizeLegibility;
 }
 
 img {
@@ -69,131 +87,2117 @@ img {
   display: block;
 }
 
-.container {
-  width: 100%;
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: var(--space-2);
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 40, 'WONK' 1, 'opsz' 100, 'wght' 600;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
 }
 
-.section {
-  padding-block: var(--space-5);
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
-.section.soft {
-  background: var(--color-soft);
+a {
+  color: inherit;
 }
 
-.section-head {
-  max-width: 640px;
-  margin-inline: auto;
-  margin-bottom: var(--space-4);
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  margin-bottom: var(--space-1);
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 12px 18px;
+  border-radius: 0 0 var(--radius-sm) 0;
 }
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: var(--brand-radius-pill);
-  font-weight: 700;
-  font-size: 1rem;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.btn:hover {
-  text-decoration: none;
-  transform: translateY(-2px);
-}
-
-.btn-primary {
-  background: var(--color-accent);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--color-accent-strong);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-.btn-secondary:hover {
-  border-color: var(--color-accent);
-}
-
-/* Status pills */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--brand-radius-pill);
-}
-
-.pill-live {
-  background: var(--brand-live-bg);
-  color: var(--brand-live-ink);
-}
-
-.pill-soon {
-  background: var(--brand-soon-bg);
-  color: var(--brand-soon-ink);
-}
-
-/* Grid helpers */
-.grid {
-  display: grid;
-  gap: var(--space-3);
-}
-
-@media (min-width: 640px) {
-  .grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 900px) {
-  .grid-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .grid-4 {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.text-center {
-  text-align: center;
+.skip-link:focus {
+  left: 0;
 }
 
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
-  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip: rect(0 0 0 0);
   white-space: nowrap;
-  border: 0;
+}
+
+/* ---------- layout primitives ------------------------------------------- */
+
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: var(--container-narrow);
+  margin-inline: auto;
+}
+
+.section {
+  padding: clamp(64px, 9vw, 128px) 0;
+}
+
+.section-dark {
+  background: var(--pine-deep);
+  color: var(--canvas);
+}
+.section-dark .eyebrow {
+  color: var(--gold);
+}
+.section-dark p {
+  color: rgba(251, 247, 240, 0.78);
+}
+
+.section-tint {
+  background: var(--canvas-2);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-variation-settings: 'wght' 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pine);
+  margin: 0 0 18px;
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  margin-bottom: 0.4em;
+}
+
+.lede {
+  font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+.section-dark .lede {
+  color: rgba(251, 247, 240, 0.8);
+}
+
+/* ---------- buttons ------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-variation-settings: 'wght' 650;
+  padding: 15px 28px;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease),
+    background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 10px 26px -8px rgba(240, 168, 48, 0.75);
+}
+.btn-primary:hover {
+  background: #ffb943;
+  box-shadow: 0 16px 34px -10px rgba(240, 168, 48, 0.85);
+}
+
+.btn-ghost {
+  border-color: currentColor;
+  color: inherit;
+  background: transparent;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.btn-ink:hover {
+  background: var(--pine);
+}
+
+.btn-lg {
+  padding: 18px 36px;
+  font-size: 1.08rem;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-variation-settings: 'wght' 650;
+  text-decoration: none;
+  color: var(--pine);
+  border-bottom: 2px solid var(--gold-soft);
+  padding-bottom: 2px;
+  transition: gap 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.link-arrow:hover {
+  gap: 12px;
+  border-color: var(--gold);
+}
+.section-dark .link-arrow {
+  color: var(--gold);
+  border-color: rgba(240, 168, 48, 0.4);
+}
+
+/* ---------- nav ---------------------------------------------------------- */
+
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: 22px 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 40, 'wght' 700;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--canvas);
+  margin-right: auto;
+  display: inline-flex;
+  align-items: baseline;
+}
+.brand .brand-g {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(251, 247, 240, 0.85);
+  font-size: 0.95rem;
+  font-variation-settings: 'wght' 550;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.nav-links a:hover,
+.nav-links a[aria-current='page'] {
+  color: var(--canvas);
+  border-color: var(--gold);
+}
+
+/* Nav over a light page (all pages except the photographic homepage hero). */
+.nav-solid {
+  position: relative;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--canvas-3);
+}
+.nav-solid .brand {
+  color: var(--ink);
+}
+.nav-solid .nav-links a {
+  color: var(--ink-soft);
+}
+.nav-solid .nav-links a:hover,
+.nav-solid .nav-links a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.nav-cta {
+  padding: 11px 22px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* ---------- hero --------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  /* Deliberately NOT full-height. The selector has to share the screen with the
+     photo it changes, or nobody ever discovers that it changes it. */
+  min-height: min(82vh, 820px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--pine-deep);
+  color: var(--canvas);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s var(--ease), transform 8s linear;
+}
+.hero-photo.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Two-stop scrim: dark enough at the bottom for text, open at the top so the
+   photograph — the people — stays the subject. */
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      to top,
+      rgba(7, 46, 42, 0.94) 0%,
+      rgba(7, 46, 42, 0.72) 34%,
+      rgba(7, 46, 42, 0.24) 66%,
+      rgba(7, 46, 42, 0.5) 100%
+    );
+}
+
+.hero-body {
+  position: relative;
+  z-index: 2;
+  width: var(--container);
+  margin-inline: auto;
+  /* The hero gives back exactly what the selector took, plus breathing room. */
+  padding: 140px 0 calc(52px + var(--overlap));
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 40px;
+  align-items: end;
+}
+
+/* Right-hand column: the illustrative signal, with the calls to action beneath
+   it. Headline left, action right. */
+.hero-side {
+  display: grid;
+  gap: 26px;
+  align-content: end;
+  justify-items: end;
+}
+
+.hero h1 {
+  font-size: clamp(2.9rem, 7vw, 6.2rem);
+  font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 144, 'wght' 620;
+  max-width: 16ch;
+  margin-bottom: 0.28em;
+}
+
+.hero-tagline {
+  font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+  font-variation-settings: 'wght' 500;
+  color: var(--gold-soft);
+  margin-bottom: 1.4em;
+  max-width: 30ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-note {
+  font-size: 0.9rem;
+  color: rgba(251, 247, 240, 0.62);
+  flex-basis: 100%;
+  text-align: right;
+  margin: 0;
+}
+
+/* ---------- activity selector -------------------------------------------- */
+
+/* The selector holds the question, the tabs, and the panel they change. The
+   only thing that differs between layout variants is --overlap: how far it
+   rides up over the hero photograph. Everything else — the gradient that keeps
+   the overlap transparent, the hero's compensating bottom padding — is derived
+   from that one length, so the variants cannot disagree with each other.
+
+   The hero must give back exactly what the selector takes, or the selector
+   lands on top of the calls to action. */
+
+.hero-wrap {
+  /* How far the selector card rides up over the hero photograph. The gradient
+     below and the hero's compensating bottom padding both derive from it, so
+     the card can never half-move. */
+  --overlap: 96px;
+}
+
+.selector-bar {
+  position: relative;
+  z-index: 4;
+  /* Transparent across the overlap, paper below it. */
+  background: linear-gradient(to bottom, transparent 0 var(--overlap), var(--canvas) var(--overlap));
+  padding-bottom: clamp(20px, 3vw, 34px);
+}
+
+.selector-card {
+  width: var(--container);
+  margin-inline: auto;
+  margin-top: calc(-1 * var(--overlap));
+  background: var(--canvas);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 3vw, 40px) clamp(28px, 3.4vw, 40px);
+}
+
+.selector-head {
+  border-bottom: 1px solid var(--canvas-2);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.selector-q {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 60, 'wght' 600;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin: 0 0 20px;
+}
+
+.selector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--canvas-3);
+  background: var(--white);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-variation-settings: 'wght' 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.chip:hover {
+  border-color: var(--gold-soft);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.chip[aria-selected='true'] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--canvas);
+  box-shadow: 0 10px 24px -10px rgba(13, 74, 68, 0.8);
+}
+.chip-emoji {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* The panel that swaps with the selection. */
+.selector-panels {
+  position: relative;
+}
+
+.panel {
+  display: none;
+  animation: panel-in 0.45s var(--ease) both;
+}
+.panel.is-active {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel-lead {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 72, 'wght' 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  line-height: 1.14;
+  margin: 0 0 0.5em;
+  max-width: 20ch;
+}
+
+.panel-copy {
+  color: var(--ink-soft);
+  max-width: 48ch;
+  margin-bottom: 22px;
+}
+
+.panel-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.panel-examples li {
+  font-size: 0.86rem;
+  font-variation-settings: 'wght' 550;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--canvas-2);
+  color: var(--ink-soft);
+  border: 1px solid var(--canvas-3);
+}
+
+.panel-handoffs {
+  border-left: 3px solid var(--gold-soft);
+  padding-left: 18px;
+  display: grid;
+  gap: 14px;
+}
+.handoff-line {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.handoff-line strong {
+  font-variation-settings: 'wght' 700;
+  color: var(--ink);
+}
+
+/* Each sibling product is a real link — someone reading "GameBoard.live runs
+   the game" should be one click from finding out what that means. */
+.handoff-link {
+  font-variation-settings: 'wght' 700;
+  color: var(--pine);
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold-soft);
+  padding-bottom: 1px;
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.handoff-link:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .panel.is-active {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- overlay cards (illustrative, not app UI) --------------------- */
+
+.overlay-stack {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: end;
+}
+
+/* All five groups occupy the same cell so the swap does not reflow the hero. */
+.overlay-group {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+}
+.overlay-group.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.overlay-card {
+  background: rgba(251, 247, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 268px;
+}
+.overlay-card:nth-child(2) {
+  margin-right: clamp(0px, 3vw, 40px);
+}
+.overlay-card:nth-child(3) {
+  margin-right: clamp(0px, 6vw, 80px);
+}
+
+/* The hero is the people. On a phone the overlays are noise — the headline and
+   the CTA are what matter — but the CTA itself must never inherit the desktop
+   right-alignment, so .hero-side unwinds rather than disappearing. */
+@media (max-width: 900px) {
+  .hero-body {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .overlay-stack {
+    display: none;
+  }
+  .hero-side {
+    justify-items: start;
+  }
+  .hero-actions {
+    justify-content: flex-start;
+  }
+  .hero-note {
+    text-align: left;
+  }
+  /* No room to straddle on a phone, so the card becomes the section it was
+     overlapping. Zeroing --overlap does most of the work: the gradient, the
+     card's pull-up and the hero's clearance all derive from it. */
+  .hero-wrap {
+    --overlap: 0px;
+  }
+  .hero-body {
+    padding-bottom: 44px;
+  }
+  .selector-bar {
+    background: var(--canvas);
+    padding-bottom: 0;
+  }
+  .selector-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+}
+
+.overlay-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.overlay-dot.going {
+  background: var(--pine);
+}
+.overlay-dot.what {
+  background: var(--gold);
+}
+.overlay-dot.lift {
+  background: var(--clay);
+}
+
+/* These sit on a paper card inside a dark hero, so they must state their own
+   colour — otherwise they inherit the hero's cream and vanish into the card. */
+.overlay-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-variation-settings: 'wght' 700;
+  margin: 0 0 2px;
+}
+.overlay-value {
+  font-size: 1rem;
+  font-variation-settings: 'wght' 620;
+  margin: 0;
+  color: var(--ink);
+}
+
+.overlay-caption {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin: 6px 0 0;
+  font-style: italic;
+}
+
+/* ---------- generic cards ------------------------------------------------ */
+
+.grid {
+  display: grid;
+  gap: 22px;
+}
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4em;
+  overflow-wrap: anywhere;
+}
+.card p {
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  margin-bottom: 0;
+}
+
+a.card {
+  text-decoration: none;
+  display: block;
+}
+a.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-soft);
+}
+
+.card-emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.section-dark .card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(251, 247, 240, 0.14);
+}
+.section-dark .card p {
+  color: rgba(251, 247, 240, 0.72);
+}
+
+/* ---------- steps -------------------------------------------------------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+  counter-reset: step;
+}
+
+.step {
+  counter-increment: step;
+  position: relative;
+  padding-top: 58px;
+}
+.step::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 120, 'wght' 700, 'SOFT' 60;
+  font-size: 2.6rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.step h3 {
+  font-size: 1.35rem;
+}
+/* Trails the title rather than leading it — the words carry the meaning, the
+   emoji is a warm full stop. aria-hidden, so it is never read aloud. */
+.step-emoji {
+  font-size: 1.1rem;
+  margin-left: 2px;
+  vertical-align: 2px;
+}
+.step p {
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+.section-dark .step p {
+  color: rgba(251, 247, 240, 0.74);
+}
+
+/* ---------- moments (scrapbook) ------------------------------------------ */
+
+.moments-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 38px;
+}
+
+.moments-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+.moments-tabs .chip {
+  padding: 9px 16px;
+  font-size: 0.88rem;
+}
+.section-dark .moments-tabs .chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(251, 247, 240, 0.2);
+  color: rgba(251, 247, 240, 0.8);
+}
+.section-dark .moments-tabs .chip[aria-selected='true'] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.moments-panel {
+  display: none;
+}
+.moments-panel.is-active {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
+  gap: 26px;
+  animation: panel-in 0.45s var(--ease) both;
+}
+
+/* A Moment is a keepsake, not a table row: paper, tape, a slight tilt. */
+.moment {
+  position: relative;
+  background: var(--canvas);
+  color: var(--ink);
+  border-radius: var(--radius-xs);
+  /* Polaroid proportions: even margins, deeper chin under the caption. */
+  padding: 14px 14px 18px;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.25s var(--ease);
+}
+.moment::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  translate: -50% 0;
+  width: 74px;
+  height: 20px;
+  background: rgba(240, 168, 48, 0.42);
+  border: 1px solid rgba(240, 168, 48, 0.28);
+  border-radius: 2px;
+  rotate: -1.5deg;
+}
+.moment:hover {
+  transform: rotate(0deg) translateY(-6px) !important;
+}
+
+/* With a photograph on top, the card becomes a polaroid — which is what a
+   keepsake should look like. The kind badge rides on the image corner so the
+   card below stays a caption, not a header. */
+.moment-frame {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.moment-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--canvas-2);
+  display: block;
+}
+
+.moment-kind {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variation-settings: 'wght' 750;
+  color: var(--ink);
+  background: rgba(251, 247, 240, 0.94);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+}
+
+.moment-activity {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
+  font-size: 1.15rem;
+  margin: 0 0 6px;
+  padding-inline: 6px;
+}
+
+/* A Moment is a light card inside a dark section, so it must opt out of the
+   section's light-on-dark text colour. These selectors are deliberately
+   qualified to outrank `.section-dark p` — without that, cream text lands on a
+   cream card and the caption silently disappears. */
+.moment .moment-caption {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+  padding-inline: 6px;
+}
+
+.moment .moment-meta {
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  border-top: 1px dashed var(--canvas-3);
+  padding: 12px 6px 0;
+  margin: 0;
+}
+
+.moments-note {
+  margin-top: 34px;
+  font-size: 0.88rem;
+  color: rgba(251, 247, 240, 0.6);
+  border: 1px dashed rgba(251, 247, 240, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  max-width: 68ch;
+}
+
+/* ---------- kinds / nope list (moments) ---------------------------------- */
+
+/* The kinds of keepsake, as objects rather than a bullet list. */
+.kinds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.kinds li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 1rem;
+  font-variation-settings: 'wght' 550;
+}
+.kinds span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* The refusals. Deliberately as prominent as the promises — this is the part of
+   Moments most likely to be quietly dropped later, so it is stated loudly now. */
+.nope-list {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+.nope-list li {
+  font-size: 0.98rem;
+  color: rgba(251, 247, 240, 0.86);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(251, 247, 240, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+}
+
+/* ---------- ecosystem ladder --------------------------------------------- */
+
+.ladder {
+  display: grid;
+  gap: 18px;
+}
+
+.rung {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 24px;
+  align-items: start;
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+.rung-step {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 100, 'wght' 700;
+  font-size: 2rem;
+  color: var(--gold-deep);
+  line-height: 1;
+}
+/* The first rung is pine, so gold is both readable and correct there. */
+.rung-first .rung-step {
+  color: var(--gold);
+}
+.rung h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.35em;
+}
+.rung p {
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.rung-carries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rung-carries li {
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--canvas-2);
+  color: var(--ink-soft);
+}
+.rung-first {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--canvas);
+}
+.rung-first p {
+  color: rgba(251, 247, 240, 0.82);
+}
+.rung-first .rung-carries li {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--canvas);
+}
+
+@media (max-width: 640px) {
+  .rung {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* ---------- page hero (interior pages) ----------------------------------- */
+
+.page-hero {
+  background: var(--canvas-2);
+  border-bottom: 1px solid var(--canvas-3);
+  padding: clamp(48px, 7vw, 92px) 0 clamp(40px, 6vw, 72px);
+}
+.page-hero h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  max-width: 20ch;
+}
+.page-hero .lede {
+  margin-bottom: 0;
+}
+
+/* ---------- photographic page hero --------------------------------------- */
+
+.photo-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(62vh, 620px);
+  overflow: hidden;
+  background: var(--pine-deep);
+  color: var(--canvas);
+}
+
+.photo-hero-media {
+  position: absolute;
+  inset: 0;
+}
+.photo-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Same two-stop scrim as the homepage: dark where the words are, open at the
+   top so the people stay the subject. */
+.photo-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(7, 46, 42, 0.94) 0%,
+    rgba(7, 46, 42, 0.72) 38%,
+    rgba(7, 46, 42, 0.26) 72%,
+    rgba(7, 46, 42, 0.52) 100%
+  );
+}
+
+.photo-hero-body {
+  position: relative;
+  z-index: 2;
+  padding: 150px 0 52px;
+}
+.photo-hero .eyebrow {
+  color: var(--gold);
+}
+.crumb {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.16s var(--ease);
+}
+.crumb:hover {
+  border-color: currentColor;
+}
+.photo-hero h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  max-width: 20ch;
+}
+.photo-hero .lede {
+  color: rgba(251, 247, 240, 0.84);
+  margin-bottom: 0;
+}
+
+/* ---------- chat bots ---------------------------------------------------- */
+
+/* Three states, three words, three colours. "Live now" must never be confusable
+   with "Coming soon", and "In plans" is deliberately the quietest of the three —
+   it is the one with no date behind it. */
+.status {
+  display: inline-block;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variation-settings: 'wght' 750;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.status-live {
+  background: var(--pine);
+  color: var(--canvas);
+}
+.status-soon {
+  background: var(--gold);
+  color: var(--ink);
+}
+.status-planned {
+  background: transparent;
+  color: var(--ink-faint);
+  border: 1px dashed var(--canvas-3);
+}
+
+.channel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.channel-head h3 {
+  font-size: 1.25rem;
+}
+
+.ai-band {
+  margin-top: 22px;
+  background: var(--pine-deep);
+  color: var(--canvas);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+  gap: 0;
+}
+.ai-copy {
+  padding: clamp(28px, 3.4vw, 46px);
+}
+/* Qualified with .ai-band, or `.ai-band p` (0,1,1) outranks it and repaints the
+   kicker cream. Third time this trap has bitten on this site — any <p> that
+   wants its own colour inside a dark block must out-specify the block. */
+.ai-band .ai-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variation-settings: 'wght' 700;
+  color: var(--gold);
+  margin: 16px 0 6px;
+  max-width: none;
+}
+.ai-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin: 0 0 0.5em;
+  max-width: 22ch;
+}
+.ai-band p {
+  color: rgba(251, 247, 240, 0.78);
+  max-width: 54ch;
+  font-size: 0.98rem;
+}
+.ai-rules {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ai-rules li {
+  font-size: 0.92rem;
+  color: rgba(251, 247, 240, 0.74);
+  border-left: 3px solid var(--gold);
+  padding-left: 14px;
+}
+.ai-rules strong {
+  color: var(--canvas);
+  font-variation-settings: 'wght' 700;
+}
+.ai-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 260px;
+}
+
+@media (max-width: 900px) {
+  .ai-band {
+    grid-template-columns: 1fr;
+  }
+  .ai-photo {
+    grid-row: 1;
+    max-height: 220px;
+  }
+}
+
+/* Heard → offered. Shows the assistant rather than describing it: the message
+   it picks up, and the question it comes back with. The tap targets are drawn,
+   not real — this is an illustration, and the label says so. */
+.heard-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.card .heard {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  background: var(--canvas-2);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+  padding: 14px 16px;
+  margin: 0;
+  font-style: italic;
+}
+.card .offered {
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius-md) var(--radius-md) 4px var(--radius-md);
+  padding: 14px 16px;
+  margin: 0;
+  font-variation-settings: 'wght' 550;
+}
+.tap {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+  font-variation-settings: 'wght' 750;
+}
+
+/* ---------- idea band (how it works: the four primitives, on a scene) ----- */
+
+/* The four ideas laid over the thing they exist for. Heavier scrim than the
+   heroes: this band carries real body copy, not a headline, so the photograph
+   has to sit further back. */
+.idea-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--pine-deep);
+  color: var(--canvas);
+  padding: clamp(56px, 8vw, 110px) 0;
+}
+/* The photograph runs the whole band — it is not brushed out behind the cards.
+   The image is chosen for its empty foreground: sky up top, silhouetted players
+   in the middle distance, and open sand exactly where the cards land — and
+   nothing vertical to collide with the first card. Cards over faces is the one
+   thing this site will not do. */
+.idea-band-media {
+  position: absolute;
+  inset: 0;
+}
+.idea-band-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.idea-band-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Gentle and even — just enough for the headline to hold. The cards carry
+     their own contrast, so the scrim does not have to. */
+  background: linear-gradient(rgba(7, 46, 42, 0.42) 0%, rgba(7, 46, 42, 0.6) 100%);
+}
+.idea-band-body {
+  position: relative;
+  z-index: 2;
+}
+/* The head sits on the photo; the cards start below it. */
+.idea-band-head {
+  min-height: clamp(190px, 27vw, 330px);
+  display: grid;
+  align-content: center;
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+/* px, not ch: `ch` resolves against THIS element's font size (body-sized), not
+   the 3.5rem title inside it — 34ch collapsed the headline to five stub lines. */
+.idea-band .section-title {
+  margin-bottom: 0.24em;
+  max-width: 900px;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+.idea-band-sub {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--gold-soft);
+  margin: 0;
+}
+
+/* Four ideas: all four in one row, or 2×2 — never the auto-fit 3+1 the shared
+   .grid-2 produces at this width, which strands the fourth as an afterthought. */
+.idea-band .grid-2 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+@media (max-width: 1080px) {
+  .idea-band .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .idea-band .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Each card frosts the photo behind it rather than hiding it — the bokeh is the
+   scene, defocused, not a flat panel. Pine tint carries the text contrast so
+   the scrim above can stay light. */
+.idea-card {
+  background: rgba(7, 46, 42, 0.52);
+  border: 1px solid rgba(251, 247, 240, 0.2);
+  backdrop-filter: blur(14px) saturate(1.15);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+/* Emoji on the title's line: it is a label for the word next to it, so it reads
+   as one thing. Stacked, it was just an orphan glyph buying a line of height. */
+.idea-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.idea-card p {
+  color: rgba(251, 247, 240, 0.82);
+  font-size: 0.96rem;
+  margin: 0;
+}
+.idea-card .card-emoji {
+  font-size: 1.35rem;
+  line-height: 1;
+  margin: 0;
+  flex: none;
+}
+
+/* ---------- likelihood scale (how it works) ------------------------------ */
+
+/* Five values, drawn as five values, warming left to right. The two silent
+   steps are visibly cooler — the notification rule is the design, not a caption. */
+.scale {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  counter-reset: none;
+}
+.scale-step {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--canvas-3);
+  background: var(--white);
+  text-align: center;
+}
+.scale-face {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.scale-name {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
+  font-size: 1.02rem;
+}
+/* Silent */
+.scale-no,
+.scale-unlikely {
+  background: var(--canvas-2);
+  border-style: dashed;
+  color: var(--ink-faint);
+}
+/* Notifies — warms towards "yes" */
+.scale-maybe {
+  background: rgba(240, 168, 48, 0.14);
+  border-color: var(--gold-soft);
+}
+.scale-likely {
+  background: rgba(240, 168, 48, 0.3);
+  border-color: var(--gold);
+}
+.scale-yes {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.scale-legend {
+  margin-top: 26px;
+  display: grid;
+  gap: 8px;
+}
+.scale-legend p {
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 66ch;
+}
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.legend-silent {
+  background: var(--canvas-3);
+}
+.legend-loud {
+  background: var(--gold);
+}
+
+@media (max-width: 700px) {
+  .scale {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .scale-yes {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- flex timeline (how it works) --------------------------------- */
+
+/* The flex idea is about time, so it is drawn on a clock. Solid = the window
+   given; faded = how far they said they'd bend. */
+.timeline {
+  margin-top: 38px;
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.tl-hours {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin-left: 76px;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  font-variation-settings: 'wght' 650;
+  margin-bottom: 8px;
+}
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.tl-who {
+  width: 62px;
+  flex: none;
+  font-size: 0.9rem;
+  font-variation-settings: 'wght' 650;
+  color: var(--ink-soft);
+}
+.tl-track {
+  position: relative;
+  flex: 1;
+  height: 42px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--canvas-2) 0 1px,
+    transparent 1px 12.5%
+  );
+  border-radius: var(--radius-sm);
+}
+.tl-bar,
+.tl-flex,
+.tl-overlap {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-variation-settings: 'wght' 650;
+}
+.tl-bar {
+  background: var(--pine);
+  color: var(--canvas);
+}
+.tl-flex {
+  background: rgba(13, 74, 68, 0.16);
+  border: 1px dashed rgba(13, 74, 68, 0.4);
+}
+.tl-verdict .tl-track {
+  background: none;
+  height: 30px;
+}
+.tl-overlap {
+  background: var(--gold);
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: 0.74rem;
+  padding: 0 8px;
+  width: auto !important;
+}
+.tl-note {
+  margin: 18px 0 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+@media (max-width: 700px) {
+  .tl-hours {
+    margin-left: 0;
+  }
+  .tl-row {
+    display: grid;
+    gap: 4px;
+  }
+  .tl-who {
+    width: auto;
+  }
+}
+
+/* ---------- two views (how it works: signed out vs signed in) ------------ */
+
+.seen-card {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.seen-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.seen-body {
+  display: grid;
+  gap: 8px;
+  background: var(--canvas-2);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.card .seen-line {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+/* Drawn bars, not glyphs. As text this was low-contrast by design — which is
+   the whole point of a redaction, and an unfixable axe failure. Shapes have no
+   contrast rule to fail, and the fact is carried in words for screen readers. */
+.seen-blur {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 21px;
+}
+.seen-blur span {
+  display: block;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--canvas-3);
+}
+.seen-blur span:nth-child(1) {
+  width: 62px;
+}
+.seen-blur span:nth-child(2) {
+  width: 78px;
+}
+.seen-blur span:nth-child(3) {
+  width: 44px;
+}
+.card .seen-verdict {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ---------- versus (spots: event shape vs spot shape) -------------------- */
+
+/* The page's argument is a contrast, so it is drawn as one: the old shape
+   receding, the new one solid. */
+.versus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.versus-panel {
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 36px);
+}
+.versus-panel h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.8em;
+}
+.versus-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.versus-panel li {
+  font-size: 0.95rem;
+}
+.versus-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variation-settings: 'wght' 700;
+  margin: 0 0 12px;
+}
+
+.versus-old {
+  background: var(--canvas-2);
+  border: 1px dashed var(--canvas-3);
+  color: var(--ink-faint);
+}
+.versus-old .versus-tag {
+  color: var(--ink-faint);
+}
+.versus-old h3 {
+  color: var(--ink-soft);
+}
+.versus-old li {
+  color: var(--ink-faint);
+}
+
+.versus-new {
+  background: var(--pine);
+  color: var(--canvas);
+  box-shadow: var(--shadow-md);
+}
+.versus-new .versus-tag {
+  color: var(--gold);
+}
+.versus-new li {
+  color: rgba(251, 247, 240, 0.86);
+}
+
+@media (max-width: 760px) {
+  .versus {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- follow rules (spots) ----------------------------------------- */
+
+.follow-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.card .follow-place {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 0;
+}
+.follow-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.follow-chip {
+  font-size: 0.84rem;
+  font-variation-settings: 'wght' 600;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--pine);
+  color: var(--canvas);
+}
+.card .follow-result {
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  margin: 0;
+  border-top: 1px dashed var(--canvas-3);
+  padding-top: 12px;
+}
+
+/* ---------- plan privacy ------------------------------------------------- */
+
+.privacy-band {
+  background: var(--canvas-2);
+}
+
+.privacy-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 6vw, 76px);
+  align-items: center;
+}
+
+.privacy-side {
+  display: grid;
+  gap: 24px;
+}
+
+.audience-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.audience {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--canvas);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.audience-icon {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  flex: none;
+}
+.audience-name {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
+  font-size: 1.05rem;
+  margin: 0 0 2px;
+}
+.audience-line {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.privacy-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 900px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- photo band --------------------------------------------------- */
+
+.photo-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(52vh, 480px);
+  overflow: hidden;
+  background: var(--pine-deep);
+  color: var(--canvas);
+  text-align: center;
+}
+.photo-band-media {
+  position: absolute;
+  inset: 0;
+}
+.photo-band-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-band-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 46, 42, 0.66);
+}
+.photo-band-body {
+  position: relative;
+  z-index: 2;
+  padding: 56px 0;
+}
+.photo-band-quote {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 100, 'wght' 600;
+  font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin: 0 auto 0.4em;
+  text-wrap: balance;
+}
+.photo-band-attr {
+  font-size: 0.92rem;
+  color: var(--gold-soft);
+  margin: 0;
+}
+
+/* ---------- prose -------------------------------------------------------- */
+
+.prose h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin-top: 1.8em;
+}
+.prose h3 {
+  font-size: 1.2rem;
+  margin-top: 1.6em;
+}
+.prose p,
+.prose li {
+  color: var(--ink-soft);
+}
+.prose ul {
+  padding-left: 1.1em;
+}
+.prose li {
+  margin-bottom: 0.5em;
+}
+/* :not(.btn) matters. A bare `.prose a` (0,1,1) outranks `.btn-ink` (0,1,0),
+   which repainted button labels pine-on-near-black at 1.68:1 — invisible. */
+.prose a:not(.btn) {
+  color: var(--pine);
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+/* ---------- faq ---------------------------------------------------------- */
+
+.faq-item {
+  border-bottom: 1px solid var(--canvas-3);
+  padding: 6px 0;
+}
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 20px 40px 20px 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'opsz' 40, 'wght' 600;
+  font-size: 1.12rem;
+  position: relative;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: '+';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 1.5rem;
+  color: var(--gold);
+  transition: rotate 0.2s var(--ease);
+}
+.faq-item[open] summary::after {
+  rotate: 45deg;
+}
+.faq-item p {
+  color: var(--ink-soft);
+  padding-right: 40px;
+}
+
+/* ---------- placeholder (no screenshots yet) ----------------------------- */
+
+/* Deliberately schematic. It illustrates the shape of the experience and must
+   never be mistaken for a screenshot of a product that does not exist yet.
+
+   A photograph may sit underneath — the gathering the UI would be about — but
+   the stripes always lie ON TOP of it. That ordering is the whole point: scene
+   first, diagram over it, never a convincing interface. */
+.sketch {
+  position: relative;
+  overflow: hidden;
+  border: 2px dashed var(--canvas-3);
+  border-radius: var(--radius-md);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--canvas-2),
+    var(--canvas-2) 12px,
+    var(--canvas) 12px,
+    var(--canvas) 24px
+  );
+  padding: 30px;
+  min-height: 260px;
+  display: grid;
+  align-content: center;
+}
+
+.sketch-bg {
+  position: absolute;
+  inset: 0;
+}
+.sketch-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Two layers, and the order matters:
+     1. a flat paper wash that dims the photo to a backdrop, and
+     2. the stripes — barely there, just enough to say "diagram, not product".
+   The stripes used to carry the dimming too, which made them shout. The wash
+   dims; the stripes only signal. */
+.sketch-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 247, 240, 0.72);
+}
+.sketch-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(230, 221, 205, 0.28) 0 12px,
+    rgba(230, 221, 205, 0) 12px 24px
+  );
+}
+
+.sketch-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+}
+
+/* Both of these sit over stripes over a photograph, so they carry their own
+   paper. The label especially: it is the honesty promise, and it has to be
+   readable every time, not just over a calm patch of image. */
+.sketch-tag {
+  justify-self: start;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-variation-settings: 'wght' 700;
+  background: rgba(251, 247, 240, 0.92);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+}
+
+.sketch-note {
+  justify-self: start;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin: 0;
+  background: rgba(251, 247, 240, 0.92);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+}
+.sketch-row {
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  box-shadow: var(--shadow-sm);
+}
+.sketch-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--canvas-3);
+  flex: none;
+}
+
+/* Used where the row's *kind* is the point (offer vs request), rather than
+   "some person". */
+.sketch-emoji {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--canvas-2);
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+/* ---------- cta band ----------------------------------------------------- */
+
+.cta-band {
+  background: var(--pine);
+  color: var(--canvas);
+  text-align: center;
+  padding: clamp(64px, 8vw, 110px) 0;
+}
+.cta-band h2 {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  max-width: 18ch;
+  margin-inline: auto;
+}
+.cta-band p {
+  color: rgba(251, 247, 240, 0.78);
+  max-width: 52ch;
+  margin: 0 auto 30px;
+}
+
+/* ---------- footer ------------------------------------------------------- */
+
+.footer {
+  background: var(--pine-deep);
+  color: rgba(251, 247, 240, 0.72);
+  padding: 72px 0 40px;
+  font-size: 0.92rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 40px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(251, 247, 240, 0.14);
+}
+
+.footer .brand {
+  color: var(--canvas);
+  margin-bottom: 12px;
+}
+
+.footer-blurb {
+  max-width: 34ch;
+  color: rgba(251, 247, 240, 0.6);
+  font-size: 0.9rem;
+}
+
+.footer h4 {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-variation-settings: 'wght' 700;
+  margin-bottom: 14px;
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.footer a {
+  text-decoration: none;
+  color: rgba(251, 247, 240, 0.72);
+  transition: color 0.16s var(--ease);
+}
+.footer a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  padding-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: rgba(251, 247, 240, 0.5);
+}
+
+@media (max-width: 860px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- motion preferences ------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero-photo {
+    transform: none !important;
+  }
+  .moment {
+    transform: none !important;
+  }
 }

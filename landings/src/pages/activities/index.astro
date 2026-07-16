@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { categories, activitiesIn, getCategory } from '../../data/activities';
+
+// The index covers every category, so its hero should not look like any one of
+// them. Kids playing street football is the least equipment-y, least niche
+// image we have — it reads as "people, playing", which is the whole page.
+const heroPhoto = getCategory('field-games')!.photos[2];
+---
+
+<BaseLayout
+  title="Activities"
+  description="Pickup sports, watersports, board games, hiking and cycling — the recurring informal gatherings ToGethered is built for. Find yours."
+  transparentNav
+>
+  <PhotoHero
+    eyebrow="Activities"
+    title="Whatever you keep coming back to."
+    lede="ToGethered is built for the things you do again and again with roughly the same people — not for one-off events with a formal guest list."
+    photo={heroPhoto}
+  />
+
+  {
+    categories.map((cat) => (
+      <section class="section" id={cat.slug} style="padding-block: clamp(44px, 5vw, 72px);">
+        <div class="container">
+          <div
+            class="grid grid-2"
+            style="align-items: center; gap: clamp(28px, 5vw, 64px); margin-bottom: 30px;"
+          >
+            <div>
+              <p class="eyebrow">
+                <span aria-hidden="true">{cat.emoji}</span> {cat.name}
+              </p>
+              <h2 class="section-title" style="font-size: clamp(1.8rem, 3.4vw, 2.6rem);">
+                {cat.lead}
+              </h2>
+              <p style="color: var(--ink-soft); max-width: 50ch;">{cat.copy}</p>
+            </div>
+            <Image
+              src={cat.photos[1].src}
+              alt={cat.photos[1].alt}
+              widths={[400, 700, 1000]}
+              sizes="(max-width: 900px) 100vw, 46vw"
+              format="webp"
+              quality={72}
+              loading="lazy"
+              style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto;"
+            />
+          </div>
+
+          <div class="grid grid-3">
+            {activitiesIn(cat.slug).map((a) => (
+              <a class="card" href={`/activities/${a.slug}/`}>
+                <span class="card-emoji" aria-hidden="true">
+                  {a.emoji}
+                </span>
+                <h3>{a.name}</h3>
+                <p>{a.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section-tint">
+    <div class="container-narrow prose" style="text-align: center;">
+      <h2>Not on the list?</h2>
+      <p>
+        The list is not the product. A spot is just a place, and an activity is just a label on it —
+        if people gather somewhere regularly, ToGethered works. Book clubs, sea swims, birdwatching,
+        skateparks, running clubs, choir practice.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

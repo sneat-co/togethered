@@ -1,0 +1,33 @@
+---
+/**
+ * A full-bleed photograph with one line of copy over it — a breath between
+ * two blocks of explanation, and a reminder of what the explanation is for.
+ * Text-light on purpose: the photo is doing the talking.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  photo: { src: ImageMetadata; alt: string };
+  quote: string;
+  attribution?: string;
+}
+const { photo, quote, attribution } = Astro.props;
+---
+
+<section class="photo-band">
+  <div class="photo-band-media">
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      widths={[640, 960, 1440, 2000]}
+      sizes="100vw"
+      format="webp"
+      quality={70}
+      loading="lazy"
+    />
+  </div>
+  <div class="container photo-band-body">
+    <p class="photo-band-quote">{quote}</p>
+    {attribution && <p class="photo-band-attr">{attribution}</p>}
+  </div>
+</section>

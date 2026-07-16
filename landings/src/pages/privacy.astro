@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/PhotoHero.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { pagePhotos } from '../data/page-photos';
+import { getCategory } from '../data/activities';
+import { SITE } from '../config';
+---
+
+<BaseLayout
+  title="Privacy"
+  description="Where you'll be is sensitive, and ToGethered treats it that way. You pick who sees a plan; strangers never see who you are. Plain English, not small print."
+  transparentNav
+>
+  <PhotoHero
+    eyebrow="Privacy"
+    title="Where you'll be is sensitive. We treat it that way."
+    lede="Not a wall of small print. Here is what ToGethered records, who can see it, and the things it will never do."
+    photo={pagePhotos.spots}
+  />
+
+  <!-- The promise, up front, before any explanation. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">The short version</p>
+      <h2 class="section-title" style="max-width: 18ch;">Four promises, in plain English.</h2>
+      <div class="grid grid-2" style="margin-top: 36px;">
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🕶️</span>
+          <h3>Strangers never see who you are</h3>
+          <p>
+            A signed-out visitor sees that a place is alive — "four people, two swimming" — and
+            nothing that identifies anybody. Not your name, not your face.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🎚️</span>
+          <h3>You pick the room</h3>
+          <p>
+            Your circle, the regulars at a spot, or the open door. A plan is not published to the
+            world because you wrote it down.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🚫</span>
+          <h3>We don't sell it, ever</h3>
+          <p>
+            Your plans are not a product. We do not sell your data, we do not post on your behalf,
+            and there are no advertising signals on this site.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🗑️</span>
+          <h3>Delete it whenever</h3>
+          <p>
+            An intent can be edited or deleted at any time, by you. Changing your mind is expected
+            behaviour, not an edge case.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    photo={getCategory('outdoor')!.photos[2]}
+    quote="A gathering nobody can find isn't a gathering. Being findable shouldn't mean being watched."
+    attribution="Which is why the two are separated."
+  />
+
+  <!-- Now the detail, as a story rather than a schedule of clauses. -->
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>What ToGethered records</h2>
+      <p>
+        The product answers one question — <em>who else is going to be here?</em> — so it has to
+        know where you intend to be and roughly when, which spots you follow, and the activities and
+        weekdays you want to hear about. That is the deal, and it is the whole of it.
+      </p>
+      <p>
+        Your account comes from Sneat Co., the same identity used across the ecosystem, so there is
+        no separate ToGethered password to lose.
+      </p>
+
+      <h2>Who can see what</h2>
+      <p>
+        Spot pages are public, because a gathering nobody can find is not a gathering. But
+        <strong>public does not mean identifiable</strong>. A signed-out visitor gets coarse
+        presence only: a headcount and the activities. Signing in reveals who is going — to people
+        who are themselves accountable, rather than to anyone with the link.
+      </p>
+      <p>
+        That asymmetry is the point. It keeps the useful signal — <em>this place is alive on
+        Saturdays</em> — while refusing to broadcast an identifiable person's location and schedule
+        to strangers.
+      </p>
+
+      <h2>Co-presence, and its two hard limits</h2>
+      <p>
+        When two people are both likely to be at the same spot on the same day, within overlapping
+        time windows, ToGethered records that they were probably in the same place. That is what
+        lets the ecosystem stop asking you to re-type the same people into every app.
+      </p>
+      <p>Two limits are deliberate, and they are not negotiable:</p>
+      <ul>
+        <li>Only high-confidence plans count. A <em>maybe</em> never creates a connection.</li>
+        <li>
+          A connection <strong>never</strong> adds you to anyone's group, space or membership. It
+          records a relationship; it does not hand out access.
+        </li>
+      </ul>
+
+      <h2>Notifications</h2>
+      <p>
+        You hear about spots and people you chose to follow, filtered to your activities and
+        weekdays — and nothing else. Follow both a spot and someone who posts there, and you get one
+        notification, not two. Unfollow anything, any time.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        We measure page views to learn what people find useful. Analytics storage is denied by
+        default and is only enabled outside the EEA and UK; visitors in those regions are not
+        measured without consent. No advertising signals, no cross-site personalisation.
+      </p>
+
+      <h2>Asking us things</h2>
+      <p>
+        ToGethered is operated by Sneat Co. For privacy questions, or to have your data removed,
+        see <a href={SITE.companyUrl} rel="noopener">sneat.co</a>.
+      </p>
+
+      <p
+        style="font-size: 0.88rem; color: var(--ink-faint); border-top: 1px solid var(--canvas-3); padding-top: 20px; margin-top: 36px;"
+      >
+        ToGethered is in active development. This page describes the model the product is being
+        built to, in plain English; it will be joined by a full legal privacy notice before general
+        availability. We would rather tell you the shape of it now than hand you a document nobody
+        reads.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,14 +1,12 @@
-// @ts-check
-import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
 export default defineConfig({
-  // TODO(hosting): set this to your real apex domain (e.g. https://myproduct.com).
-  // Used for canonical URLs, Open Graph URLs, and the generated sitemap.
-  // Custom domain: no repo-name base path needed.
-  site: "https://example.com",
-  output: "static",
-  outDir: "./dist",
-  integrations: [sitemap()],
+  site: 'https://togethered.app',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+  integrations: [
+    // /og-card/ is the render source for the Open Graph image, not a page.
+    sitemap({ filter: (page) => !page.includes('/og-card') }),
+  ],
 });
