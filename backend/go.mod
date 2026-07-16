@@ -4,6 +4,7 @@ go 1.26
 
 require (
 	github.com/dal-go/dalgo v0.62.13
+	github.com/strongo/logus v0.4.1
 	github.com/strongo/slice v0.3.5
 	github.com/strongo/strongoapp v0.31.44
 	github.com/strongo/validation v0.0.9
