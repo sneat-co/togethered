@@ -1,0 +1,15 @@
+{
+  "name": "togethered-app-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/togethered-app-e2e/src",
+  "implicitDependencies": [
+    "togethered-app"
+  ],
+  "// targets": "to see all targets run: nx show project togethered-app-e2e --web",
+  "targets": {},
+  "tags": [
+    "type:e2e",
+    "scope:togethered"
+  ]
+}
