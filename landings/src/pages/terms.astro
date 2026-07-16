@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/PhotoHero.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { pagePhotos } from '../data/page-photos';
+import { getCategory } from '../data/activities';
+import { SITE } from '../config';
+---
+
+<BaseLayout
+  title="Terms"
+  description="ToGethered helps you find and coordinate real-world gatherings — it doesn't run them. You show up at your own risk, using your own judgement. Plain English, not small print."
+  transparentNav
+>
+  <PhotoHero
+    eyebrow="Terms"
+    title="We help you find each other. The gathering itself is yours."
+    lede="Not a wall of clauses. Here is the deal in plain English — what ToGethered does, what it deliberately does not, and what we each owe the other."
+    photo={pagePhotos.howItWorks}
+  />
+
+  <!-- The one thing that matters most, up front, before any explanation. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">The short version</p>
+      <h2 class="section-title" style="max-width: 20ch;">Four things, in plain English.</h2>
+      <div class="grid grid-2" style="margin-top: 36px;">
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">⚠️</span>
+          <h3>You show up at your own risk</h3>
+          <p>
+            ToGethered helps you <strong>find and coordinate</strong> a gathering. It does not
+            organise, vet, supervise, insure, or take responsibility for what happens at one. Use
+            your own judgement about the people, the place and the activity — the same as you would
+            if a friend had texted you the plan.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🤝</span>
+          <h3>You own what you post and how you act</h3>
+          <p>
+            You are responsible for the intents you post and the way you treat the people you meet.
+            Be honest about your plans, and be decent to everyone else — online here and in person
+            there.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🚫</span>
+          <h3>Don't use it to harm</h3>
+          <p>
+            No illegal activity, and nothing that harasses, threatens or endangers other people. A
+            gathering is other real humans turning up somewhere — treat that with the weight it
+            deserves.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🔧</span>
+          <h3>It's early, and it's as-is</h3>
+          <p>
+            ToGethered is provided as-is, with no warranty. We will keep changing the service and
+            these terms as it grows, and we will flag anything material rather than slip it past you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    photo={getCategory('field-games')!.photos[0]}
+    quote="ToGethered gets you to the meeting point. What happens there is between the people who turn up."
+    attribution="Which is why the judgement stays yours."
+  />
+
+  <!-- Now the detail, as a story rather than a schedule of clauses. -->
+  <section class="section">
+    <div class="container-narrow prose">
+      <p style="font-size: 0.88rem; color: var(--ink-faint);">Last updated: 16 July 2026</p>
+
+      <h2>What ToGethered does — and what it doesn't</h2>
+      <p>
+        ToGethered exists to answer one question — <em>who else is going to be here?</em> — and to
+        make the humble admin of a recurring gathering disappear. It helps you find spots, say where
+        you intend to be, and see who else is in. That is the whole job.
+      </p>
+      <p>
+        <strong
+          >It does not organise, vet, supervise, insure, or take responsibility for the gatherings
+          themselves.</strong
+        > The people you meet through ToGethered are not checked or approved by us. A spot is a place
+        in the real world, not a venue we run. Whether to go, who to trust, and what is safe to do when
+        you get there are your calls to make — with the same care and judgement you would use for any
+        plan a friend sent you.
+      </p>
+
+      <h2>You show up at your own risk</h2>
+      <p>
+        Kitesurfing, ice hockey, a ridge walk, a Tuesday kickabout — these are physical, real-world
+        activities with real-world risks, and they happen away from ToGethered, between the people
+        who turn up. You take part at your own risk. Look after yourself and the people around you,
+        don't rig or swim or climb alone when that matters, and stop when something feels wrong. We
+        are not there, and we cannot be responsible for what happens when you are.
+      </p>
+
+      <h2>What you're responsible for</h2>
+      <p>
+        You are responsible for what you post — that your intents are honest, that a spot you create
+        is real, and that anything you write is yours to share. And you are responsible for how you
+        treat other people, both in the app and at the gathering. Treat them the way you would want
+        the regulars at your own spot to treat you.
+      </p>
+
+      <h2>What you can't use it for</h2>
+      <p>
+        Don't use ToGethered for anything illegal, and don't use it to harass, threaten, deceive, or
+        endanger anyone. Don't impersonate other people, and don't post spots or intents designed to
+        lure people somewhere for harm. This is a short list on purpose — it all comes back to the
+        same thing: real people are going to act on what you post here.
+      </p>
+
+      <h2>Your account</h2>
+      <p>
+        Your account comes from Sneat Co., the same identity used across the ecosystem, so there is
+        no separate ToGethered password to lose. Keep your access to yourself; what happens under
+        your account is treated as your doing.
+      </p>
+
+      <h2>It's provided as-is</h2>
+      <p>
+        ToGethered is in active development, and it is offered <strong>as-is</strong>, without
+        warranties of any kind. We work hard to make it useful and to keep it running, but we can't
+        promise it will be uninterrupted, error-free, or right about who will be where. A headcount
+        is a best guess made of other people's plans, not a guarantee — treat it that way.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        We will keep changing the service as it grows — features arrive, some change shape, a few
+        will go away. We may also update these terms. When a change is material, we will flag it
+        rather than bury it, because a terms page nobody was told changed is not honest. Carrying on
+        using ToGethered after a change means you're okay with the updated terms.
+      </p>
+
+      <h2>Asking us things</h2>
+      <p>
+        ToGethered is operated by Sneat Co. If any of this is unclear, or you want to raise something,
+        see <a href={SITE.companyUrl} rel="noopener">sneat.co</a>.
+      </p>
+
+      <p
+        style="font-size: 0.88rem; color: var(--ink-faint); border-top: 1px solid var(--canvas-3); padding-top: 20px; margin-top: 36px;"
+      >
+        ToGethered is in active development. This page sets out the deal in plain English; it will be
+        joined by a fuller legal notice before general availability. We would rather tell you the
+        shape of it now than hand you a document nobody reads.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

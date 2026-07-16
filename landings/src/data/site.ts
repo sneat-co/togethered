@@ -52,6 +52,7 @@ export const footerGroups: FooterGroup[] = [
       { label: 'About ToGethered', href: '/about/' },
       { label: 'Questions', href: '/faq/' },
       { label: 'Privacy', href: '/privacy/' },
+      { label: 'Terms', href: '/terms/' },
       { label: 'Sneat Co.', href: SITE.companyUrl, external: true },
     ],
   },
