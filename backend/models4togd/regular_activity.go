@@ -107,7 +107,27 @@ type RegularOverlay struct {
 	// NotifyHorizonHours is the occurrence-materialisation horizon; 0 means the
 	// default (NotifyHorizonHoursDefault).
 	NotifyHorizonHours int `json:"notifyHorizonHours,omitempty" firestore:"notifyHorizonHours,omitempty"`
+
+	// RegularsInSubcollection is the storage-mode flag. While false, regulars
+	// live inline in Members above (the common small-activity case). When an
+	// activity grows past RegularMembersEmbeddedMax, the host adapter spills them
+	// to the happening's regularMembers subcollection, sets this flag, and leaves
+	// Members empty inline. Readers hydrate Members from the subcollection when
+	// this is true, so the engine always sees a populated map either way.
+	RegularsInSubcollection bool `json:"regularsInSubcollection,omitempty" firestore:"regularsInSubcollection,omitempty"`
+
+	// MembersCount is the cached number of regulars across both storage modes —
+	// used for the embedded/subcollection threshold decision and to show a count
+	// without loading every member.
+	MembersCount int `json:"membersCount,omitempty" firestore:"membersCount,omitempty"`
 }
+
+// RegularMembersEmbeddedMax is the maximum number of regulars stored inline in a
+// happening's overlay Members map before they overflow to the regularMembers
+// subcollection (RegularsInSubcollection). Kept well under the Firestore 1MB
+// document limit; regular activities are expected to stay far below it, so the
+// overflow is a rarely-triggered safety valve.
+const RegularMembersEmbeddedMax = 500
 
 // EffectiveNotifyHorizonHours returns NotifyHorizonHours or the default when 0.
 func (v RegularOverlay) EffectiveNotifyHorizonHours() int {
