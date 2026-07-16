@@ -2,6 +2,7 @@ package facade4togd
 
 import (
 	"context"
+	"errors"
 	"testing"
 	"time"
 
@@ -182,5 +183,104 @@ func TestListSpotGroupBindings(t *testing.T) {
 	}
 	if len(entries) != 2 {
 		t.Errorf("entries count = %d, want 2", len(entries))
+	}
+}
+
+// ---- BindGroup: muted flag update path ----
+
+func TestBindGroup_MutedUpdate(t *testing.T) {
+	f := newMemFacade()
+	seedSpot(t, f.db, "s1", "Beach")
+	ctx := context.Background()
+
+	// Bind with muted=false.
+	if err := f.BindGroup(ctx, "u1", "s1", "telegram", "g1", false); err != nil {
+		t.Fatalf("BindGroup muted=false: %v", err)
+	}
+	// Rebind same (spotID, platform, chatID) with muted=true → update path.
+	if err := f.BindGroup(ctx, "u1", "s1", "telegram", "g1", true); err != nil {
+		t.Fatalf("BindGroup muted=true: %v", err)
+	}
+
+	entry, err := f.GetGroupBinding(ctx, "s1", "telegram", "g1")
+	if err != nil {
+		t.Fatalf("GetGroupBinding: %v", err)
+	}
+	if !entry.Data.Muted {
+		t.Error("expected Muted=true after update")
+	}
+}
+
+// ---- BindGroup: reverse record already points to same spot (no reverse update) ----
+
+func TestBindGroup_ReverseAlreadyCorrect(t *testing.T) {
+	// Bind, then bind again with same spot — reverse is already correct, no update needed.
+	f := newMemFacade()
+	seedSpot(t, f.db, "s1", "Beach")
+	ctx := context.Background()
+
+	if err := f.BindGroup(ctx, "u1", "s1", "telegram", "g1", false); err != nil {
+		t.Fatalf("first BindGroup: %v", err)
+	}
+	// Second bind: forward exists (muted unchanged), reverse exists pointing to s1.
+	if err := f.BindGroup(ctx, "u1", "s1", "telegram", "g1", false); err != nil {
+		t.Fatalf("second BindGroup (idempotent, no reverse update): %v", err)
+	}
+}
+
+// ---- UnbindGroup: validation errors ----
+
+func TestUnbindGroup_ValidationErrors(t *testing.T) {
+	f := newMemFacade()
+	ctx := context.Background()
+
+	tests := []struct {
+		name   string
+		spotID string
+		plat   string
+		chatID string
+	}{
+		{"empty spotID", "", "telegram", "g1"},
+		{"empty platform", "s1", "", "g1"},
+		{"empty chatID", "s1", "telegram", ""},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if err := f.UnbindGroup(ctx, tc.spotID, tc.plat, tc.chatID); err == nil {
+				t.Errorf("expected error for %q, got nil", tc.name)
+			}
+		})
+	}
+}
+
+// ---- GetGroupBinding: error path (non-not-found) ----
+
+func TestGetGroupBinding_DBError(t *testing.T) {
+	// Wrap a real DB with a fake that makes Get return an error.
+	errDB := errGetDB{DB: newMemFacade().db, err: errors.New("db error")}
+	f := newTestFacade(errDB)
+	_, err := f.GetGroupBinding(context.Background(), "s1", "telegram", "g1")
+	if err == nil {
+		t.Fatal("expected error from GetGroupBinding, got nil")
+	}
+}
+
+// errGetDB wraps a dal.DB and makes Get return the given error.
+type errGetDB struct {
+	dal.DB
+	err error
+}
+
+func (d errGetDB) Get(_ context.Context, _ dal.Record) error {
+	return d.err
+}
+
+// ---- ListSpotGroupBindings: empty spotID ----
+
+func TestListSpotGroupBindings_EmptySpotID(t *testing.T) {
+	f := newMemFacade()
+	_, err := f.ListSpotGroupBindings(context.Background(), "")
+	if err == nil {
+		t.Fatal("expected error for empty spotID, got nil")
 	}
 }

@@ -2,6 +2,7 @@ package models4togd
 
 import (
 	"errors"
+	"strings"
 	"testing"
 	"time"
 )
@@ -19,6 +20,7 @@ func TestTransitionToLive(t *testing.T) {
 		{"stale→live", CardStateStale, false},
 		{"live→live (re-render)", CardStateLive, false},
 		{"archived→live (blocked)", CardStateArchived, true},
+		{"unknown→live (blocked)", SpotDayCardState("unknown-state"), true},
 	}
 
 	for _, tc := range tests {
@@ -72,6 +74,7 @@ func TestTransitionToDirty(t *testing.T) {
 		{"dirty→dirty (idempotent)", CardStateDirty, CardStateDirty, false},
 		{"stale→stale (idempotent)", CardStateStale, CardStateStale, false},
 		{"archived→dirty (blocked)", CardStateArchived, CardStateArchived, true},
+		{"unknown→dirty (blocked)", SpotDayCardState("unknown-state"), SpotDayCardState("unknown-state"), true},
 	}
 
 	for _, tc := range tests {
@@ -81,6 +84,10 @@ func TestTransitionToDirty(t *testing.T) {
 			if tc.wantErr {
 				if err == nil {
 					t.Fatalf("expected error, got nil")
+				}
+				var tErr *CardTransitionError
+				if !errors.As(err, &tErr) {
+					t.Fatalf("expected *CardTransitionError, got %T: %v", err, err)
 				}
 				return
 			}
@@ -104,6 +111,7 @@ func TestTransitionToStale(t *testing.T) {
 		{"live→stale (race)", CardStateLive, false},
 		{"stale→stale (idempotent)", CardStateStale, false},
 		{"archived→stale (blocked)", CardStateArchived, true},
+		{"unknown→stale (blocked)", SpotDayCardState("unknown-state"), true},
 	}
 
 	for _, tc := range tests {
@@ -113,6 +121,10 @@ func TestTransitionToStale(t *testing.T) {
 			if tc.wantErr {
 				if err == nil {
 					t.Fatalf("expected error, got nil")
+				}
+				var tErr *CardTransitionError
+				if !errors.As(err, &tErr) {
+					t.Fatalf("expected *CardTransitionError, got %T: %v", err, err)
 				}
 				return
 			}
@@ -135,6 +147,20 @@ func TestTransitionToArchived(t *testing.T) {
 		if card.State != CardStateArchived {
 			t.Errorf("initial=%q: state = %q, want %q", initial, card.State, CardStateArchived)
 		}
+	}
+}
+
+func TestCardTransitionError_Error(t *testing.T) {
+	e := &CardTransitionError{From: CardStateArchived, To: CardStateLive}
+	got := e.Error()
+	if got == "" {
+		t.Error("Error() must not return empty string")
+	}
+	if !strings.Contains(got, string(CardStateArchived)) {
+		t.Errorf("Error() = %q, want it to contain %q", got, string(CardStateArchived))
+	}
+	if !strings.Contains(got, string(CardStateLive)) {
+		t.Errorf("Error() = %q, want it to contain %q", got, string(CardStateLive))
 	}
 }
 

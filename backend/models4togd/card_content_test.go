@@ -160,6 +160,76 @@ func TestBuildSpotDayCardContent_action_tokens(t *testing.T) {
 	}
 }
 
+func TestBuildSpotDayCardContent_activities_tiebreak(t *testing.T) {
+	// When two activities have the same count, they must be sorted alphabetically.
+	// This exercises the `return activities[i].Activity < activities[j].Activity`
+	// tiebreaker branch (line 248).
+	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
+	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)
+
+	intents := map[string]*SpotDayIntent{
+		"i1": {UserID: "u1", IntentBase: IntentBase{Likelihood: LikelihoodYes, TimeArrival: "10:00", Activities: []string{"surfing", "swimming"}}},
+		"i2": {UserID: "u2", IntentBase: IntentBase{Likelihood: LikelihoodYes, TimeArrival: "11:00", Activities: []string{"surfing", "swimming"}}},
+	}
+
+	content := BuildSpotDayCardContent(spot, date, intents, nil, nil, time.Now())
+
+	if len(content.Activities) != 2 {
+		t.Fatalf("Activities count = %d, want 2", len(content.Activities))
+	}
+	// Both have count 2; alphabetical: surfing < swimming
+	if content.Activities[0].Activity != "surfing" {
+		t.Errorf("Activities[0].Activity = %q, want %q", content.Activities[0].Activity, "surfing")
+	}
+	if content.Activities[1].Activity != "swimming" {
+		t.Errorf("Activities[1].Activity = %q, want %q", content.Activities[1].Activity, "swimming")
+	}
+}
+
+func TestBuildSpotDayCardContent_likelihood_unlikely_cancelled(t *testing.T) {
+	// LikelihoodUnlikely should appear in cancelled list (same bucket as LikelihoodNo).
+	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
+	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)
+
+	intents := map[string]*SpotDayIntent{
+		"i1": {UserID: "u1", IntentBase: IntentBase{Likelihood: LikelihoodUnlikely}},
+	}
+
+	content := BuildSpotDayCardContent(spot, date, intents, nil, nil, time.Now())
+
+	if content.GoingCount != 0 {
+		t.Errorf("GoingCount = %d, want 0", content.GoingCount)
+	}
+	if content.MaybeCount != 0 {
+		t.Errorf("MaybeCount = %d, want 0", content.MaybeCount)
+	}
+	if len(content.CancelledAttendees) != 1 {
+		t.Errorf("CancelledAttendees = %d, want 1", len(content.CancelledAttendees))
+	}
+	if content.CancelledAttendees[0].UserID != "u1" {
+		t.Errorf("CancelledAttendees[0].UserID = %q, want u1", content.CancelledAttendees[0].UserID)
+	}
+}
+
+func TestBuildSpotDayCardContent_nil_binding_actions(t *testing.T) {
+	// With nil binding, action tokens use empty spotID/chatID/platform.
+	// This exercises the `if binding != nil` path in the action-token block.
+	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
+	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)
+
+	content := BuildSpotDayCardContent(spot, date, map[string]*SpotDayIntent{}, nil, nil, time.Now())
+
+	// 5 standard actions (no Mute when binding is nil because the mute block is guarded by `binding != nil`).
+	if len(content.Actions) != 5 {
+		t.Errorf("Actions count = %d, want 5 (no Mute with nil binding)", len(content.Actions))
+	}
+	for _, a := range content.Actions {
+		if a.Label == "Mute" {
+			t.Errorf("nil binding must not produce a Mute action")
+		}
+	}
+}
+
 func TestBuildSpotDayCardContent_muted_no_mute_action(t *testing.T) {
 	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
 	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)
@@ -170,6 +240,41 @@ func TestBuildSpotDayCardContent_muted_no_mute_action(t *testing.T) {
 	for _, a := range content.Actions {
 		if a.Label == "Mute" {
 			t.Errorf("muted binding should not show Mute action")
+		}
+	}
+}
+
+func TestBuildSpotDayCardContent_unlikelyInCancelled(t *testing.T) {
+	// LikelihoodUnlikely should appear in the CancelledAttendees list (same branch as LikelihoodNo).
+	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
+	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)
+
+	intents := map[string]*SpotDayIntent{
+		"i1": {UserID: "u1", IntentBase: IntentBase{Likelihood: LikelihoodUnlikely, TimeArrival: "10:00"}},
+	}
+
+	content := BuildSpotDayCardContent(spot, date, intents, nil, nil, time.Now())
+
+	if len(content.CancelledAttendees) != 1 {
+		t.Errorf("CancelledAttendees count = %d, want 1 for LikelihoodUnlikely", len(content.CancelledAttendees))
+	}
+	if content.GoingCount != 0 {
+		t.Errorf("GoingCount = %d, want 0 for LikelihoodUnlikely", content.GoingCount)
+	}
+}
+
+func TestBuildSpotDayCardContent_nilBinding(t *testing.T) {
+	// nil binding should still produce valid content with 5 actions (no Mute).
+	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
+	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)
+	content := BuildSpotDayCardContent(spot, date, map[string]*SpotDayIntent{}, nil, nil, time.Now())
+
+	if len(content.Actions) < 4 {
+		t.Errorf("expected at least 4 actions with nil binding, got %d", len(content.Actions))
+	}
+	for _, a := range content.Actions {
+		if a.Label == "Mute" {
+			t.Error("nil binding should not produce Mute action")
 		}
 	}
 }
