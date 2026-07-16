@@ -22,11 +22,21 @@ type Facade struct {
 	edges      EdgeWriter
 	spotSpaces SpotSpaceEnsurer
 	scheduler  IntentScheduler
+	schedules  RegularScheduleStore
 }
 
 // NewFacade returns a Facade over the given database and ports.
 func NewFacade(db dal.DB, users UserBriefProvider, edges EdgeWriter, spotSpaces SpotSpaceEnsurer, scheduler IntentScheduler) Facade {
 	return Facade{db: db, users: users, edges: edges, spotSpaces: spotSpaces, scheduler: scheduler}
+}
+
+// WithRegularScheduleStore returns a copy of the Facade with the
+// RegularScheduleStore port wired (REC family). It is a separate wither rather
+// than a NewFacade parameter to keep existing call sites and tests unchanged;
+// the host wires it at composition time.
+func (f Facade) WithRegularScheduleStore(schedules RegularScheduleStore) Facade {
+	f.schedules = schedules
+	return f
 }
 
 // DB exposes the injected database (read-side helpers in the host may need it).

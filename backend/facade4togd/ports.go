@@ -9,6 +9,9 @@ package facade4togd
 
 import (
 	"context"
+	"time"
+
+	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
 // UserBrief is the minimal user info ToGethered needs from the platform's
@@ -85,10 +88,115 @@ type IntentScheduler interface {
 	ScheduleIntentChanged(ctx context.Context, spotID, intentID string) error
 }
 
-// NOTE(calendarius): regular activities and venue opening hours are
-// Calendarius happenings inside the spot space
-// (backstage/docs/design/togethered-conversation-model/recurring-activities.md).
-// They are NOT part of this extraction; when the regular-activity facade
-// lands it will talk to Calendarius through a future port here (a
-// HappeningCreator-style interface, mirroring eventius), never by importing
-// calendarius/backend.
+// ---- Regular activities (REC family) ----
+//
+// A Regular Activity IS a Calendarius recurring happening (kind "activity") in
+// the spot's own space, with a ToGethered overlay on the happening's
+// Ext["togethered"] seam (recurring-activities.md §2). This module MUST NOT
+// import calendarius/backend — everything Calendarius crosses these two ports.
+// The port types are extension-owned primitives (models4togd.Regular*), never
+// Calendarius DBOs; the host adapter translates.
+
+// RegularActivitySpec is the extension-owned request to create a recurring
+// happening + overlay in the spot space. The host adapter builds a Calendarius
+// recurring HappeningDbo (HappeningType "recurring", HappeningKind "activity")
+// from it: one weekly slot per Weekly entry (RepeatPeriodWeekly + the 2-char
+// weekday code derived from RegularWeeklySlot.Weekday; Start/End as wall-clock
+// slot times), the happening's timezone set to TzHint, and the marshalled
+// Overlay stored on Ext["togethered"]. An empty Weekly slice creates a
+// slot-less "when conditions suit" activity (REC-010 MVP-lite).
+type RegularActivitySpec struct {
+	// SpotID is the spot the activity belongs to; the happening is created in
+	// that spot's space (host derives the SpaceID via SpotSpaceEnsurer).
+	SpotID string
+	// Title is the happening title (e.g. "Thursday basketball").
+	Title string
+	// Activities are the ToGethered activities the pattern covers.
+	Activities []string
+	// Weekly are the weekly slots (empty = "when conditions suit").
+	Weekly []models4togd.RegularWeeklySlot
+	// TzHint is the spot's IANA timezone; the happening adopts it (slot times
+	// are wall-clock local to it). Empty → host defaults to UTC.
+	TzHint string
+	// Overlay is the initial ToGethered overlay (spotID, activities, members,
+	// notifyHorizonHours) to marshal onto Ext["togethered"].
+	Overlay models4togd.RegularOverlay
+}
+
+// RegularOccurrenceAdjustment is an extension-owned per-occurrence change
+// (REC-060). Exactly one of CancelDate / Modify is meaningful:
+//   - CancelDate set → the host records a Calendarius SlotAdjustment.Cancellation
+//     for that date on the happening (occurrence suppressed).
+//   - Modify set → the host records a Calendarius SlotAdjustment.Adjustment
+//     moving that date's slot to the new wall-clock time.
+type RegularOccurrenceAdjustment struct {
+	// SpotID is the spot whose space holds the happening (adjustment recorded
+	// under spaces/spot~{SpotID}/...).
+	SpotID      string
+	HappeningID string
+	// Date is the occurrence date (yyyy-mm-dd) the adjustment targets.
+	Date string
+	// CancelDate, when true, cancels the occurrence on Date.
+	CancelDate bool
+	// Modify, when non-nil, moves the occurrence to a new wall-clock time.
+	Modify *models4togd.RegularWeeklySlot
+}
+
+// RegularScheduleStore creates, reads, updates and cancels the recurring
+// happening + ToGethered overlay in the spot space, and records per-occurrence
+// adjustments. It is the ONLY seam between this module and Calendarius.
+//
+// HOST-ADAPTER OBLIGATIONS (sneat-go wave — build precisely to these):
+//   - Create: build a recurring HappeningDbo (type "recurring", kind "activity")
+//     in spaces/spot~{SpotID}/ext/calendarius/happenings/{id}; one weekly slot
+//     per spec.Weekly entry (map weekday name → 2-char code, Start/End as slot
+//     "HH:MM"); set the happening timezone to spec.TzHint; marshal spec.Overlay
+//     to Ext["togethered"]; status "active". Return the new happeningID.
+//   - Read: load the happening, unmarshal Ext["togethered"] into a
+//     RegularOverlay, and project the slots back into []RegularWeeklySlot and
+//     the tz into TzHint; Active = status == "active". Return dal.ErrRecordNotFound
+//     semantics via a not-found error when absent.
+//   - UpdateOverlay: rewrite ONLY the Ext["togethered"] overlay (membership,
+//     defaults, pauses) — never touch slots. Idempotent last-write-wins.
+//   - EditPattern: replace the weekly slots (and tz) of the happening; leave the
+//     overlay untouched. Slot IDs SHOULD be stable across edits so existing
+//     adjustments keep matching where the weekday is unchanged.
+//   - Adjust: record a SlotAdjustment (cancel or modify) for one date.
+//   - Cancel: set the happening status to "canceled" (recurring-activities.md
+//     §4). The happening record is kept (ESC-010 upgrade hook).
+//
+// All methods are idempotent (create is the exception: callers guard creation).
+type RegularScheduleStore interface {
+	// CreateRegular creates the recurring happening + overlay; returns its ID.
+	CreateRegular(ctx context.Context, spec RegularActivitySpec) (happeningID string, err error)
+	// ReadRegular reads the activity's current happening + overlay projection.
+	ReadRegular(ctx context.Context, spotID, happeningID string) (models4togd.RegularActivity, error)
+	// UpdateOverlay rewrites ONLY the overlay (members/defaults/pauses).
+	UpdateOverlay(ctx context.Context, spotID, happeningID string, overlay models4togd.RegularOverlay) error
+	// EditPattern replaces the weekly slots (and TzHint) of the happening.
+	EditPattern(ctx context.Context, spotID, happeningID string, weekly []models4togd.RegularWeeklySlot, tzHint string) error
+	// AdjustOccurrence records a per-date cancel/modify adjustment.
+	AdjustOccurrence(ctx context.Context, spotID string, adj RegularOccurrenceAdjustment) error
+	// CancelRegular sets the happening status to "canceled".
+	CancelRegular(ctx context.Context, spotID, happeningID string) error
+	// ListActiveRegulars returns every active recurring activity across all spot
+	// spaces (the horizon sweep's input). The host implements the cross-space
+	// query (collection-group on kind == "activity" && status == "active").
+	ListActiveRegulars(ctx context.Context) ([]models4togd.RegularActivity, error)
+}
+
+// OccurrenceExpander expands a recurring activity's occurrences in a half-open
+// window [from, to) using WALL-CLOCK times in the spot's IANA timezone. The host
+// adapter wires calendarius.Occurrences(slots, adj, from, to, loc) — this module
+// does NOT re-implement recurrence math (recurring-activities.md §4: "DST,
+// weekday math, adjustments … written once, in the module whose job they are").
+//
+// HOST-ADAPTER OBLIGATIONS: load the happening's slots + adjustments, load the
+// IANA location from the happening timezone (time.LoadLocation; UTC when empty),
+// call calendarius.Occurrences, and map each calendarius.OccurrenceInfo into a
+// models4togd.OccurrenceInfo (Date = Start.Format(time.DateOnly) in that loc;
+// Start/End preserved as the resolved instants — DST gaps already normalised by
+// Occurrences). Slot-less activities yield no occurrences.
+type OccurrenceExpander interface {
+	Occurrences(ctx context.Context, spotID, happeningID string, from, to time.Time) ([]models4togd.OccurrenceInfo, error)
+}

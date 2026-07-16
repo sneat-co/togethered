@@ -32,6 +32,13 @@ type SetIntentRequest struct {
 	EndFlexMinutes   *int   // nil = default (480 min)
 	LiftSeats        int    // 0 = no seats (lift offer detail)
 	LiftArea         string // pickup/departure area
+
+	// Origin/OccurrenceRef mark a provisional intent from a recurring activity
+	// (REC-030). Empty Origin = an ordinary user-posted intent. The horizon job
+	// sets Origin=occurrence + OccurrenceRef="{happeningID}@{date}" so the record
+	// carries its provenance; every other INT path leaves them empty.
+	Origin        models4togd.IntentOrigin
+	OccurrenceRef string
 }
 
 func (v SetIntentRequest) Validate() error {
@@ -61,6 +68,19 @@ func (v SetIntentRequest) Validate() error {
 	}
 	if s := strings.TrimSpace(v.LiftArea); s != v.LiftArea {
 		return validation.NewErrBadRequestFieldValue("liftArea", "has leading or trailing spaces")
+	}
+	if !models4togd.IsKnownIntentOrigin(v.Origin) {
+		return validation.NewErrBadRequestFieldValue("origin", v.Origin)
+	}
+	if v.Origin == models4togd.IntentOriginOccurrence {
+		if v.OccurrenceRef == "" {
+			return validation.NewErrRequestIsMissingRequiredField("occurrenceRef")
+		}
+		if v.Likelihood == models4togd.LikelihoodYes {
+			return validation.NewErrBadRequestFieldValue("likelihood", "a provisional occurrence intent may not exceed likely")
+		}
+	} else if v.OccurrenceRef != "" {
+		return validation.NewErrBadRequestFieldValue("occurrenceRef", "may be set only when origin is occurrence")
 	}
 	return nil
 }
@@ -157,6 +177,8 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 			EndFlexMinutes:   r.EndFlexMinutes,
 			LiftSeats:        r.LiftSeats,
 			LiftArea:         r.LiftArea,
+			Origin:           r.Origin,
+			OccurrenceRef:    r.OccurrenceRef,
 		}
 	}
 
