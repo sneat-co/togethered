@@ -1,0 +1,317 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Sketch from '../../components/Sketch.astro';
+import { getCategory, getPagePhotos } from '../../i18n/data';
+import { localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const pagePhotos = getPagePhotos(locale);
+const sketchPhoto = getCategory(locale, 'field-games')!.photos[1];
+
+interface VersusPanel {
+  tag: string;
+  title: string;
+  bullets: string[];
+}
+interface SketchRow {
+  emoji: string;
+  text: string;
+}
+interface FollowCard {
+  place: string;
+  chips: string[];
+  result: string;
+}
+interface InfoCard {
+  emoji: string;
+  h: string;
+  body: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  heroTitle: string;
+  heroLede: string;
+  sectionEyebrow: string;
+  sectionTitle: string;
+  sectionLede: string;
+  oldPanel: VersusPanel;
+  newPanel: VersusPanel;
+  carriesEyebrow: string;
+  carriesTitle: string;
+  carriesCopy: string;
+  sketchRows: SketchRow[];
+  followEyebrow: string;
+  followTitle: string;
+  followLede: string;
+  followCards: FollowCard[];
+  cards: InfoCard[];
+  ctaHeading: string;
+  ctaCopy: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Spots',
+    metaDescription:
+      'A spot is a real place that keeps existing — a court, a beach, a café, a trailhead. Follow the ones you care about and see who is going.',
+    eyebrow: 'Spots',
+    heroTitle: 'The place is the thing that lasts.',
+    heroLede:
+      'Events end. Group chats rot. The court is still there next Tuesday — and so are the people who play on it.',
+    sectionEyebrow: 'Why a place, and not an event',
+    sectionTitle: "Events expire. Places don't.",
+    sectionLede:
+      'Almost every tool for getting people together starts with an occasion: pick a date, name it, invite people, watch it die. That shape is right for a wedding and wrong for a Tuesday.',
+    oldPanel: {
+      tag: 'The event shape',
+      title: 'Created, used once, gone.',
+      bullets: [
+        '📅 Starts with a date',
+        '✍️ Somebody has to make it',
+        '📨 Somebody has to invite you',
+        '🪦 Expires the morning after',
+        '🔁 Do it all again next week',
+      ],
+    },
+    newPanel: {
+      tag: 'The spot shape',
+      title: 'Already there. Still there next Tuesday.',
+      bullets: [
+        '📍 Starts with a place',
+        '🌍 Shared — nobody owns it',
+        '🔔 You follow it; no invitation exists',
+        '♾️ Outlives every session on it',
+        '👋 Turn up whenever it suits',
+      ],
+    },
+    carriesEyebrow: 'What a spot carries',
+    carriesTitle: 'A place, and everything the regulars know about it.',
+    carriesCopy:
+      "The gate code. Which end of the beach is any good. That the 6pm court is always taken. All the stuff a group knows and a new person doesn't — attached to the place instead of buried in a chat from March.",
+    sketchRows: [
+      { emoji: '🏀', text: 'Northside courts · basketball, 5-a-side' },
+      { emoji: '👥', text: '38 regulars follow this spot' },
+      { emoji: '📅', text: 'Sat 14th · 6 likely · 2 maybe' },
+      { emoji: '💡', text: 'Gate code 1990 · far court has lights' },
+    ],
+    followEyebrow: 'Following a spot',
+    followTitle: 'The invitation, inverted.',
+    followLede:
+      'Nobody has to remember to include you — which means nobody can forget to. You pick the activities and the days you care about, and hear about nothing else.',
+    followCards: [
+      {
+        place: '🌊 The harbour',
+        chips: ['🪁 Kitesurfing', 'Any day'],
+        result: "→ Ping me whenever it blows, whoever's going.",
+      },
+      {
+        place: '🏟️ The sports hall',
+        chips: ['🏀 Basketball', 'Thursdays'],
+        result: '→ The Tuesday yoga crowd never reaches me.',
+      },
+    ],
+    cards: [
+      {
+        emoji: '🌍',
+        h: 'Shared, not owned',
+        body: 'Spots are global. Anyone can create one, everyone uses the same one — so the beach does not exist five times in five private groups.',
+      },
+      {
+        emoji: '👀',
+        h: 'Public enough to be useful',
+        body: 'Anyone can see a spot is busy without an account. Only signed-in people see who is going. Being findable should not mean being surveilled.',
+      },
+      {
+        emoji: '🔗',
+        h: 'Shareable',
+        body: 'A spot is a link. Drop it into whatever chat your people already use — they can look before they commit to anything, including us.',
+      },
+    ],
+    ctaHeading: 'Somewhere you keep going back to?',
+    ctaCopy: "That's a spot. Put it in, follow it, and see who turns up.",
+  },
+  ru: {
+    metaTitle: 'Места',
+    metaDescription:
+      'Место — это настоящая точка, которая никуда не девается: площадка, пляж, кафе, начало тропы. Подпишись на те, что тебе важны, и смотри, кто идёт.',
+    eyebrow: 'Места',
+    heroTitle: 'Остаётся именно место.',
+    heroLede:
+      'События заканчиваются. Чаты затухают. А площадка всё так же на месте в следующий вторник — и те, кто на ней играет, тоже.',
+    sectionEyebrow: 'Почему место, а не событие',
+    sectionTitle: 'События истекают. Места — нет.',
+    sectionLede:
+      'Почти любой инструмент, чтобы собрать людей, начинается с повода: выбери дату, назови, разошли приглашения, смотри, как всё гаснет. Такая форма подходит для свадьбы и не подходит для обычного вторника.',
+    oldPanel: {
+      tag: 'Форма события',
+      title: 'Создали, использовали раз, исчезло.',
+      bullets: [
+        '📅 Начинается с даты',
+        '✍️ Кто-то должен его создать',
+        '📨 Кто-то должен тебя позвать',
+        '🪦 Истекает на следующее утро',
+        '🔁 И всё заново на следующей неделе',
+      ],
+    },
+    newPanel: {
+      tag: 'Форма места',
+      title: 'Уже здесь. И в следующий вторник тоже.',
+      bullets: [
+        '📍 Начинается с места',
+        '🌍 Общее — никто им не владеет',
+        '🔔 Ты на него подписан — приглашений нет',
+        '♾️ Переживает любую встречу на нём',
+        '👋 Приходи, когда удобно',
+      ],
+    },
+    carriesEyebrow: 'Что хранит место',
+    carriesTitle: 'Место — и всё, что о нём знают завсегдатаи.',
+    carriesCopy:
+      'Код от ворот. Какой край пляжа получше. Что площадка в шесть вечера всегда занята. Всё, что знает компания, а новичок — нет: привязано к самому месту, а не закопано в чате за март.',
+    sketchRows: [
+      { emoji: '🏀', text: 'Северные площадки · баскетбол, 5×5' },
+      { emoji: '👥', text: '38 завсегдатаев подписаны на это место' },
+      { emoji: '📅', text: 'Сб, 14-е · 6 скорее всего · 2 может быть' },
+      { emoji: '💡', text: 'Код от ворот 1990 · на дальней площадке есть свет' },
+    ],
+    followEyebrow: 'Подписка на место',
+    followTitle: 'Приглашение наоборот.',
+    followLede:
+      'Никому не нужно помнить, чтобы тебя позвать, — а значит, и забыть никто не сможет. Ты сам выбираешь занятия и дни, которые тебе важны, и об остальном не слышишь.',
+    followCards: [
+      {
+        place: '🌊 Гавань',
+        chips: ['🪁 Кайтсёрфинг', 'Любой день'],
+        result: '→ Пинг мне, когда задует, кто бы ни собрался.',
+      },
+      {
+        place: '🏟️ Спортзал',
+        chips: ['🏀 Баскетбол', 'По четвергам'],
+        result: '→ Вторничная йога-тусовка меня не дёргает.',
+      },
+    ],
+    cards: [
+      {
+        emoji: '🌍',
+        h: 'Общее, а не чьё-то',
+        body: 'Места — общие. Любой может создать, все пользуются одним и тем же — и пляж не заводится по пять раз в пяти закрытых группах.',
+      },
+      {
+        emoji: '👀',
+        h: 'Открыто ровно настолько, чтобы быть полезным',
+        body: 'Любой без аккаунта видит, что на месте людно. Кто именно идёт — видят только вошедшие. Быть находимым не значит быть под наблюдением.',
+      },
+      {
+        emoji: '🔗',
+        h: 'Можно делиться',
+        body: 'Место — это ссылка. Кинь её в любой чат, где уже сидят твои, — они посмотрят, ни к чему не обязываясь, в том числе к нам.',
+      },
+    ],
+    ctaHeading: 'Есть место, куда ты возвращаешься снова и снова?',
+    ctaCopy: 'Это и есть место. Добавь его, подпишись и смотри, кто придёт.',
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
+  <PhotoHero eyebrow={c.eyebrow} title={c.heroTitle} lede={c.heroLede} photo={pagePhotos.spots} />
+
+  <!-- The page's whole argument is a contrast, so show it as one. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{c.sectionEyebrow}</p>
+      <h2 class="section-title" style="max-width: 17ch;">{c.sectionTitle}</h2>
+      <p class="lede" style="margin-bottom: 40px;">{c.sectionLede}</p>
+
+      <div class="versus">
+        <div class="versus-panel versus-old">
+          <p class="versus-tag">{c.oldPanel.tag}</p>
+          <h3>{c.oldPanel.title}</h3>
+          <ul>
+            {c.oldPanel.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+        <div class="versus-panel versus-new">
+          <p class="versus-tag">{c.newPanel.tag}</p>
+          <h3>{c.newPanel.title}</h3>
+          <ul>
+            {c.newPanel.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What a spot carries: an object, drawn as an object. -->
+  <section class="section section-tint">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 72px);">
+        <div>
+          <p class="eyebrow">{c.carriesEyebrow}</p>
+          <h2 class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">
+            {c.carriesTitle} <span class="step-emoji" aria-hidden="true">📍</span>
+          </h2>
+          <p style="color: var(--ink-soft); max-width: 50ch;">{c.carriesCopy}</p>
+        </div>
+        <Sketch locale={locale} photo={sketchPhoto}>
+          {
+            c.sketchRows.map((r) => (
+              <div class="sketch-row"><span class="sketch-emoji" aria-hidden="true">{r.emoji}</span> {r.text}</div>
+            ))
+          }
+        </Sketch>
+      </div>
+    </div>
+  </section>
+
+  <!-- Following: the mechanic, shown as two worked filters. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{c.followEyebrow}</p>
+      <h2 class="section-title" style="max-width: 20ch;">{c.followTitle}</h2>
+      <p class="lede">{c.followLede}</p>
+
+      <div class="grid grid-2" style="margin-top: 36px;">
+        {
+          c.followCards.map((card) => (
+            <div class="card follow-card">
+              <p class="follow-place">{card.place}</p>
+              <div class="follow-rules">
+                {card.chips.map((chip) => (
+                  <span class="follow-chip">{chip}</span>
+                ))}
+              </div>
+              <p class="follow-result">{card.result}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="grid grid-3">
+        {
+          c.cards.map((card) => (
+            <div class="card">
+              <span class="card-emoji" aria-hidden="true">{card.emoji}</span>
+              <h3>{card.h}</h3>
+              <p>{card.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} heading={c.ctaHeading} copy={c.ctaCopy} />
+</BaseLayout>

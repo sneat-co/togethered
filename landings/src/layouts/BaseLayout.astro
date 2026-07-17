@@ -2,12 +2,23 @@
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
-import { SITE } from '../config';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
+import {
+  langs,
+  langByCode,
+  localeHref,
+  routeFromPath,
+  DEFAULT_LOCALE,
+  type LangCode,
+} from '../i18n/languages';
+import { getSite } from '../i18n/data';
+import { uiCopy } from '../i18n/copy/ui';
 
 interface Props {
+  /** Required: every page declares the language it is written in. */
+  locale: LangCode;
   title: string;
   description: string;
   /** Set on the homepage, where the nav sits over the photographic hero. */
@@ -24,6 +35,7 @@ interface Props {
 }
 
 const {
+  locale,
   title,
   description,
   transparentNav = false,
@@ -32,33 +44,43 @@ const {
   ogImage: ogImagePath = '/og/default.jpg',
 } = Astro.props;
 
+const site = getSite(locale);
+const lang = langByCode(locale);
+const ui = uiCopy[locale];
+
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(ogImagePath, Astro.site);
-const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.headline}` : `${title} · ${SITE.name}`;
+const fullTitle =
+  title === site.name ? `${site.name} — ${site.headline}` : `${title} · ${site.name}`;
+
+// The locale-independent route, so each hreflang alternate points at THIS page
+// in that language rather than at its home.
+const route = routeFromPath(Astro.url.pathname);
 
 const graph = [
   {
     '@type': 'Organization',
-    '@id': `${SITE.url}/#org`,
-    name: SITE.name,
-    url: SITE.url,
-    description: SITE.description,
-    parentOrganization: { '@type': 'Organization', name: 'Sneat Co.', url: SITE.companyUrl },
+    '@id': `${site.url}/#org`,
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    parentOrganization: { '@type': 'Organization', name: 'Sneat Co.', url: site.companyUrl },
   },
   {
     '@type': 'WebSite',
-    '@id': `${SITE.url}/#site`,
-    url: SITE.url,
-    name: SITE.name,
-    description: SITE.description,
-    publisher: { '@id': `${SITE.url}/#org` },
+    '@id': `${site.url}/#site`,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    inLanguage: lang.tag,
+    publisher: { '@id': `${site.url}/#org` },
   },
   ...jsonld,
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang.tag}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,15 +89,25 @@ const graph = [
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <link rel="alternate" hreflang="en" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
+    {
+      langs.map((l) => (
+        <link rel="alternate" hreflang={l.tag} href={new URL(localeHref(l.code, route), Astro.site)} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(localeHref(DEFAULT_LOCALE, route), Astro.site)} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang.ogLocale} />
+    {
+      langs
+        .filter((l) => l.code !== locale)
+        .map((l) => <meta property="og:locale:alternate" content={l.ogLocale} />)
+    }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -90,16 +122,16 @@ const graph = [
       value={`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`}
     />
 
-    <Analytics id={SITE.gaId} />
+    <Analytics id={site.gaId} />
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Nav transparent={transparentNav} />
+    <a class="skip-link" href="#main">{ui.skipToContent}</a>
+    <Nav locale={locale} transparent={transparentNav} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
     <slot name="scripts" />
   </body>
 </html>

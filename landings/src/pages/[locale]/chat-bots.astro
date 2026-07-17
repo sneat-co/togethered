@@ -1,0 +1,472 @@
+---
+/**
+ * Chat bots — the channel story.
+ *
+ * Three claims at three very different levels of truth, each with its own honest
+ * badge: Telegram LIVE, AI COMING SOON, WhatsApp/AI-skill IN PLANS. If a state
+ * changes, change the badge — do not quietly upgrade the language.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Sketch from '../../components/Sketch.astro';
+import { Image } from 'astro:assets';
+import { getCategory, getPagePhotos, getSite } from '../../i18n/data';
+import { localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const site = getSite(locale);
+const pagePhotos = getPagePhotos(locale);
+
+type Status = 'live' | 'soon' | 'planned';
+interface Channel {
+  icon: string;
+  name: string;
+  status: Status;
+  line: string;
+}
+interface Cap {
+  emoji: string;
+  h: string;
+  /** May contain <em>. */
+  body: string;
+}
+interface HeardCard {
+  heard: string;
+  /** Contains <span class="tap">. */
+  offered: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroLede: string;
+  statusLabel: Record<Status, string>;
+  channels: Channel[];
+  whyH: string;
+  whyP1: string;
+  whyP2: string;
+  openBot: string;
+  botNote: string;
+  botRows: [string, string, string];
+  capsEyebrow: string;
+  capsTitle: string;
+  caps: Cap[];
+  aiKicker: string;
+  aiTitle: string;
+  /** Rich paragraph (trusted HTML with <strong>). */
+  aiPara: string;
+  aiRules: [string, string];
+  heardEyebrow: string;
+  heardTitle: string;
+  heardCards: HeardCard[];
+  sketchTag: string;
+  skillEyebrow: string;
+  skillTitle: string;
+  /** Rich paragraph (trusted HTML with <strong>). */
+  skillP1: string;
+  skillP2: string;
+  skillP3: string;
+  skillRows: [string, string];
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Chat bots — Telegram, WhatsApp and the AI assistant',
+    metaDescription:
+      'ToGethered works today as a Telegram bot: post an intent, follow a spot, get notified — without installing anything new. WhatsApp is in plans; an AI assistant that reads the thread and proposes changes is coming soon.',
+    heroEyebrow: 'Chat bots',
+    heroTitle: 'It already works where your group already is.',
+    heroLede:
+      'Nobody wants another app for the Tuesday game. ToGethered runs as a bot in the chat you are already in — so the thing you use to argue about kick-off time is the thing you use to sort it.',
+    statusLabel: { live: 'Live now', soon: 'Coming soon', planned: 'In plans' },
+    channels: [
+      {
+        icon: '✈️',
+        name: 'Telegram',
+        status: 'live',
+        line: 'The bot works today. It is the only thing on this page that does.',
+      },
+      {
+        icon: '💬',
+        name: 'WhatsApp',
+        status: 'planned',
+        line: 'Where most groups actually coordinate. We want it; there is no date behind it yet.',
+      },
+      {
+        icon: '✨',
+        name: 'AI assistant',
+        status: 'soon',
+        line: 'Our bot, understanding plain language — in your group, or in a chat with just you and it.',
+      },
+      {
+        icon: '🧩',
+        name: 'AI skill',
+        status: 'planned',
+        line: 'The other way round: your agent — ChatGPT, Claude — driving ToGethered for you.',
+      },
+    ],
+    whyH: 'Why a bot first',
+    whyP1:
+      'The hardest part of a gathering tool is not the software — it is getting eight people to install something. A bot skips that entirely. It lives in the app they already have open, and the friction of saying "I\'m in" drops to a tap.',
+    whyP2:
+      'The web app does the things chat genuinely cannot: browsing spots on a map, reading a spot-day at a glance, and sharing a link with someone who does not use Telegram. The two are the same product, and neither replaces the other.',
+    openBot: 'Open the bot',
+    botNote: 'The bot is in active development; commands shown here are indicative.',
+    botRows: [
+      '/spots — what\'s near me',
+      '/going — I\'ll be there Saturday',
+      '/follow — tell me about this place',
+    ],
+    capsEyebrow: 'From the chat',
+    capsTitle: 'What you can do without leaving.',
+    caps: [
+      {
+        emoji: '📍',
+        h: 'Find and follow spots',
+        body: 'The courts near you, the break that works on a westerly. Follow the ones you care about.',
+      },
+      {
+        emoji: '🙋',
+        h: 'Say you\'re going',
+        body: 'Date, rough time, activity, and how likely you are — from <em>maybe</em> to <em>yes</em>.',
+      },
+      {
+        emoji: '🔔',
+        h: 'Hear when it\'s on',
+        body: 'Only your spots, only your activities, only your days. Nothing else pings you.',
+      },
+      {
+        emoji: '🚗',
+        h: 'Sort a lift',
+        body: 'Need one, or have seats. Add the area you\'re leaving from and let people speak up.',
+      },
+      {
+        emoji: '🔗',
+        h: 'Share it anywhere',
+        body: 'A spot is a link. Send it to someone who has never heard of us; it opens on the web.',
+      },
+      {
+        emoji: '🪪',
+        h: 'One account',
+        body: 'The bot and the website are the same product. No import, no sync, no second profile.',
+      },
+    ],
+    aiKicker: 'AI assistant · our bot, understanding you',
+    aiTitle: 'Just say it. No commands to remember.',
+    aiPara:
+      '<strong>In your group:</strong> add it, and it follows the thread you are already having. <strong>Or on its own:</strong> message the bot and say "at the courts Saturday around six, probably", the way you would tell a person.',
+    aiRules: [
+      '<strong>It proposes; you decide.</strong> Nothing moves until someone taps yes.',
+      '<strong>Only chats you add it to.</strong> You put it there; it reads that, and nothing else.',
+    ],
+    heardEyebrow: 'What that looks like',
+    heardTitle: 'It hears the thread. You get the last word.',
+    heardCards: [
+      {
+        heard: '💬 "Can\'t make Thursday — Friday works?"',
+        offered: '✨ Move the session to Friday? <span class="tap">Yes / No</span>',
+      },
+      {
+        heard: '💬 "I\'m out this week, sorry"',
+        offered: '✨ Drop you off Saturday\'s list? <span class="tap">Yes / No</span>',
+      },
+      {
+        heard: '💬 "I can take three in the car"',
+        offered: '✨ Add a lift offer, 3 seats? <span class="tap">Yes / No</span>',
+      },
+    ],
+    sketchTag: 'Illustration · not a screenshot',
+    skillEyebrow: 'AI skill · your agent, driving us',
+    skillTitle: 'Or plan from whatever you already talk to.',
+    skillP1:
+      'The assistant above is our bot getting cleverer. This is the opposite: <strong>your</strong> agent driving ToGethered. Add the skill to ChatGPT, Claude, OpenClaw — whatever you use.',
+    skillP2:
+      'It is the channel argument taken to its end. We never wanted you to install another app; if the place you already type is an agent rather than a group chat, that should work too. It proposes, you confirm, and it only ever acts as you.',
+    skillP3:
+      'In plans, not soon — there is no date behind this one, and we would rather say so than let a badge do the lying.',
+    skillRows: [
+      '"Find a court near the park Saturday, put me down as likely"',
+      '3 courts · 6 people already going · added you as likely',
+    ],
+  },
+  ru: {
+    metaTitle: 'Чат-боты — Telegram, WhatsApp и ИИ-помощник',
+    metaDescription:
+      'ToGethered уже сегодня работает как Telegram-бот: опубликуй план, подпишись на место, получай уведомления — ничего нового ставить не нужно. WhatsApp в планах; ИИ-помощник, который читает переписку и предлагает изменения, — скоро.',
+    heroEyebrow: 'Чат-боты',
+    heroTitle: 'Он уже работает там, где уже есть твоя компания.',
+    heroLede:
+      'Никто не хочет ещё одно приложение ради игры во вторник. ToGethered работает ботом в том чате, где ты уже есть, — и там же, где вы спорите о времени начала, вы это и решаете.',
+    statusLabel: { live: 'Уже работает', soon: 'Скоро', planned: 'В планах' },
+    channels: [
+      {
+        icon: '✈️',
+        name: 'Telegram',
+        status: 'live',
+        line: 'Бот работает уже сегодня. Единственное на этой странице, что и правда работает.',
+      },
+      {
+        icon: '💬',
+        name: 'WhatsApp',
+        status: 'planned',
+        line: 'Там, где большинство компаний и правда договариваются. Мы этого хотим, но даты за этим пока нет.',
+      },
+      {
+        icon: '✨',
+        name: 'ИИ-помощник',
+        status: 'soon',
+        line: 'Наш бот, понимающий обычные слова, — в твоей группе или в чате наедине с ним.',
+      },
+      {
+        icon: '🧩',
+        name: 'ИИ-навык',
+        status: 'planned',
+        line: 'Наоборот: твой агент — ChatGPT, Claude — управляет ToGethered за тебя.',
+      },
+    ],
+    whyH: 'Почему сначала бот',
+    whyP1:
+      'Самое сложное в инструменте для сборов — не софт, а заставить восьмерых что-то установить. Бот это полностью обходит. Он живёт в приложении, которое у них уже открыто, и сказать «я в деле» — это одно нажатие.',
+    whyP2:
+      'Веб-приложение делает то, что чату по-настоящему не под силу: смотреть места на карте, окинуть взглядом день на месте и отправить ссылку тому, у кого нет Telegram. Это один продукт — и одно не заменяет другое.',
+    openBot: 'Открыть бота',
+    botNote: 'Бот в активной разработке; показанные команды — примерные.',
+    botRows: [
+      '/spots — что рядом со мной',
+      '/going — буду там в субботу',
+      '/follow — расскажи про это место',
+    ],
+    capsEyebrow: 'Прямо из чата',
+    capsTitle: 'Что можно сделать, не выходя из него.',
+    caps: [
+      {
+        emoji: '📍',
+        h: 'Находи места и подписывайся',
+        body: 'Корты рядом с тобой, волна, что заходит при западном ветре. Подпишись на те, что тебе важны.',
+      },
+      {
+        emoji: '🙋',
+        h: 'Скажи, что идёшь',
+        body: 'Дата, примерное время, занятие и насколько вероятно, что придёшь, — от <em>«может быть»</em> до <em>«точно»</em>.',
+      },
+      {
+        emoji: '🔔',
+        h: 'Узнавай, когда собираются',
+        body: 'Только твои места, только твои занятия, только твои дни. Больше ничто не дёргает.',
+      },
+      {
+        emoji: '🚗',
+        h: 'Реши, кто кого подвезёт',
+        body: 'Нужно подвезти или есть места — добавь район, откуда выезжаешь, и пусть люди откликнутся.',
+      },
+      {
+        emoji: '🔗',
+        h: 'Делись где угодно',
+        body: 'Место — это ссылка. Отправь её тому, кто о нас никогда не слышал; она откроется в вебе.',
+      },
+      {
+        emoji: '🪪',
+        h: 'Один аккаунт',
+        body: 'Бот и сайт — один продукт. Ни импорта, ни синхронизации, ни второго профиля.',
+      },
+    ],
+    aiKicker: 'ИИ-помощник · наш бот, который тебя понимает',
+    aiTitle: 'Просто скажи. Никаких команд запоминать.',
+    aiPara:
+      '<strong>В твоей группе:</strong> добавь его — и он следит за той перепиской, что уже идёт. <strong>Или отдельно:</strong> напиши боту «в субботу на кортах около шести, наверное», как сказал бы человеку.',
+    aiRules: [
+      '<strong>Он предлагает — решаешь ты.</strong> Ничего не сдвинется, пока кто-то не нажмёт «да».',
+      '<strong>Только чаты, куда ты его добавил.</strong> Ты его туда поместил — он читает их, и ничего больше.',
+    ],
+    heardEyebrow: 'Как это выглядит',
+    heardTitle: 'Он слышит переписку. Последнее слово — за тобой.',
+    heardCards: [
+      {
+        heard: '💬 «Не смогу в четверг — в пятницу ок?»',
+        offered: '✨ Перенести сессию на пятницу? <span class="tap">Да / Нет</span>',
+      },
+      {
+        heard: '💬 «На этой неделе меня нет, извини»',
+        offered: '✨ Убрать тебя из списка на субботу? <span class="tap">Да / Нет</span>',
+      },
+      {
+        heard: '💬 «Могу взять троих в машину»',
+        offered: '✨ Добавить подвоз, 3 места? <span class="tap">Да / Нет</span>',
+      },
+    ],
+    sketchTag: 'Иллюстрация · не скриншот',
+    skillEyebrow: 'ИИ-навык · твой агент управляет нами',
+    skillTitle: 'Или планируй прямо из того, с кем уже общаешься.',
+    skillP1:
+      'Помощник выше — это наш бот, который умнеет. Здесь наоборот: <strong>твой</strong> агент управляет ToGethered. Добавь навык в ChatGPT, Claude, OpenClaw — во что угодно, чем пользуешься.',
+    skillP2:
+      'Это довод про каналы, доведённый до конца. Мы никогда не хотели, чтобы ты ставил ещё одно приложение; если место, где ты уже пишешь, — это агент, а не групповой чат, то и так должно работать. Он предлагает, ты подтверждаешь, и действует всегда только от твоего имени.',
+    skillP3:
+      'В планах, не скоро — за этим нет даты, и мы лучше скажем прямо, чем позволим значку врать.',
+    skillRows: [
+      '«Найди корт у парка на субботу, отметь меня как „скорее всего“»',
+      '3 корта · 6 человек уже идут · добавил тебя как «скорее всего»',
+    ],
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
+  <PhotoHero
+    eyebrow={c.heroEyebrow}
+    title={c.heroTitle}
+    lede={c.heroLede}
+    photo={pagePhotos.telegram}
+  />
+
+  <!-- Status first: four claims at three levels of truth, said plainly. -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="grid grid-2">
+        {
+          c.channels.map((ch) => (
+            <div class="card">
+              <div class="channel-head">
+                <span class="card-emoji" aria-hidden="true" style="margin: 0;">
+                  {ch.icon}
+                </span>
+                <h3 style="margin: 0;">{ch.name}</h3>
+                <span class:list={['status', `status-${ch.status}`]}>{c.statusLabel[ch.status]}</span>
+              </div>
+              <p>{ch.line}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 72px);">
+        <div class="prose">
+          <h2>{c.whyH}</h2>
+          <p>{c.whyP1}</p>
+          <p>{c.whyP2}</p>
+          <p>
+            <a class="btn btn-ink" href={site.botUrl} data-track="bot-page-open">{c.openBot}</a>
+          </p>
+        </div>
+
+        <Sketch
+          locale={locale}
+          photo={getCategory(locale, 'cycling')!.photos[1]}
+          note={c.botNote}
+        >
+          <div class="sketch-row"><span class="sketch-avatar" /> {c.botRows[0]}</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> {c.botRows[1]}</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> {c.botRows[2]}</div>
+        </Sketch>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities as cards, not a bullet list: things you can do read
+       faster as objects than as lines of prose. -->
+  <section class="section section-tint">
+    <div class="container">
+      <p class="eyebrow">{c.capsEyebrow}</p>
+      <h2 class="section-title" style="max-width: 16ch;">{c.capsTitle}</h2>
+      <div class="grid grid-3" style="margin-top: 38px;">
+        {
+          c.caps.map((cap) => (
+            <div class="card">
+              <span class="card-emoji" aria-hidden="true">
+                {cap.emoji}
+              </span>
+              <h3>{cap.h}</h3>
+              <p set:html={cap.body} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- The AI assistant: a dark band, so the biggest claim looks like a claim. -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="ai-band">
+        <div class="ai-copy">
+          <span class="status status-soon">{c.statusLabel.soon}</span>
+          <p class="ai-kicker">{c.aiKicker}</p>
+          <h3 class="ai-title">{c.aiTitle}</h3>
+          <p set:html={c.aiPara} />
+          <ul class="ai-rules">
+            {c.aiRules.map((rule) => <li set:html={rule} />)}
+          </ul>
+        </div>
+        <Image
+          src={pagePhotos.telegram.src}
+          alt={pagePhotos.telegram.alt}
+          widths={[400, 700, 1000]}
+          sizes="(max-width: 900px) 100vw, 42vw"
+          format="webp"
+          quality={70}
+          loading="lazy"
+          class="ai-photo"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- What it hears → what it offers. Shows the feature instead of describing it. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{c.heardEyebrow}</p>
+      <h2 class="section-title" style="max-width: 18ch;">{c.heardTitle}</h2>
+      <div class="grid grid-3" style="margin-top: 36px;">
+        {
+          c.heardCards.map((card) => (
+            <div class="card heard-card">
+              <p class="heard">{card.heard}</p>
+              <p class="offered" set:html={card.offered} />
+            </div>
+          ))
+        }
+      </div>
+      <p class="sketch-tag" style="margin-top: 20px; display: inline-block;">
+        {c.sketchTag}
+      </p>
+    </div>
+  </section>
+
+  <!-- The AI skill: the inverse direction, so it gets its own block. -->
+  <section class="section section-tint">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 72px);">
+        <div>
+          <span class="status status-planned">{c.statusLabel.planned}</span>
+          <p class="eyebrow" style="margin: 16px 0 6px;">{c.skillEyebrow}</p>
+          <h2 class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">
+            {c.skillTitle} <span class="step-emoji" aria-hidden="true">🧩</span>
+          </h2>
+          <p style="color: var(--ink-soft); max-width: 52ch;" set:html={c.skillP1} />
+          <p style="color: var(--ink-soft); max-width: 52ch;">{c.skillP2}</p>
+          <p style="font-size: 0.88rem; color: var(--ink-faint); max-width: 52ch;">{c.skillP3}</p>
+        </div>
+        <Sketch locale={locale} photo={getCategory(locale, 'board-games')!.photos[1]} label={c.sketchTag}>
+          <div class="sketch-row">
+            <span class="sketch-emoji" aria-hidden="true">🧑</span> {c.skillRows[0]}
+          </div>
+          <div class="sketch-row">
+            <span class="sketch-emoji" aria-hidden="true">🧩</span> {c.skillRows[1]}
+          </div>
+        </Sketch>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</BaseLayout>

@@ -1,6 +1,6 @@
 ---
 /**
- * Everything on the homepage below the hero. Split out so index.astro stays a
+ * Everything on the homepage below the hero. Split out so the home page stays a
  * page (metadata + composition) rather than a wall of markup.
  */
 import EcosystemLadder from './EcosystemLadder.astro';
@@ -9,121 +9,231 @@ import CtaBand from './CtaBand.astro';
 import Sketch from './Sketch.astro';
 import PlanPrivacy from './PlanPrivacy.astro';
 import ChatBots from './ChatBots.astro';
-import { getCategory } from '../data/activities';
+import { getCategory } from '../i18n/data';
+import { localeHref, type LangCode } from '../i18n/languages';
+
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
 
 // A scene behind each illustration: the gathering the UI would be about.
-const gatheringPhoto = getCategory('field-games')!.photos[1];
-const liftPhoto = getCategory('watersports')!.photos[2];
+const gatheringPhoto = getCategory(locale, 'field-games')!.photos[1];
+const liftPhoto = getCategory(locale, 'watersports')!.photos[2];
+
+interface Step {
+  title: string;
+  emoji: string;
+  /** May contain <em>. */
+  text: string;
+}
+interface Copy {
+  problem: { eyebrow: string; title: string; lede: string; body: string };
+  sketch1: { note: string; rows: [string, string, string] };
+  how: { eyebrow: string; title: string; lede: string; steps: [Step, Step, Step]; longer: string };
+  lifts: {
+    eyebrow: string;
+    title: string;
+    body1: string;
+    body2: string;
+    notLabel: string;
+    notItems: [string, string, string];
+  };
+  sketch2: { rows: [{ emoji: string; text: string }, { emoji: string; text: string }] };
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    problem: {
+      eyebrow: 'The problem',
+      title: 'The game was never the hard part.',
+      lede: 'Twenty messages to find out four people are free. A poll nobody answers. One person quietly doing all the organising until they stop, and then it just… stops happening.',
+      body: 'Recurring informal gatherings do not need a project. They need a shared place to say <em>I’ll probably be there around six</em> — and to see that five other people said the same thing.',
+    },
+    sketch1: {
+      note: 'That is the whole product. Everything else is optional.',
+      rows: ['Saturday · the usual spot', '6 likely · 2 maybe', '2 seats going from Northside'],
+    },
+    how: {
+      eyebrow: 'How it works',
+      title: 'Three things. That’s it.',
+      lede: 'No host. No guest list. No invitations to chase. You are not organising an event — you are telling the people who already care where you will be.',
+      steps: [
+        {
+          title: 'Follow a spot',
+          emoji: '📍',
+          text: 'The court, the beach, the café, the trailhead. A spot is permanent — it outlives any one session, and the regulars are already there.',
+        },
+        {
+          title: 'Say you’re going',
+          emoji: '🙋',
+          text: 'A date, roughly when, and how likely you are — from <em>maybe</em> to <em>yes</em>. Honest beats definite. Change it whenever you like.',
+        },
+        {
+          title: 'See who else is in',
+          emoji: '👀',
+          text: 'Everyone following that spot finds out. Enough people say yes, and the thing happens — without anyone having run it.',
+        },
+      ],
+      longer: 'The longer version →',
+    },
+    lifts: {
+      eyebrow: 'Lifts',
+      title: 'Getting there is half of whether you go.',
+      body1:
+        'A board that will not fit in a hatchback. A trailhead with no bus. Three bikes and one rack. Say <strong>I need a lift</strong> or <strong>I can offer one</strong>, add the area you are leaving from, how many seats, and a note if it helps.',
+      body2:
+        'Then two humans sort it out between themselves — which they were always going to do better than an algorithm.',
+      notLabel: 'This is not a ride-share app',
+      notItems: [
+        '🚫 Nothing pairs you up automatically',
+        '🚫 No routes or directions',
+        '🚫 No payments — petrol money is between you two',
+      ],
+    },
+    sketch2: {
+      rows: [
+        { emoji: '🚗', text: 'Can offer a lift · 3 seats · from Northside' },
+        { emoji: '🙋', text: 'Need a lift · board + kite · near the station' },
+      ],
+    },
+  },
+  ru: {
+    problem: {
+      eyebrow: 'Проблема',
+      title: 'Сложным была не игра.',
+      lede: 'Двадцать сообщений, чтобы узнать, что свободны четверо. Опрос, на который никто не отвечает. Один человек тихо тянет всю организацию, пока не бросит, — и тогда всё просто… перестаёт случаться.',
+      body: 'Регулярным неформальным сборам не нужен проект. Им нужно общее место, чтобы сказать <em>наверное, буду около шести</em> — и увидеть, что ещё пятеро сказали то же самое.',
+    },
+    sketch1: {
+      note: 'Это и есть весь продукт. Всё остальное — по желанию.',
+      rows: ['Суббота · обычное место', '6 скорее всего · 2 может быть', '2 места из Северного'],
+    },
+    how: {
+      eyebrow: 'Как это работает',
+      title: 'Три вещи. И всё.',
+      lede: 'Без организатора. Без списка гостей. Без приглашений, за которыми надо гоняться. Ты не организуешь событие — ты говоришь тем, кому уже не всё равно, где будешь.',
+      steps: [
+        {
+          title: 'Подпишись на место',
+          emoji: '📍',
+          text: 'Площадка, пляж, кафе, начало тропы. Место постоянно — оно переживает любую отдельную сессию, и завсегдатаи уже там.',
+        },
+        {
+          title: 'Скажи, что идёшь',
+          emoji: '🙋',
+          text: 'Дата, примерно когда и насколько вероятно — от <em>может быть</em> до <em>точно</em>. Честно лучше, чем твёрдо. Меняй когда угодно.',
+        },
+        {
+          title: 'Смотри, кто ещё в деле',
+          emoji: '👀',
+          text: 'Все, кто подписан на это место, узнают. Достаточно людей сказали «да» — и всё случается, а руководить не пришлось никому.',
+        },
+      ],
+      longer: 'Версия подлиннее →',
+    },
+    lifts: {
+      eyebrow: 'Подвоз',
+      title: 'Как добраться — половина того, пойдёшь ли ты.',
+      body1:
+        'Доска, что не влезает в хэтчбек. Начало тропы без автобуса. Три вела и один багажник. Скажи <strong>нужно подвезти</strong> или <strong>могу подвезти</strong>, добавь район, откуда едешь, сколько мест и заметку, если поможет.',
+      body2:
+        'А дальше двое людей договариваются между собой — что у них всегда выходило лучше, чем у алгоритма.',
+      notLabel: 'Это не приложение для попутчиков',
+      notItems: [
+        '🚫 Никто не сводит вас автоматически',
+        '🚫 Ни маршрутов, ни навигации',
+        '🚫 Никаких платежей — деньги за бензин между вами двумя',
+      ],
+    },
+    sketch2: {
+      rows: [
+        { emoji: '🚗', text: 'Могу подвезти · 3 места · из Северного' },
+        { emoji: '🙋', text: 'Нужно подвезти · доска + кайт · у станции' },
+      ],
+    },
+  },
+};
+const c = COPY[locale];
 ---
 
 <!-- Why this exists. Stated plainly, before any mechanics. -->
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
-        <div>
-          <p class="eyebrow">The problem</p>
-          <h2 class="section-title">The game was never the hard part.</h2>
-          <p class="lede">
-            Twenty messages to find out four people are free. A poll nobody answers. One person
-            quietly doing all the organising until they stop, and then it just… stops happening.
-          </p>
-          <p style="color: var(--ink-soft); max-width: 52ch;">
-            Recurring informal gatherings do not need a project. They need a shared place to say
-            <em>I'll probably be there around six</em> — and to see that five other people said the
-            same thing.
-          </p>
-        </div>
-        <Sketch photo={gatheringPhoto} note="That is the whole product. Everything else is optional.">
-          <div class="sketch-row">
-            <span class="sketch-avatar" /> Saturday · the usual spot
-          </div>
-          <div class="sketch-row"><span class="sketch-avatar" /> 6 likely · 2 maybe</div>
-          <div class="sketch-row"><span class="sketch-avatar" /> 2 seats going from Northside</div>
-        </Sketch>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
+      <div>
+        <p class="eyebrow">{c.problem.eyebrow}</p>
+        <h2 class="section-title">{c.problem.title}</h2>
+        <p class="lede">{c.problem.lede}</p>
+        <p style="color: var(--ink-soft); max-width: 52ch;" set:html={c.problem.body} />
       </div>
+      <Sketch locale={locale} photo={gatheringPhoto} note={c.sketch1.note}>
+        {c.sketch1.rows.map((row) => (
+          <div class="sketch-row"><span class="sketch-avatar" /> {row}</div>
+        ))}
+      </Sketch>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- How it works, in three moves. -->
-  <section class="section section-dark">
-    <div class="container">
-      <p class="eyebrow">How it works</p>
-      <h2 class="section-title">Three things. That's it.</h2>
-      <p class="lede" style="margin-bottom: 52px;">
-        No host. No guest list. No invitations to chase. You are not organising an event — you are
-        telling the people who already care where you will be.
-      </p>
+<!-- How it works, in three moves. -->
+<section class="section section-dark">
+  <div class="container">
+    <p class="eyebrow">{c.how.eyebrow}</p>
+    <h2 class="section-title">{c.how.title}</h2>
+    <p class="lede" style="margin-bottom: 52px;">{c.how.lede}</p>
 
-      <div class="steps">
-        <div class="step">
-          <h3>Follow a spot <span class="step-emoji" aria-hidden="true">📍</span></h3>
-          <p>
-            The court, the beach, the café, the trailhead. A spot is permanent — it outlives any one
-            session, and the regulars are already there.
-          </p>
-        </div>
-        <div class="step">
-          <h3>Say you're going <span class="step-emoji" aria-hidden="true">🙋</span></h3>
-          <p>
-            A date, roughly when, and how likely you are — from <em>maybe</em> to <em>yes</em>.
-            Honest beats definite. Change it whenever you like.
-          </p>
-        </div>
-        <div class="step">
-          <h3>See who else is in <span class="step-emoji" aria-hidden="true">👀</span></h3>
-          <p>
-            Everyone following that spot finds out. Enough people say yes, and the thing happens —
-            without anyone having run it.
-          </p>
-        </div>
-      </div>
-
-      <p style="margin-top: 44px;">
-        <a class="link-arrow" href="/how-it-works/">The longer version →</a>
-      </p>
-    </div>
-  </section>
-
-  <ChatBots />
-
-  <!-- Lift: in the MVP, and deliberately dumb. -->
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
-        <div>
-          <p class="eyebrow">Lifts</p>
-          <h2 class="section-title">Getting there is half of whether you go. <span class="step-emoji" aria-hidden="true">🚗</span></h2>
-          <p style="color: var(--ink-soft); max-width: 52ch;">
-            A board that will not fit in a hatchback. A trailhead with no bus. Three bikes and one
-            rack. Say <strong>I need a lift</strong> or <strong>I can offer one</strong>, add the
-            area you are leaving from, how many seats, and a note if it helps.
-          </p>
-          <p style="color: var(--ink-soft); max-width: 52ch;">
-            Then two humans sort it out between themselves — which they were always going to do
-            better than an algorithm.
-          </p>
-          <p class="overlay-label" style="margin: 26px 0 10px;">This is not a ride-share app</p>
-          <ul class="panel-examples">
-            <li>🚫 Nothing pairs you up automatically</li>
-            <li>🚫 No routes or directions</li>
-            <li>🚫 No payments — petrol money is between you two</li>
-          </ul>
-        </div>
-        <Sketch photo={liftPhoto}>
-          <div class="sketch-row">
-            <span class="sketch-emoji" aria-hidden="true">🚗</span> Can offer a lift · 3 seats · from
-            Northside
+    <div class="steps">
+      {
+        c.how.steps.map((step) => (
+          <div class="step">
+            <h3>
+              {step.title} <span class="step-emoji" aria-hidden="true">{step.emoji}</span>
+            </h3>
+            <p set:html={step.text} />
           </div>
-          <div class="sketch-row">
-            <span class="sketch-emoji" aria-hidden="true">🙋</span> Need a lift · board + kite · near
-            the station
-          </div>
-        </Sketch>
-      </div>
+        ))
+      }
     </div>
-  </section>
 
-  <PlanPrivacy />
-  <EcosystemLadder />
-  <Moments />
-  <CtaBand />
+    <p style="margin-top: 44px;">
+      <a class="link-arrow" href={localeHref(locale, '/how-it-works/')}>{c.how.longer}</a>
+    </p>
+  </div>
+</section>
+
+<ChatBots locale={locale} />
+
+<!-- Lift: in the MVP, and deliberately dumb. -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
+      <div>
+        <p class="eyebrow">{c.lifts.eyebrow}</p>
+        <h2 class="section-title">
+          {c.lifts.title} <span class="step-emoji" aria-hidden="true">🚗</span>
+        </h2>
+        <p style="color: var(--ink-soft); max-width: 52ch;" set:html={c.lifts.body1} />
+        <p style="color: var(--ink-soft); max-width: 52ch;">{c.lifts.body2}</p>
+        <p class="overlay-label" style="margin: 26px 0 10px;">{c.lifts.notLabel}</p>
+        <ul class="panel-examples">
+          {c.lifts.notItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <Sketch locale={locale} photo={liftPhoto}>
+        {
+          c.sketch2.rows.map((row) => (
+            <div class="sketch-row">
+              <span class="sketch-emoji" aria-hidden="true">{row.emoji}</span> {row.text}
+            </div>
+          ))
+        }
+      </Sketch>
+    </div>
+  </div>
+</section>
+
+<PlanPrivacy locale={locale} />
+<EcosystemLadder locale={locale} />
+<Moments locale={locale} />
+<CtaBand locale={locale} />

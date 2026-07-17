@@ -1,0 +1,282 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import PhotoBand from '../../components/PhotoBand.astro';
+import { getPagePhotos, getCategory, getSite } from '../../i18n/data';
+import { localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const pagePhotos = getPagePhotos(locale);
+const fieldGames = getCategory(locale, 'field-games')!;
+const company = getSite(locale).companyUrl;
+
+interface Card {
+  emoji: string;
+  h: string;
+  body: string;
+}
+interface Section {
+  h: string;
+  body: string[];
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  lede: string;
+  shortEyebrow: string;
+  shortTitle: string;
+  cards: Card[];
+  bandQuote: string;
+  bandAttribution: string;
+  lastUpdated: string;
+  sections: Section[];
+  closing: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Terms',
+    metaDescription:
+      "ToGethered helps you find and coordinate real-world gatherings — it doesn't run them. You show up at your own risk, using your own judgement. Plain English, not small print.",
+    eyebrow: 'Terms',
+    title: 'We help you find each other. The gathering itself is yours.',
+    lede: 'Not a wall of clauses. Here is the deal in plain English — what ToGethered does, what it deliberately does not, and what we each owe the other.',
+    shortEyebrow: 'The short version',
+    shortTitle: 'Four things, in plain English.',
+    cards: [
+      {
+        emoji: '⚠️',
+        h: 'You show up at your own risk',
+        body: `ToGethered helps you <strong>find and coordinate</strong> a gathering. It does not organise, vet, supervise, insure, or take responsibility for what happens at one. Use your own judgement about the people, the place and the activity — the same as you would if a friend had texted you the plan.`,
+      },
+      {
+        emoji: '🤝',
+        h: 'You own what you post and how you act',
+        body: `You are responsible for the intents you post and the way you treat the people you meet. Be honest about your plans, and be decent to everyone else — online here and in person there.`,
+      },
+      {
+        emoji: '🚫',
+        h: "Don't use it to harm",
+        body: `No illegal activity, and nothing that harasses, threatens or endangers other people. A gathering is other real humans turning up somewhere — treat that with the weight it deserves.`,
+      },
+      {
+        emoji: '🔧',
+        h: "It's early, and it's as-is",
+        body: `ToGethered is provided as-is, with no warranty. We will keep changing the service and these terms as it grows, and we will flag anything material rather than slip it past you.`,
+      },
+    ],
+    bandQuote:
+      'ToGethered gets you to the meeting point. What happens there is between the people who turn up.',
+    bandAttribution: 'Which is why the judgement stays yours.',
+    lastUpdated: 'Last updated: 16 July 2026',
+    sections: [
+      {
+        h: "What ToGethered does — and what it doesn't",
+        body: [
+          `ToGethered exists to answer one question — <em>who else is going to be here?</em> — and to make the humble admin of a recurring gathering disappear. It helps you find spots, say where you intend to be, and see who else is in. That is the whole job.`,
+          `<strong>It does not organise, vet, supervise, insure, or take responsibility for the gatherings themselves.</strong> The people you meet through ToGethered are not checked or approved by us. A spot is a place in the real world, not a venue we run. Whether to go, who to trust, and what is safe to do when you get there are your calls to make — with the same care and judgement you would use for any plan a friend sent you.`,
+        ],
+      },
+      {
+        h: 'You show up at your own risk',
+        body: [
+          `Kitesurfing, ice hockey, a ridge walk, a Tuesday kickabout — these are physical, real-world activities with real-world risks, and they happen away from ToGethered, between the people who turn up. You take part at your own risk. Look after yourself and the people around you, don't rig or swim or climb alone when that matters, and stop when something feels wrong. We are not there, and we cannot be responsible for what happens when you are.`,
+        ],
+      },
+      {
+        h: "What you're responsible for",
+        body: [
+          `You are responsible for what you post — that your intents are honest, that a spot you create is real, and that anything you write is yours to share. And you are responsible for how you treat other people, both in the app and at the gathering. Treat them the way you would want the regulars at your own spot to treat you.`,
+        ],
+      },
+      {
+        h: "What you can't use it for",
+        body: [
+          `Don't use ToGethered for anything illegal, and don't use it to harass, threaten, deceive, or endanger anyone. Don't impersonate other people, and don't post spots or intents designed to lure people somewhere for harm. This is a short list on purpose — it all comes back to the same thing: real people are going to act on what you post here.`,
+        ],
+      },
+      {
+        h: 'Your account',
+        body: [
+          `Your account comes from Sneat Co., the same identity used across the ecosystem, so there is no separate ToGethered password to lose. Keep your access to yourself; what happens under your account is treated as your doing.`,
+        ],
+      },
+      {
+        h: "It's provided as-is",
+        body: [
+          `ToGethered is in active development, and it is offered <strong>as-is</strong>, without warranties of any kind. We work hard to make it useful and to keep it running, but we can't promise it will be uninterrupted, error-free, or right about who will be where. A headcount is a best guess made of other people's plans, not a guarantee — treat it that way.`,
+        ],
+      },
+      {
+        h: 'Changes',
+        body: [
+          `We will keep changing the service as it grows — features arrive, some change shape, a few will go away. We may also update these terms. When a change is material, we will flag it rather than bury it, because a terms page nobody was told changed is not honest. Carrying on using ToGethered after a change means you're okay with the updated terms.`,
+        ],
+      },
+      {
+        h: 'Asking us things',
+        body: [
+          `ToGethered is operated by Sneat Co. If any of this is unclear, or you want to raise something, see <a href="${company}" rel="noopener">sneat.co</a>.`,
+        ],
+      },
+    ],
+    closing:
+      'ToGethered is in active development. This page sets out the deal in plain English; it will be joined by a fuller legal notice before general availability. We would rather tell you the shape of it now than hand you a document nobody reads.',
+  },
+  ru: {
+    metaTitle: 'Условия',
+    metaDescription:
+      'ToGethered помогает находить и согласовывать сборы в реальном мире — но не проводит их. Ты приходишь на свой страх и риск, полагаясь на собственное суждение. Просто и по-человечески, без мелкого шрифта.',
+    eyebrow: 'Условия',
+    title: 'Мы помогаем найти друг друга. А сам сбор — твой.',
+    lede: 'Никакой стены пунктов. Вот суть простыми словами — что ToGethered делает, чего намеренно не делает и что мы должны друг другу.',
+    shortEyebrow: 'Если коротко',
+    shortTitle: 'Четыре вещи, простыми словами.',
+    cards: [
+      {
+        emoji: '⚠️',
+        h: 'Ты приходишь на свой страх и риск',
+        body: `ToGethered помогает <strong>найти и согласовать</strong> сбор. Он не организует, не проверяет людей, не следит за происходящим, не страхует и не отвечает за то, что случится на месте. О людях, месте и занятии суди сам — так же, как если бы план тебе скинул друг.`,
+      },
+      {
+        emoji: '🤝',
+        h: 'Ты отвечаешь за то, что публикуешь, и за то, как себя ведёшь',
+        body: `Ты отвечаешь за планы, которые публикуешь, и за то, как относишься к людям, которых встречаешь. Будь честен насчёт своих планов и по-человечески относись к остальным — и здесь, онлайн, и там, вживую.`,
+      },
+      {
+        emoji: '🚫',
+        h: 'Не используй его во вред',
+        body: `Никакого криминала и ничего, что преследует, угрожает или подвергает других опасности. Сбор — это живые люди, которые куда-то придут. Отнесись к этому серьёзно.`,
+      },
+      {
+        emoji: '🔧',
+        h: 'Всё в самом начале, и всё — как есть',
+        body: `ToGethered работает как есть, без гарантий. По мере роста мы будем менять и сервис, и эти условия — и о важном скажем прямо, а не протащим втихую.`,
+      },
+    ],
+    bandQuote:
+      'ToGethered доводит тебя до точки встречи. А что будет дальше — дело тех, кто пришёл.',
+    bandAttribution: 'Потому и решать — тебе.',
+    lastUpdated: 'Обновлено: 16 июля 2026',
+    sections: [
+      {
+        h: 'Что ToGethered делает — и чего не делает',
+        body: [
+          `ToGethered существует, чтобы ответить на один вопрос — <em>кто ещё здесь будет?</em> — и убрать всю скромную возню вокруг регулярного сбора. Он помогает находить места, говорить, где ты собираешься быть, и видеть, кто ещё в деле. Вот и вся работа.`,
+          `<strong>Он не организует сами сборы, не проверяет их, не следит за ними, не страхует и не отвечает за них.</strong> Людей, которых ты встречаешь через ToGethered, мы не проверяем и не одобряем. Место — это точка в реальном мире, а не площадка, которой мы управляем. Идти или нет, кому доверять и что безопасно делать на месте — решать тебе, с той же осторожностью и здравым смыслом, с какими ты отнёсся бы к любому плану от друга.`,
+        ],
+      },
+      {
+        h: 'Ты приходишь на свой страх и риск',
+        body: [
+          `Кайтсёрфинг, хоккей, поход по гребню, дворовый матч во вторник — это настоящие физические занятия с настоящими рисками, и происходят они вне ToGethered, между теми, кто пришёл. Ты участвуешь на свой страх и риск. Береги себя и тех, кто рядом, не собирай снаряжение, не плавай и не лезь в одиночку, когда это важно, и остановись, если что-то не так. Нас там нет, и мы не можем отвечать за то, что происходит, когда там ты.`,
+        ],
+      },
+      {
+        h: 'За что отвечаешь ты',
+        body: [
+          `Ты отвечаешь за то, что публикуешь: чтобы твои планы были честными, чтобы созданное тобой место было настоящим и чтобы всё, что ты пишешь, ты имел право публиковать. И ты отвечаешь за то, как относишься к другим — и в приложении, и на самом сборе. Относись к ним так, как хотел бы, чтобы завсегдатаи твоего места относились к тебе.`,
+        ],
+      },
+      {
+        h: 'Для чего им нельзя пользоваться',
+        body: [
+          `Не используй ToGethered ни для чего противозаконного и не пользуйся им, чтобы преследовать, угрожать, обманывать или подвергать кого-то опасности. Не выдавай себя за других и не публикуй места или планы, придуманные, чтобы заманить людей куда-то во вред. Список короткий намеренно — всё сводится к одному: живые люди поступят так, как ты здесь напишешь.`,
+        ],
+      },
+      {
+        h: 'Твой аккаунт',
+        body: [
+          `Твой аккаунт — от Sneat Co., та же учётная запись на всю экосистему, так что отдельного пароля для ToGethered, который можно потерять, нет. Держи доступ при себе; всё, что происходит под твоим аккаунтом, считается твоих рук делом.`,
+        ],
+      },
+      {
+        h: 'Всё предоставляется как есть',
+        body: [
+          `ToGethered в активной разработке и предоставляется <strong>как есть</strong>, без каких-либо гарантий. Мы стараемся, чтобы он был полезным и работал без сбоев, но не можем обещать, что он будет работать без перерывов, без ошибок или точно угадает, кто где окажется. Число участников — это лучшая догадка, собранная из чужих планов, а не гарантия. Так к нему и относись.`,
+        ],
+      },
+      {
+        h: 'Изменения',
+        body: [
+          `Мы будем менять сервис по мере роста — что-то появится, что-то изменит форму, что-то уйдёт. Можем обновить и эти условия. Когда изменение важное, мы скажем о нём прямо, а не спрячем: страница условий, о смене которой никому не сказали, — это нечестно. Если ты продолжаешь пользоваться ToGethered после изменения, значит, обновлённые условия тебя устраивают.`,
+        ],
+      },
+      {
+        h: 'Если есть вопросы',
+        body: [
+          `ToGethered управляет Sneat Co. Если что-то непонятно или хочешь о чём-то сказать — загляни на <a href="${company}" rel="noopener">sneat.co</a>.`,
+        ],
+      },
+    ],
+    closing:
+      'ToGethered в активной разработке. Эта страница излагает суть простыми словами; до общего запуска к ней добавится более полное юридическое уведомление. Мы лучше расскажем тебе, как всё устроено, сейчас, чем вручим документ, который никто не читает.',
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
+  <PhotoHero
+    eyebrow={c.eyebrow}
+    title={c.title}
+    lede={c.lede}
+    photo={pagePhotos.howItWorks}
+  />
+
+  <!-- The one thing that matters most, up front, before any explanation. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{c.shortEyebrow}</p>
+      <h2 class="section-title" style="max-width: 20ch;">{c.shortTitle}</h2>
+      <div class="grid grid-2" style="margin-top: 36px;">
+        {
+          c.cards.map((card) => (
+            <div class="card">
+              <span class="card-emoji" aria-hidden="true">
+                {card.emoji}
+              </span>
+              <h3>{card.h}</h3>
+              <p set:html={card.body} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    photo={fieldGames.photos[0]}
+    quote={c.bandQuote}
+    attribution={c.bandAttribution}
+  />
+
+  <!-- Now the detail, as a story rather than a schedule of clauses. -->
+  <section class="section">
+    <div class="container-narrow prose">
+      <p style="font-size: 0.88rem; color: var(--ink-faint);">{c.lastUpdated}</p>
+
+      {
+        c.sections.map((s) => (
+          <>
+            <h2>{s.h}</h2>
+            {s.body.map((p) => (
+              <p set:html={p} />
+            ))}
+          </>
+        ))
+      }
+
+      <p
+        style="font-size: 0.88rem; color: var(--ink-faint); border-top: 1px solid var(--canvas-3); padding-top: 20px; margin-top: 36px;"
+      >
+        {c.closing}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

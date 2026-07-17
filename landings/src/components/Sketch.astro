@@ -11,14 +11,17 @@
  * The photo is optional; without it the stripes fall back to plain paper.
  */
 import { Image } from 'astro:assets';
+import { type LangCode } from '../i18n/languages';
+import { uiCopy } from '../i18n/copy/ui';
 
 interface Props {
+  locale: LangCode;
   photo?: { src: ImageMetadata; alt: string };
   /** Small print under the rows. */
   note?: string;
   label?: string;
 }
-const { photo, note, label = 'Illustration · not a screenshot' } = Astro.props;
+const { locale, photo, note, label = uiCopy[locale].sketchLabel } = Astro.props;
 ---
 
 <div class="sketch">

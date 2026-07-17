@@ -1,0 +1,226 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Moments from '../../components/Moments.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PhotoBand from '../../components/PhotoBand.astro';
+import { getCategory, getPagePhotos } from '../../i18n/data';
+import { localeHref, localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const pagePhotos = getPagePhotos(locale);
+const cyclingPhoto = getCategory(locale, 'cycling')!.photos[0];
+const bots = localeHref(locale, '/chat-bots/');
+
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroLede: string;
+  isEyebrow: string;
+  isTitle: string;
+  isLede: string;
+  kinds: string[];
+  isNotEyebrow: string;
+  isNotTitle: string;
+  isNotLede: string;
+  nope: string[];
+  isNotClosing: string;
+  bandQuote: string;
+  bandAttr: string;
+  whyEyebrow: string;
+  whyTitle: string;
+  whyBody: string;
+  measureEyebrow: string;
+  measureTitle: string;
+  measureBody: string;
+  momentsHeading: string;
+  shipTitle: string;
+  shipP1: string;
+  shipP2: string;
+  ctaHeading: string;
+  ctaCopy: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'ToGethered Moments',
+    metaDescription:
+      'ToGethered Moments celebrates the real moments people shared because they got together — photos, clips, stories, scorecards and routes. Not a competition.',
+    heroEyebrow: 'ToGethered Moments',
+    heroTitle: 'The bit you actually remember.',
+    heroLede:
+      'Nobody looks back fondly on a well-run poll. They remember the swell that came good, the table that finally formed, the ride everyone bailed on except three people.',
+    isEyebrow: 'What Moments is',
+    isTitle: "Whatever you'd have kept anyway.",
+    isLede: 'The people who were there keep what happened. That is the whole feature.',
+    kinds: [
+      'A photo',
+      'Fifteen seconds of video',
+      'A story only nine people get',
+      'A scorecard',
+      'A route worth stealing',
+      'A memory, badly written',
+    ],
+    isNotEyebrow: 'What Moments is not',
+    isNotTitle: 'It is not a competition.',
+    isNotLede:
+      'The instant you score a memory, you turn a gathering into a performance — and the whole point of ToGethered is that nobody is performing. So none of this will ever exist:',
+    nope: [
+      'No leaderboard',
+      'No winner',
+      'No monthly prize',
+      'No algorithm ranking whose Saturday was best',
+      'No feed to farm',
+      'No likes to chase',
+    ],
+    isNotClosing:
+      'Moments belong to the gathering that produced them, and to the people who were at it.',
+    bandQuote: 'Nobody looks back fondly on a well-run poll.',
+    bandAttr: 'They remember the ride.',
+    whyEyebrow: 'Why it matters',
+    whyTitle: 'The app is scaffolding.',
+    whyBody:
+      'It exists so that a thing happens, and then it should get out of the way. Moments is where you can see what the scaffolding was for — a slow pile of evidence that spending time together was worth the small effort of arranging it.',
+    measureEyebrow: 'The honest measure',
+    measureTitle: 'Not intents posted.',
+    measureBody:
+      'Not notifications delivered. Not weekly actives. Whether anyone got a good afternoon out of it. If this product ever needs a number, that is the number — and Moments is the only place it shows up.',
+    momentsHeading: 'Some of what people will keep',
+    shipTitle: 'When it ships',
+    shipP1:
+      'Moments comes with the app, after the basics earn their keep: spots, intents, following and spot-days. Building the memento shelf before anyone has a memory to put on it would be backwards.',
+    shipP2: `If you want to be told when it lands, the <a href="${bots}">bot</a> is the place to start — it is the part that works today.`,
+    ctaHeading: 'Go make one.',
+    ctaCopy: 'The moment comes first. We will be ready to keep it.',
+  },
+  ru: {
+    metaTitle: 'Моменты ToGethered',
+    metaDescription:
+      'Моменты ToGethered — про настоящие моменты, которые люди пережили вместе, потому что собрались: фото, клипы, истории, счёт и маршруты. Не соревнование.',
+    heroEyebrow: 'Моменты ToGethered',
+    heroTitle: 'То, что и правда запоминается.',
+    heroLede:
+      'Никто с теплотой не вспоминает удачно проведённый опрос. Вспоминают волну, что всё-таки пришла, стол, что наконец собрался, поездку, с которой все слились, кроме троих.',
+    isEyebrow: 'Что такое Моменты',
+    isTitle: 'То, что ты и так бы сохранил.',
+    isLede: 'Те, кто был там, хранят то, что случилось. Вот и вся функция.',
+    kinds: [
+      'Фото',
+      'Пятнадцать секунд видео',
+      'История, понятная только девятерым',
+      'Счёт',
+      'Маршрут, который хочется украсть',
+      'Воспоминание, записанное кое-как',
+    ],
+    isNotEyebrow: 'Чем Моменты не будут',
+    isNotTitle: 'Это не соревнование.',
+    isNotLede:
+      'Стоит выставить воспоминанию оценку — и сбор превращается в выступление, а весь смысл ToGethered в том, что никто не выступает. Поэтому ничего из этого никогда не появится:',
+    nope: [
+      'Никаких таблиц лидеров',
+      'Никакого победителя',
+      'Никаких призов месяца',
+      'Никакого алгоритма, что решает, чья суббота была лучшей',
+      'Никакой ленты, которую надо кормить',
+      'Никаких лайков, за которыми гнаться',
+    ],
+    isNotClosing: 'Моменты принадлежат сбору, который их породил, и людям, что там были.',
+    bandQuote: 'Никто с теплотой не вспоминает удачно проведённый опрос.',
+    bandAttr: 'Вспоминают поездку.',
+    whyEyebrow: 'Почему это важно',
+    whyTitle: 'Приложение — это строительные леса.',
+    whyBody:
+      'Оно существует, чтобы что-то состоялось, а потом должно уйти с дороги. Моменты — это где видно, ради чего были эти леса: медленно растущая стопка доказательств, что время вместе стоило небольших хлопот на организацию.',
+    measureEyebrow: 'Честная мера',
+    measureTitle: 'Не опубликованные планы.',
+    measureBody:
+      'Не доставленные уведомления. Не активные за неделю. А то, получил ли кто-то из этого хороший день. Если этому продукту когда-нибудь понадобится цифра — вот эта цифра, и Моменты — единственное место, где она видна.',
+    momentsHeading: 'Кое-что из того, что люди сохранят',
+    shipTitle: 'Когда выйдет',
+    shipP1:
+      'Моменты появятся вместе с приложением, когда основы докажут свою пользу: места, планы, подписки и дни на месте. Строить полку для сувениров, пока ни у кого нет воспоминания, чтобы на неё поставить, — это задом наперёд.',
+    shipP2: `Хочешь узнать, когда всё выйдет, — начни с <a href="${bots}">бота</a>: это та часть, что работает уже сегодня.`,
+    ctaHeading: 'Иди и создай момент.',
+    ctaCopy: 'Сначала — момент. А мы будем готовы его сохранить.',
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
+  <PhotoHero eyebrow={c.heroEyebrow} title={c.heroTitle} lede={c.heroLede} photo={pagePhotos.moments} />
+
+  <!-- What it is: the kinds of thing, as things. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{c.isEyebrow}</p>
+      <h2 class="section-title" style="max-width: 20ch;">{c.isTitle}</h2>
+      <p class="lede" style="margin-bottom: 38px;">{c.isLede}</p>
+      <ul class="kinds">
+        <li><span aria-hidden="true">📷</span> {c.kinds[0]}</li>
+        <li><span aria-hidden="true">🎬</span> {c.kinds[1]}</li>
+        <li><span aria-hidden="true">📝</span> {c.kinds[2]}</li>
+        <li><span aria-hidden="true">🏆</span> {c.kinds[3]}</li>
+        <li><span aria-hidden="true">🗺️</span> {c.kinds[4]}</li>
+        <li><span aria-hidden="true">💭</span> {c.kinds[5]}</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- What it is not: the strongest claim on the page, so it gets a whole band. -->
+  <section class="section section-dark">
+    <div class="container">
+      <p class="eyebrow">{c.isNotEyebrow}</p>
+      <h2 class="section-title" style="max-width: 14ch;">
+        {c.isNotTitle} <span class="step-emoji" aria-hidden="true">🚫</span>
+      </h2>
+      <p class="lede">{c.isNotLede}</p>
+      <ul class="nope-list">
+        <li>🚫 {c.nope[0]}</li>
+        <li>🚫 {c.nope[1]}</li>
+        <li>🚫 {c.nope[2]}</li>
+        <li>🚫 {c.nope[3]}</li>
+        <li>🚫 {c.nope[4]}</li>
+        <li>🚫 {c.nope[5]}</li>
+      </ul>
+      <p style="margin-top: 26px; max-width: 56ch;">{c.isNotClosing}</p>
+    </div>
+  </section>
+
+  <PhotoBand photo={cyclingPhoto} quote={c.bandQuote} attribution={c.bandAttr} />
+
+  <!-- Why it matters: short, because the point is not to lecture. -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="gap: clamp(32px, 6vw, 76px); align-items: start;">
+        <div>
+          <p class="eyebrow">{c.whyEyebrow}</p>
+          <h2 class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">{c.whyTitle}</h2>
+          <p style="color: var(--ink-soft); max-width: 50ch;">{c.whyBody}</p>
+        </div>
+        <div>
+          <p class="eyebrow">{c.measureEyebrow}</p>
+          <h2 class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">{c.measureTitle}</h2>
+          <p style="color: var(--ink-soft); max-width: 50ch;">{c.measureBody}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Moments locale={locale} heading={c.momentsHeading} />
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>{c.shipTitle}</h2>
+      <p>{c.shipP1}</p>
+      <p set:html={c.shipP2} />
+    </div>
+  </section>
+
+  <CtaBand locale={locale} heading={c.ctaHeading} copy={c.ctaCopy} />
+</BaseLayout>

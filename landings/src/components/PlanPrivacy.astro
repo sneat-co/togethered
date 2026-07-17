@@ -2,69 +2,118 @@
 /**
  * "Who sees your plans" — the control story, in plain language.
  *
- * This is a positioning section, not a legal one: /privacy/ carries the detail.
- * Where you will be on Saturday is sensitive, and the honest pitch is not "we
- * protect your data" (everyone says that) but "you pick the room" — a closed
- * group, the regulars at one place, or the open door.
- *
- * The three audiences below are the product's visibility model. See
- * backstage spec/features/eventius/mini-products/togethered — this copy must
- * track that spec, not run ahead of it.
+ * A positioning section, not a legal one: /privacy/ carries the detail. The
+ * three audiences are the product's visibility model. See backstage
+ * spec/features/eventius/mini-products/togethered — this copy must track that
+ * spec, not run ahead of it.
  */
 import { Image } from 'astro:assets';
-import { getCategory } from '../data/activities';
+import { getCategory } from '../i18n/data';
+import { localeHref, type LangCode } from '../i18n/languages';
 
-const photo = getCategory('board-games')!.photos[1];
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
+const photo = getCategory(locale, 'board-games')!.photos[1];
 
-const audiences = [
-  {
-    icon: '🔒',
-    name: 'Just your people',
-    line: 'Like a group chat that nobody has to admin. The regulars you already know, and nobody else.',
+interface Audience {
+  icon: string;
+  name: string;
+  line: string;
+}
+interface Copy {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  body: string;
+  bodyPre: string;
+  bodyStrong: string;
+  bodyPost: string;
+  link: string;
+  audiences: [Audience, Audience, Audience];
+}
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    eyebrow: 'Your plans, your call',
+    title: "You decide who knows where you'll be.",
+    lede: 'Where you are going on Saturday is not a small thing to publish. So it is not published by default — you pick the room.',
+    body: 'Keep a gathering to the people you already know, and it behaves like a private group chat. Open it to the regulars at a spot, and you meet the people who love the same thing at the same place. Open it to everyone, and it is a front door. Same tool, three very different Saturdays — and it is your call, every time.',
+    bodyPre: 'One rule never bends: ',
+    bodyStrong: 'a signed-out stranger never sees who you are.',
+    bodyPost:
+      ' They can see a place is alive — four people, two swimming — and nothing that identifies anyone. Being findable should not mean being watched.',
+    link: 'How we handle all this →',
+    audiences: [
+      {
+        icon: '🔒',
+        name: 'Just your people',
+        line: 'Like a group chat that nobody has to admin. The regulars you already know, and nobody else.',
+      },
+      {
+        icon: '📍',
+        name: 'Whoever follows the spot',
+        line: 'The people who care about that court, that break, that café. Familiar faces you have not met yet.',
+      },
+      {
+        icon: '🌍',
+        name: 'Anyone',
+        line: 'Open the door. Good for a club that wants to grow, or a night that is better with strangers in it.',
+      },
+    ],
   },
-  {
-    icon: '📍',
-    name: 'Whoever follows the spot',
-    line: 'The people who care about that court, that break, that café. Familiar faces you have not met yet.',
+  ru: {
+    eyebrow: 'Твои планы — тебе решать',
+    title: 'Ты решаешь, кто знает, где ты будешь.',
+    lede: 'Куда ты идёшь в субботу — не мелочь, чтобы это публиковать. Поэтому по умолчанию это не публикуется — комнату выбираешь ты.',
+    body: 'Оставь сбор среди тех, кого уже знаешь, — и он ведёт себя как приватный чат. Открой его завсегдатаям места — и встретишь тех, кто любит то же в том же месте. Открой всем — и это парадная дверь. Один инструмент, три очень разные субботы — и решаешь каждый раз ты.',
+    bodyPre: 'Одно правило не гнётся: ',
+    bodyStrong: 'вышедший из аккаунта незнакомец никогда не видит, кто ты.',
+    bodyPost:
+      ' Он видит, что место живо — четверо, двое плавают, — и ничего, что кого-то опознаёт. Быть находимым не должно значить быть под наблюдением.',
+    link: 'Как мы со всем этим обращаемся →',
+    audiences: [
+      {
+        icon: '🔒',
+        name: 'Только свои',
+        line: 'Как чат, который никому не нужно администрировать. Завсегдатаи, которых ты уже знаешь, и никто больше.',
+      },
+      {
+        icon: '📍',
+        name: 'Кто подписан на место',
+        line: 'Те, кому важна эта площадка, этот спот, это кафе. Знакомые лица, с которыми ты ещё не знаком.',
+      },
+      {
+        icon: '🌍',
+        name: 'Кто угодно',
+        line: 'Открой дверь. Хорошо для клуба, который хочет расти, или для вечера, которому лучше с новыми людьми.',
+      },
+    ],
   },
-  {
-    icon: '🌍',
-    name: 'Anyone',
-    line: 'Open the door. Good for a club that wants to grow, or a night that is better with strangers in it.',
-  },
-];
+};
+const c = COPY[locale];
 ---
 
 <section class="section privacy-band">
   <div class="container">
     <div class="privacy-grid">
       <div>
-        <p class="eyebrow">Your plans, your call</p>
-        <h2 class="section-title">You decide who knows where you'll be.</h2>
-        <p class="lede">
-          Where you are going on Saturday is not a small thing to publish. So it is not published
-          by default — you pick the room.
-        </p>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h2 class="section-title">{c.title}</h2>
+        <p class="lede">{c.lede}</p>
+        <p style="color: var(--ink-soft); max-width: 52ch;">{c.body}</p>
         <p style="color: var(--ink-soft); max-width: 52ch;">
-          Keep a gathering to the people you already know, and it behaves like a private group
-          chat. Open it to the regulars at a spot, and you meet the people who love the same thing
-          at the same place. Open it to everyone, and it is a front door. Same tool, three very
-          different Saturdays — and it is your call, every time.
-        </p>
-        <p style="color: var(--ink-soft); max-width: 52ch;">
-          One rule never bends: <strong>a signed-out stranger never sees who you are.</strong> They
-          can see a place is alive — four people, two swimming — and nothing that identifies anyone.
-          Being findable should not mean being watched.
+          {c.bodyPre}<strong>{c.bodyStrong}</strong>{c.bodyPost}
         </p>
         <p style="margin-top: 26px;">
-          <a class="link-arrow" href="/privacy/">How we handle all this →</a>
+          <a class="link-arrow" href={localeHref(locale, '/privacy/')}>{c.link}</a>
         </p>
       </div>
 
       <div class="privacy-side">
         <ul class="audience-list">
           {
-            audiences.map((a) => (
+            c.audiences.map((a) => (
               <li class="audience">
                 <span class="audience-icon" aria-hidden="true">
                   {a.icon}

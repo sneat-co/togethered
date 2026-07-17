@@ -1,40 +1,74 @@
 ---
 /**
- * One page per activity, generated from src/data/activities.ts.
+ * One page per activity × locale, generated from src/data/activities.ts.
  *
  * This is the SEO surface, and it is meant to scale: adding /activities/padel/
  * is adding one object to the `activities` array. No new file, no new route, no
  * new component. The page reuses its category's photography and handoffs, so a
  * new activity in an existing category costs nothing but copy.
+ *
+ * Slugs are language-independent — the English activities list defines them, and
+ * every slug is crossed with every locale. The activity's own words come from
+ * `getActivity(locale, …)`; only this page's inline chrome lives in COPY below.
  */
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhotoHero from '../../components/PhotoHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { SITE } from '../../config';
-import { activities, getCategory, activitiesIn } from '../../data/activities';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PhotoHero from '../../../components/PhotoHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langs, localeHref, type LangCode } from '../../../i18n/languages';
+import { getActivities, getActivity, getCategory, activitiesIn, getSite } from '../../../i18n/data';
 
 export const getStaticPaths = (() =>
-  activities.map((activity) => ({
-    params: { slug: activity.slug },
-    props: { activity },
-  }))) satisfies GetStaticPaths;
+  langs.flatMap((l) =>
+    getActivities('en').map((a) => ({ params: { locale: l.code, slug: a.slug } }))
+  )) satisfies GetStaticPaths;
 
-const { activity } = Astro.props;
-const category = getCategory(activity.category)!;
-const siblings = activitiesIn(activity.category).filter((a) => a.slug !== activity.slug);
+const locale = Astro.params.locale as LangCode;
+const slug = Astro.params.slug!;
+const activity = getActivity(locale, slug)!;
+const category = getCategory(locale, activity.category)!;
+const siblings = activitiesIn(locale, activity.category).filter((a) => a.slug !== slug);
+const site = getSite(locale);
+
+interface Copy {
+  activities: string;
+  whyFits: string;
+  ifSerious: string;
+  alsoIn: (category: string) => string;
+  sameIdea: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    activities: 'Activities',
+    whyFits: 'Why ToGethered fits',
+    ifSerious: 'If it gets serious',
+    alsoIn: (category) => `Also in ${category}`,
+    sameIdea: 'The same idea, somewhere else.',
+  },
+  ru: {
+    activities: 'Занятия',
+    whyFits: 'Почему ToGethered подходит',
+    ifSerious: 'Если станет серьёзнее',
+    alsoIn: (category) => `Ещё в разделе «${category}»`,
+    sameIdea: 'Та же идея, где-нибудь ещё.',
+  },
+};
+const c = COPY[locale];
+
+const activitiesHref = localeHref(locale, '/activities/');
 
 const jsonld = [
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Activities', item: `${SITE.url}/activities/` },
+      { '@type': 'ListItem', position: 1, name: c.activities, item: `${site.url}/activities/` },
       {
         '@type': 'ListItem',
         position: 2,
         name: activity.name,
-        item: `${SITE.url}/activities/${activity.slug}/`,
+        item: `${site.url}/activities/${slug}/`,
       },
     ],
   },
@@ -42,17 +76,18 @@ const jsonld = [
 ---
 
 <BaseLayout
+  locale={locale}
   title={activity.seoTitle}
   description={activity.seoDescription}
   jsonld={jsonld}
   transparentNav
-  ogImage={`/og/${activity.slug}.jpg`}
+  ogImage={`/og/${slug}.jpg`}
 >
   <PhotoHero title={activity.name} lede={activity.tagline} photo={category.photos[0]}>
     <Fragment slot="eyebrow">
-      <a class="crumb" href="/activities/">Activities</a>
+      <a class="crumb" href={activitiesHref}>{c.activities}</a>
       <span aria-hidden="true"> / </span>
-      <a class="crumb" href={`/activities/#${category.slug}`}>{category.name}</a>
+      <a class="crumb" href={`${activitiesHref}#${category.slug}`}>{category.name}</a>
     </Fragment>
   </PhotoHero>
 
@@ -62,14 +97,14 @@ const jsonld = [
         <div class="prose">
           <p class="lede" style="color: var(--ink);">{activity.intro}</p>
 
-          <h2>Why ToGethered fits</h2>
+          <h2>{c.whyFits}</h2>
           <ul>
             {activity.why.map((w) => <li>{w}</li>)}
           </ul>
 
           <p style="margin-top: 30px;">
-            <a class="btn btn-ink" href={SITE.botUrl} data-track={`activity-get-${activity.slug}`}>
-              {SITE.cta}
+            <a class="btn btn-ink" href={site.botUrl} data-track={`activity-get-${slug}`}>
+              {site.cta}
             </a>
           </p>
         </div>
@@ -87,7 +122,7 @@ const jsonld = [
           />
 
           <div class="panel-handoffs" style="margin-top: 30px;">
-            <p class="overlay-label">If it gets serious</p>
+            <p class="overlay-label">{c.ifSerious}</p>
             {
               category.handoffs.map((h) => (
                 <p class="handoff-line">
@@ -110,13 +145,13 @@ const jsonld = [
     siblings.length > 0 && (
       <section class="section section-tint">
         <div class="container">
-          <p class="eyebrow">Also in {category.name}</p>
+          <p class="eyebrow">{c.alsoIn(category.name)}</p>
           <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">
-            The same idea, somewhere else.
+            {c.sameIdea}
           </h2>
           <div class="grid grid-3" style="margin-top: 28px;">
             {siblings.map((s) => (
-              <a class="card" href={`/activities/${s.slug}/`}>
+              <a class="card" href={localeHref(locale, `/activities/${s.slug}/`)}>
                 <span class="card-emoji" aria-hidden="true">
                   {s.emoji}
                 </span>
@@ -130,5 +165,5 @@ const jsonld = [
     )
   }
 
-  <CtaBand />
+  <CtaBand locale={locale} />
 </BaseLayout>

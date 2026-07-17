@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PhotoHero from '../../../components/PhotoHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { getCategories, activitiesIn, getCategory } from '../../../i18n/data';
+import { localeHref, localeParams, type LangCode } from '../../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const categories = getCategories(locale);
+
+// The index covers every category, so its hero should not look like any one of
+// them. Kids playing street football is the least equipment-y, least niche
+// image we have — it reads as "people, playing", which is the whole page.
+const heroPhoto = getCategory(locale, 'field-games')!.photos[2];
+
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  lede: string;
+  notOnListHeading: string;
+  notOnListBody: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Activities',
+    metaDescription:
+      'Pickup sports, watersports, board games, hiking and cycling — the recurring informal gatherings ToGethered is built for. Find yours.',
+    eyebrow: 'Activities',
+    title: 'Whatever you keep coming back to.',
+    lede: 'ToGethered is built for the things you do again and again with roughly the same people — not for one-off events with a formal guest list.',
+    notOnListHeading: 'Not on the list?',
+    notOnListBody:
+      'The list is not the product. A spot is just a place, and an activity is just a label on it — if people gather somewhere regularly, ToGethered works. Book clubs, sea swims, birdwatching, skateparks, running clubs, choir practice.',
+  },
+  ru: {
+    metaTitle: 'Занятия',
+    metaDescription:
+      'Любительский спорт, водный спорт, настольные игры, походы и велоспорт — регулярные неформальные сборы, ради которых сделан ToGethered. Найди свой.',
+    eyebrow: 'Занятия',
+    title: 'То, к чему возвращаешься снова и снова.',
+    lede: 'ToGethered сделан для того, что ты делаешь снова и снова примерно с теми же людьми, — а не для разовых событий с формальным списком гостей.',
+    notOnListHeading: 'Нет в списке?',
+    notOnListBody:
+      'Список — это не продукт. Место — это просто место, а занятие — просто ярлык на нём: если люди регулярно где-то собираются, ToGethered работает. Книжные клубы, морские заплывы, наблюдение за птицами, скейтпарки, беговые клубы, репетиции хора.',
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
+  <PhotoHero eyebrow={c.eyebrow} title={c.title} lede={c.lede} photo={heroPhoto} />
+
+  {
+    categories.map((cat) => (
+      <section class="section" id={cat.slug} style="padding-block: clamp(44px, 5vw, 72px);">
+        <div class="container">
+          <div
+            class="grid grid-2"
+            style="align-items: center; gap: clamp(28px, 5vw, 64px); margin-bottom: 30px;"
+          >
+            <div>
+              <p class="eyebrow">
+                <span aria-hidden="true">{cat.emoji}</span> {cat.name}
+              </p>
+              <h2 class="section-title" style="font-size: clamp(1.8rem, 3.4vw, 2.6rem);">
+                {cat.lead}
+              </h2>
+              <p style="color: var(--ink-soft); max-width: 50ch;">{cat.copy}</p>
+            </div>
+            <Image
+              src={cat.photos[1].src}
+              alt={cat.photos[1].alt}
+              widths={[400, 700, 1000]}
+              sizes="(max-width: 900px) 100vw, 46vw"
+              format="webp"
+              quality={72}
+              loading="lazy"
+              style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto;"
+            />
+          </div>
+
+          <div class="grid grid-3">
+            {activitiesIn(locale, cat.slug).map((a) => (
+              <a class="card" href={localeHref(locale, `/activities/${a.slug}/`)}>
+                <span class="card-emoji" aria-hidden="true">
+                  {a.emoji}
+                </span>
+                <h3>{a.name}</h3>
+                <p>{a.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section-tint">
+    <div class="container-narrow prose" style="text-align: center;">
+      <h2>{c.notOnListHeading}</h2>
+      <p>{c.notOnListBody}</p>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</BaseLayout>

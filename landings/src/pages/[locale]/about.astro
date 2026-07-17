@@ -1,0 +1,141 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getPagePhotos, getSite } from '../../i18n/data';
+import { localeHref, localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const site = getSite(locale);
+const pagePhotos = getPagePhotos(locale);
+
+const hiw = localeHref(locale, '/how-it-works/');
+const bots = localeHref(locale, '/chat-bots/');
+const moments = localeHref(locale, '/moments/');
+const company = site.companyUrl;
+
+interface Section {
+  h: string;
+  body: string[];
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  lede: string;
+  sections: Section[];
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'About',
+    metaDescription:
+      'ToGethered exists because spending time together matters, and coordinating it is the part that quietly kills it. Part of the Sneat ecosystem.',
+    eyebrow: 'About',
+    title: 'Spending time together matters.',
+    lede: 'That is the entire thesis. Everything else on this site is implementation detail.',
+    sections: [
+      {
+        h: 'The observation',
+        body: [
+          'Almost nobody stops playing football because they stopped enjoying football. The games night does not end because the games got worse. What actually happens is that the coordination cost creeps up, one person absorbs it, and eventually they get tired — and the thing quietly stops without anyone deciding to stop it.',
+          'The activity was never the hard part. The <em>arranging</em> was. And it is a strange thing to lose something you all like because of admin.',
+        ],
+      },
+      {
+        h: 'The position',
+        body: [
+          'ToGethered is for <strong>recurring informal gatherings</strong>: pickup sports, outdoor sessions, hobby communities, casual social gatherings. Things that happen again and again, with roughly the same people, where nobody is really in charge.',
+          `It is <strong>not a generic event planner</strong>, and we will keep saying so. Event planners assume a host, a guest list and a date that matters. Add those to a Tuesday kickabout and you have not helped — you have added the exact overhead that kills it. When a gathering genuinely does need that structure, it should graduate to a tool built for it, and <a href="${hiw}">it can</a>. Most never will.`,
+        ],
+      },
+      {
+        h: 'The bet',
+        body: [
+          'The interesting thing about a beach regular versus a birthday party is frequency. A birthday happens once a year. Someone who swims every Saturday shows up fifty times — with the same handful of people, over and over. That repetition is what turns “people who were at the same place” into something closer to a community, and it is why we think the humble end of the social calendar is the part worth building for.',
+        ],
+      },
+      {
+        h: 'Who makes it',
+        body: [
+          `ToGethered is built by Sneat Co. and is part of the <a href="${company}" rel="noopener">Sneat ecosystem</a> — a family of products that share one account and one relationship graph, so the people you already know do not have to be re-entered in every app. Its siblings handle what happens when a gathering grows: <a href="https://gameboard.live" rel="noopener">GameBoard.live</a> for running the game, <a href="https://rsvp.express" rel="noopener">RSVP.express</a> for firm attendance, and <a href="https://eventius.app" rel="noopener">Eventius</a> for full events.`,
+        ],
+      },
+      {
+        h: 'Where it is',
+        body: [
+          `Honestly: early. The <a href="${bots}">Telegram bot</a> works today. The web app and <a href="${moments}">Moments</a> are being built. This site describes where ToGethered is going as much as where it is, and we have tried to be clear throughout about which is which — including labelling the illustrations on this site as illustrations rather than passing them off as a product that does not exist yet.`,
+        ],
+      },
+    ],
+  },
+  ru: {
+    metaTitle: 'О проекте',
+    metaDescription:
+      'ToGethered существует, потому что время вместе важно, а согласование — та часть, что тихо его убивает. Часть экосистемы Sneat.',
+    eyebrow: 'О проекте',
+    title: 'Время вместе — это важно.',
+    lede: 'Вот и весь тезис. Всё остальное на этом сайте — детали реализации.',
+    sections: [
+      {
+        h: 'Наблюдение',
+        body: [
+          'Почти никто не бросает футбол, потому что перестал любить футбол. Вечер игр заканчивается не потому, что игры стали хуже. На деле стоимость согласований потихоньку растёт, один человек берёт её на себя, в конце концов устаёт — и всё тихо прекращается, хотя никто не решал прекращать.',
+          'Сложным было не занятие. Сложной была <em>организация</em>. И странно терять то, что всем нравится, из-за администрирования.',
+        ],
+      },
+      {
+        h: 'Позиция',
+        body: [
+          'ToGethered — для <strong>регулярных неформальных сборов</strong>: дворового спорта, вылазок на природу, хобби-сообществ, тёплых посиделок. Того, что случается снова и снова, примерно с теми же людьми, где никто по-настоящему не главный.',
+          `Это <strong>не универсальный планировщик событий</strong>, и мы будем это повторять. Планировщики предполагают организатора, список гостей и важную дату. Добавь это к дворовому матчу во вторник — и ты не помог, а добавил ровно те накладные расходы, что его убивают. Когда сбору действительно нужна такая структура, он должен перейти к инструменту, сделанному для этого, — и <a href="${hiw}">может</a>. Большинство так и не перейдёт.`,
+        ],
+      },
+      {
+        h: 'Ставка',
+        body: [
+          'Что интересно в завсегдатае пляжа против дня рождения — это частота. День рождения бывает раз в год. Тот, кто плавает каждую субботу, приходит пятьдесят раз — с той же горсткой людей, снова и снова. Это повторение и превращает «людей, что были в одном месте» во что-то ближе к сообществу — и потому мы думаем, что скромный край социального календаря и есть та часть, ради которой стоит строить.',
+        ],
+      },
+      {
+        h: 'Кто делает',
+        body: [
+          `ToGethered делает Sneat Co., и это часть <a href="${company}" rel="noopener">экосистемы Sneat</a> — семьи продуктов с одним аккаунтом и одним графом отношений, так что тех, кого ты уже знаешь, не нужно заново вводить в каждом приложении. Его «братья» берут на себя то, что происходит, когда сбор растёт: <a href="https://gameboard.live" rel="noopener">GameBoard.live</a> ведёт игру, <a href="https://rsvp.express" rel="noopener">RSVP.express</a> — твёрдую явку, а <a href="https://eventius.app" rel="noopener">Eventius</a> — полноценные события.`,
+        ],
+      },
+      {
+        h: 'Где он сейчас',
+        body: [
+          `Честно: в самом начале. <a href="${bots}">Telegram-бот</a> работает уже сегодня. Веб-приложение и <a href="${moments}">Моменты</a> в разработке. Этот сайт описывает, куда ToGethered идёт, не меньше, чем где он есть, и мы старались всюду ясно показывать, что есть что — включая пометки, что иллюстрации на сайте — это иллюстрации, а не выдача несуществующего продукта за готовый.`,
+        ],
+      },
+    ],
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
+  <PhotoHero eyebrow={c.eyebrow} title={c.title} lede={c.lede} photo={pagePhotos.moments} />
+
+  <section class="section">
+    <div class="container-narrow prose">
+      {
+        c.sections.map((s) => (
+          <>
+            <h2>{s.h}</h2>
+            {s.body.map((p) => (
+              <p set:html={p} />
+            ))}
+          </>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</BaseLayout>

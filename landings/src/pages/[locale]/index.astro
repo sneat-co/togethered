@@ -1,0 +1,17 @@
+---
+/**
+ * Per-locale home: `/en/` and `/ru/`.
+ *
+ * `/en/` is a duplicate of the canonical `/` and worker.js 301s it there; `/ru/`
+ * is the Russian home. Both render the same shared Home body.
+ */
+import type { GetStaticPaths } from 'astro';
+import Home from '../../components/Home.astro';
+import { localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+---
+
+<Home locale={locale} />

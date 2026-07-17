@@ -1,19 +1,27 @@
 ---
-import { SITE } from '../config';
-import { footerGroups } from '../data/site';
+import { getSite, getFooterGroups, getFooterChrome } from '../i18n/data';
+import { localeHref, type LangCode } from '../i18n/languages';
 
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
+const site = getSite(locale);
+const groups = getFooterGroups(locale);
+const chrome = getFooterChrome(locale);
 const year = new Date().getFullYear();
+const home = localeHref(locale, '/');
 ---
 
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
       <div>
-        <a class="brand" href="/">To<span class="brand-g">G</span>ethered</a>
-        <p class="footer-blurb">{SITE.tagline} Made for the gatherings that happen again and again.</p>
+        <a class="brand" href={home}>To<span class="brand-g">G</span>ethered</a>
+        <p class="footer-blurb">{site.tagline} {chrome.blurb}</p>
       </div>
       {
-        footerGroups.map((group) => (
+        groups.map((group) => (
           <div>
             <h4>{group.title}</h4>
             <ul>
@@ -36,7 +44,7 @@ const year = new Date().getFullYear();
     <div class="footer-bottom">
       <span>© {year} Sneat Co.</span>
       <span>
-        Part of the <a href={SITE.companyUrl} rel="noopener">Sneat ecosystem</a>
+        <a href={site.companyUrl} rel="noopener">{chrome.ecosystemLine}</a>
       </span>
     </div>
   </div>
