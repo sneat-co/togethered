@@ -25,6 +25,8 @@ interface Props {
   /** Set on the homepage, where the nav sits over the photographic hero. */
   transparentNav?: boolean;
   noindex?: boolean;
+  /** Suppress the header language switcher (the 404 has no per-locale URL). */
+  langSwitcher?: boolean;
   /** Extra JSON-LD graph nodes for this page. */
   jsonld?: Record<string, unknown>[];
   /**
@@ -41,6 +43,7 @@ const {
   description,
   transparentNav = false,
   noindex = false,
+  langSwitcher = true,
   jsonld = [],
   ogImage,
 } = Astro.props;
@@ -131,7 +134,7 @@ const graph = [
   </head>
   <body>
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
-    <Nav locale={locale} transparent={transparentNav} />
+    <Nav locale={locale} transparent={transparentNav} langSwitcher={langSwitcher} />
     <main id="main">
       <slot />
     </main>

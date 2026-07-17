@@ -59,7 +59,7 @@ const COPY: Record<LangCode, Copy> = {
 const c = COPY[locale];
 ---
 
-<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} noindex>
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} noindex langSwitcher={false}>
   <PageHero eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
   <section class="section">
     <div class="container">

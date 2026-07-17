@@ -7,8 +7,15 @@ import LangSwitcher from './LangSwitcher.astro';
 interface Props {
   locale: LangCode;
   transparent?: boolean;
+  /**
+   * The language switcher needs a page that exists in both locales to link to.
+   * The 404 is a dead end with no stable per-locale URL (English lives at
+   * /404.html, not /en/404/), so it suppresses the switcher and relies on its
+   * localised recovery cards instead.
+   */
+  langSwitcher?: boolean;
 }
-const { locale, transparent = false } = Astro.props;
+const { locale, transparent = false, langSwitcher = true } = Astro.props;
 const site = getSite(locale);
 const nav = getPrimaryNav(locale);
 const ui = uiCopy[locale];
@@ -33,7 +40,7 @@ const home = localeHref(locale, '/');
       </ul>
     </nav>
     <div class="nav-end">
-      <LangSwitcher locale={locale} />
+      {langSwitcher && <LangSwitcher locale={locale} />}
       <a class="btn btn-primary nav-cta" href={site.botUrl} data-track="nav-get">{site.cta}</a>
     </div>
   </div>
