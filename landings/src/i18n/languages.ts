@@ -5,20 +5,22 @@
  * og:locale, hreflang alternates) and every page that builds a cross-locale
  * URL. Add a locale here once and those surfaces follow.
  *
- * ⚠️ Adding a locale here is NOT enough to make it reachable. `worker.js` keeps
- * its own RESERVED_LOCALES list, and any locale missing from it falls through
- * the edge router — so a brand-new `/xx/` would 404 as an asset miss rather
- * than serve. The two lists must be kept in sync by hand: worker.js is
- * deliberately dependency-free and cannot import this file.
- *
- * Adding a locale, end to end:
- *   1. add it to `langs` below
- *   2. add it to RESERVED_LOCALES in worker.js
- *   3. write its strings in src/i18n/content/<code>.ts against the contracts
- *   4. register it in src/i18n/content/index.ts and src/i18n/copy/index.ts
- * The type-checker will tell you exactly which strings you still owe — that is
- * the main reason the copy layer is an explicit contract rather than a loose
- * record.
+ * Adding a locale, end to end (e.g. `de`):
+ *   1. add it to `LangCode` and to `langs` below. The `[locale]/*` pages then
+ *      generate for it automatically (getStaticPaths uses `localeParams()`).
+ *   2. write its data-strings overlay `src/i18n/<code>/data.ts` (a `DataStrings`
+ *      against ./content-types.ts) and register it in the `OVERLAY` map in
+ *      src/i18n/data.ts.
+ *   3. add the locale's strings to every co-located `COPY: Record<LangCode, …>`
+ *      block in the pages/components — `astro check` lists exactly which ones,
+ *      because each Record<LangCode> becomes incomplete until you do.
+ * No `worker.js` change is needed for a new *locale*: it has no locale
+ * allow-list — non-legacy paths fall straight through to the static assets. Its
+ * `LEGACY_SECTIONS` list only needs a new entry when you add a new top-level
+ * *page/section* (so its old unprefixed URL 301s to `/en/…`), not a language.
+ * The type-checker is what makes this safe — the copy layer is an explicit
+ * contract rather than a loose record precisely so a half-added locale fails
+ * the build instead of shipping English in disguise.
  *
  * Why labels and not flag emoji: flags mark countries, not languages (Russian
  * is spoken well beyond Russia; no English flag is neutral), Windows renders
