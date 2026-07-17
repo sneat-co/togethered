@@ -22,9 +22,11 @@ export default defineConfig({
   integrations: [
     sitemap({
       // /og-card/ is the render source for the Open Graph images, not a page.
-      // `/en/` is a duplicate of the canonical `/` and 301s there, so it must
-      // not appear as its own sitemap entry.
-      filter: (page) => !page.includes('/og-card') && !/\/en\/$/.test(page),
+      // `/en/` is a duplicate of the canonical `/` and 301s there, and the
+      // Russian /ru/404/ is a noindex utility page — none belong in the sitemap.
+      // (Astro auto-excludes the root 404 but not a nested one.)
+      filter: (page) =>
+        !page.includes('/og-card') && !/\/en\/$/.test(page) && !/\/404\/$/.test(page),
       // Every entry carries the whole hreflang cluster (en, ru, x-default),
       // with the English home as `/`.
       serialize(item) {
