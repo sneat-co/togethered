@@ -1,0 +1,266 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import PhotoBand from '../../components/PhotoBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getPagePhotos, getCategory, getSite } from '../../i18n/data';
+import { localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const site = getSite(locale);
+const pagePhotos = getPagePhotos(locale);
+const bandPhoto = getCategory(locale, 'outdoor')!.photos[2];
+const company = site.companyUrl;
+
+interface Card {
+  icon: string;
+  h: string;
+  p: string;
+}
+interface Section {
+  h: string;
+  /** Paragraphs (may contain trusted <strong>/<em>/<a>). */
+  body: string[];
+  /** Optional list items (co-presence limits). */
+  list?: string[];
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  lede: string;
+  shortEyebrow: string;
+  shortTitle: string;
+  cards: [Card, Card, Card, Card];
+  bandQuote: string;
+  bandAttr: string;
+  sections: Section[];
+  closing: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Privacy',
+    metaDescription:
+      "Where you'll be is sensitive, and ToGethered treats it that way. You pick who sees a plan; strangers never see who you are. Plain English, not small print.",
+    eyebrow: 'Privacy',
+    title: "Where you'll be is sensitive. We treat it that way.",
+    lede: 'Not a wall of small print. Here is what ToGethered records, who can see it, and the things it will never do.',
+    shortEyebrow: 'The short version',
+    shortTitle: 'Four promises, in plain English.',
+    cards: [
+      {
+        icon: '🕶️',
+        h: 'Strangers never see who you are',
+        p: 'A signed-out visitor sees that a place is alive — “four people, two swimming” — and nothing that identifies anybody. Not your name, not your face.',
+      },
+      {
+        icon: '🎚️',
+        h: 'You pick the room',
+        p: 'Your circle, the regulars at a spot, or the open door. A plan is not published to the world because you wrote it down.',
+      },
+      {
+        icon: '🚫',
+        h: 'We don’t sell it, ever',
+        p: 'Your plans are not a product. We do not sell your data, we do not post on your behalf, and there are no advertising signals on this site.',
+      },
+      {
+        icon: '🗑️',
+        h: 'Delete it whenever',
+        p: 'An intent can be edited or deleted at any time, by you. Changing your mind is expected behaviour, not an edge case.',
+      },
+    ],
+    bandQuote: "A gathering nobody can find isn't a gathering. Being findable shouldn't mean being watched.",
+    bandAttr: 'Which is why the two are separated.',
+    sections: [
+      {
+        h: 'What ToGethered records',
+        body: [
+          'The product answers one question — <em>who else is going to be here?</em> — so it has to know where you intend to be and roughly when, which spots you follow, and the activities and weekdays you want to hear about. That is the deal, and it is the whole of it.',
+          'Your account comes from Sneat Co., the same identity used across the ecosystem, so there is no separate ToGethered password to lose.',
+        ],
+      },
+      {
+        h: 'Who can see what',
+        body: [
+          'Spot pages are public, because a gathering nobody can find is not a gathering. But <strong>public does not mean identifiable</strong>. A signed-out visitor gets coarse presence only: a headcount and the activities. Signing in reveals who is going — to people who are themselves accountable, rather than to anyone with the link.',
+          'That asymmetry is the point. It keeps the useful signal — <em>this place is alive on Saturdays</em> — while refusing to broadcast an identifiable person’s location and schedule to strangers.',
+        ],
+      },
+      {
+        h: 'Co-presence, and its two hard limits',
+        body: [
+          'When two people are both likely to be at the same spot on the same day, within overlapping time windows, ToGethered records that they were probably in the same place. That is what lets the ecosystem stop asking you to re-type the same people into every app.',
+          'Two limits are deliberate, and they are not negotiable:',
+        ],
+        list: [
+          'Only high-confidence plans count. A <em>maybe</em> never creates a connection.',
+          'A connection <strong>never</strong> adds you to anyone’s group, space or membership. It records a relationship; it does not hand out access.',
+        ],
+      },
+      {
+        h: 'Notifications',
+        body: [
+          'You hear about spots and people you chose to follow, filtered to your activities and weekdays — and nothing else. Follow both a spot and someone who posts there, and you get one notification, not two. Unfollow anything, any time.',
+        ],
+      },
+      {
+        h: 'This website',
+        body: [
+          'We measure page views to learn what people find useful. Analytics storage is denied by default and is only enabled outside the EEA and UK; visitors in those regions are not measured without consent. No advertising signals, no cross-site personalisation.',
+        ],
+      },
+      {
+        h: 'Asking us things',
+        body: [
+          `ToGethered is operated by Sneat Co. For privacy questions, or to have your data removed, see <a href="${company}" rel="noopener">sneat.co</a>.`,
+        ],
+      },
+    ],
+    closing:
+      'ToGethered is in active development. This page describes the model the product is being built to, in plain English; it will be joined by a full legal privacy notice before general availability. We would rather tell you the shape of it now than hand you a document nobody reads.',
+  },
+  ru: {
+    metaTitle: 'Приватность',
+    metaDescription:
+      'Где ты будешь — вещь чувствительная, и ToGethered относится к ней именно так. Ты выбираешь, кто видит план; незнакомцы никогда не видят, кто ты. Простым языком, без мелкого шрифта.',
+    eyebrow: 'Приватность',
+    title: 'Где ты будешь — вещь чувствительная. Мы так к ней и относимся.',
+    lede: 'Не стена мелкого шрифта. Вот что ToGethered записывает, кто это видит и чего он не сделает никогда.',
+    shortEyebrow: 'Коротко',
+    shortTitle: 'Четыре обещания, простым языком.',
+    cards: [
+      {
+        icon: '🕶️',
+        h: 'Незнакомцы никогда не видят, кто ты',
+        p: 'Вышедший из аккаунта видит, что место живо — «четверо, двое плавают» — и ничего, что кого-то опознаёт. Ни имени, ни лица.',
+      },
+      {
+        icon: '🎚️',
+        h: 'Комнату выбираешь ты',
+        p: 'Твой круг, завсегдатаи места или открытая дверь. План не публикуется на весь мир только потому, что ты его записал.',
+      },
+      {
+        icon: '🚫',
+        h: 'Мы это не продаём, никогда',
+        p: 'Твои планы — не товар. Мы не продаём твои данные, не публикуем ничего от твоего имени, и на этом сайте нет рекламных сигналов.',
+      },
+      {
+        icon: '🗑️',
+        h: 'Удаляй когда угодно',
+        p: 'План можно изменить или удалить в любой момент — тобой. Передумать — это ожидаемое поведение, а не крайний случай.',
+      },
+    ],
+    bandQuote: 'Сбор, который никто не может найти, — не сбор. Быть находимым не должно значить быть под наблюдением.',
+    bandAttr: 'Потому эти две вещи и разделены.',
+    sections: [
+      {
+        h: 'Что ToGethered записывает',
+        body: [
+          'Продукт отвечает на один вопрос — <em>кто ещё здесь будет?</em> — поэтому ему нужно знать, где ты собираешься быть и примерно когда, на какие места ты подписан и о каких занятиях и днях недели хочешь слышать. Такова сделка — и это всё.',
+          'Твой аккаунт — от Sneat Co., та же учётная запись, что и во всей экосистеме, так что отдельного пароля ToGethered, который можно потерять, нет.',
+        ],
+      },
+      {
+        h: 'Кто что видит',
+        body: [
+          'Страницы мест публичны, потому что сбор, который никто не может найти, — не сбор. Но <strong>публичное не значит опознаваемое</strong>. Вышедший из аккаунта видит лишь приблизительную явку: сколько человек и чем заняты. Вход показывает, кто идёт, — тем, кто сам за себя отвечает, а не любому со ссылкой.',
+          'В этой асимметрии весь смысл. Она сохраняет полезный сигнал — <em>это место живо по субботам</em> — и при этом отказывается транслировать местоположение и расписание опознаваемого человека незнакомцам.',
+        ],
+      },
+      {
+        h: 'Со-присутствие и два его жёстких предела',
+        body: [
+          'Когда двое оба скорее всего будут в одном месте в один день, в пересекающихся окнах времени, ToGethered отмечает, что они, вероятно, были в одном месте. Это и позволяет экосистеме перестать просить тебя заново вбивать одних и тех же людей в каждое приложение.',
+          'Два предела намеренны и не обсуждаются:',
+        ],
+        list: [
+          'Считаются только уверенные планы. <em>Может быть</em> никогда не создаёт связь.',
+          'Связь <strong>никогда</strong> не добавляет тебя ни в чью группу, пространство или членство. Она фиксирует отношение, а не раздаёт доступ.',
+        ],
+      },
+      {
+        h: 'Уведомления',
+        body: [
+          'Ты слышишь о местах и людях, на которых сам подписался, отфильтровано по твоим занятиям и дням недели — и ничего больше. Подпишись и на место, и на того, кто там публикует, — получишь одно уведомление, а не два. Отписаться можно от чего угодно и когда угодно.',
+        ],
+      },
+      {
+        h: 'Этот сайт',
+        body: [
+          'Мы измеряем просмотры страниц, чтобы понять, что людям полезно. Хранилище аналитики по умолчанию запрещено и включается только за пределами ЕЭЗ и Великобритании; посетителей из этих регионов не измеряют без согласия. Никаких рекламных сигналов, никакой межсайтовой персонализации.',
+        ],
+      },
+      {
+        h: 'Спросить нас',
+        body: [
+          `ToGethered работает под управлением Sneat Co. По вопросам приватности или чтобы удалить свои данные, загляни на <a href="${company}" rel="noopener">sneat.co</a>.`,
+        ],
+      },
+    ],
+    closing:
+      'ToGethered в активной разработке. Эта страница описывает модель, к которой строится продукт, простым языком; к общему запуску её дополнит полноценное юридическое уведомление о приватности. Мы лучше расскажем тебе, как всё устроено, сейчас, чем вручим документ, который никто не читает.',
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
+  <PhotoHero eyebrow={c.eyebrow} title={c.title} lede={c.lede} photo={pagePhotos.spots} />
+
+  <!-- The promise, up front, before any explanation. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{c.shortEyebrow}</p>
+      <h2 class="section-title" style="max-width: 18ch;">{c.shortTitle}</h2>
+      <div class="grid grid-2" style="margin-top: 36px;">
+        {
+          c.cards.map((card) => (
+            <div class="card">
+              <span class="card-emoji" aria-hidden="true">{card.icon}</span>
+              <h3>{card.h}</h3>
+              <p>{card.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand photo={bandPhoto} quote={c.bandQuote} attribution={c.bandAttr} />
+
+  <!-- Now the detail, as a story rather than a schedule of clauses. -->
+  <section class="section">
+    <div class="container-narrow prose">
+      {
+        c.sections.map((s) => (
+          <>
+            <h2>{s.h}</h2>
+            {s.body.map((p) => (
+              <p set:html={p} />
+            ))}
+            {s.list && (
+              <ul>
+                {s.list.map((li) => (
+                  <li set:html={li} />
+                ))}
+              </ul>
+            )}
+          </>
+        ))
+      }
+
+      <p
+        style="font-size: 0.88rem; color: var(--ink-faint); border-top: 1px solid var(--canvas-3); padding-top: 20px; margin-top: 36px;"
+      >
+        {c.closing}
+      </p>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</BaseLayout>

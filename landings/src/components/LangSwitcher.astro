@@ -1,0 +1,83 @@
+---
+/**
+ * Language switcher — links to THIS page in every other locale.
+ *
+ * A plain list of links, not a <select>: each language is a real URL a crawler
+ * can follow and a person can open in a new tab, and it needs no JavaScript.
+ * The full native label shows from 480px up; below that the 2-letter badge
+ * takes over (never a bare globe — that tells a reader neither which language
+ * they're in nor that there's another one).
+ *
+ * It links to the SAME route in the other locale, not to that locale's home:
+ * sending a reader on /spots/ back to / just to change language loses them.
+ */
+import { langs, localeHref, routeFromPath, type LangCode } from '../i18n/languages';
+import { uiCopy } from '../i18n/copy/ui';
+
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
+const ui = uiCopy[locale];
+
+// The locale-independent route of the page we're on: "/ru/spots/" → "/spots/".
+const route = routeFromPath(Astro.url.pathname);
+---
+
+<nav class="lang" aria-label={ui.langLabel}>
+  <ul>
+    {
+      langs.map((l) => (
+        <li>
+          <a
+            href={localeHref(l.code, route)}
+            hreflang={l.tag}
+            lang={l.tag}
+            class:list={['lang-link', { current: l.code === locale }]}
+            aria-current={l.code === locale ? 'true' : undefined}
+          >
+            <span class="lang-full">{l.label}</span>
+            <span class="lang-short" aria-hidden="true">{l.short}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  /* Layout only — colours come from the nav context in global.css, so the
+     switcher reads correctly over both the dark hero and the light pages. */
+  .lang ul {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lang-link {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .lang-short {
+    display: inline;
+  }
+  .lang-full {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .lang-short {
+      display: none;
+    }
+    .lang-full {
+      display: inline;
+    }
+  }
+</style>

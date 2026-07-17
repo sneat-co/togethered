@@ -1,24 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ActivityHero from '../components/ActivityHero.astro';
-import HomeSections from '../components/HomeSections.astro';
-import { SITE } from '../config';
-
-const jsonld = [
-  {
-    '@type': 'SoftwareApplication',
-    name: SITE.name,
-    applicationCategory: 'LifestyleApplication',
-    operatingSystem: 'Web, Telegram',
-    url: SITE.url,
-    description: SITE.description,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
-];
+/**
+ * English home — the bare root `/`, and the site's canonical front door.
+ *
+ * English is the default locale, so its home lives at `/` rather than `/en/`
+ * (worker.js 301s `/en/` here). Every other page, English included, keeps its
+ * locale prefix: /en/how-it-works/, /ru/how-it-works/.
+ */
+import Home from '../components/Home.astro';
 ---
 
-<BaseLayout title={SITE.name} description={SITE.description} transparentNav jsonld={jsonld}>
-  <ActivityHero />
-
-  <HomeSections />
-</BaseLayout>
+<Home locale="en" />

@@ -11,32 +11,57 @@
  * community content would be a lie told to the exact people we want to trust us.
  */
 import { Image } from 'astro:assets';
-import { categories } from '../data/activities';
-import { momentsIn, momentKindLabel } from '../data/moments';
+import { getCategories, momentsIn, momentKindLabel } from '../i18n/data';
+import type { LangCode } from '../i18n/languages';
 
 interface Props {
-  /** The moments page uses its own heading, the homepage uses this one. */
+  locale: LangCode;
+  /** The moments page uses its own heading, the homepage uses the default. */
   heading?: string;
   showNote?: boolean;
 }
-const { heading = 'ToGethered Moments', showNote = true } = Astro.props;
+const { locale, heading, showNote = true } = Astro.props;
+
+interface Copy {
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  tabsAria: string;
+  note: string;
+}
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    eyebrow: 'Coming with the app',
+    heading: 'ToGethered Moments',
+    lede: 'The point was never the app. It was the evening you nearly skipped, the swell that showed up, the table that finally formed. Moments is where those get kept — photos, clips, stories, scorecards and routes, contributed by the people who were there.',
+    tabsAria: 'Moments by activity',
+    note: 'These are illustrations of the idea, not real contributions — Moments ships with the app, and we would rather show you the concept honestly than invent a community that does not exist yet.',
+  },
+  ru: {
+    eyebrow: 'Появится вместе с приложением',
+    heading: 'Моменты ToGethered',
+    lede: 'Дело было не в приложении. Дело было в вечере, который ты чуть не пропустил, в волне, что всё-таки пришла, в столе, что наконец собрался. Моменты — это где всё это хранится: фото, клипы, истории, счёт и маршруты, от тех, кто был там.',
+    tabsAria: 'Моменты по занятиям',
+    note: 'Это иллюстрации идеи, а не настоящие публикации — Моменты выходят вместе с приложением, и мы лучше честно покажем задумку, чем выдумаем сообщество, которого пока нет.',
+  },
+};
+const c = COPY[locale];
+const categories = getCategories(locale);
+const kindLabel = momentKindLabel(locale);
+const headingText = heading ?? c.heading;
 ---
 
 <section class="section section-dark" id="moments">
   <div class="container">
     <div class="moments-head">
       <div>
-        <p class="eyebrow">Coming with the app</p>
-        <h2 class="section-title">{heading}</h2>
-        <p class="lede">
-          The point was never the app. It was the evening you nearly skipped, the swell that showed
-          up, the table that finally formed. Moments is where those get kept — photos, clips,
-          stories, scorecards and routes, contributed by the people who were there.
-        </p>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h2 class="section-title">{headingText}</h2>
+        <p class="lede">{c.lede}</p>
       </div>
     </div>
 
-    <div class="moments-tabs" role="tablist" aria-label="Moments by activity">
+    <div class="moments-tabs" role="tablist" aria-label={c.tabsAria}>
       {
         categories.map((cat, i) => (
           <button
@@ -65,10 +90,7 @@ const { heading = 'ToGethered Moments', showNote = true } = Astro.props;
           aria-labelledby={`mtab-${cat.slug}`}
           tabindex="0"
         >
-          {momentsIn(cat.slug).map((m) => {
-            // Each moment carries its OWN photo, named for its activity — see
-            // the note in data/moments.ts. Borrowing one from the category by
-            // index is what put a football photo on the Hockey card.
+          {momentsIn(locale, cat.slug).map((m) => {
             const photo = m.photo;
             return (
               <article class="moment" style={`transform: rotate(${m.tilt}deg)`}>
@@ -83,7 +105,7 @@ const { heading = 'ToGethered Moments', showNote = true } = Astro.props;
                     loading="lazy"
                     class="moment-photo"
                   />
-                  <span class="moment-kind">{momentKindLabel[m.kind]}</span>
+                  <span class="moment-kind">{kindLabel[m.kind]}</span>
                 </div>
                 <h3 class="moment-activity">{m.activity}</h3>
                 <p class="moment-caption">{m.caption}</p>
@@ -95,15 +117,7 @@ const { heading = 'ToGethered Moments', showNote = true } = Astro.props;
       ))
     }
 
-    {
-      showNote && (
-        <p class="moments-note">
-          These are illustrations of the idea, not real contributions — Moments ships with the app,
-          and we would rather show you the concept honestly than invent a community that does not
-          exist yet.
-        </p>
-      )
-    }
+    {showNote && <p class="moments-note">{c.note}</p>}
   </div>
 </section>
 

@@ -3,34 +3,67 @@
  * The homepage hero and its activity selector — one component, because they
  * share a single piece of state: the selected category.
  *
- * Everything shown here is driven by `categories` in src/data/activities.ts.
- * Adding a sixth category means adding an entry there and three photographs.
- * There is nothing to change in this file.
+ * Everything shown here is driven by the localized `categories` (see
+ * src/i18n/data.ts + src/data/activities.ts). Adding a sixth category means
+ * adding an entry there and three photographs. There is nothing to change here.
  *
  * LAYOUT
  * ------
  * The selector must be on screen at the same time as the photo it changes, or
  * the mechanic is invisible — which is why the hero is 82vh and not full-height.
- *
  * The selector is one raised card straddling the hero/section seam, holding the
- * question, the tabs and the panel they change. Half sits on the photograph and
- * half on the paper, so the control and its consequence read as one object.
- * Chosen 2026-07-14 over three alternatives (question-in-hero, tabs-over-photo,
- * mini synced pills) — see git history if the question is ever reopened.
- *
- * --overlap is how far the card rides up over the hero. The transparent-to-paper
- * gradient and the hero's compensating bottom padding both derive from it, so
- * the card can never half-move and land on the calls to action.
+ * question, the tabs and the panel they change.
  *
  * Performance: only the initially-selected hero photograph is fetched eagerly.
  * The rest carry their optimised URLs in data-attributes and are attached on
- * first selection, or at idle after load on pointer devices — whichever comes
- * first. That keeps the LCP image uncontended on a slow phone while making a
- * tab switch instant on a desktop.
+ * first selection, or at idle after load on pointer devices — whichever first.
  */
 import { getImage } from 'astro:assets';
-import { SITE } from '../config';
-import { categories } from '../data/activities';
+import { getSite, getCategories } from '../i18n/data';
+import { localeHref, type LangCode } from '../i18n/languages';
+
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
+const site = getSite(locale);
+const categories = getCategories(locale);
+
+interface Copy {
+  question: string;
+  whoIn: string;
+  whatWhen: string;
+  lift: string;
+  seeHow: string;
+  heroNote: string;
+  whenItGrows: string;
+  /** "{name}" is replaced with the (lower-cased) category name. */
+  allActivities: string;
+}
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    question: 'What do you love doing?',
+    whoIn: "Who's in",
+    whatWhen: 'What & when',
+    lift: 'Lift',
+    seeHow: 'See how it works',
+    heroNote: 'Free to use · Works in Telegram today',
+    whenItGrows: 'When it grows',
+    allActivities: 'All {name} activities →',
+  },
+  ru: {
+    question: 'Чем ты любишь заниматься?',
+    whoIn: 'Кто в деле',
+    whatWhen: 'Что и когда',
+    lift: 'Подвезти',
+    seeHow: 'Посмотреть, как это работает',
+    heroNote: 'Бесплатно · Уже работает в Telegram',
+    whenItGrows: 'Когда вырастет',
+    allActivities: 'Все {name} →',
+  },
+};
+const c = COPY[locale];
+const allActivitiesLabel = (name: string) => c.allActivities.replace('{name}', name.toLowerCase());
 
 const heroes = await Promise.all(
   categories.map(async (cat) => ({
@@ -44,8 +77,6 @@ const heroes = await Promise.all(
     }),
   }))
 );
-
-const QUESTION = 'What do you love doing?';
 ---
 
 <div class="hero-wrap">
@@ -74,8 +105,8 @@ const QUESTION = 'What do you love doing?';
 
     <div class="hero-body">
       <div class="hero-text">
-        <h1>{SITE.headline}</h1>
-        <p class="hero-tagline">{SITE.tagline}</p>
+        <h1>{site.headline}</h1>
+        <p class="hero-tagline">{site.tagline}</p>
       </div>
 
       <div class="hero-side">
@@ -87,21 +118,21 @@ const QUESTION = 'What do you love doing?';
                 <div class="overlay-card">
                   <span class="overlay-dot going" />
                   <div>
-                    <p class="overlay-label">Who's in</p>
+                    <p class="overlay-label">{c.whoIn}</p>
                     <p class="overlay-value">{cat.overlay.count}</p>
                   </div>
                 </div>
                 <div class="overlay-card">
                   <span class="overlay-dot what" />
                   <div>
-                    <p class="overlay-label">What & when</p>
+                    <p class="overlay-label">{c.whatWhen}</p>
                     <p class="overlay-value">{cat.overlay.activity}</p>
                   </div>
                 </div>
                 <div class="overlay-card">
                   <span class="overlay-dot lift" />
                   <div>
-                    <p class="overlay-label">Lift</p>
+                    <p class="overlay-label">{c.lift}</p>
                     <p class="overlay-value">{cat.overlay.lift}</p>
                   </div>
                 </div>
@@ -111,9 +142,9 @@ const QUESTION = 'What do you love doing?';
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href={SITE.botUrl} data-track="hero-get">{SITE.cta}</a>
-          <a class="btn btn-ghost btn-lg" href="/how-it-works/">See how it works</a>
-          <p class="hero-note">Free to use · Works in Telegram today</p>
+          <a class="btn btn-primary btn-lg" href={site.botUrl} data-track="hero-get">{site.cta}</a>
+          <a class="btn btn-ghost btn-lg" href={localeHref(locale, '/how-it-works/')}>{c.seeHow}</a>
+          <p class="hero-note">{c.heroNote}</p>
         </div>
       </div>
     </div>
@@ -123,8 +154,8 @@ const QUESTION = 'What do you love doing?';
   <div class="selector-bar" id="selector">
     <div class="selector-card">
       <div class="selector-head">
-        <h2 class="selector-q">{QUESTION}</h2>
-        <div class="selector-tabs" role="tablist" aria-label="Choose an activity">
+        <h2 class="selector-q">{c.question}</h2>
+        <div class="selector-tabs" role="tablist" aria-label={c.question}>
           {
             categories.map((cat, i) => (
               <button
@@ -165,13 +196,13 @@ const QUESTION = 'What do you love doing?';
                     <li>{ex}</li>
                   ))}
                 </ul>
-                <a class="link-arrow" href={`/activities/#${cat.slug}`}>
-                  All {cat.name.toLowerCase()} activities →
+                <a class="link-arrow" href={`${localeHref(locale, '/activities/')}#${cat.slug}`}>
+                  {allActivitiesLabel(cat.name)}
                 </a>
               </div>
 
               <div class="panel-handoffs">
-                <p class="overlay-label">When it grows</p>
+                <p class="overlay-label">{c.whenItGrows}</p>
                 {cat.handoffs.map((h) => (
                   <p class="handoff-line">
                     <a class="handoff-link" href={h.href} rel="noopener">
@@ -230,7 +261,6 @@ const QUESTION = 'What do you love doing?';
       if (slug) select(slug);
     });
 
-    // Roving tabindex — expected keyboard behaviour for a tablist.
     tab.addEventListener('keydown', (e) => {
       const key = e.key;
       let next = -1;
@@ -248,11 +278,6 @@ const QUESTION = 'What do you love doing?';
     tab.addEventListener('pointerenter', () => warm(tab.dataset.cat));
   });
 
-  // Warming every hero photo costs ~700kB to make four switches instant. That is
-  // a good trade on a desktop with a pointer, and a bad one on a phone where
-  // there is no hover, the connection may be metered, and most visitors will
-  // never switch at all. So: preload on pointer devices; let touch devices fetch
-  // the one photo they actually ask for (already covered by the click handler).
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   const shouldWarm =
     window.matchMedia('(hover: hover) and (min-width: 900px)').matches && !conn?.saveData;

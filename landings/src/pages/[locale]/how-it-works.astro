@@ -1,0 +1,402 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import EcosystemLadder from '../../components/EcosystemLadder.astro';
+import { Image } from 'astro:assets';
+import { getPagePhotos } from '../../i18n/data';
+import { localeHref, localeParams, type LangCode } from '../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const pagePhotos = getPagePhotos(locale);
+
+const faq = localeHref(locale, '/faq/');
+
+interface IdeaCard {
+  name: string;
+  body: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroLede: string;
+  whatH: string;
+  whatBody: string;
+  ideaTitle: string;
+  ideaSub: string;
+  cardSpot: IdeaCard;
+  cardIntent: IdeaCard;
+  cardSubscription: IdeaCard;
+  cardSpotDay: IdeaCard;
+  scaleEyebrow: string;
+  scaleTitle: string;
+  scaleLede: string;
+  scaleNo: string;
+  scaleUnlikely: string;
+  scaleMaybe: string;
+  scaleLikely: string;
+  scaleYes: string;
+  legendSilent: string;
+  legendLoud: string;
+  flexEyebrow: string;
+  flexTitle: string;
+  flexLede: string;
+  hours: string[];
+  who1: string;
+  bar1: string;
+  who2: string;
+  bar2: string;
+  overlap: string;
+  tlNote: string;
+  sketchTag: string;
+  seenEyebrow: string;
+  seenTitle: string;
+  seenLede: string;
+  outH: string;
+  outLine1: string;
+  outLine2: string;
+  namesHidden: string;
+  outVerdict: string;
+  inH: string;
+  inLine1: string;
+  inLine2: string;
+  inLine3: string;
+  inVerdict: string;
+  seenFooter: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: `How it works`,
+    metaDescription: `ToGethered has four ideas: spots, intents, subscriptions and spot-days. No host, no guest list, no invitations. Here is how a gathering actually comes together.`,
+    heroEyebrow: `How it works`,
+    heroTitle: `No host. No guest list. No invitations.`,
+    heroLede: `Most tools for getting people together assume someone is in charge. Recurring informal gatherings do not work that way — so ToGethered does not either.`,
+    whatH: `The whole idea in one paragraph`,
+    whatBody: `A <strong>spot</strong> is a place that keeps existing — a court, a beach, a café, a trailhead. You <strong>follow</strong> the spots you care about. When you are planning to be at one, you post an <strong>intent</strong>: a date, roughly when, and how likely you are. Everyone following that spot hears about it. All the intents for one place on one day make a <strong>spot-day</strong> — which is really just the answer to <em>who else is going to be here?</em>`,
+    ideaTitle: `Four ideas, so that nobody has to be in charge of Saturday.`,
+    ideaSub: `That is the entire trick.`,
+    cardSpot: {
+      name: `Spot`,
+      body: `A real place, permanently. Not an event location that evaporates afterwards — a spot accumulates its regulars, its activities and its history. Anyone can create one; everyone shares it.`,
+    },
+    cardIntent: {
+      name: `Intent`,
+      body: `"I plan to be at the beach on Saturday, around ten, swimming — likely." You publish it yourself. Nobody invited you, and you are not inviting anyone. Edit or delete it any time; plans change and that is fine.`,
+    },
+    cardSubscription: {
+      name: `Subscription`,
+      body: `Follow a spot or a person, filtered to the activities and weekdays you actually care about. This is the invitation, inverted: instead of a host pushing invites at you, you pull only what is relevant.`,
+    },
+    cardSpotDay: {
+      name: `Spot-day`,
+      body: `Everyone's intents for one spot on one date, in one view. This is the thing you open, the thing you share, and the thing that tells you whether it is worth the drive.`,
+    },
+    scaleEyebrow: `Likelihood, not commitment`,
+    scaleTitle: `Five honest answers, not three polite ones.`,
+    scaleLede: `"Probably, if the wind holds" is real information. Force it into a <em>yes</em> and the headcount becomes a lie — and a headcount that lies is worse than no headcount.`,
+    scaleNo: `No`,
+    scaleUnlikely: `Unlikely`,
+    scaleMaybe: `Maybe`,
+    scaleLikely: `Likely`,
+    scaleYes: `Yes`,
+    legendSilent: `<span class="legend-dot legend-silent"></span> <strong>No</strong> and <strong>unlikely</strong> are silent — announcing that you are <em>not</em> coming should not ping fifteen people.`,
+    legendLoud: `<span class="legend-dot legend-loud"></span> <strong>Maybe</strong> upward reaches the people following the spot. That is the whole notification rule.`,
+    flexEyebrow: `Flexible by design`,
+    flexTitle: `1–3pm and 4–6pm is not a failure. It's an hour apart.`,
+    flexLede: `Your plan carries a rough window, and how far you'd bend at each end — separately. Happy to start early but must be gone by two? Say exactly that.`,
+    hours: ['12', '1', '2', '3', '4', '5', '6', '7'],
+    who1: `Ana`,
+    bar1: `1–3pm`,
+    who2: `Sam`,
+    bar2: `4–6pm`,
+    overlap: `↔ close enough`,
+    tlNote: `Solid is the window they gave. Faded is how far they said they'd bend. ToGethered's job is to notice these two nearly touch — and tell them, so one of them shifts an hour and the afternoon happens.`,
+    sketchTag: `Illustration · not a screenshot`,
+    seenEyebrow: `You can look before you sign up`,
+    seenTitle: `The same page, seen two ways.`,
+    seenLede: `Browsing needs no account — a gathering nobody can find is not a gathering. But being findable should never mean being identifiable.`,
+    outH: `Signed out`,
+    outLine1: `🏖️ The harbour · Saturday`,
+    outLine2: `👥 4 people · 2 swimming, 2 kitesurfing`,
+    namesHidden: `Names are hidden from signed-out visitors.`,
+    outVerdict: `Enough to know it's alive. Nothing that says who.`,
+    inH: `Signed in`,
+    inLine1: `🏖️ The harbour · Saturday`,
+    inLine2: `👥 4 people · 2 swimming, 2 kitesurfing`,
+    inLine3: `🙋 Ana, Sam, Ravi and Jo — 2 need a lift`,
+    inVerdict: `Names shown to people who are themselves accountable.`,
+    seenFooter: `You can fill anything in before you have an account. You'll be asked to sign in when you submit — and what you typed will still be there. <a class="link-arrow" href="${faq}">More in the FAQ →</a>`,
+  },
+  ru: {
+    metaTitle: `Как это работает`,
+    metaDescription: `У ToGethered четыре идеи: места, планы, подписки и дни на месте. Без организатора, без списка гостей, без приглашений. Вот как сбор на самом деле складывается.`,
+    heroEyebrow: `Как это работает`,
+    heroTitle: `Без организатора. Без списка гостей. Без приглашений.`,
+    heroLede: `Большинство инструментов для того, чтобы собрать людей, исходят из того, что кто-то главный. Регулярные неформальные сборы устроены не так — и ToGethered тоже.`,
+    whatH: `Вся идея в одном абзаце`,
+    whatBody: `<strong>Место</strong> — это то, что никуда не девается: площадка, пляж, кафе, начало тропы. Ты <strong>подписываешься</strong> на места, которые тебе важны. Когда собираешься там быть, ты публикуешь <strong>план</strong>: дату, примерно когда и насколько это вероятно. Все, кто подписан на это место, об этом узнают. Все планы для одного места на один день складываются в <strong>день на месте</strong> — а это, по сути, просто ответ на вопрос <em>кто ещё тут будет?</em>`,
+    ideaTitle: `Четыре идеи — чтобы никому не пришлось отвечать за субботу.`,
+    ideaSub: `В этом весь фокус.`,
+    cardSpot: {
+      name: `Место`,
+      body: `Настоящее место, навсегда. Не площадка события, которая потом испаряется, — место копит своих завсегдатаев, свои занятия и свою историю. Создать может любой; пользуются все.`,
+    },
+    cardIntent: {
+      name: `План`,
+      body: `«Планирую быть на пляже в субботу, около десяти, плавать — скорее всего». Ты публикуешь это сам. Тебя никто не приглашал, и ты никого не приглашаешь. Меняй или удаляй в любой момент; планы меняются, и это нормально.`,
+    },
+    cardSubscription: {
+      name: `Подписка`,
+      body: `Подпишись на место или человека — с фильтром по занятиям и дням недели, которые тебе правда интересны. Это приглашение наоборот: не организатор шлёт тебе приглашения, а ты сам берёшь только то, что тебе подходит.`,
+    },
+    cardSpotDay: {
+      name: `День на месте`,
+      body: `Все планы для одного места на одну дату в одном виде. Это то, что ты открываешь, то, чем делишься, и то, что подсказывает, стоит ли ехать.`,
+    },
+    scaleEyebrow: `Вероятность, а не обязательство`,
+    scaleTitle: `Пять честных ответов вместо трёх вежливых.`,
+    scaleLede: `«Наверное, если ветер удержится» — это тоже информация. Загони это в <em>«да»</em> — и число участников превращается в ложь; а число, которое врёт, хуже, чем никакого числа.`,
+    scaleNo: `Нет`,
+    scaleUnlikely: `Вряд ли`,
+    scaleMaybe: `Может быть`,
+    scaleLikely: `Скорее всего`,
+    scaleYes: `Точно`,
+    legendSilent: `<span class="legend-dot legend-silent"></span> <strong>«Нет»</strong> и <strong>«вряд ли»</strong> — молчаливые: сообщать, что ты <em>не</em> придёшь, не должно дёргать пятнадцать человек.`,
+    legendLoud: `<span class="legend-dot legend-loud"></span> <strong>«Может быть»</strong> и выше доходит до тех, кто подписан на место. Вот и всё правило уведомлений.`,
+    flexEyebrow: `Гибкость по замыслу`,
+    flexTitle: `13:00–15:00 и 16:00–18:00 — не провал. Разница всего в час.`,
+    flexLede: `В твоём плане есть примерное окно и то, насколько ты готов подвинуться с каждого края — по отдельности. Рад начать пораньше, но нужно уйти к 14:00? Так прямо и скажи.`,
+    hours: ['12', '13', '14', '15', '16', '17', '18', '19'],
+    who1: `Ана`,
+    bar1: `13:00–15:00`,
+    who2: `Сэм`,
+    bar2: `16:00–18:00`,
+    overlap: `↔ почти сходится`,
+    tlNote: `Сплошным — окно, которое они назвали. Блёклым — насколько каждый готов подвинуться. Задача ToGethered — заметить, что эти два почти касаются, и подсказать им, так что один сдвигается на час — и встреча днём всё-таки случается.`,
+    sketchTag: `Иллюстрация · не скриншот`,
+    seenEyebrow: `Посмотреть можно до регистрации`,
+    seenTitle: `Одна страница — два взгляда.`,
+    seenLede: `Чтобы смотреть, аккаунт не нужен — сбор, который никто не найдёт, и не сбор вовсе. Но «тебя видно» не должно означать «тебя опознали».`,
+    outH: `Без входа`,
+    outLine1: `🏖️ Гавань · суббота`,
+    outLine2: `👥 4 человека · 2 плавают, 2 на кайтсёрфинге`,
+    namesHidden: `Имена скрыты от гостей без входа.`,
+    outVerdict: `Достаточно, чтобы понять — тут живо. Ничего, что выдаёт кто.`,
+    inH: `После входа`,
+    inLine1: `🏖️ Гавань · суббота`,
+    inLine2: `👥 4 человека · 2 плавают, 2 на кайтсёрфинге`,
+    inLine3: `🙋 Ана, Сэм, Рави и Джо — двоих нужно подвезти`,
+    inVerdict: `Имена видны тем, кто и сам за себя отвечает.`,
+    seenFooter: `Заполнить всё можно ещё до аккаунта. Войти попросят при отправке — и то, что ты ввёл, никуда не денется. <a class="link-arrow" href="${faq}">Подробнее в FAQ →</a>`,
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  transparentNav
+>
+  <PhotoHero
+    eyebrow={c.heroEyebrow}
+    title={c.heroTitle}
+    lede={c.heroLede}
+    photo={pagePhotos.howItWorks}
+  />
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>{c.whatH}</h2>
+      <p set:html={c.whatBody} />
+    </div>
+  </section>
+
+  {/*
+    One section, not two. The heading here and the photo band that used to sit
+    under it both said "four ideas", so the better line won and the cards moved
+    onto the photograph — the scene underneath is what the four ideas are FOR.
+  */}
+  <section class="idea-band">
+    <div class="idea-band-media">
+      <Image
+        src={pagePhotos.ideaBand.src}
+        alt={pagePhotos.ideaBand.alt}
+        widths={[640, 960, 1440, 2000]}
+        sizes="100vw"
+        format="webp"
+        quality={70}
+        loading="lazy"
+      />
+    </div>
+
+    <div class="container idea-band-body">
+      <div class="idea-band-head">
+        <h2 class="section-title">{c.ideaTitle}</h2>
+        <p class="idea-band-sub">{c.ideaSub}</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="idea-card">
+          <h3><span class="card-emoji" aria-hidden="true">📍</span>{c.cardSpot.name}</h3>
+          <p>{c.cardSpot.body}</p>
+        </div>
+        <div class="idea-card">
+          <h3><span class="card-emoji" aria-hidden="true">🙋</span>{c.cardIntent.name}</h3>
+          <p>{c.cardIntent.body}</p>
+        </div>
+        <div class="idea-card">
+          <h3><span class="card-emoji" aria-hidden="true">🔔</span>{c.cardSubscription.name}</h3>
+          <p>{c.cardSubscription.body}</p>
+        </div>
+        <div class="idea-card">
+          <h3><span class="card-emoji" aria-hidden="true">📅</span>{c.cardSpotDay.name}</h3>
+          <p>{c.cardSpotDay.body}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The scale itself. It is five values; show five values. -->
+  <section class="section section-tint">
+    <div class="container">
+      <p class="eyebrow">{c.scaleEyebrow}</p>
+      <h2 class="section-title" style="max-width: 20ch;">{c.scaleTitle}</h2>
+      <p class="lede" style="margin-bottom: 38px;" set:html={c.scaleLede} />
+
+      <ol class="scale">
+        <li class="scale-step scale-no">
+          <span class="scale-face" aria-hidden="true">⛔</span>
+          <span class="scale-name">{c.scaleNo}</span>
+        </li>
+        <li class="scale-step scale-unlikely">
+          <span class="scale-face" aria-hidden="true">😕</span>
+          <span class="scale-name">{c.scaleUnlikely}</span>
+        </li>
+        <li class="scale-step scale-maybe">
+          <span class="scale-face" aria-hidden="true">🤷</span>
+          <span class="scale-name">{c.scaleMaybe}</span>
+        </li>
+        <li class="scale-step scale-likely">
+          <span class="scale-face" aria-hidden="true">🤞</span>
+          <span class="scale-name">{c.scaleLikely}</span>
+        </li>
+        <li class="scale-step scale-yes">
+          <span class="scale-face" aria-hidden="true">✅</span>
+          <span class="scale-name">{c.scaleYes}</span>
+        </li>
+      </ol>
+
+      <div class="scale-legend">
+        <p set:html={c.legendSilent} />
+        <p set:html={c.legendLoud} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Flex: a time problem, drawn on a timeline. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{c.flexEyebrow}</p>
+      <h2 class="section-title" style="max-width: 22ch;">{c.flexTitle}</h2>
+      <p class="lede">{c.flexLede}</p>
+
+      <div class="timeline">
+        <div class="tl-hours" aria-hidden="true">
+          {c.hours.map((h) => (<span>{h}</span>))}
+        </div>
+
+        {/*
+          The track is 8 hours wide (12→7), so one hour is 12.5% and time t maps
+          to (t - 12) * 12.5%. Ana 1–3pm = 12.5%→37.5%; Sam 4–6pm = 50%→75%.
+          Each flex points TOWARDS the other — that is the whole picture: they
+          bend until they nearly touch at half three.
+        */}
+        <div class="tl-row">
+          <span class="tl-who">{c.who1}</span>
+          <div class="tl-track">
+            <span class="tl-bar" style="left: 12.5%; width: 25%;">{c.bar1}</span>
+            <span class="tl-flex" style="left: 37.5%; width: 6.25%;"></span>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <span class="tl-who">{c.who2}</span>
+          <div class="tl-track">
+            <span class="tl-flex" style="left: 43.75%; width: 6.25%;"></span>
+            <span class="tl-bar" style="left: 50%; width: 25%;">{c.bar2}</span>
+          </div>
+        </div>
+
+        <div class="tl-row tl-verdict">
+          <span class="tl-who"></span>
+          <div class="tl-track">
+            {/* Centred on 3:30 (43.75%), where the two flexes meet. */}
+            <span class="tl-overlap" style="left: 38%;">{c.overlap}</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="tl-note">{c.tlNote}</p>
+      <p class="sketch-tag" style="display: inline-block; margin-top: 6px;">{c.sketchTag}</p>
+    </div>
+  </section>
+
+  <!-- Two states of one page: what a stranger sees vs what a member sees. -->
+  <section class="section section-tint">
+    <div class="container">
+      <p class="eyebrow">{c.seenEyebrow}</p>
+      <h2 class="section-title" style="max-width: 22ch;">{c.seenTitle}</h2>
+      <p class="lede" style="margin-bottom: 38px;">{c.seenLede}</p>
+
+      <div class="grid grid-2">
+        <div class="card seen-card">
+          <div class="seen-head">
+            <span class="card-emoji" aria-hidden="true" style="margin: 0;">🕶️</span>
+            <h3 style="margin: 0;">{c.outH}</h3>
+          </div>
+          <div class="seen-body">
+            <p class="seen-line">{c.outLine1}</p>
+            <p class="seen-line">{c.outLine2}</p>
+            {/*
+              A drawn redaction, not text — deliberately low contrast, which is
+              the point and also an axe failure if it is exposed. Hidden from
+              assistive tech, with the fact stated in words instead: a screen
+              reader should learn that names are withheld, not read blocks.
+            */}
+            <p class="seen-line seen-blur" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </p>
+            <p class="visually-hidden">{c.namesHidden}</p>
+          </div>
+          <p class="seen-verdict">{c.outVerdict}</p>
+        </div>
+
+        <div class="card seen-card">
+          <div class="seen-head">
+            <span class="card-emoji" aria-hidden="true" style="margin: 0;">🪪</span>
+            <h3 style="margin: 0;">{c.inH}</h3>
+          </div>
+          <div class="seen-body">
+            <p class="seen-line">{c.inLine1}</p>
+            <p class="seen-line">{c.inLine2}</p>
+            <p class="seen-line">{c.inLine3}</p>
+          </div>
+          <p class="seen-verdict">{c.inVerdict}</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 30px; color: var(--ink-soft); max-width: 58ch;" set:html={c.seenFooter} />
+    </div>
+  </section>
+
+  <EcosystemLadder locale={locale} />
+  <CtaBand locale={locale} />
+</BaseLayout>

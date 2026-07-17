@@ -1,0 +1,34 @@
+---
+/**
+ * The home page body, shared by the root `/` (English) and `/{locale}/` routes,
+ * so the composition lives in exactly one place.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActivityHero from './ActivityHero.astro';
+import HomeSections from './HomeSections.astro';
+import { getSite } from '../i18n/data';
+import type { LangCode } from '../i18n/languages';
+
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
+const site = getSite(locale);
+
+const jsonld = [
+  {
+    '@type': 'SoftwareApplication',
+    name: site.name,
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Web, Telegram',
+    url: site.url,
+    description: site.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout locale={locale} title={site.name} description={site.description} transparentNav jsonld={jsonld}>
+  <ActivityHero locale={locale} />
+  <HomeSections locale={locale} />
+</BaseLayout>

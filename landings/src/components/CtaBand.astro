@@ -1,20 +1,24 @@
 ---
-import { SITE } from '../config';
+import { getSite } from '../i18n/data';
+import { uiCopy } from '../i18n/copy/ui';
+import type { LangCode } from '../i18n/languages';
 
 interface Props {
+  locale: LangCode;
   heading?: string;
   copy?: string;
 }
-const {
-  heading = 'Spending time together matters.',
-  copy = 'Everything else here is just plumbing. Pick a spot, say when you are going, and let the people who would have come anyway find you.',
-} = Astro.props;
+const { locale, heading, copy } = Astro.props;
+const site = getSite(locale);
+const ui = uiCopy[locale];
+const h = heading ?? ui.ctaBandHeading;
+const c = copy ?? ui.ctaBandCopy;
 ---
 
 <section class="cta-band">
   <div class="container">
-    <h2>{heading}</h2>
-    <p>{copy}</p>
-    <a class="btn btn-primary btn-lg" href={SITE.botUrl} data-track="cta-band-get">{SITE.cta}</a>
+    <h2>{h}</h2>
+    <p>{c}</p>
+    <a class="btn btn-primary btn-lg" href={site.botUrl} data-track="cta-band-get">{site.cta}</a>
   </div>
 </section>
