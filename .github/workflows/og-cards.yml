@@ -1,0 +1,78 @@
+name: Refresh OG cards
+
+# Re-renders the Open Graph cards and commits them when their source changes —
+# an activity added, a translation edited, the card design touched, a photo
+# swapped. It keeps the *repo* honest: without it, landings/public/og/ slowly
+# drifts from the /og-card/* routes, and any `pnpm deploy` or local build ships
+# stale cards.
+#
+# It builds with plain `astro build` rather than `pnpm build`, deliberately:
+# `pnpm build` runs check-og, which fails exactly when a card is missing — which
+# is the situation this workflow exists to fix. Running the guard here would make
+# it refuse to do its job. The guard is run explicitly *after* regeneration, to
+# prove the new set is complete before committing it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      # The things a card is made of. RU card text comes from the i18n overlay,
+      # so it is a source too.
+      - landings/src/data/**
+      - landings/src/config.ts
+      - landings/src/i18n/ru/data.ts
+      - landings/src/components/OgCard.astro
+      - landings/src/pages/og-card/**
+      - landings/src/assets/photos/**
+      - landings/scripts/make-og.mjs
+      - .github/workflows/og-cards.yml
+
+concurrency:
+  group: og-cards
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: landings
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: sneat-co/cicd/actions/setup-pnpm-node@main
+        with:
+          working-directory: landings
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: npx --yes playwright install --with-deps chromium
+
+      # Not `pnpm build`: see the note above about the guard.
+      - run: pnpm exec astro build
+
+      - run: pnpm og:generate
+
+      # Prove the regenerated set is actually complete before committing it.
+      - run: node scripts/check-og.mjs
+
+      - name: Commit refreshed cards
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          if git diff --quiet -- landings/public/og; then
+            echo "OG cards already up to date — nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add landings/public/og
+          git commit -m "chore(og): refresh OG cards
+
+          Regenerated from the /og-card/* routes because their source changed.
+          Automated by .github/workflows/og-cards.yml."
+          git push
+          echo "NOTE: pushes made with GITHUB_TOKEN do not trigger other workflows," \
+               "so this commit does not start a deploy on its own."
