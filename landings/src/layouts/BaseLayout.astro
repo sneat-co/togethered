@@ -10,6 +10,7 @@ import {
   langByCode,
   localeHref,
   routeFromPath,
+  ogImageFor,
   DEFAULT_LOCALE,
   type LangCode,
 } from '../i18n/languages';
@@ -41,15 +42,18 @@ const {
   transparentNav = false,
   noindex = false,
   jsonld = [],
-  ogImage: ogImagePath = '/og/default.jpg',
+  ogImage,
 } = Astro.props;
 
 const site = getSite(locale);
 const lang = langByCode(locale);
 const ui = uiCopy[locale];
 
+// Default to this locale's site-wide card (/og/default.jpg for en,
+// /og/ru/default.jpg for ru); pages pass their own for per-page cards.
+const ogImagePath = ogImage ?? ogImageFor(locale);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(ogImagePath, Astro.site);
+const ogImageUrl = new URL(ogImagePath, Astro.site);
 const fullTitle =
   title === site.name ? `${site.name} — ${site.headline}` : `${title} · ${site.name}`;
 
@@ -101,7 +105,7 @@ const graph = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={lang.ogLocale} />
     {
       langs
@@ -111,7 +115,7 @@ const graph = [
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <meta name="theme-color" content="#072e2a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -9,14 +9,14 @@
  *
  * Design notes, since they are easy to undo by accident:
  *
- * - Each card is a real page (/og-card/<slug>/), so it uses the site's own
- *   fonts and design tokens and cannot drift from the brand. Hand-authoring an
- *   SVG would fall back to a system serif the moment a token changed.
+ * - Each card is a real page (/og-card/<slug>/, /og-card/ru/<slug>/, …), so it
+ *   uses the site's own fonts and design tokens and cannot drift from the brand.
+ *   English cards live at the flat /og/<slug>.jpg (so links shared before
+ *   Russian existed still resolve); other locales nest under /og/<locale>/.
  * - It is a designed card, not a screenshot of the site. Social previewers do
- *   not screenshot anything for you — they fetch og:image or show nothing — and
- *   at the ~360px a Slack card actually renders, a shrunken page is mush.
+ *   not screenshot anything for you — they fetch og:image or show nothing.
  * - JPEG, not PNG: these are photographs. ~70kB against ~840kB, identical.
- * - The slug list comes from the built routes, never a second list that could
+ * - The card list comes from the built routes, never a second list that could
  *   drift from src/data.
  *
  * This is deliberately NOT part of `pnpm build`: putting a browser download on
@@ -29,6 +29,7 @@ import sharp from 'sharp';
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, readdir, stat } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -41,11 +42,24 @@ const intoDist = process.argv.includes('--dist');
 const outDir = intoDist ? `${dist}og/` : `${root}public/og/`;
 
 const distCards = `${dist}og-card/`;
-const slugs = (await readdir(distCards, { withFileTypes: true }).catch(() => []))
-  .filter((e) => e.isDirectory())
-  .map((e) => e.name);
 
-if (slugs.length === 0) {
+// Every og-card render route, as a path relative to dist/og-card/ — e.g.
+// "kitesurfing" or "ru/kitesurfing". A route is a directory with an index.html;
+// container dirs (like `ru/`) have none and are recursed into.
+async function collectCards(dir, prefix = '') {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    const rel = prefix ? `${prefix}/${e.name}` : e.name;
+    const hasIndex = await stat(`${dir}${e.name}/index.html`).then(() => true).catch(() => false);
+    if (hasIndex) out.push(rel);
+    else out.push(...(await collectCards(`${dir}${e.name}/`, rel)));
+  }
+  return out;
+}
+const cards = await collectCards(distCards);
+
+if (cards.length === 0) {
   console.error('make-og: no /og-card/* routes in dist — run `pnpm build` first.');
   process.exit(1);
 }
@@ -83,8 +97,8 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, dev
 
 let total = 0;
 try {
-  for (const slug of slugs) {
-    const url = `${base}/og-card/${slug}/`;
+  for (const cardPath of cards) {
+    const url = `${base}/og-card/${cardPath}/`;
     const res = await page.goto(url, { waitUntil: 'networkidle' });
     if (!res || !res.ok()) throw new Error(`${url} -> ${res ? res.status() : 'no response'}`);
     await page.waitForTimeout(250);
@@ -92,14 +106,16 @@ try {
     const card = page.locator('#og-card');
     if ((await card.count()) !== 1) throw new Error(`${url} -> no #og-card element`);
 
+    const outFile = `${outDir}${cardPath}.jpg`;
+    await mkdir(dirname(outFile), { recursive: true });
     const png = await card.screenshot();
-    const info = await sharp(png).jpeg({ quality: 82, mozjpeg: true }).toFile(`${outDir}${slug}.jpg`);
+    const info = await sharp(png).jpeg({ quality: 82, mozjpeg: true }).toFile(outFile);
     total += info.size;
-    console.log(`  ${slug}.jpg — ${Math.round(info.size / 1024)}kB`);
+    console.log(`  ${cardPath}.jpg — ${Math.round(info.size / 1024)}kB`);
   }
 } finally {
   await browser.close();
   server.close();
 }
 
-console.log(`\nmake-og: wrote ${slugs.length} cards to ${intoDist ? 'dist/og/' : 'public/og/'} — ${Math.round(total / 1024)}kB total`);
+console.log(`\nmake-og: wrote ${cards.length} cards to ${intoDist ? 'dist/og/' : 'public/og/'} — ${Math.round(total / 1024)}kB total`);

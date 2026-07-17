@@ -1,0 +1,10 @@
+---
+/**
+ * Russian 404, built to /ru/404/. Not the platform 404 (that's the root
+ * src/pages/404.astro) — worker.js serves this one for asset misses under
+ * /ru/*, so a Russian visitor who hits a dead link stays in Russian.
+ */
+import NotFound from '../../components/NotFound.astro';
+---
+
+<NotFound locale="ru" />

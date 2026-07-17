@@ -47,6 +47,15 @@ export default {
     // preserved to match the site's `trailingSlash: 'always'` convention.
     if (LEGACY_SECTIONS.includes(seg)) return redirect(url, `/en${bare}/`);
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+
+    // A dead link under /ru/* should land on the Russian 404, not the English
+    // one Cloudflare serves by default. Keep the 404 status; only swap the body.
+    if (res.status === 404 && bare.startsWith('/ru/')) {
+      const ru404 = await env.ASSETS.fetch(new Request(new URL('/ru/404/', url.origin), request));
+      return new Response(ru404.body, { status: 404, headers: ru404.headers });
+    }
+
+    return res;
   },
 };

@@ -1,44 +1,10 @@
 ---
 /**
- * The site-wide 404. Astro requires it at src/pages/404.astro, and Cloudflare
- * serves it (not_found_handling: 404-page) for any asset miss. It is the English
- * default; its links point at the canonical English pages.
+ * The site-wide 404 (English). Astro builds this to dist/404.html, which
+ * Cloudflare serves for asset misses (not_found_handling: 404-page). worker.js
+ * substitutes the Russian /ru/404/ for misses under /ru/*.
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import { localeHref } from '../i18n/languages';
+import NotFound from '../components/NotFound.astro';
 ---
 
-<BaseLayout locale="en" title="Not found" description="That page isn't here." noindex>
-  <PageHero
-    eyebrow="404"
-    title="Nobody's at this spot."
-    lede="The page you were after doesn't exist — but the ones below do."
-  />
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2">
-        <a class="card" href="/">
-          <span class="card-emoji" aria-hidden="true">🏠</span>
-          <h3>Home</h3>
-          <p>What ToGethered is, in about thirty seconds.</p>
-        </a>
-        <a class="card" href={localeHref('en', '/activities/')}>
-          <span class="card-emoji" aria-hidden="true">🏀</span>
-          <h3>Activities</h3>
-          <p>Pickup games, watersports, board games, hiking, cycling.</p>
-        </a>
-        <a class="card" href={localeHref('en', '/spots/')}>
-          <span class="card-emoji" aria-hidden="true">📍</span>
-          <h3>Spots</h3>
-          <p>The court, the beach, the café, the trailhead — the places that last.</p>
-        </a>
-        <a class="card" href={localeHref('en', '/how-it-works/')}>
-          <span class="card-emoji" aria-hidden="true">🧭</span>
-          <h3>How it works</h3>
-          <p>Spots, intents, following and spot-days.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<NotFound locale="en" />

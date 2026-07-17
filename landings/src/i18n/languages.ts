@@ -100,6 +100,15 @@ export function localeHref(code: LangCode, route: string = '/'): string {
 }
 
 /**
+ * The Open Graph card URL for a page. English cards keep the flat
+ * `/og/<slug>.jpg` path (so links shared before Russian existed still resolve);
+ * other locales nest under `/og/<locale>/<slug>.jpg`. Rendered by the
+ * /og-card/* routes and screenshotted by scripts/make-og.mjs.
+ */
+export const ogImageFor = (code: LangCode, slug: string = 'default'): string =>
+  code === DEFAULT_LOCALE ? `/og/${slug}.jpg` : `/og/${code}/${slug}.jpg`;
+
+/**
  * The `[locale]` values getStaticPaths should emit — every locale.
  *
  * A function, not a shared const array: Astro attaches per-route metadata to the

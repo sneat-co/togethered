@@ -16,7 +16,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PhotoHero from '../../../components/PhotoHero.astro';
 import CtaBand from '../../../components/CtaBand.astro';
-import { langs, localeHref, type LangCode } from '../../../i18n/languages';
+import { langs, localeHref, ogImageFor, type LangCode } from '../../../i18n/languages';
 import { getActivities, getActivity, getCategory, activitiesIn, getSite } from '../../../i18n/data';
 
 export const getStaticPaths = (() =>
@@ -81,7 +81,7 @@ const jsonld = [
   description={activity.seoDescription}
   jsonld={jsonld}
   transparentNav
-  ogImage={`/og/${slug}.jpg`}
+  ogImage={ogImageFor(locale, slug)}
 >
   <PhotoHero title={activity.name} lede={activity.tagline} photo={category.photos[0]}>
     <Fragment slot="eyebrow">

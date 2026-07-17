@@ -2,18 +2,21 @@
  * Guard: every page's Open Graph card must actually exist.
  *
  * Runs as part of `pnpm build`, so it also runs in CI — deliberately with no
- * Playwright and no browser. Generating cards during the deploy would put a
- * browser download on the critical path of shipping the site; this only reads
- * the filesystem, so it costs milliseconds and cannot flake.
+ * Playwright and no browser. It only reads the filesystem, so it costs
+ * milliseconds and cannot flake.
  *
  * It checks the build artefact, not the repo, so the same invariant holds in
  * both modes: locally the cards come from the commit, in CI they are freshly
  * regenerated. Either way, what ships must be complete.
  *
- * It catches the realistic mistake: someone adds an activity, gets a new
- * /og-card/<slug>/ route and a page pointing at /og/<slug>.jpg, and forgets to
- * run `pnpm og:generate`. Without this, that ships a page whose social card
+ * It catches the realistic mistake: someone adds an activity or a locale, gets
+ * new /og-card/** render routes and pages pointing at /og/**.jpg, and forgets
+ * to run `pnpm og:generate`. Without this, that ships a page whose social card
  * 404s — invisible until someone shares the link.
+ *
+ * Cards nest by locale: English at /og/<slug>.jpg, others at
+ * /og/<locale>/<slug>.jpg, mirroring the /og-card/** render routes. Discovery
+ * is recursive so both levels are covered.
  *
  * Two directions, because both are real:
  *   missing — a route or a page references a card that is not there  (fatal)
@@ -23,24 +26,43 @@ import { readdir, readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-const shippedOg = `${dist}og/`;
 
 const exists = async (p) => access(p).then(() => true).catch(() => false);
 
-/** Every og-card render route that the build produced. */
-const routes = (await readdir(`${dist}og-card/`, { withFileTypes: true }).catch(() => []))
-  .filter((e) => e.isDirectory())
-  .map((e) => e.name);
+/** Recurse a tree, returning leaf paths relative to `base` that match `keep`. */
+async function walkRel(base, keep, dir = base, prefix = '') {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    const rel = prefix ? `${prefix}/${e.name}` : e.name;
+    if (e.isDirectory()) out.push(...(await walkRel(base, keep, `${dir}${e.name}/`, rel)));
+    else if (keep(rel)) out.push(rel);
+  }
+  return out;
+}
+
+/** Every og-card render route (a dir with an index.html), relative to og-card/. */
+async function collectRoutes(dir, prefix = '') {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    if (!e.isDirectory()) continue;
+    const rel = prefix ? `${prefix}/${e.name}` : e.name;
+    if (await exists(`${dir}${e.name}/index.html`)) out.push(rel);
+    else out.push(...(await collectRoutes(`${dir}${e.name}/`, rel)));
+  }
+  return out;
+}
+
+const routes = await collectRoutes(`${dist}og-card/`);
 
 if (routes.length === 0) {
   console.error('check-og: no /og-card/* routes in dist — did the build run?');
   process.exit(1);
 }
 
-/** Every card actually in the build we are about to ship. */
-const cards = (await readdir(shippedOg).catch(() => []))
-  .filter((f) => f.endsWith('.jpg'))
-  .map((f) => f.replace(/\.jpg$/, ''));
+/** Every card actually in the build, relative to og/ and without .jpg. */
+const cards = (await walkRel(`${dist}og/`, (r) => r.endsWith('.jpg'))).map((r) =>
+  r.replace(/\.jpg$/, ''),
+);
 
 const missing = routes.filter((r) => !cards.includes(r));
 const orphans = cards.filter((c) => !routes.includes(c));

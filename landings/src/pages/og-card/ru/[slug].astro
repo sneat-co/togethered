@@ -1,0 +1,42 @@
+---
+/**
+ * Russian OG cards — the /ru/* counterpart of ../[slug].astro. Same design,
+ * Russian words. Render sources only: noindexed, excluded from the sitemap, and
+ * screenshotted into public/og/ru/<slug>.jpg by scripts/make-og.mjs.
+ */
+import type { GetStaticPaths } from 'astro';
+import OgCard from '../../../components/OgCard.astro';
+import { getSite, getActivities, getCategory, getCategories } from '../../../i18n/data';
+
+type CardProps = {
+  title: string;
+  tagline: string;
+  photo: { src: ImageMetadata; alt: string };
+  kicker?: string;
+};
+
+export const getStaticPaths = (() => {
+  const site = getSite('ru');
+  const cats = getCategories('ru');
+  const paths: { params: { slug: string }; props: CardProps }[] = [
+    {
+      params: { slug: 'default' },
+      props: { title: site.headline, tagline: site.tagline, photo: cats[0].photos[0] },
+    },
+  ];
+
+  for (const a of getActivities('ru')) {
+    const cat = getCategory('ru', a.category)!;
+    paths.push({
+      params: { slug: a.slug },
+      props: { title: a.name, tagline: a.tagline, photo: cat.photos[0], kicker: cat.name },
+    });
+  }
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { title, tagline, photo, kicker } = Astro.props;
+---
+
+<OgCard title={title} tagline={tagline} photo={photo} kicker={kicker} />

@@ -1,0 +1,79 @@
+---
+/**
+ * The 404 body, shared by the English root 404 (/404.html) and the Russian
+ * /ru/404/. worker.js serves the Russian one for asset misses under /ru/*.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import { localeHref, type LangCode } from '../i18n/languages';
+
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
+
+interface Card {
+  emoji: string;
+  h: string;
+  p: string;
+  /** Locale-independent route; localised at render. */
+  route: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  lede: string;
+  cards: [Card, Card, Card, Card];
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Not found',
+    metaDescription: "That page isn't here.",
+    eyebrow: '404',
+    title: "Nobody's at this spot.",
+    lede: "The page you were after doesn't exist — but the ones below do.",
+    cards: [
+      { emoji: '🏠', h: 'Home', p: 'What ToGethered is, in about thirty seconds.', route: '/' },
+      { emoji: '🏀', h: 'Activities', p: 'Pickup games, watersports, board games, hiking, cycling.', route: '/activities/' },
+      { emoji: '📍', h: 'Spots', p: 'The court, the beach, the café, the trailhead — the places that last.', route: '/spots/' },
+      { emoji: '🧭', h: 'How it works', p: 'Spots, intents, following and spot-days.', route: '/how-it-works/' },
+    ],
+  },
+  ru: {
+    metaTitle: 'Не найдено',
+    metaDescription: 'Этой страницы здесь нет.',
+    eyebrow: '404',
+    title: 'На этом месте никого.',
+    lede: 'Страницы, которую ты искал, нет — а те, что ниже, есть.',
+    cards: [
+      { emoji: '🏠', h: 'Главная', p: 'Что такое ToGethered, примерно за тридцать секунд.', route: '/' },
+      { emoji: '🏀', h: 'Занятия', p: 'Дворовые игры, водный спорт, настолки, походы, велоспорт.', route: '/activities/' },
+      { emoji: '📍', h: 'Места', p: 'Площадка, пляж, кафе, начало тропы — места, что остаются.', route: '/spots/' },
+      { emoji: '🧭', h: 'Как это работает', p: 'Места, планы, подписки и дни на месте.', route: '/how-it-works/' },
+    ],
+  },
+};
+const c = COPY[locale];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} noindex>
+  <PageHero eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {
+          c.cards.map((card) => (
+            <a class="card" href={localeHref(locale, card.route)}>
+              <span class="card-emoji" aria-hidden="true">{card.emoji}</span>
+              <h3>{card.h}</h3>
+              <p>{card.p}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
