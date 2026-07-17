@@ -10,7 +10,7 @@ Feature specifications for this project.
 
 | Feature | Status | Description |
 |---------|--------|-------------|
-| [togethered-migration-i18n](togethered-migration-i18n/README.md) | Implementing | Migrate the togethered.app marketing site from sneat-co/sneat-sites into this repo's landings/ and add English + Russian i18n. |
+| [togethered-migration-i18n](togethered-migration-i18n/README.md) | Stable | Migrate the togethered.app marketing site from sneat-co/sneat-sites into this repo's landings/ and add English + Russian i18n. |
 
 ## Open Questions
 

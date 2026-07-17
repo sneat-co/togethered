@@ -1,12 +1,12 @@
 ---
 format: https://specscore.md/feature-specification
-status: Implementing
+status: Stable
 ---
 
 # Feature: ToGethered site migration + i18n
 
 > [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=request-change) |
-**Status:** Implementing
+**Status:** Stable
 **Source Ideas:** —
 
 ## Summary
@@ -21,9 +21,13 @@ put at risk and its URLs move at most once:
 - **Phase 1 (done): English migration.** The site is imported into `landings/`
   intact and served English-only at its existing unprefixed URLs with the same
   static Cloudflare hosting. A zero-churn cutover.
-- **Phase 2 (pending): Russian.** Introduce the `/en/*` + `/ru/*` URL scheme via
-  an edge-router `worker.js`, lift inline prose into an `en`/`ru` copy contract,
-  and translate at full page parity — all in one phase, so URLs move once.
+- **Phase 2 (done, shipped 2026-07-17): Russian.** The `/en/*` + `/ru/*` URL
+  scheme is live via an edge-router `worker.js`, inline prose lives in an
+  `en`/`ru` copy contract, and every page is translated at full parity — all in
+  one phase, so URLs moved once. English data modules stay untouched; Russian is
+  a type-enforced additive overlay (`src/i18n/ru/data.ts`), so `astro check`
+  fails on any missing translation. Founder approved as-is; copy may be refined
+  in place later.
 
 ## Problem
 
@@ -62,9 +66,9 @@ The site serves English at its established unprefixed URLs (`/`,
 inert: `landings/src/i18n/languages.ts` defines the locale registry with English
 only in `langs`, and nothing imports it yet.
 
-### Phase 2 — Russian (pending; the handoff runbook)
+### Phase 2 — Russian (done, shipped 2026-07-17)
 
-Done together so indexed URLs move exactly once:
+Done together so indexed URLs moved exactly once:
 
 1. Add `ru` to `langs` in `src/i18n/languages.ts`.
 2. Fold an edge-router `worker.js` in from `sneat-ext-template/landings/`
@@ -122,12 +126,12 @@ Then `astro check` fails, so a half-translated page cannot ship.
 
 ## Open Questions
 
-- **URL scheme confirmation.** Phase 1 keeps English unprefixed; Phase 2 adopts
-  the founder-chosen `/en/* + /ru/*` template standard. Reconfirm at Phase 2
-  start that English moving to `/en/*` (with 301s) is still preferred over
-  keeping English unprefixed and adding only `/ru/*`.
-- **Per-locale OG cards.** Ship English-rendered cards for both locales
-  initially, or render Russian cards in Phase 2?
+- **URL scheme.** Resolved: shipped the founder-chosen `/en/* + /ru/*` scheme;
+  legacy unprefixed English URLs 301 to their `/en/` twin via `worker.js`.
+- **Per-locale OG cards.** Shipped English-rendered cards reused across both
+  locales. Rendering Russian cards is a possible later refinement.
+- **Russian copy review.** Approved as-is at ship time; a native-speaker pass
+  can refine wording in place (the `ru` overlay + co-located page COPY blocks).
 
 ---
 *This document follows the https://specscore.md/feature-specification*
