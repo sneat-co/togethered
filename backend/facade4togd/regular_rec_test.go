@@ -1438,3 +1438,27 @@ func TestCancelProvisionalIntents_IntentDeletedBeforeTx(t *testing.T) {
 	// The intent was deleted so it won't be in CancelledIntentIDs.
 	_ = res
 }
+
+func TestListSpotRegulars(t *testing.T) {
+	f, store := newRECFacade()
+	store.listActives = []models4togd.RegularActivity{
+		{HappeningID: "h1", SpotID: "sp1", Active: true},
+		{HappeningID: "h2", SpotID: "sp2", Active: true},
+		{HappeningID: "h3", SpotID: "sp1", Active: true},
+	}
+	got, err := f.ListSpotRegulars(context.Background(), "sp1")
+	if err != nil {
+		t.Fatalf("ListSpotRegulars: %v", err)
+	}
+	if len(got) != 2 {
+		t.Fatalf("expected 2 activities at sp1, got %d", len(got))
+	}
+	// No schedule store → error.
+	if _, err := newMemFacade().ListSpotRegulars(context.Background(), "sp1"); err == nil {
+		t.Error("expected errNoScheduleStore")
+	}
+	// Empty spotID → error.
+	if _, err := f.ListSpotRegulars(context.Background(), ""); err == nil {
+		t.Error("expected error for empty spotID")
+	}
+}

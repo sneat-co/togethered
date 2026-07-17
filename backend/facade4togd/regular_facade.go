@@ -130,6 +130,29 @@ func (f Facade) CreateRegularActivity(ctx context.Context, userID string, r Crea
 	}, nil
 }
 
+// ListSpotRegulars returns the active recurring activities at one spot — the
+// discovery step before JoinRegular (a caller who only knows the spot needs to
+// pick a happeningID). It filters the cross-space active list by spotID.
+func (f Facade) ListSpotRegulars(ctx context.Context, spotID string) ([]models4togd.RegularActivity, error) {
+	if err := f.requireScheduleStore(); err != nil {
+		return nil, err
+	}
+	if spotID == "" {
+		return nil, validation.NewErrRecordIsMissingRequiredField("spotID")
+	}
+	all, err := f.schedules.ListActiveRegulars(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]models4togd.RegularActivity, 0, len(all))
+	for _, a := range all {
+		if a.SpotID == spotID {
+			out = append(out, a)
+		}
+	}
+	return out, nil
+}
+
 // JoinRegular adds the user as a member at the given default likelihood
 // (REC-020; empty/above-likely clamped to likely). Re-joining updates the
 // default (idempotent last-write-wins on the member entry).
