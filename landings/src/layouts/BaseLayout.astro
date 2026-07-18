@@ -4,7 +4,7 @@ import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Analytics from '../components/Analytics.astro';
+import GoogleAnalytics from '@sneat/astro/components/GoogleAnalytics.astro';
 import {
   langs,
   langByCode,
@@ -129,7 +129,7 @@ const graph = [
       value={`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`}
     />
 
-    <Analytics id={site.gaId} />
+    <GoogleAnalytics id={site.gaId} />
     <slot name="head" />
   </head>
   <body>

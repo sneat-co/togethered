@@ -1,8 +1,8 @@
 ---
 import { getSite, getPrimaryNav } from '../i18n/data';
-import { localeHref, type LangCode } from '../i18n/languages';
+import { i18n, localeHref, type LangCode } from '../i18n/languages';
 import { uiCopy } from '../i18n/copy/ui';
-import LangSwitcher from './LangSwitcher.astro';
+import LangSwitcher from '@sneat/astro/components/LangSwitcher.astro';
 
 interface Props {
   locale: LangCode;
@@ -40,7 +40,7 @@ const home = localeHref(locale, '/');
       </ul>
     </nav>
     <div class="nav-end">
-      {langSwitcher && <LangSwitcher locale={locale} />}
+      {langSwitcher && <LangSwitcher i18n={i18n} locale={locale} label={ui.langLabel} />}
       <a class="btn btn-primary nav-cta" href={site.botUrl} data-track="nav-get">{site.cta}</a>
     </div>
   </div>
