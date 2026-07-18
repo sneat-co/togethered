@@ -348,27 +348,25 @@ a {
   gap: 12px;
 }
 
-/* Language switcher colours, driven by the nav context so it reads over both
-   the dark photographic hero (transparent nav) and the light pages (solid). */
-.nav .lang-link {
-  color: rgba(251, 247, 240, 0.82);
+/* Language dropdown trigger colours, fed to the LangSwitcher's --lang-* contract
+   by the nav context so the trigger reads over both the dark photographic hero
+   (transparent nav) and the light interior pages (solid nav). The menu popup is
+   a consistent light card in both, styled inside the component. */
+.nav .lang {
+  --lang-fg: rgba(251, 247, 240, 0.82);
+  --lang-fg-hover: var(--canvas);
+  --lang-globe: rgba(251, 247, 240, 0.6);
+  --lang-border: rgba(251, 247, 240, 0.28);
+  --lang-border-hover: rgba(251, 247, 240, 0.55);
+  --lang-trigger-bg-hover: rgba(251, 247, 240, 0.14);
 }
-.nav .lang-link:hover {
-  color: var(--canvas);
-  background: rgba(251, 247, 240, 0.14);
-}
-.nav .lang-link.current {
-  color: var(--gold);
-}
-.nav-solid .lang-link {
-  color: var(--ink-soft);
-}
-.nav-solid .lang-link:hover {
-  color: var(--ink);
-  background: var(--canvas-3);
-}
-.nav-solid .lang-link.current {
-  color: var(--gold);
+.nav-solid .lang {
+  --lang-fg: var(--ink-soft);
+  --lang-fg-hover: var(--ink);
+  --lang-globe: var(--ink-faint);
+  --lang-border: var(--canvas-3);
+  --lang-border-hover: var(--gold);
+  --lang-trigger-bg-hover: var(--canvas-2);
 }
 
 @media (max-width: 860px) {
