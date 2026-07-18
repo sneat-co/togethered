@@ -165,11 +165,10 @@ func (f Facade) EnsureSpotDayCard(
 	// Step 5: Trigger card update (post for NONE/STALE, edit for DIRTY/LIVE).
 	if updater != nil {
 		triggerReason := delayed4togd.ReasonIntentCreated // /date is a count-relevant event
-		if err = updater.TriggerCardUpdate(ctx, spotID, platform, groupChatID, dateStr, triggerReason); err != nil {
+		if triggerErr := updater.TriggerCardUpdate(ctx, spotID, platform, groupChatID, dateStr, triggerReason); triggerErr != nil {
 			// Non-fatal: log and return content to caller; the card will be
 			// updated on the next triggered event.
-			_ = err
-			err = nil
+			_ = triggerErr
 		}
 	}
 

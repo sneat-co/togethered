@@ -18,7 +18,7 @@ import (
 func TestFacade_DB(t *testing.T) {
 	db := dalgo2memory.NewDB()
 	f := newTestFacade(db)
-	if f.Facade.DB() != db {
+	if f.DB() != db {
 		t.Error("DB() should return the injected database")
 	}
 }
