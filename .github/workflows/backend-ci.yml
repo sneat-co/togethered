@@ -1,8 +1,7 @@
 name: Backend CI
 
 # Go CI for the dalgo-only domain module at backend/ (module
-# github.com/sneat-co/togethered/backend), mirroring eventius' CI which uses
-# the shared reusable go-ci workflow from sneat-co/cicd.
+# github.com/sneat-co/togethered/backend).
 
 on:
   push:
@@ -15,15 +14,21 @@ on:
       - backend/**
       - .github/workflows/backend-ci.yml
 
-permissions:
-  contents: read
-
 concurrency:
   group: backend-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # Backend runs strongo's Standard Go CI (lint · test · build) AND auto-tags the
+  # next backend/vX.Y.Z on push to main (conventional-commit version bump).
   backend:
-    uses: sneat-co/cicd/.github/workflows/go-ci.yml@main
+    uses: strongo/cicd/.github/workflows/workflow.yml@main
+    permissions:
+      contents: write
+    secrets:
+      GH_TOKEN: ${{ secrets.SNEAT_CI_READWRITE_TOKEN }}
     with:
-      working-directory: backend
+      working_directory: backend
+      GOPRIVATE: github.com/sneat-co
+      goprivate_git_host: github.com/sneat-co
+      tag_prefix: backend/v
