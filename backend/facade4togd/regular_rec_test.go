@@ -145,7 +145,7 @@ func (s *fakeSenderREC) AddNotification(_ context.Context, r delayed4togd.AddNot
 func newRECFacade() (*testFacade, *fakeScheduleStore) {
 	f := newMemFacade()
 	store := newFakeScheduleStore()
-	f.Facade = f.Facade.WithRegularScheduleStore(store)
+	f.Facade = f.WithRegularScheduleStore(store)
 	return f, store
 }
 
@@ -225,23 +225,23 @@ func seedOccurrenceIntent(t *testing.T, db dal.DB, spotID, intentID, happeningID
 
 func TestFacade_WithRegularScheduleStore(t *testing.T) {
 	f := newMemFacade()
-	if f.Facade.schedules != nil {
+	if f.schedules != nil {
 		t.Fatal("schedules should be nil before wiring")
 	}
 	store := newFakeScheduleStore()
-	f.Facade = f.Facade.WithRegularScheduleStore(store)
-	if f.Facade.schedules == nil {
+	f.Facade = f.WithRegularScheduleStore(store)
+	if f.schedules == nil {
 		t.Fatal("schedules should be non-nil after WithRegularScheduleStore")
 	}
 	// Ensure requireScheduleStore returns nil when wired.
-	if err := f.Facade.requireScheduleStore(); err != nil {
+	if err := f.requireScheduleStore(); err != nil {
 		t.Errorf("requireScheduleStore after wiring: %v", err)
 	}
 }
 
 func TestFacade_RequireScheduleStore_NotWired(t *testing.T) {
 	f := newMemFacade()
-	if err := f.Facade.requireScheduleStore(); err == nil {
+	if err := f.requireScheduleStore(); err == nil {
 		t.Error("expected error when schedule store not wired")
 	}
 }
@@ -1169,13 +1169,10 @@ func TestChangeOccurrenceLikelihood_IntentGetError(t *testing.T) {
 		}},
 	}
 	seedRecord(t, f.db, spotDay.Record)
-	// intent record "int1" is NOT in the DB → Get returns not-found which IS an error here
-	_, err := f.SkipOccurrence(context.Background(), "u1", "sp1", date)
-	// dalgo2memory returns a not-found error for the intent Get, which propagates
-	if err == nil {
-		// OK — dalgo2memory might return nil for not-found in some configurations.
-		// The main point is the spot-day exists and the intent is found there.
-	}
+	// intent record "int1" is NOT in the DB → Get returns not-found which IS an error here.
+	// dalgo2memory may return nil for not-found in some configurations; either outcome is OK.
+	// The main point is that the function does not panic and the spot-day exists.
+	_, _ = f.SkipOccurrence(context.Background(), "u1", "sp1", date)
 }
 
 // Test that EditPattern with a TzHint update is applied to the activity.
