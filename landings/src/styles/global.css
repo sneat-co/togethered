@@ -57,6 +57,40 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+/* --color-* shim: map togethered's brand tokens onto @sneat/astro's semantic
+   contract, so the shared components (LangSwitcher, and any adopted later) theme
+   themselves from the same brand palette. togethered predates the fleet's
+   tokens.css convention; this is its equivalent, inline. */
+:root {
+  --color-bg: var(--canvas);
+  --color-bg-2: var(--canvas-2);
+  --color-bg-3: var(--canvas-3);
+  --color-surface: var(--canvas);
+  --color-soft: var(--canvas-2);
+  --color-border: var(--canvas-3);
+
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-soft);
+  --color-text-faint: var(--ink-faint);
+
+  /* Gold is unreadable on paper; the accent used on light surfaces is gold-deep.
+     Menu/focus accents in shared components sit on --canvas, so use the readable one. */
+  --color-accent: var(--gold-deep);
+  --color-accent-strong: var(--pine);
+  --color-accent-soft: var(--gold-soft);
+  --color-accent-text: var(--canvas);
+  --color-danger: var(--clay);
+
+  /* togethered already defines --font-body / --font-display; the contract also
+     wants --font-sans. */
+  --font-sans: var(--font-body);
+
+  /* The shared components read --radius (menu/card) and --shadow. Do NOT remap
+     --radius-sm — it is load-bearing across togethered at 14px. */
+  --radius: var(--radius-sm);
+  --shadow: var(--shadow-md);
+}
+
 /* ---------- reset-ish ---------------------------------------------------- */
 
 *,
