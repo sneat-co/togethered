@@ -81,3 +81,74 @@ func TestDelayOnIntentCreated_Error(t *testing.T) {
 		t.Errorf("error %v does not wrap %v", err, wantErr)
 	}
 }
+
+func TestDelayOnIntentChanged_UsesIntentDelayer(t *testing.T) {
+	stub := &stubDelayer{}
+	orig := OnIntentCreated
+	OnIntentCreated = stub
+	defer func() { OnIntentCreated = orig }()
+
+	if err := DelayOnIntentChanged(context.Background(), "spot1", "intent1"); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	calls := stub.calls()
+	if len(calls) != 1 {
+		t.Fatalf("expected 1 call, got %d", len(calls))
+	}
+	if len(calls[0]) != 2 || calls[0][0] != "spot1" || calls[0][1] != "intent1" {
+		t.Errorf("unexpected args: %v", calls[0])
+	}
+}
+
+func TestDelayCardUpdate_NilPanics(t *testing.T) {
+	orig := OnCardUpdate
+	OnCardUpdate = nil
+	defer func() { OnCardUpdate = orig }()
+
+	defer func() {
+		if r := recover(); r == nil {
+			t.Error("expected panic when OnCardUpdate is nil")
+		}
+	}()
+	_ = DelayCardUpdate(context.Background(), "spot1", "telegram", "chat1", "2026-07-20", "intent changed")
+}
+
+func TestDelayCardUpdate_Success(t *testing.T) {
+	stub := &stubDelayer{}
+	orig := OnCardUpdate
+	OnCardUpdate = stub
+	defer func() { OnCardUpdate = orig }()
+
+	if err := DelayCardUpdate(context.Background(), "spot1", "telegram", "chat1", "2026-07-20", "intent changed"); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	calls := stub.calls()
+	if len(calls) != 1 {
+		t.Fatalf("expected 1 call, got %d", len(calls))
+	}
+	want := []any{"spot1", "telegram", "chat1", "2026-07-20", "intent changed"}
+	if len(calls[0]) != len(want) {
+		t.Fatalf("unexpected args: %v", calls[0])
+	}
+	for i := range want {
+		if calls[0][i] != want[i] {
+			t.Errorf("arg %d: got %v, want %v", i, calls[0][i], want[i])
+		}
+	}
+}
+
+func TestDelayCardUpdate_Error(t *testing.T) {
+	wantErr := errors.New("enqueue failed")
+	stub := &stubDelayer{Err: wantErr}
+	orig := OnCardUpdate
+	OnCardUpdate = stub
+	defer func() { OnCardUpdate = orig }()
+
+	err := DelayCardUpdate(context.Background(), "spot1", "telegram", "chat1", "2026-07-20", "intent changed")
+	if err == nil {
+		t.Fatal("expected error, got nil")
+	}
+	if !errors.Is(err, wantErr) {
+		t.Errorf("error %v does not wrap %v", err, wantErr)
+	}
+}

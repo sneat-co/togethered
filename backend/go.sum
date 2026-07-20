@@ -32,6 +32,8 @@ github.com/sneat-co/sneat-core-modules v0.53.4 h1:jQOfLBBy7lXr3ZThcf7/AjfYjA9hUK
 github.com/sneat-co/sneat-core-modules v0.53.4/go.mod h1:o0twkit6dv7M+yXbSAxwyKy+XXF8Qhnvjn6WaLW4z1M=
 github.com/sneat-co/sneat-go-core v0.60.3 h1:S/rc0Em28U8HcgcsxpvnsuvcEI3Bk2Z5BFYnJf7kFos=
 github.com/sneat-co/sneat-go-core v0.60.3/go.mod h1:PmFzv71ciI4QQkKrzw9RgePRToXMoLYphtZZSHrG1Xw=
+github.com/sneat-co/sneat-translations v0.9.0 h1:S15JibDkveOzDZ/maHstmJiI1uQsC/4L9cH9GgGLdjw=
+github.com/sneat-co/sneat-translations v0.9.0/go.mod h1:iH8ZVGWCGlWv5sIwnp1CEMp/+56pook6w/CNCgrrvXk=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
 github.com/stretchr/testify v1.5.1/go.mod h1:5W2xD1RspED5o8YsWQXVCued0rvSQ+mT+I5cxcmMvtA=
 github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
@@ -42,6 +44,8 @@ github.com/strongo/decimal v0.1.2 h1:/LHdX9zJTUPpEM2cuQhnwCWNWLCUwG0BJMyOetpryY8
 github.com/strongo/decimal v0.1.2/go.mod h1:uKFgetJbR2uT026stdbK54ELXTH9h0vZOPPOp7DAODk=
 github.com/strongo/delaying v0.2.3 h1:hoocochAXXaP7nfw9JpFSOBc60yB9euJmpqQuDsqpAU=
 github.com/strongo/delaying v0.2.3/go.mod h1:6PnWp2IL3UDo7tQyFVIOxBiIiHSj0eVZ6VfrleGNjzA=
+github.com/strongo/i18n v0.8.13 h1:ZRjtdwLaIIIP0bRZzr8aRN6mujjj1jzCPBUzrZJOMtU=
+github.com/strongo/i18n v0.8.13/go.mod h1:gzIv4ENpyj8JJEnBmBgyuGSHuQctGhVTeY4+lt8bMGA=
 github.com/strongo/logus v0.4.1 h1:jEkcT5JzawDYjexRVHkCQiG4tv6Bm2a/c/ZdLk0IPqM=
 github.com/strongo/logus v0.4.1/go.mod h1:sd8gjJklqGQAg+Q0mlP5MWgzguAuxR25YYFSkfVOPdc=
 github.com/strongo/random v0.0.1 h1:OZHJBb/3uEa7OX8L2Dv2pLnSeewRmXMyTACoeto6O8I=
@@ -54,6 +58,8 @@ github.com/strongo/validation v0.0.10 h1:DDydmPl6O8YmRmSEtz7VimX6k0Q3Vs1CsUEWqtZ
 github.com/strongo/validation v0.0.10/go.mod h1:YUwoPEItLJd/Bc9X1OCUm03ofhvm3kwZvuihU7/jz58=
 go.uber.org/mock v0.6.0 h1:hyF9dfmbgIX5EfOdasqLsWD6xqpNZlXblLB/Dbnwv3Y=
 go.uber.org/mock v0.6.0/go.mod h1:KiVJ4BqZJaMj4svdfmHM0AUx4NJYO8ZNpPnZn1Z+BBU=
+golang.org/x/crypto v0.53.0 h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=
+golang.org/x/crypto v0.53.0/go.mod h1:DNLU434OwVakk9PzuwV8w62mAJpRJL3vsgcfp4Qnsio=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 gopkg.in/yaml.v2 v2.2.2/go.mod h1:hI93XBmqTisBFMUTm0b8Fm+jr3Dg1NNxqwp+5A1VGuI=
 gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
