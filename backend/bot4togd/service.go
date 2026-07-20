@@ -24,11 +24,14 @@ type Service interface {
 	GetIntentView(context.Context, string, string, string) (IntentView, error)
 	GetSpotView(context.Context, string, string) (SpotView, error)
 	GetSpotDayView(context.Context, string, string, time.Time) (SpotDayView, error)
+	GetSpotDays(context.Context, string, time.Time, time.Time) ([]models4togd.SpotDayEntry, error)
 	GetIntentNotificationView(context.Context, string, string, string) (IntentNotificationView, error)
 	GetUserProfileShareView(context.Context, string, string) (UserProfileShareView, error)
+	GetUserProfileView(context.Context, string, string) (UserProfileView, error)
 	CreateProfileShareInvite(context.Context, ProfileShareInviteRequest) (ProfileShareInvite, error)
 	MarkProfileShareInviteSent(context.Context, string, string) error
 	GetUser(context.Context, string) (*models4togd.UserTogetheredEntry, error)
+	GetFollowView(context.Context, string, models4togd.FollowKind, string) (FollowView, error)
 	LoadUserIntents(context.Context, string, string) ([]models4togd.IntentEntry, error)
 	SetSpotTimezone(context.Context, string, *time.Location) (models4togd.SpotEntry, error)
 	ProcessCardUpdate(context.Context, delayed4togd.CardMessenger, string, string, string, string, delayed4togd.DirtyReason) error
@@ -63,6 +66,12 @@ type SpotDayView struct {
 	Subscription models4togd.SubscriptionEntry
 }
 
+// FollowView contains the acting user's preferences and subscription state.
+type FollowView struct {
+	User         *models4togd.UserTogetheredEntry
+	Subscription models4togd.SubscriptionEntry
+}
+
 // IntentNotificationView contains everything the bot needs to render an
 // intent-created notification without accessing persistence directly.
 type IntentNotificationView struct {
@@ -77,6 +86,14 @@ type UserProfileShareView struct {
 	ProfileUser    UserEntry
 	TogetheredUser *models4togd.UserTogetheredEntry
 	SharerUser     UserEntry
+}
+
+// UserProfileView contains the profile owner plus the acting user's Togethered
+// state and following subscription required by the bot profile screen.
+type UserProfileView struct {
+	TargetUser     UserEntry
+	TogetheredUser *models4togd.UserTogetheredEntry
+	Subscription   models4togd.SubscriptionEntry
 }
 
 type ProfileShareInviteRequest struct {
@@ -181,6 +198,26 @@ func (service) GetUserProfileShareView(ctx context.Context, profileUserID, share
 	return view, nil
 }
 
+func (service) GetUserProfileView(ctx context.Context, targetUserID, currentUserID string) (UserProfileView, error) {
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return UserProfileView{}, err
+	}
+	view := UserProfileView{
+		TargetUser:     NewUserEntry(targetUserID),
+		TogetheredUser: models4togd.NewUserTogetheredEntry(currentUserID),
+		Subscription:   models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowUser, targetUserID), currentUserID),
+	}
+	records := []dal.Record{view.TargetUser.Record, view.TogetheredUser.Record, view.Subscription.Record}
+	if err = db.GetMulti(ctx, records); err != nil {
+		return UserProfileView{}, err
+	}
+	if err = dal.AnyRecordWithError(records...); err != nil {
+		return UserProfileView{}, err
+	}
+	return view, nil
+}
+
 func (service) CreateProfileShareInvite(ctx context.Context, request ProfileShareInviteRequest) (ProfileShareInvite, error) {
 	if request.ProfileUserID == "" || request.SharerUserID == "" {
 		return ProfileShareInvite{}, fmt.Errorf("profile user and sharer are required")
@@ -257,6 +294,22 @@ func (service) GetSpotDayView(ctx context.Context, userID, spotID string, date t
 	return view, nil
 }
 
+func (service) GetSpotDays(ctx context.Context, spotID string, startDate, endDate time.Time) ([]models4togd.SpotDayEntry, error) {
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return nil, err
+	}
+	days := make([]models4togd.SpotDayEntry, 0)
+	for date := startDate; date.Before(endDate); date = date.AddDate(0, 0, 1) {
+		day := models4togd.NewSpotDayEntry(spotID, date)
+		if err = db.Get(ctx, day.Record); err != nil && !dal.IsNotFound(err) {
+			return nil, err
+		}
+		days = append(days, day)
+	}
+	return days, nil
+}
+
 func (service) GetUser(ctx context.Context, userID string) (*models4togd.UserTogetheredEntry, error) {
 	if userID == "" {
 		return nil, fmt.Errorf("user is required")
@@ -270,6 +323,25 @@ func (service) GetUser(ctx context.Context, userID string) (*models4togd.UserTog
 		return nil, err
 	}
 	return user, nil
+}
+
+func (service) GetFollowView(ctx context.Context, userID string, targetKind models4togd.FollowKind, targetID string) (FollowView, error) {
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return FollowView{}, err
+	}
+	view := FollowView{
+		User:         models4togd.NewUserTogetheredEntry(userID),
+		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(targetKind, targetID), userID),
+	}
+	records := []dal.Record{view.User.Record, view.Subscription.Record}
+	if err = db.GetMulti(ctx, records); err != nil {
+		return FollowView{}, err
+	}
+	if err = dal.AnyRecordWithError(records...); err != nil {
+		return FollowView{}, err
+	}
+	return view, nil
 }
 
 func (service) LoadUserIntents(ctx context.Context, userID, spotID string) ([]models4togd.IntentEntry, error) {
