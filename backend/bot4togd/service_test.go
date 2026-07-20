@@ -18,6 +18,13 @@ func TestServiceUsesConfiguredDatabase(t *testing.T) {
 	s := NewService()
 	db := dalgo2memory.NewDB()
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
+	resolveDisplay, err := s.ResolveDisplay(ctx)
+	if err != nil {
+		t.Fatalf("ResolveDisplay() error = %v", err)
+	}
+	if name := resolveDisplay("missing-user", "yes"); name != "" {
+		t.Fatalf("ResolveDisplay() = %q, want empty name for missing user", name)
+	}
 	if err := s.ProcessCardUpdate(ctx, nil, "spot", "telegram", "chat", "not-a-date", delayed4togd.ReasonIntentCreated); err == nil {
 		t.Fatal("ProcessCardUpdate() error = nil, want invalid date error")
 	}
