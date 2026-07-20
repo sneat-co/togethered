@@ -58,8 +58,12 @@ The Go module is rooted at `backend/` with module path
 
 - Core domain/application code and ports live in `backend/facade4togd`,
   `backend/models4togd`, `backend/delayed4togd`, and related core packages.
-- Concrete non-bot platform/cross-extension adapters live in
-  `backend/integration4togd`.
+- Concrete non-bot platform adapters and contract-backed cross-extension
+  adapters live in `backend/integration4togd`.
+- No Togethered backend package may import another extension implementation
+  module. Cross-extension dependencies must be public `ext-<id>/backend`
+  contracts or injected consumer-owned ports; only Sneat-Go binds concrete
+  implementations.
 - Bot delivery lives centrally in
   [`sneat-bots/extensions/togethered`](https://github.com/sneat-co/sneat-bots/tree/main/extensions/togethered).
 - `sneat-go/pkg/modules/togethered` is executable composition only.

@@ -2,6 +2,7 @@ package integration4togd
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/sneat-co/sneat-go-core/facade"
@@ -18,10 +19,14 @@ func RecSweep(ctx context.Context, now time.Time) (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	if recurringHappeningsFactory == nil {
+		return nil, fmt.Errorf("togethered: recurring happenings factory is not configured")
+	}
+	calendar := recurringHappeningsFactory(db)
 	deps := regular4togd.Deps{
 		DB:        db,
-		Schedules: regularScheduleStore{db: db},
-		Expander:  occurrenceExpander{db: db},
+		Schedules: regularScheduleStore{db: db, calendar: calendar},
+		Expander:  occurrenceExpander{db: db, calendar: calendar},
 		Intents:   NewFacade(db),
 		Sender:    NewNotificationSender(),
 	}

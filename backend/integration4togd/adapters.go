@@ -35,12 +35,16 @@ func GetFacade(ctx context.Context) (f facade4togd.Facade, err error) {
 // NewFacade builds the extension's Facade over an explicit database with the
 // integration adapters (used by GetFacade and by tests).
 func NewFacade(db dal.DB) facade4togd.Facade {
-	return facade4togd.NewFacade(db,
+	f := facade4togd.NewFacade(db,
 		userBriefProvider{db: db},
 		edgeWriter{db: db},
 		spotSpaceEnsurer{db: db},
 		intentScheduler{},
-	).WithRegularScheduleStore(regularScheduleStore{db: db})
+	)
+	if recurringHappeningsFactory != nil {
+		f = f.WithRegularScheduleStore(regularScheduleStore{db: db, calendar: recurringHappeningsFactory(db)})
+	}
+	return f
 }
 
 // ---- facade4togd.UserBriefProvider ----

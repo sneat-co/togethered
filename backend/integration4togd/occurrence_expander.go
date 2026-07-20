@@ -2,11 +2,10 @@ package integration4togd
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/sneat-co/calendarius/backend/dbo4calendarius"
+	calendariuscontract "github.com/sneat-co/ext-calendarius/backend/facade4calendarius"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -15,23 +14,21 @@ import (
 // living in the spot's space) and the spot's IANA timezone, then delegates the
 // DST/weekday recurrence math to dbo4calendarius.Occurrences — the extension
 // module never re-implements recurrence (recurring-activities.md §4).
-type occurrenceExpander struct{ db dal.DB }
+type occurrenceExpander struct {
+	db       dal.DB
+	calendar calendariuscontract.RecurringHappeningsFacade
+}
 
 // Occurrences expands the happening's weekly slots over [from, to) in the spot's
 // timezone and maps each calendarius occurrence to the extension-owned shape.
 // A missing happening yields no occurrences (not an error): the horizon sweep
 // tolerates an activity whose happening was concurrently deleted.
 func (a occurrenceExpander) Occurrences(ctx context.Context, spotID, happeningID string, from, to time.Time) ([]models4togd.OccurrenceInfo, error) {
-	hap := new(dbo4calendarius.HappeningDbo)
-	rec := dal.NewRecordWithData(newHappeningKeyInSpot(spotID, happeningID), hap)
-	if err := a.db.Get(ctx, rec); err != nil {
-		if dal.IsNotFound(err) {
-			return nil, nil
-		}
-		return nil, fmt.Errorf("failed to load happening %s for spot %s: %w", happeningID, spotID, err)
-	}
 	loc := a.spotLocation(ctx, spotID)
-	occs := dbo4calendarius.Occurrences(hap.Slots, &hap.Adjustments, from, to, loc)
+	occs, err := a.calendar.ExpandOccurrences(ctx, models4togd.SpotSpaceID(spotID), happeningID, loc.String(), from, to)
+	if err != nil {
+		return nil, err
+	}
 	out := make([]models4togd.OccurrenceInfo, 0, len(occs))
 	for _, o := range occs {
 		out = append(out, models4togd.OccurrenceInfo{

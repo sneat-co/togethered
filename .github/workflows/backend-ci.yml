@@ -19,9 +19,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reject sibling implementation dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          violations="$(
+            rg -n -o 'github\.com/sneat-co/[a-z0-9-]+/backend' backend \
+              --glob '*.go' --glob 'go.mod' \
+              | grep -Ev 'github\.com/sneat-co/(togethered|ext-[a-z0-9-]+)/backend' \
+              || true
+          )"
+          if [[ -n "$violations" ]]; then
+            echo "Extension implementation imports are forbidden; use ext-<id>/backend contracts or injected ports."
+            echo "$violations"
+            exit 1
+          fi
+
   # Backend runs strongo's Standard Go CI (lint · test · build) AND auto-tags the
   # next backend/vX.Y.Z on push to main (conventional-commit version bump).
   backend:
+    needs: architecture
     uses: strongo/cicd/.github/workflows/workflow.yml@main
     permissions:
       contents: write
