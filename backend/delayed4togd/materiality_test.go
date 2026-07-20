@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -165,7 +165,7 @@ func TestLikelihoodOrdinal(t *testing.T) {
 
 func TestProcessIntentCreated_LikelihoodUnlikely(t *testing.T) {
 	// SYS-NTF-020: "unlikely" likelihood should skip fan-out, returning nil
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	seedIntent(t, db, "spot1", "intent-unlikely", &models4togd.IntentDbo{
 		SpotID: "spot1",
 		UserID: "user1",
@@ -183,7 +183,7 @@ func TestProcessIntentCreated_LikelihoodUnlikely(t *testing.T) {
 
 func TestProcessIntentCreated_LikelihoodNo(t *testing.T) {
 	// SYS-NTF-020: "no" likelihood should skip fan-out
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	seedIntent(t, db, "spot1", "intent-no", &models4togd.IntentDbo{
 		SpotID: "spot1",
 		UserID: "user1",

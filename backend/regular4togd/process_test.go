@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/togethered/backend/const4togd"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
@@ -178,7 +178,7 @@ func processedExists(t *testing.T, db dal.DB, date string) (*models4togd.Regular
 // ---- Deps.validate ----
 
 func TestDepsValidate(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	full := newDeps(db, &fakeSchedules{}, &fakeExpander{}, &fakeIntents{}, &fakeSender{})
 	if err := full.validate(); err != nil {
 		t.Fatalf("full deps should validate: %v", err)
@@ -209,7 +209,7 @@ func TestProcess_ValidateErrorPropagates(t *testing.T) {
 // ---- ProcessRegularOccurrences: list / expander errors ----
 
 func TestProcess_ListActiveRegularsError(t *testing.T) {
-	deps := newDeps(dalgo2memory.NewDB(),
+	deps := newDeps(sneatcoretesting.NewMemoryDB(),
 		&fakeSchedules{listErr: errors.New("boom")}, &fakeExpander{}, &fakeIntents{}, &fakeSender{})
 	if _, err := ProcessRegularOccurrences(context.Background(), deps, fixedNow()); err == nil {
 		t.Fatal("expected error from ListActiveRegulars")
@@ -221,7 +221,7 @@ func TestProcess_ExpanderError(t *testing.T) {
 	sch := &fakeSchedules{actives: []models4togd.RegularActivity{
 		oneActivity(map[string]models4togd.RegularMember{"u1": {DefaultLikelihood: models4togd.LikelihoodLikely}}),
 	}}
-	deps := newDeps(dalgo2memory.NewDB(), sch, &fakeExpander{err: errors.New("expand boom")}, &fakeIntents{}, &fakeSender{})
+	deps := newDeps(sneatcoretesting.NewMemoryDB(), sch, &fakeExpander{err: errors.New("expand boom")}, &fakeIntents{}, &fakeSender{})
 	if _, err := ProcessRegularOccurrences(context.Background(), deps, now); err == nil {
 		t.Fatal("expected joined error from Expander")
 	}
@@ -232,7 +232,7 @@ func TestProcess_ExpanderError(t *testing.T) {
 func TestProcess_HappyPathThenIdempotent(t *testing.T) {
 	ctx := context.Background()
 	now := fixedNow()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	o := occ(now, 24*time.Hour) // due, not late
 	sch := &fakeSchedules{actives: []models4togd.RegularActivity{
 		oneActivity(map[string]models4togd.RegularMember{
@@ -315,7 +315,7 @@ func TestProcess_NotDueSkipped(t *testing.T) {
 		oneActivity(map[string]models4togd.RegularMember{"u1": {DefaultLikelihood: models4togd.LikelihoodLikely}}),
 	}}
 	intents := &fakeIntents{}
-	deps := newDeps(dalgo2memory.NewDB(), sch,
+	deps := newDeps(sneatcoretesting.NewMemoryDB(), sch,
 		&fakeExpander{occs: []models4togd.OccurrenceInfo{occ(now, 72*time.Hour)}}, // beyond 48h horizon
 		intents, &fakeSender{})
 	res, err := ProcessRegularOccurrences(context.Background(), deps, now)
@@ -331,7 +331,7 @@ func TestProcess_NotDueSkipped(t *testing.T) {
 
 func TestProcess_LateOccurrence(t *testing.T) {
 	now := fixedNow()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	o := occ(now, time.Hour) // inside T-2h
 	sch := &fakeSchedules{actives: []models4togd.RegularActivity{
 		oneActivity(map[string]models4togd.RegularMember{"u1": {DefaultLikelihood: models4togd.LikelihoodLikely}}),
@@ -353,7 +353,7 @@ func TestProcess_LateOccurrence(t *testing.T) {
 
 func TestProcess_PausedMemberExcluded(t *testing.T) {
 	now := fixedNow()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	o := occ(now, 24*time.Hour)
 	pausedUntil := now.Add(120 * time.Hour).Format(time.DateOnly) // after occurrence date
 	sch := &fakeSchedules{actives: []models4togd.RegularActivity{
@@ -381,7 +381,7 @@ func TestProcess_PausedMemberExcluded(t *testing.T) {
 func TestProcess_NoticeAlreadySent(t *testing.T) {
 	ctx := context.Background()
 	now := fixedNow()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	o := occ(now, 24*time.Hour)
 
 	// Pre-seed ONLY the notice marker (not the processed marker), simulating a
@@ -420,7 +420,7 @@ func TestProcess_SetIntentError(t *testing.T) {
 	sch := &fakeSchedules{actives: []models4togd.RegularActivity{
 		oneActivity(map[string]models4togd.RegularMember{"u1": {DefaultLikelihood: models4togd.LikelihoodLikely}}),
 	}}
-	deps := newDeps(dalgo2memory.NewDB(), sch,
+	deps := newDeps(sneatcoretesting.NewMemoryDB(), sch,
 		&fakeExpander{occs: []models4togd.OccurrenceInfo{occ(now, 24*time.Hour)}},
 		&fakeIntents{err: errors.New("setintent boom")}, &fakeSender{})
 	if _, err := ProcessRegularOccurrences(context.Background(), deps, now); err == nil {
@@ -433,7 +433,7 @@ func TestProcess_SenderError(t *testing.T) {
 	sch := &fakeSchedules{actives: []models4togd.RegularActivity{
 		oneActivity(map[string]models4togd.RegularMember{"u1": {DefaultLikelihood: models4togd.LikelihoodLikely}}),
 	}}
-	deps := newDeps(dalgo2memory.NewDB(), sch,
+	deps := newDeps(sneatcoretesting.NewMemoryDB(), sch,
 		&fakeExpander{occs: []models4togd.OccurrenceInfo{occ(now, 24*time.Hour)}},
 		&fakeIntents{}, &fakeSender{err: errors.New("send boom")})
 	if _, err := ProcessRegularOccurrences(context.Background(), deps, now); err == nil {
@@ -454,10 +454,10 @@ func TestProcess_DBFaults(t *testing.T) {
 	}
 	dbErr := errors.New("db boom")
 	cases := map[string]dal.DB{
-		"processed marker read error":  failGetDB{DB: dalgo2memory.NewDB(), failColl: models4togd.RegularOccurrencesCollection, err: dbErr},
-		"notice marker read error":     failGetDB{DB: dalgo2memory.NewDB(), failColl: models4togd.RegularNoticesCollection, err: dbErr},
-		"notice marker write error":    failSetDB{DB: dalgo2memory.NewDB(), failColl: models4togd.RegularNoticesCollection, err: dbErr},
-		"processed marker write error": failSetDB{DB: dalgo2memory.NewDB(), failColl: models4togd.RegularOccurrencesCollection, err: dbErr},
+		"processed marker read error":  failGetDB{DB: sneatcoretesting.NewMemoryDB(), failColl: models4togd.RegularOccurrencesCollection, err: dbErr},
+		"notice marker read error":     failGetDB{DB: sneatcoretesting.NewMemoryDB(), failColl: models4togd.RegularNoticesCollection, err: dbErr},
+		"notice marker write error":    failSetDB{DB: sneatcoretesting.NewMemoryDB(), failColl: models4togd.RegularNoticesCollection, err: dbErr},
+		"processed marker write error": failSetDB{DB: sneatcoretesting.NewMemoryDB(), failColl: models4togd.RegularOccurrencesCollection, err: dbErr},
 	}
 	for name, db := range cases {
 		t.Run(name, func(t *testing.T) {

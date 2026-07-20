@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
 	"github.com/dal-go/dalgo/recordset"
@@ -16,7 +16,7 @@ import (
 )
 
 func TestFacade_DB(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	f := newTestFacade(db)
 	if f.DB() != db {
 		t.Error("DB() should return the injected database")
@@ -225,7 +225,7 @@ func (d loadQueryErrorDB) ExecuteQueryToRecordsetReader(_ context.Context, _ dal
 }
 
 func TestLoadUserIntents_QueryError(t *testing.T) {
-	f := newTestFacade(loadQueryErrorDB{DB: dalgo2memory.NewDB(), queryErr: errors.New("query failed")})
+	f := newTestFacade(loadQueryErrorDB{DB: sneatcoretesting.NewMemoryDB(), queryErr: errors.New("query failed")})
 	if _, _, err := f.LoadUserIntents(context.Background(), 10, "u1", ""); err == nil {
 		t.Error("expected query error, got nil")
 	}
@@ -243,7 +243,7 @@ func (d getMultiErrorDB) GetMulti(_ context.Context, _ []dal.Record) error {
 }
 
 func TestLoadUserIntents_SpotGetMultiError(t *testing.T) {
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	tomorrow := time.Now().Add(24 * time.Hour).Format(time.DateOnly)
 	f0 := newTestFacade(memDB)
 	_ = f0

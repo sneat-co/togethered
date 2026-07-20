@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
@@ -69,7 +69,7 @@ type testOutingFacade struct {
 
 // newTestOutingFacade builds an OutingFacade over a fresh in-memory DB with fakes.
 func newTestOutingFacade() *testOutingFacade {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	prepay := &fakePrepay{}
 	attention := &fakeAttention{}
 	return &testOutingFacade{

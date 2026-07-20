@@ -49,6 +49,13 @@ func (f Facade) BindGroup(ctx context.Context, userID, spotID, platform, groupCh
 			return fmt.Errorf("BindGroup: load reverse binding: %w", err)
 		}
 
+		// Load the target forward record before making any change. This keeps the
+		// transaction compatible with Firestore's read-before-write requirement.
+		forwardEntry := models4togd.NewGroupBindingEntry(spotID, platform, groupChatID)
+		if err := tx.Get(ctx, forwardEntry.Record); err != nil && !dal.IsNotFound(err) {
+			return fmt.Errorf("BindGroup: load forward binding: %w", err)
+		}
+
 		now := time.Now()
 
 		if reverseEntry.Record.Exists() && reverseEntry.Data.SpotID != spotID {
@@ -64,11 +71,6 @@ func (f Facade) BindGroup(ctx context.Context, userID, spotID, platform, groupCh
 		}
 
 		// Write new forward record inside the spot's space.
-		forwardEntry := models4togd.NewGroupBindingEntry(spotID, platform, groupChatID)
-		if err := tx.Get(ctx, forwardEntry.Record); err != nil && !dal.IsNotFound(err) {
-			return fmt.Errorf("BindGroup: load forward binding: %w", err)
-		}
-
 		dbo := forwardEntry.Data
 		changed := false
 		if !forwardEntry.Record.Exists() {

@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/recordset"
 	"github.com/sneat-co/togethered/backend/models4togd"
@@ -67,7 +67,7 @@ func seedIntent(t *testing.T, db dal.DB, spotID, id string, data *models4togd.In
 
 func TestProcessIntentCreated_EmptyIntentID(t *testing.T) {
 	// Empty intentID → logus.Errorf branch covered, then db.Get returns not-found → nil
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	err := ProcessIntentCreated(context.Background(), db, &fakeSender{}, "spot1", "   ")
 	if err != nil {
 		t.Errorf("unexpected error for empty intentID: %v", err)
@@ -77,7 +77,7 @@ func TestProcessIntentCreated_EmptyIntentID(t *testing.T) {
 func TestProcessIntentCreated_IntentGetError(t *testing.T) {
 	// db.Get returns a non-NotFound error → covers the return err branch
 	wantErr := errors.New("internal db error")
-	db := getErrorDB{DB: dalgo2memory.NewDB(), getErr: wantErr}
+	db := getErrorDB{DB: sneatcoretesting.NewMemoryDB(), getErr: wantErr}
 	err := ProcessIntentCreated(context.Background(), db, &fakeSender{}, "spot1", "intent1")
 	if !errors.Is(err, wantErr) {
 		t.Errorf("err = %v, want to wrap %v", err, wantErr)
@@ -85,7 +85,7 @@ func TestProcessIntentCreated_IntentGetError(t *testing.T) {
 }
 
 func TestProcessIntentCreated_IntentNotFound(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	// Intent not seeded → record not found → should return nil (user deleted it)
 	err := ProcessIntentCreated(context.Background(), db, &fakeSender{}, "spot1", "missing-intent")
 	if err != nil {
@@ -94,7 +94,7 @@ func TestProcessIntentCreated_IntentNotFound(t *testing.T) {
 }
 
 func TestProcessIntentCreated_NoSpotID(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	seedIntent(t, db, "spot1", "intent1", &models4togd.IntentDbo{
 		SpotID: "", // no spot in DBO → getSubscriptionsForIntent not called
 		UserID: "user1",
@@ -106,7 +106,7 @@ func TestProcessIntentCreated_NoSpotID(t *testing.T) {
 }
 
 func TestProcessIntentCreated_WithSpotID_NoSubscribers(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	seedIntent(t, db, "spot1", "intent1", &models4togd.IntentDbo{
 		SpotID: "spot1",
 		UserID: "user1",
@@ -124,7 +124,7 @@ func TestProcessIntentCreated_WithSpotID_NoSubscribers(t *testing.T) {
 func TestGetSubscriptionsForIntent_ActivitiesContainsAll(t *testing.T) {
 	// When Activities already contains "*", the slices.Contains(activities, All)
 	// branch is true so activities = intent.Data.Activities (not appended).
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	seedIntent(t, db, "spot1", "intent4", &models4togd.IntentDbo{
 		SpotID: "spot1",
 		UserID: "user1",
@@ -145,7 +145,7 @@ func TestGetSubscriptionsForIntent_ActivitiesContainsAll(t *testing.T) {
 // ProcessIntentCreated returns nil too.
 func TestGetSubscriptionsForIntent_QueryError(t *testing.T) {
 	queryErr := errors.New("query engine failure")
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	seedIntent(t, memDB, "spot1", "intent-qerr", &models4togd.IntentDbo{
 		SpotID: "spot1",
 		UserID: "user1",
@@ -160,7 +160,7 @@ func TestGetSubscriptionsForIntent_QueryError(t *testing.T) {
 
 func TestGetSubscriptionsForIntent_ManyActivities(t *testing.T) {
 	// >10 activities → second batch loop iteration
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	activities := make([]string, 11)
 	for i := range activities {
 		activities[i] = "activity" + string(rune('a'+i))
@@ -180,7 +180,7 @@ func TestGetSubscriptionsForIntent_ManyActivities(t *testing.T) {
 
 func TestProcessIntentCreated_SenderError(t *testing.T) {
 	// A failing NotificationSender surfaces as an error from ProcessIntentCreated.
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	seedIntent(t, db, "spot1", "intent-err", &models4togd.IntentDbo{
 		SpotID: "spot1",
 		UserID: "author1",
