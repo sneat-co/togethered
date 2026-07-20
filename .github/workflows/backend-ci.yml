@@ -26,16 +26,28 @@ jobs:
       - name: Reject sibling implementation dependencies
         shell: bash
         run: |
-          set -o pipefail
-          violations="$(
-            rg -n -o 'github\.com/sneat-co/[a-z0-9-]+/backend' backend \
-              --glob '*.go' --glob 'go.mod' \
-              | grep -Ev 'github\.com/sneat-co/(togethered|ext-[a-z0-9-]+)/backend' \
-              || true
-          )"
+          set -euo pipefail
+          set +e
+          matches="$(git grep -nE 'github\.com/sneat-co/[a-z0-9-]+/backend' -- 'backend/*.mod' ':(glob)backend/**/*.go' 2>&1)"
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
+            printf '%s\n' "$matches" >&2
+            exit "$status"
+          fi
+
+          violations=""
+          if [ "$status" -eq 0 ]; then
+            while IFS= read -r match; do
+              case "$match" in
+                *github.com/sneat-co/togethered/backend*|*github.com/sneat-co/ext-*/backend*) ;;
+                *) violations="${violations}${match}"$'\n' ;;
+              esac
+            done <<< "$matches"
+          fi
           if [[ -n "$violations" ]]; then
             echo "Extension implementation imports are forbidden; use ext-<id>/backend contracts or injected ports."
-            echo "$violations"
+            printf '%s' "$violations"
             exit 1
           fi
 
@@ -53,3 +65,5 @@ jobs:
       GOPRIVATE: github.com/sneat-co
       goprivate_git_host: github.com/sneat-co
       tag_prefix: backend/v
+      # Measured after extraction; keep this floor non-decreasing.
+      min_test_coverage_percent: 94
