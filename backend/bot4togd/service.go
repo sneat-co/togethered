@@ -8,6 +8,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/sneat-core-modules/invitus/facade4invitus"
+	"github.com/sneat-co/sneat-core-modules/userus/facade4userus"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/sneat-go-core/models/dbmodels"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
@@ -21,6 +22,7 @@ import (
 // receives this interface from executable composition and never resolves a
 // Sneat database itself.
 type Service interface {
+	ConvoService
 	GetIntentView(context.Context, string, string, string) (IntentView, error)
 	GetSpotView(context.Context, string, string) (SpotView, error)
 	GetSpotDayView(context.Context, string, string, time.Time) (SpotDayView, error)
@@ -28,16 +30,24 @@ type Service interface {
 	GetIntentNotificationView(context.Context, string, string, string) (IntentNotificationView, error)
 	GetUserProfileShareView(context.Context, string, string) (UserProfileShareView, error)
 	GetUserProfileView(context.Context, string, string) (UserProfileView, error)
+	GetAppUser(context.Context, string) (UserEntry, error)
+	SetAppUserTimezone(context.Context, *time.Location) (UserEntry, error)
+	AddActivities(context.Context, string, []string) error
+	RemoveUserActivity(context.Context, string, string) (*models4togd.UserTogetheredEntry, error)
+	CreateSpot(context.Context, string, facade4togd.CreateSpotRequest) (models4togd.SpotEntry, *models4togd.UserTogetheredEntry, error)
+	SetFavoriteSpot(context.Context, string, string, bool) (models4togd.SpotEntry, *models4togd.UserTogetheredEntry, error)
+	LoadUserPlans(context.Context, string) ([]models4togd.IntentEntry, map[string]models4togd.SpotEntry, error)
 	CreateProfileShareInvite(context.Context, ProfileShareInviteRequest) (ProfileShareInvite, error)
 	MarkProfileShareInviteSent(context.Context, string, string) error
 	GetUser(context.Context, string) (*models4togd.UserTogetheredEntry, error)
 	GetFollowView(context.Context, string, models4togd.FollowKind, string) (FollowView, error)
-	LoadUserIntents(context.Context, string, string) ([]models4togd.IntentEntry, error)
 	SetSpotTimezone(context.Context, string, *time.Location) (models4togd.SpotEntry, error)
 	ProcessCardUpdate(context.Context, delayed4togd.CardMessenger, string, string, string, string, delayed4togd.DirtyReason) error
 	ProcessIntentCreated(context.Context, string, string) error
 	ResolveDisplay(context.Context) (func(string, models4togd.Likelihood) string, error)
 	GetGroupBindingByChat(context.Context, string, string) (string, error)
+	MuteGroup(context.Context, string, string, string) error
+	EnsureSpotDayCard(context.Context, string, string, string, time.Time, facade4togd.CardUpdater) error
 	CreateOuting(context.Context, CreateOutingRequest) (models4togd.OutingEntry, error)
 	CastOutingVote(context.Context, CastOutingVoteRequest) error
 	AdvanceOutingPhase(context.Context, AdvanceOutingPhaseRequest) error
@@ -152,6 +162,18 @@ func (service) GetIntentView(ctx context.Context, userID, intentID, spotID strin
 	return view, nil
 }
 
+func (service) DeleteIntent(ctx context.Context, spotID, intentID string) (string, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return "", err
+	}
+	intent, err := f.DeleteIntent(ctx, facade4togd.DeleteIntentRequest{SpotID: spotID, IntentID: intentID})
+	if err != nil {
+		return "", err
+	}
+	return intent.ID, nil
+}
+
 func (service) GetIntentNotificationView(ctx context.Context, userID, intentID, spotID string) (IntentNotificationView, error) {
 	if userID == "" || intentID == "" || spotID == "" {
 		return IntentNotificationView{}, fmt.Errorf("user, intent, and spot are required")
@@ -218,6 +240,81 @@ func (service) GetUserProfileView(ctx context.Context, targetUserID, currentUser
 	return view, nil
 }
 
+func (service) GetAppUser(ctx context.Context, userID string) (UserEntry, error) {
+	if userID == "" {
+		return UserEntry{}, fmt.Errorf("user is required")
+	}
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return UserEntry{}, err
+	}
+	entry := NewUserEntry(userID)
+	if err = db.Get(ctx, entry.Record); err != nil {
+		return UserEntry{}, err
+	}
+	return entry, nil
+}
+
+func (service) SetAppUserTimezone(ctx context.Context, location *time.Location) (UserEntry, error) {
+	userCtx, ok := ctx.(facade.ContextWithUser)
+	if !ok {
+		return UserEntry{}, fmt.Errorf("user-aware context is required")
+	}
+	return facade4userus.SetUserTimezone(userCtx, location)
+}
+
+func (service) AddActivities(ctx context.Context, userID string, activities []string) error {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return err
+	}
+	return f.AddActivities(ctx, userID, facade4togd.AddActivitiesRequest{Activities: activities})
+}
+
+func (service) RemoveUserActivity(ctx context.Context, userID, activityID string) (*models4togd.UserTogetheredEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return f.RemoveUserActivity(ctx, userID, activityID)
+}
+
+func (service) CreateSpot(ctx context.Context, userID string, request facade4togd.CreateSpotRequest) (models4togd.SpotEntry, *models4togd.UserTogetheredEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return models4togd.SpotEntry{}, nil, err
+	}
+	return f.CreateSpot(ctx, userID, request)
+}
+
+func (service) SetIntent(ctx context.Context, userID string, request facade4togd.SetIntentRequest) (models4togd.IntentEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return models4togd.IntentEntry{}, err
+	}
+	return f.SetIntent(ctx, userID, request)
+}
+
+func (service) SetFavoriteSpot(ctx context.Context, userID, spotID string, add bool) (models4togd.SpotEntry, *models4togd.UserTogetheredEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return models4togd.SpotEntry{}, nil, err
+	}
+	if add {
+		return f.AddSpot(ctx, userID, facade4togd.AddSpotToFavoritesRequest{SpotID: spotID})
+	}
+	spot, user, err := f.RemoveSpotFromFavorites(ctx, userID, facade4togd.RemoveSpotFromFavoritesRequest{SpotID: spotID})
+	return spot, &user, err
+}
+
+func (service) LoadUserPlans(ctx context.Context, userID string) ([]models4togd.IntentEntry, map[string]models4togd.SpotEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
+	return f.LoadUserIntents(ctx, 10, userID, "")
+}
+
 func (service) CreateProfileShareInvite(ctx context.Context, request ProfileShareInviteRequest) (ProfileShareInvite, error) {
 	if request.ProfileUserID == "" || request.SharerUserID == "" {
 		return ProfileShareInvite{}, fmt.Errorf("profile user and sharer are required")
@@ -271,6 +368,14 @@ func (service) GetSpotView(ctx context.Context, userID, spotID string) (SpotView
 	return view, nil
 }
 
+func (service) GetSpot(ctx context.Context, spotID string) (models4togd.SpotEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return models4togd.SpotEntry{}, err
+	}
+	return f.GetSpot(ctx, spotID)
+}
+
 func (service) GetSpotDayView(ctx context.Context, userID, spotID string, date time.Time) (SpotDayView, error) {
 	if spotID == "" {
 		return SpotDayView{}, fmt.Errorf("spot is required")
@@ -292,6 +397,22 @@ func (service) GetSpotDayView(ctx context.Context, userID, spotID string, date t
 		return SpotDayView{}, err
 	}
 	return view, nil
+}
+
+func (service) GetSpotDay(ctx context.Context, spotID string, date time.Time) (models4togd.SpotDayEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return models4togd.SpotDayEntry{}, err
+	}
+	return f.GetSpotDay(ctx, spotID, date)
+}
+
+func (service) SearchSpotsByTitlePrefix(ctx context.Context, userID, prefix string) ([]facade4togd.SpotMatch, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return f.SearchSpotsByTitlePrefix(ctx, userID, prefix)
 }
 
 func (service) GetSpotDays(ctx context.Context, spotID string, startDate, endDate time.Time) ([]models4togd.SpotDayEntry, error) {
@@ -344,6 +465,41 @@ func (service) GetFollowView(ctx context.Context, userID string, targetKind mode
 	return view, nil
 }
 
+func (service) SetFollowing(ctx context.Context, userID string, request facade4togd.FollowingRequest, follow bool) (facade4togd.SetFollowResult, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return facade4togd.SetFollowResult{}, err
+	}
+	if follow {
+		return f.AddFollows(ctx, userID, request)
+	}
+	return f.Unfollow(ctx, userID, request)
+}
+
+func (service) ListSpotRegulars(ctx context.Context, spotID string) ([]models4togd.RegularActivity, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return f.ListSpotRegulars(ctx, spotID)
+}
+
+func (service) JoinRegular(ctx context.Context, userID, spotID, happeningID string, likelihood models4togd.Likelihood) (models4togd.RegularActivity, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return models4togd.RegularActivity{}, err
+	}
+	return f.JoinRegular(ctx, userID, spotID, happeningID, likelihood)
+}
+
+func (service) SetLiftSignal(ctx context.Context, userID string, request facade4togd.SetLiftSignalRequest) error {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return err
+	}
+	return f.SetLiftSignal(ctx, userID, request)
+}
+
 func (service) LoadUserIntents(ctx context.Context, userID, spotID string) ([]models4togd.IntentEntry, error) {
 	f, err := integration4togd.GetFacade(ctx)
 	if err != nil {
@@ -368,6 +524,31 @@ func (service) GetGroupBindingByChat(ctx context.Context, platform, groupChatID 
 	}
 	spotID, _, err := f.GetGroupBindingByChat(ctx, platform, groupChatID)
 	return spotID, err
+}
+
+func (service) MuteGroup(ctx context.Context, userID, platform, groupChatID string) error {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return err
+	}
+	spotID, _, err := f.GetGroupBindingByChat(ctx, platform, groupChatID)
+	if err != nil {
+		return err
+	}
+	return f.BindGroup(ctx, userID, spotID, platform, groupChatID, true)
+}
+
+func (service) EnsureSpotDayCard(ctx context.Context, userID, platform, groupChatID string, date time.Time, updater facade4togd.CardUpdater) error {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return err
+	}
+	resolveDisplay, err := service{}.ResolveDisplay(ctx)
+	if err != nil {
+		return err
+	}
+	_, err = f.EnsureSpotDayCard(ctx, userID, platform, groupChatID, date, resolveDisplay, updater)
+	return err
 }
 
 func outingFacade(ctx context.Context) (facade4togd.OutingFacade, error) {

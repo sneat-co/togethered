@@ -10,6 +10,7 @@ require (
 	github.com/sneat-co/ext-calendarius/backend v0.0.2
 	github.com/sneat-co/sneat-core-modules v0.53.4
 	github.com/sneat-co/sneat-go-core v0.60.3
+	github.com/strongo/decimal v0.1.2
 	github.com/strongo/delaying v0.2.3
 	github.com/strongo/logus v0.4.1
 	github.com/strongo/random v0.0.1
@@ -31,6 +32,6 @@ require (
 	github.com/sneat-co/ext-contactus/backend v0.1.3 // indirect
 	github.com/sneat-co/sneat-translations v0.9.0 // indirect
 	github.com/strongo/analytics v0.2.5 // indirect
-	github.com/strongo/decimal v0.1.2 // indirect
 	github.com/strongo/i18n v0.8.13 // indirect
+	golang.org/x/crypto v0.53.0 // indirect
 )
