@@ -5,11 +5,12 @@ Go domain module for ToGethered. Module path: `github.com/sneat-co/togethered/ba
 `eventius/backend`).
 
 Built to the org standard
-[`sneat-specs/standards/extension-backend-architecture.md`](https://github.com/sneat-co/sneat-specs):
-the module depends on `dal-go/dalgo` (plus small generic utility libraries) and
-imports **no** `sneat-go-core`, `sneat-core-modules`, or other extensions'
-backends. Platform needs are expressed as **ports** (small interfaces defined
-here); the adapters live in the host composition root (`sneat-go`).
+[`sneat-specs/standards/extension-backend-architecture.md`](https://github.com/sneat-co/sneat-specs).
+The domain/application packages expose small ports and do not import concrete
+platform or sibling-extension implementations. Concrete non-bot adapters are
+isolated in `integration4togd`; bot delivery is in
+`sneat-bots/extensions/togethered`. `sneat-go` only binds their final host
+callbacks and registrations.
 
 ## Packages
 
@@ -20,10 +21,12 @@ here); the adapters live in the host composition root (`sneat-go`).
 | `visibility4togd` | Identity-level resolver (visibility-and-identity §2.3) |
 | `facade4togd` | Application commands — the only writers. `Facade` struct carries the injected `dal.DB` + ports |
 | `delayed4togd` | Notification decision logic (materiality, weekday filter, fan-out targeting) behind the `NotificationSender` port |
+| `delayer4togd` | Queue handles and enqueue helpers; handlers are registered by bot delivery at composition time |
+| `integration4togd` | Concrete Sneat platform and sibling-extension adapters, facade construction, and the recurring-activity sweep |
 
-## Ports (implemented by sneat-go adapters)
+## Ports and composition
 
-- `facade4togd.UserBriefProvider` — user display name + IANA timezone.
+- `facade4togd.UserBriefProvider` — user display name + IANA timezone; implemented in `integration4togd`.
 - `facade4togd.EdgeWriter` — co-attendee relationship-graph edge writes
   (the co-presence *rule* lives here; only write mechanics cross the port).
 - `facade4togd.SpotSpaceEnsurer` — create-if-absent the `SpaceTypeSpot` space
@@ -31,7 +34,12 @@ here); the adapters live in the host composition root (`sneat-go`).
 - `facade4togd.IntentScheduler` — enqueue delayed intent-created/changed
   processing (queue mechanics are host-side; the decision logic is here in
   `delayed4togd`).
-- `delayed4togd.NotificationSender` — deliver a user notification request.
+- `delayed4togd.NotificationSender` — deliver a user notification request. `integration4togd` maps the domain request to a host-neutral callback; `sneat-go` supplies the final notificator binding.
+
+The only executable composition for Togethered is
+`sneat-go/pkg/modules/togethered/module.go`. It configures the notification and
+Debtus-payment callbacks and registers bot profiles/delayed handlers. No
+Togethered business, persistence, command, or presentation logic belongs there.
 
 Calendarius/regular-activities integration is a future port — see
 `facade4togd/ports.go`.

@@ -99,7 +99,7 @@ func TestWeekdayFilter_MatchingWeekdayNotifies(t *testing.T) {
 	if notified["weekend-subscriber"] != 0 {
 		t.Errorf("weekend-subscriber notifications = %d, want 0", notified["weekend-subscriber"])
 	}
-	// The port request carries the spot scope for the host adapter.
+	// The port request carries the spot scope for the integration adapter.
 	for _, r := range sender.got {
 		if r.SpotID != "spot2" {
 			t.Errorf("request SpotID = %q, want 'spot2'", r.SpotID)

@@ -7,7 +7,7 @@
 // It composes with facade4togd (SetIntent path for provisional intents,
 // RegularScheduleStore + OccurrenceExpander ports) and delayed4togd
 // (NotificationSender). The queue mechanics (the daily per-tz sweep trigger,
-// delayed-func registration) are host wiring in sneat-go; the host handler calls
+// delayed-func registration) are bot delivery/composition; the delivery handler calls
 // ProcessRegularOccurrences.
 //
 // This package deliberately does NOT re-implement recurrence math or DST: the
