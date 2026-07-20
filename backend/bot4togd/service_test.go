@@ -9,6 +9,7 @@ import (
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
+	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
 // The delivery boundary must fail explicitly when executable composition has
@@ -30,5 +31,30 @@ func TestServiceUsesConfiguredDatabase(t *testing.T) {
 	}
 	if err := s.ProcessIntentCreated(ctx, "spot", "intent"); err != nil {
 		t.Fatalf("ProcessIntentCreated() error = %v, want nil for an already-deleted intent", err)
+	}
+}
+
+func TestServiceGetIntentView(t *testing.T) {
+	db := dalgo2memory.NewDB()
+	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
+	setter, ok := db.(dal.Setter)
+	if !ok {
+		t.Fatal("memory DB does not implement dal.Setter")
+	}
+	spot := models4togd.NewSpotEntry("spot")
+	intent := models4togd.NewIntentEntry("spot", "intent")
+	subscription := models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, "spot"), "user")
+	for _, record := range []dal.Record{spot.Record, intent.Record, subscription.Record} {
+		if err := setter.Set(ctx, record); err != nil {
+			t.Fatalf("seed record: %v", err)
+		}
+	}
+
+	view, err := NewService().GetIntentView(ctx, "user", "intent", "spot")
+	if err != nil {
+		t.Fatalf("GetIntentView() error = %v", err)
+	}
+	if view.Intent.ID != "intent" || view.Spot.ID != "spot" || view.Subscription.ID == "" {
+		t.Fatalf("GetIntentView() = %#v", view)
 	}
 }

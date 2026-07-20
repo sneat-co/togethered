@@ -17,14 +17,46 @@ import (
 // receives this interface from executable composition and never resolves a
 // Sneat database itself.
 type Service interface {
+	GetIntentView(context.Context, string, string, string) (IntentView, error)
 	ProcessCardUpdate(context.Context, delayed4togd.CardMessenger, string, string, string, string, delayed4togd.DirtyReason) error
 	ProcessIntentCreated(context.Context, string, string) error
 	ResolveDisplay(context.Context) (func(string, models4togd.Likelihood) string, error)
 }
 
+// IntentView is the complete read model needed to render one intent command.
+// It keeps record assembly and not-found semantics in Togethered's backend.
+type IntentView struct {
+	Intent       models4togd.IntentEntry
+	Spot         models4togd.SpotEntry
+	Subscription models4togd.SubscriptionEntry
+}
+
 type service struct{}
 
 func NewService() Service { return service{} }
+
+func (service) GetIntentView(ctx context.Context, userID, intentID, spotID string) (IntentView, error) {
+	if spotID == "" {
+		return IntentView{}, fmt.Errorf("spot is required")
+	}
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return IntentView{}, err
+	}
+	view := IntentView{
+		Intent:       models4togd.NewIntentEntry(spotID, intentID),
+		Spot:         models4togd.NewSpotEntry(spotID),
+		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, spotID), userID),
+	}
+	records := []dal.Record{view.Intent.Record, view.Spot.Record, view.Subscription.Record}
+	if err = db.GetMulti(ctx, records); err != nil {
+		return IntentView{}, err
+	}
+	if err = dal.AnyRecordWithError(records...); err != nil {
+		return IntentView{}, err
+	}
+	return view, nil
+}
 
 func (service) ResolveDisplay(ctx context.Context) (func(string, models4togd.Likelihood) string, error) {
 	db, err := facade.GetSneatDB(ctx)
