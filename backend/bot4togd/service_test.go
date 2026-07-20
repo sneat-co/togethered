@@ -58,3 +58,42 @@ func TestServiceGetIntentView(t *testing.T) {
 		t.Fatalf("GetIntentView() = %#v", view)
 	}
 }
+
+func TestServiceGetSpotView(t *testing.T) {
+	db := dalgo2memory.NewDB()
+	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
+	setter := db.(dal.Setter)
+	spot := models4togd.NewSpotEntry("spot")
+	spot.Data.Title = "Test spot"
+	subscription := models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, "spot"), "user")
+	user := models4togd.NewUserTogetheredEntry("user")
+	for _, record := range []dal.Record{spot.Record, subscription.Record, user.Record} {
+		if err := setter.Set(ctx, record); err != nil {
+			t.Fatalf("seed record: %v", err)
+		}
+	}
+
+	view, err := NewService().GetSpotView(ctx, "user", "spot")
+	if err != nil {
+		t.Fatalf("GetSpotView() error = %v", err)
+	}
+	if view.Spot.ID != "spot" || view.Subscription.ID == "" || view.User == nil || view.User.ID != "user" {
+		t.Fatalf("GetSpotView() = %#v", view)
+	}
+	intents, err := NewService().LoadUserIntents(ctx, "user", "spot")
+	if err != nil {
+		t.Fatalf("LoadUserIntents() error = %v", err)
+	}
+	if len(intents) != 0 {
+		t.Fatalf("LoadUserIntents() = %#v, want no plans", intents)
+	}
+	if _, err = NewService().SetSpotTimezone(ctx, "spot", nil); err == nil {
+		t.Fatal("SetSpotTimezone() error = nil, want validation error for nil timezone")
+	}
+}
+
+func TestServiceRejectsMissingSpotID(t *testing.T) {
+	if _, err := NewService().GetSpotView(context.Background(), "user", ""); err == nil {
+		t.Fatal("GetSpotView() error = nil, want required spot error")
+	}
+}

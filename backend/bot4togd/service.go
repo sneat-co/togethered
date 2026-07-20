@@ -18,6 +18,9 @@ import (
 // Sneat database itself.
 type Service interface {
 	GetIntentView(context.Context, string, string, string) (IntentView, error)
+	GetSpotView(context.Context, string, string) (SpotView, error)
+	LoadUserIntents(context.Context, string, string) ([]models4togd.IntentEntry, error)
+	SetSpotTimezone(context.Context, string, *time.Location) (models4togd.SpotEntry, error)
 	ProcessCardUpdate(context.Context, delayed4togd.CardMessenger, string, string, string, string, delayed4togd.DirtyReason) error
 	ProcessIntentCreated(context.Context, string, string) error
 	ResolveDisplay(context.Context) (func(string, models4togd.Likelihood) string, error)
@@ -29,6 +32,13 @@ type IntentView struct {
 	Intent       models4togd.IntentEntry
 	Spot         models4togd.SpotEntry
 	Subscription models4togd.SubscriptionEntry
+}
+
+// SpotView contains the records required to render a spot and its controls.
+type SpotView struct {
+	Spot         models4togd.SpotEntry
+	Subscription models4togd.SubscriptionEntry
+	User         *models4togd.UserTogetheredEntry
 }
 
 type service struct{}
@@ -56,6 +66,46 @@ func (service) GetIntentView(ctx context.Context, userID, intentID, spotID strin
 		return IntentView{}, err
 	}
 	return view, nil
+}
+
+func (service) GetSpotView(ctx context.Context, userID, spotID string) (SpotView, error) {
+	if spotID == "" {
+		return SpotView{}, fmt.Errorf("spot is required")
+	}
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return SpotView{}, err
+	}
+	view := SpotView{
+		Spot:         models4togd.NewSpotEntry(spotID),
+		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, spotID), userID),
+		User:         models4togd.NewUserTogetheredEntry(userID),
+	}
+	records := []dal.Record{view.Spot.Record, view.Subscription.Record, view.User.Record}
+	if err = db.GetMulti(ctx, records); err != nil {
+		return SpotView{}, err
+	}
+	if err = dal.AnyRecordWithError(records...); err != nil {
+		return SpotView{}, err
+	}
+	return view, nil
+}
+
+func (service) LoadUserIntents(ctx context.Context, userID, spotID string) ([]models4togd.IntentEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return nil, err
+	}
+	intents, _, err := f.LoadUserIntents(ctx, 10, userID, spotID)
+	return intents, err
+}
+
+func (service) SetSpotTimezone(ctx context.Context, spotID string, location *time.Location) (models4togd.SpotEntry, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return models4togd.SpotEntry{}, err
+	}
+	return f.SetSpotTimezone(ctx, spotID, location)
 }
 
 func (service) ResolveDisplay(ctx context.Context) (func(string, models4togd.Likelihood) string, error) {
