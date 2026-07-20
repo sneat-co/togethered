@@ -8,27 +8,14 @@ import (
 	"reflect"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/sneat-co/calendarius/backend/const4calendarius"
-	"github.com/sneat-co/calendarius/backend/dbo4calendarius"
-	"github.com/sneat-co/sneat-go-core/coretypes"
+	"github.com/sneat-co/ext-calendarius/backend/calendariusmodels"
+	calendariuscontract "github.com/sneat-co/ext-calendarius/backend/facade4calendarius"
 	"github.com/sneat-co/togethered/backend/const4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
-// overlayExtID keys the ToGethered overlay on a happening's Ext seam.
-var overlayExtID = coretypes.ExtID(const4togd.ExtensionID)
-
-// newHappeningKeyInSpot builds /spaces/spot~{spotID}/ext/calendarius/happenings/{id}
-// by hand. It cannot use dbo4calendarius.NewHappeningKey (nor facade4calendarius
-// wrappers, which route through it) because that goes via dbo4spaceus.NewSpaceKey,
-// which (sneat-core-modules ≤ v0.45.4) PANICS on the reserved "spot~" space-id
-// prefix — the same reason adapters.go builds spot keys by hand.
-// TODO(upstream): use the calendarius wrappers once NewSpaceKey accepts spot~.
-func newHappeningKeyInSpot(spotID, happeningID string) *dal.Key {
-	extKey := dal.NewKeyWithParentAndID(newSpotSpaceKey(spotID), "ext", const4calendarius.ExtensionID)
-	return dal.NewKeyWithParentAndID(extKey, const4calendarius.HappeningsCollection, happeningID)
-}
+const overlayExtID = const4togd.ExtensionID
 
 // errViaCalendarius is returned by the pattern-mutation methods: a Regular
 // Activity IS a calendarius recurring happening (kind "activity"), so the
@@ -41,46 +28,36 @@ var errViaCalendarius = errors.New("recurring activities are calendarius happeni
 // calendarius happenings. The read path (ListActiveRegulars/ReadRegular) and the
 // overlay write (UpdateOverlay — join/pause/leave) are what the horizon sweep
 // and membership need; pattern mutations live in calendarius (see errViaCalendarius).
-type regularScheduleStore struct{ db dal.DB }
+type regularScheduleStore struct {
+	db       dal.DB
+	calendar calendariuscontract.RecurringHappeningsFacade
+}
 
 // ListActiveRegulars returns every active recurring activity across all spot
 // spaces: a collection-group scan of happenings, kept to those with kind
 // "activity", status "active", and a ToGethered overlay. Filtering is in Go
 // (index-free), matching the existing cross-space query convention.
 func (s regularScheduleStore) ListActiveRegulars(ctx context.Context) ([]models4togd.RegularActivity, error) {
-	q := dal.From(dal.NewRootCollectionRef(const4calendarius.HappeningsCollection, "")).
-		NewQuery().
-		SelectIntoRecord(func() dal.Record {
-			return dal.NewRecordWithData(
-				dal.NewIncompleteKey(const4calendarius.HappeningsCollection, reflect.String, nil),
-				new(dbo4calendarius.HappeningDbo),
-			).SetError(nil)
-		})
-	records, err := dal.ExecuteQueryAndReadAllToRecords(ctx, q, s.db)
+	records, err := s.calendar.ListActiveRecurring(ctx, "activity")
 	if err != nil {
 		return nil, fmt.Errorf("failed to list happenings: %w", err)
 	}
 	var activities []models4togd.RegularActivity
-	for _, rec := range records {
-		dbo, _ := rec.Data().(*dbo4calendarius.HappeningDbo)
-		if dbo == nil || dbo.Kind != dbo4calendarius.HappeningKindActivity || dbo.Status != dbo4calendarius.HappeningStatusActive {
-			continue
-		}
-		overlay, ok := parseOverlay(dbo)
+	for _, happening := range records {
+		overlay, ok := parseOverlay(happening)
 		if !ok || overlay.SpotID == "" {
 			continue // not a ToGethered-managed activity (no overlay yet)
 		}
-		happeningID, _ := rec.Key().ID.(string)
-		if happeningID == "" {
+		if happening.ID == "" {
 			continue
 		}
-		if err := s.hydrateMembers(ctx, overlay.SpotID, happeningID, &overlay); err != nil {
+		if err := s.hydrateMembers(ctx, overlay.SpotID, happening.ID, &overlay); err != nil {
 			return nil, err
 		}
 		activities = append(activities, models4togd.RegularActivity{
-			HappeningID: happeningID,
+			HappeningID: happening.ID,
 			SpotID:      overlay.SpotID,
-			Active:      true,
+			Active:      happening.Active,
 			Overlay:     overlay,
 		})
 	}
@@ -90,19 +67,18 @@ func (s regularScheduleStore) ListActiveRegulars(ctx context.Context) ([]models4
 // ReadRegular reads one happening (in the spot's space) and projects it plus its
 // ToGethered overlay into a RegularActivity.
 func (s regularScheduleStore) ReadRegular(ctx context.Context, spotID, happeningID string) (models4togd.RegularActivity, error) {
-	dbo := new(dbo4calendarius.HappeningDbo)
-	rec := dal.NewRecordWithData(newHappeningKeyInSpot(spotID, happeningID), dbo)
-	if err := s.db.Get(ctx, rec); err != nil {
+	happening, err := s.calendar.GetRecurring(ctx, models4togd.SpotSpaceID(spotID), happeningID)
+	if err != nil {
 		return models4togd.RegularActivity{}, err
 	}
-	overlay, _ := parseOverlay(dbo)
+	overlay, _ := parseOverlay(happening)
 	if err := s.hydrateMembers(ctx, spotID, happeningID, &overlay); err != nil {
 		return models4togd.RegularActivity{}, err
 	}
 	return models4togd.RegularActivity{
 		HappeningID: happeningID,
 		SpotID:      spotID,
-		Active:      dbo.Status == dbo4calendarius.HappeningStatusActive,
+		Active:      happening.Active,
 		Overlay:     overlay,
 	}, nil
 }
@@ -138,18 +114,7 @@ func (s regularScheduleStore) writeOverlayToHappening(ctx context.Context, spotI
 	if err != nil {
 		return fmt.Errorf("failed to marshal overlay: %w", err)
 	}
-	return s.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
-		dbo := new(dbo4calendarius.HappeningDbo)
-		record := dal.NewRecordWithData(newHappeningKeyInSpot(spotID, happeningID), dbo)
-		if err := tx.Get(ctx, record); err != nil {
-			return err
-		}
-		if dbo.Ext == nil {
-			dbo.Ext = map[coretypes.ExtID]json.RawMessage{}
-		}
-		dbo.Ext[overlayExtID] = raw
-		return tx.Set(ctx, record)
-	})
+	return s.calendar.SetExtensionData(ctx, models4togd.SpotSpaceID(spotID), happeningID, overlayExtID, raw)
 }
 
 // hydrateMembers loads the overflow members into overlay.Members when the
@@ -274,8 +239,8 @@ func (s regularScheduleStore) CancelRegular(context.Context, string, string) err
 
 // parseOverlay decodes the ToGethered overlay from a happening's Ext seam.
 // Returns ok=false when the happening carries no (valid) togethered overlay.
-func parseOverlay(dbo *dbo4calendarius.HappeningDbo) (models4togd.RegularOverlay, bool) {
-	raw, ok := dbo.Ext[overlayExtID]
+func parseOverlay(happening calendariusmodels.RecurringHappening) (models4togd.RegularOverlay, bool) {
+	raw, ok := happening.Extensions[overlayExtID]
 	if !ok || len(raw) == 0 {
 		return models4togd.RegularOverlay{}, false
 	}
