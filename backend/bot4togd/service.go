@@ -19,6 +19,8 @@ import (
 type Service interface {
 	GetIntentView(context.Context, string, string, string) (IntentView, error)
 	GetSpotView(context.Context, string, string) (SpotView, error)
+	GetSpotDayView(context.Context, string, string, time.Time) (SpotDayView, error)
+	GetUser(context.Context, string) (*models4togd.UserTogetheredEntry, error)
 	LoadUserIntents(context.Context, string, string) ([]models4togd.IntentEntry, error)
 	SetSpotTimezone(context.Context, string, *time.Location) (models4togd.SpotEntry, error)
 	ProcessCardUpdate(context.Context, delayed4togd.CardMessenger, string, string, string, string, delayed4togd.DirtyReason) error
@@ -39,6 +41,13 @@ type SpotView struct {
 	Spot         models4togd.SpotEntry
 	Subscription models4togd.SubscriptionEntry
 	User         *models4togd.UserTogetheredEntry
+}
+
+// SpotDayView contains the records required to render a single spot-day.
+type SpotDayView struct {
+	Spot         models4togd.SpotEntry
+	SpotDay      models4togd.SpotDayEntry
+	Subscription models4togd.SubscriptionEntry
 }
 
 type service struct{}
@@ -89,6 +98,44 @@ func (service) GetSpotView(ctx context.Context, userID, spotID string) (SpotView
 		return SpotView{}, err
 	}
 	return view, nil
+}
+
+func (service) GetSpotDayView(ctx context.Context, userID, spotID string, date time.Time) (SpotDayView, error) {
+	if spotID == "" {
+		return SpotDayView{}, fmt.Errorf("spot is required")
+	}
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return SpotDayView{}, err
+	}
+	view := SpotDayView{
+		Spot:         models4togd.NewSpotEntry(spotID),
+		SpotDay:      models4togd.NewSpotDayEntry(spotID, date),
+		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, spotID), userID),
+	}
+	records := []dal.Record{view.Spot.Record, view.SpotDay.Record, view.Subscription.Record}
+	if err = db.GetMulti(ctx, records); err != nil {
+		return SpotDayView{}, err
+	}
+	if err = dal.AnyRecordWithError(records...); err != nil {
+		return SpotDayView{}, err
+	}
+	return view, nil
+}
+
+func (service) GetUser(ctx context.Context, userID string) (*models4togd.UserTogetheredEntry, error) {
+	if userID == "" {
+		return nil, fmt.Errorf("user is required")
+	}
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return nil, err
+	}
+	user := models4togd.NewUserTogetheredEntry(userID)
+	if err = db.Get(ctx, user.Record); err != nil && !dal.IsNotFound(err) {
+		return nil, err
+	}
+	return user, nil
 }
 
 func (service) LoadUserIntents(ctx context.Context, userID, spotID string) ([]models4togd.IntentEntry, error) {

@@ -3,7 +3,9 @@ package bot4togd
 
 import (
 	"context"
+	"errors"
 	"testing"
+	"time"
 
 	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
@@ -67,7 +69,9 @@ func TestServiceGetSpotView(t *testing.T) {
 	spot.Data.Title = "Test spot"
 	subscription := models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, "spot"), "user")
 	user := models4togd.NewUserTogetheredEntry("user")
-	for _, record := range []dal.Record{spot.Record, subscription.Record, user.Record} {
+	date := time.Date(2026, time.July, 20, 0, 0, 0, 0, time.UTC)
+	spotDay := models4togd.NewSpotDayEntry("spot", date)
+	for _, record := range []dal.Record{spot.Record, subscription.Record, user.Record, spotDay.Record} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
 		}
@@ -79,6 +83,20 @@ func TestServiceGetSpotView(t *testing.T) {
 	}
 	if view.Spot.ID != "spot" || view.Subscription.ID == "" || view.User == nil || view.User.ID != "user" {
 		t.Fatalf("GetSpotView() = %#v", view)
+	}
+	loadedUser, err := NewService().GetUser(ctx, "user")
+	if err != nil {
+		t.Fatalf("GetUser() error = %v", err)
+	}
+	if loadedUser.ID != "user" {
+		t.Fatalf("GetUser().ID = %q, want user", loadedUser.ID)
+	}
+	dayView, err := NewService().GetSpotDayView(ctx, "user", "spot", date)
+	if err != nil {
+		t.Fatalf("GetSpotDayView() error = %v", err)
+	}
+	if dayView.Spot.ID != "spot" || dayView.SpotDay.ID == "" || dayView.Subscription.ID == "" {
+		t.Fatalf("GetSpotDayView() = %#v", dayView)
 	}
 	intents, err := NewService().LoadUserIntents(ctx, "user", "spot")
 	if err != nil {
@@ -93,7 +111,32 @@ func TestServiceGetSpotView(t *testing.T) {
 }
 
 func TestServiceRejectsMissingSpotID(t *testing.T) {
+	if _, err := NewService().GetIntentView(context.Background(), "user", "intent", ""); err == nil {
+		t.Fatal("GetIntentView() error = nil, want required spot error")
+	}
+	if _, err := NewService().GetUser(context.Background(), ""); err == nil {
+		t.Fatal("GetUser() error = nil, want required user error")
+	}
 	if _, err := NewService().GetSpotView(context.Background(), "user", ""); err == nil {
 		t.Fatal("GetSpotView() error = nil, want required spot error")
+	}
+	if _, err := NewService().GetSpotDayView(context.Background(), "user", "", time.Now()); err == nil {
+		t.Fatal("GetSpotDayView() error = nil, want required spot error")
+	}
+}
+
+func TestServicePropagatesDatabaseResolverError(t *testing.T) {
+	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) {
+		return nil, errors.New("database unavailable")
+	})
+	s := NewService()
+	if _, err := s.GetIntentView(ctx, "user", "intent", "spot"); err == nil {
+		t.Fatal("GetIntentView() error = nil")
+	}
+	if _, err := s.GetSpotView(ctx, "user", "spot"); err == nil {
+		t.Fatal("GetSpotView() error = nil")
+	}
+	if _, err := s.GetSpotDayView(ctx, "user", "spot", time.Now()); err == nil {
+		t.Fatal("GetSpotDayView() error = nil")
 	}
 }
