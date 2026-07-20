@@ -29,6 +29,8 @@ require (
 	github.com/mschoch/smat v0.2.0 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/sneat-co/ext-contactus/backend v0.1.3 // indirect
+	github.com/sneat-co/sneat-translations v0.9.0 // indirect
 	github.com/strongo/analytics v0.2.5 // indirect
 	github.com/strongo/decimal v0.1.2 // indirect
+	github.com/strongo/i18n v0.8.13 // indirect
 )

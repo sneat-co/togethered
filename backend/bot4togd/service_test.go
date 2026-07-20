@@ -110,6 +110,67 @@ func TestServiceGetSpotView(t *testing.T) {
 	}
 }
 
+func TestServiceGetIntentNotificationView(t *testing.T) {
+	db := dalgo2memory.NewDB()
+	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
+	setter := db.(dal.Setter)
+	spot := models4togd.NewSpotEntry("spot")
+	intent := models4togd.NewIntentEntry("spot", "intent")
+	user := NewUserEntry("user")
+	for _, record := range []dal.Record{spot.Record, intent.Record, user.Record} {
+		if err := setter.Set(ctx, record); err != nil {
+			t.Fatalf("seed record: %v", err)
+		}
+	}
+
+	view, err := NewService().GetIntentNotificationView(ctx, "user", "intent", "spot")
+	if err != nil {
+		t.Fatalf("GetIntentNotificationView() error = %v", err)
+	}
+	if view.Intent.ID != "intent" || view.Spot.ID != "spot" || view.User.ID != "user" {
+		t.Fatalf("GetIntentNotificationView() = %#v", view)
+	}
+}
+
+func TestServiceOutingUseCases(t *testing.T) {
+	db := dalgo2memory.NewDB()
+	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
+	service := NewService()
+	entry, err := service.CreateOuting(ctx, CreateOutingRequest{SpotID: "spot", OrganizerUserID: "organizer"})
+	if err != nil {
+		t.Fatalf("CreateOuting() error = %v", err)
+	}
+	if err = service.AdvanceOutingPhase(ctx, AdvanceOutingPhaseRequest{
+		SpotID: "spot", OutingID: entry.ID, OrganizerUserID: "organizer", TargetPhase: models4togd.OutingPhaseVoting,
+	}); err != nil {
+		t.Fatalf("AdvanceOutingPhase() error = %v", err)
+	}
+	if err = db.Get(ctx, entry.Record); err != nil {
+		t.Fatalf("load advanced outing: %v", err)
+	}
+	entry.Data.Options = map[string]*models4togd.OutingOption{"option": {Label: "Option"}}
+	if err = db.(dal.Setter).Set(ctx, entry.Record); err != nil {
+		t.Fatalf("seed outing option: %v", err)
+	}
+	if err = service.CastOutingVote(ctx, CastOutingVoteRequest{
+		SpotID: "spot", OutingID: entry.ID, ParticipantID: "participant", OptionID: "option",
+	}); err != nil {
+		t.Fatalf("CastOutingVote() error = %v", err)
+	}
+	if err = service.UpdateOutingParticipation(ctx, UpdateOutingParticipationRequest{
+		SpotID: "spot", OutingID: entry.ID, Confirmed: true,
+	}); err != nil {
+		t.Fatalf("UpdateOutingParticipation() error = %v", err)
+	}
+	loaded := models4togd.NewOutingEntry("spot", entry.ID)
+	if err = db.Get(ctx, loaded.Record); err != nil {
+		t.Fatalf("load outing: %v", err)
+	}
+	if loaded.Data.Votes["participant"] != "option" || loaded.Data.ConfirmedCount != 1 {
+		t.Fatalf("outing after service calls = %#v", loaded.Data)
+	}
+}
+
 func TestServiceRejectsMissingSpotID(t *testing.T) {
 	if _, err := NewService().GetIntentView(context.Background(), "user", "intent", ""); err == nil {
 		t.Fatal("GetIntentView() error = nil, want required spot error")

@@ -7,10 +7,14 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/sneat-co/sneat-core-modules/invitus/facade4invitus"
 	"github.com/sneat-co/sneat-go-core/facade"
+	"github.com/sneat-co/sneat-go-core/models/dbmodels"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
+	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/sneat-co/togethered/backend/integration4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
+	"github.com/strongo/random"
 )
 
 // Service owns Togethered persistence-facing bot operations.  Bot delivery
@@ -20,12 +24,21 @@ type Service interface {
 	GetIntentView(context.Context, string, string, string) (IntentView, error)
 	GetSpotView(context.Context, string, string) (SpotView, error)
 	GetSpotDayView(context.Context, string, string, time.Time) (SpotDayView, error)
+	GetIntentNotificationView(context.Context, string, string, string) (IntentNotificationView, error)
+	GetUserProfileShareView(context.Context, string, string) (UserProfileShareView, error)
+	CreateProfileShareInvite(context.Context, ProfileShareInviteRequest) (ProfileShareInvite, error)
+	MarkProfileShareInviteSent(context.Context, string, string) error
 	GetUser(context.Context, string) (*models4togd.UserTogetheredEntry, error)
 	LoadUserIntents(context.Context, string, string) ([]models4togd.IntentEntry, error)
 	SetSpotTimezone(context.Context, string, *time.Location) (models4togd.SpotEntry, error)
 	ProcessCardUpdate(context.Context, delayed4togd.CardMessenger, string, string, string, string, delayed4togd.DirtyReason) error
 	ProcessIntentCreated(context.Context, string, string) error
 	ResolveDisplay(context.Context) (func(string, models4togd.Likelihood) string, error)
+	GetGroupBindingByChat(context.Context, string, string) (string, error)
+	CreateOuting(context.Context, CreateOutingRequest) (models4togd.OutingEntry, error)
+	CastOutingVote(context.Context, CastOutingVoteRequest) error
+	AdvanceOutingPhase(context.Context, AdvanceOutingPhaseRequest) error
+	UpdateOutingParticipation(context.Context, UpdateOutingParticipationRequest) error
 }
 
 // IntentView is the complete read model needed to render one intent command.
@@ -48,6 +61,51 @@ type SpotDayView struct {
 	Spot         models4togd.SpotEntry
 	SpotDay      models4togd.SpotDayEntry
 	Subscription models4togd.SubscriptionEntry
+}
+
+// IntentNotificationView contains everything the bot needs to render an
+// intent-created notification without accessing persistence directly.
+type IntentNotificationView struct {
+	Intent models4togd.IntentEntry
+	Spot   models4togd.SpotEntry
+	User   UserEntry
+}
+
+// UserProfileShareView contains the profile and sharer records required to
+// render an inline profile-share card.
+type UserProfileShareView struct {
+	ProfileUser    UserEntry
+	TogetheredUser *models4togd.UserTogetheredEntry
+	SharerUser     UserEntry
+}
+
+type ProfileShareInviteRequest struct {
+	BotCode, RemoteAddr, InlineQueryID, ProfileUserID, SharerUserID, SharerTitle string
+}
+
+type ProfileShareInvite struct{ ID, Pin string }
+
+type CreateOutingRequest struct {
+	SpotID          string
+	OrganizerUserID string
+	Bounds          *models4togd.OutingBounds
+}
+
+type CastOutingVoteRequest struct {
+	SpotID, OutingID, ParticipantID, OptionID string
+}
+
+type AdvanceOutingPhaseRequest struct {
+	SpotID, OutingID, OrganizerUserID, SelectedOptionID string
+	TargetPhase                                         models4togd.OutingPhase
+}
+
+// UpdateOutingParticipationRequest describes a single participant response.
+// The service owns loading and updating the aggregate count atomically enough
+// for the existing facade contract.
+type UpdateOutingParticipationRequest struct {
+	SpotID, OutingID string
+	Confirmed        bool
 }
 
 type service struct{}
@@ -75,6 +133,82 @@ func (service) GetIntentView(ctx context.Context, userID, intentID, spotID strin
 		return IntentView{}, err
 	}
 	return view, nil
+}
+
+func (service) GetIntentNotificationView(ctx context.Context, userID, intentID, spotID string) (IntentNotificationView, error) {
+	if userID == "" || intentID == "" || spotID == "" {
+		return IntentNotificationView{}, fmt.Errorf("user, intent, and spot are required")
+	}
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return IntentNotificationView{}, err
+	}
+	view := IntentNotificationView{
+		Intent: models4togd.NewIntentEntry(spotID, intentID),
+		Spot:   models4togd.NewSpotEntry(spotID),
+		User:   NewUserEntry(userID),
+	}
+	records := []dal.Record{view.Intent.Record, view.Spot.Record, view.User.Record}
+	if err = db.GetMulti(ctx, records); err != nil {
+		return IntentNotificationView{}, err
+	}
+	if err = dal.AnyRecordWithError(records...); err != nil {
+		return IntentNotificationView{}, err
+	}
+	return view, nil
+}
+
+func (service) GetUserProfileShareView(ctx context.Context, profileUserID, sharerUserID string) (UserProfileShareView, error) {
+	if profileUserID == "" || sharerUserID == "" {
+		return UserProfileShareView{}, fmt.Errorf("profile user and sharer are required")
+	}
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return UserProfileShareView{}, err
+	}
+	view := UserProfileShareView{
+		ProfileUser:    NewUserEntry(profileUserID),
+		TogetheredUser: models4togd.NewUserTogetheredEntry(profileUserID),
+		SharerUser:     NewUserEntry(sharerUserID),
+	}
+	records := []dal.Record{view.ProfileUser.Record, view.TogetheredUser.Record, view.SharerUser.Record}
+	if err = db.GetMulti(ctx, records); err != nil {
+		return UserProfileShareView{}, err
+	}
+	if err = dal.AnyRecordWithError(records...); err != nil {
+		return UserProfileShareView{}, err
+	}
+	return view, nil
+}
+
+func (service) CreateProfileShareInvite(ctx context.Context, request ProfileShareInviteRequest) (ProfileShareInvite, error) {
+	if request.ProfileUserID == "" || request.SharerUserID == "" {
+		return ProfileShareInvite{}, fmt.Errorf("profile user and sharer are required")
+	}
+	response, err := facade4invitus.CreateMassInvite(facade.NewContextWithUserID(ctx, request.SharerUserID), facade4invitus.CreateMassInviteRequest{
+		Invite: InviteDbo{
+			Pin:           random.ID(3),
+			Status:        InviteStatusSending,
+			InlineQueryID: request.InlineQueryID,
+			InviteBase: InviteBase{
+				Type:        InviteTypeMass,
+				Channel:     InviteChannel("telegram"),
+				ComposeOnly: true,
+				From:        InviteFrom{InviteContact: InviteContact{UserID: request.SharerUserID, Title: request.SharerTitle}},
+			},
+			Created:    dbmodels.CreatedInfo{Client: dbmodels.RemoteClientInfo{HostOrApp: request.BotCode, RemoteAddr: request.RemoteAddr}},
+			TargetType: "user", TargetIDs: []string{request.ProfileUserID}, FromUserID: request.SharerUserID, CreatedAt: time.Now(),
+		},
+	})
+	if err != nil {
+		return ProfileShareInvite{}, err
+	}
+	return ProfileShareInvite{ID: response.Invite.ID, Pin: response.Invite.Data.Pin}, nil
+}
+
+func (service) MarkProfileShareInviteSent(ctx context.Context, inviteID, inlineMessageID string) error {
+	_, err := facade4invitus.SetInviteStatus(ctx, inviteID, InviteStatusSending, InviteStatusSent, facade4invitus.WithInlineMessageID(inlineMessageID))
+	return err
 }
 
 func (service) GetSpotView(ctx context.Context, userID, spotID string) (SpotView, error) {
@@ -153,6 +287,73 @@ func (service) SetSpotTimezone(ctx context.Context, spotID string, location *tim
 		return models4togd.SpotEntry{}, err
 	}
 	return f.SetSpotTimezone(ctx, spotID, location)
+}
+
+func (service) GetGroupBindingByChat(ctx context.Context, platform, groupChatID string) (string, error) {
+	f, err := integration4togd.GetFacade(ctx)
+	if err != nil {
+		return "", err
+	}
+	spotID, _, err := f.GetGroupBindingByChat(ctx, platform, groupChatID)
+	return spotID, err
+}
+
+func outingFacade(ctx context.Context) (facade4togd.OutingFacade, error) {
+	db, err := facade.GetSneatDB(ctx)
+	if err != nil {
+		return facade4togd.OutingFacade{}, err
+	}
+	return facade4togd.NewOutingFacade(db, integration4togd.NewPrepayOfferer(), integration4togd.NewAttentionRaiser()), nil
+}
+
+func (service) CreateOuting(ctx context.Context, request CreateOutingRequest) (models4togd.OutingEntry, error) {
+	f, err := outingFacade(ctx)
+	if err != nil {
+		return models4togd.OutingEntry{}, err
+	}
+	return f.CreateOuting(ctx, facade4togd.CreateOutingRequest{
+		SpotID: request.SpotID, OrganizerUserID: request.OrganizerUserID, Bounds: request.Bounds,
+	})
+}
+
+func (service) CastOutingVote(ctx context.Context, request CastOutingVoteRequest) error {
+	f, err := outingFacade(ctx)
+	if err != nil {
+		return err
+	}
+	return f.CastVote(ctx, facade4togd.CastVoteRequest{
+		SpotID: request.SpotID, OutingID: request.OutingID, ParticipantID: request.ParticipantID, OptionID: request.OptionID,
+	})
+}
+
+func (service) AdvanceOutingPhase(ctx context.Context, request AdvanceOutingPhaseRequest) error {
+	f, err := outingFacade(ctx)
+	if err != nil {
+		return err
+	}
+	return f.AdvancePhase(ctx, request.OrganizerUserID, facade4togd.AdvancePhaseRequest{
+		SpotID: request.SpotID, OutingID: request.OutingID, TargetPhase: request.TargetPhase, SelectedOptionID: request.SelectedOptionID,
+	})
+}
+
+func (service) UpdateOutingParticipation(ctx context.Context, request UpdateOutingParticipationRequest) error {
+	f, err := outingFacade(ctx)
+	if err != nil {
+		return err
+	}
+	entry := models4togd.NewOutingEntry(request.SpotID, request.OutingID)
+	if err = f.DB().Get(ctx, entry.Record); err != nil {
+		return err
+	}
+	count := entry.Data.ConfirmedCount
+	if request.Confirmed {
+		count++
+	} else if count > 0 {
+		count--
+	}
+	return f.ConfirmParticipation(ctx, facade4togd.ConfirmParticipationRequest{
+		SpotID: request.SpotID, OutingID: request.OutingID, ConfirmedCount: count,
+	})
 }
 
 func (service) ResolveDisplay(ctx context.Context) (func(string, models4togd.Likelihood) string, error) {
