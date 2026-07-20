@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/recordset"
 	"github.com/sneat-co/togethered/backend/models4togd"
@@ -85,7 +85,7 @@ func TestProcessCardUpdate_cardRecordError(t *testing.T) {
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	cardErr := errors.New("card internal error")
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	seedSpotForCardTest(t, memDB, "s1", "Beach")
 	seedBindingForCardTest(t, memDB, "s1", "telegram", "g1", now)
 	db := recordErrorInjectorDB{
@@ -110,7 +110,7 @@ func TestProcessCardUpdate_spotDayNotFound(t *testing.T) {
 	ctx := context.Background()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	seedSpotForCardTest(t, memDB, "s1", "Beach")
 	seedBindingForCardTest(t, memDB, "s1", "telegram", "g1", now)
 	// Inject not-found on spotDay (index 2) to exercise the "no spot-day yet" branch.
@@ -133,7 +133,7 @@ func TestProcessCardUpdate_spotDayNotFound(t *testing.T) {
 // TestProcessCardUpdate_invalidDate covers the early return on bad date format (line 67-69).
 func TestProcessCardUpdate_invalidDate(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	err := ProcessCardUpdate(ctx, db, &fakeMessenger{}, "s1", "telegram", "g1", "not-a-date", nil, ReasonIntentCreated, now)
@@ -155,7 +155,7 @@ func TestProcessCardUpdate_getMultiLoadFailed(t *testing.T) {
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	wantErr := errors.New("simulated multi-load failure")
-	db := getMultiErrorDB{DB: dalgo2memory.NewDB(), err: wantErr}
+	db := getMultiErrorDB{DB: sneatcoretesting.NewMemoryDB(), err: wantErr}
 
 	err := ProcessCardUpdate(ctx, db, &fakeMessenger{}, "s1", "telegram", "g1", "2026-07-18", nil, ReasonIntentCreated, now)
 	if err == nil {
@@ -174,7 +174,7 @@ func TestProcessCardUpdate_spotRecordError(t *testing.T) {
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	spotErr := errors.New("spot internal error")
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	db := recordErrorInjectorDB{
 		DB:             memDB,
 		injectedErrors: map[int]error{idxSpot: spotErr},
@@ -195,7 +195,7 @@ func TestProcessCardUpdate_bindingRecordError(t *testing.T) {
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	bindingErr := errors.New("binding internal error")
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	// Seed spot so its record is found; inject error only on binding.
 	seedSpotForCardTest(t, memDB, "s1", "Beach")
 	db := recordErrorInjectorDB{
@@ -219,7 +219,7 @@ func TestProcessCardUpdate_spotDayNonNotFoundError(t *testing.T) {
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	spotDayErr := errors.New("spot-day internal error")
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	seedSpotForCardTest(t, memDB, "s1", "Beach")
 	seedBindingForCardTest(t, memDB, "s1", "telegram", "g1", now)
 	db := recordErrorInjectorDB{
@@ -240,7 +240,7 @@ func TestProcessCardUpdate_spotDayNonNotFoundError(t *testing.T) {
 // new card (no existing card projection) and PostCard returns an error.
 func TestProcessCardUpdate_postCardFails(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -265,7 +265,7 @@ func TestProcessCardUpdate_postCardFails(t *testing.T) {
 // (line 168-170): EditCard returns ErrMessageGone, then PostCard also fails.
 func TestProcessCardUpdate_postCardAfterStaleFails(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -302,7 +302,7 @@ func TestProcessCardUpdate_postCardAfterStaleFails(t *testing.T) {
 // (line 175-177): editErr is neither ErrMessageGone nor ErrEditRejected.
 func TestProcessCardUpdate_editCardNonTypedError(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -342,7 +342,7 @@ func TestProcessCardUpdate_dbTransactionFails(t *testing.T) {
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	txErr := errors.New("db transaction failed")
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	seedSpotForCardTest(t, memDB, "s1", "Beach")
 	seedBindingForCardTest(t, memDB, "s1", "telegram", "g1", now)
 	// No card seeded → new card path → Insert in transaction.
@@ -371,7 +371,7 @@ func TestProcessCardUpdate_cardRecordNonNotFoundError(t *testing.T) {
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	cardErr := errors.New("card internal error")
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	db := recordErrorInjectorDB{
 		DB:             memDB,
 		injectedErrors: map[int]error{idxCard: cardErr},
@@ -394,7 +394,7 @@ func TestProcessCardUpdate_spotDayNotFoundEmptyIntents(t *testing.T) {
 	ctx := context.Background()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	seedSpotForCardTest(t, memDB, "s1", "Beach")
 	seedBindingForCardTest(t, memDB, "s1", "telegram", "g1", now)
 	// Inject ErrRecordNotFound for spot-day to hit the empty-intents path.
@@ -423,7 +423,7 @@ func TestProcessCardUpdate_spotDayNotFoundEmptyIntents(t *testing.T) {
 // runs — but TransitionToLive's default branch returns a CardTransitionError.
 func TestProcessCardUpdate_transitionToLiveFailsAfterPost(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -462,7 +462,7 @@ func TestProcessCardUpdate_transitionToLiveFailsAfterPost(t *testing.T) {
 // causes TransitionToStale's default branch to return a CardTransitionError.
 func TestProcessCardUpdate_transitionToStaleFailsOnMessageGone(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -509,7 +509,7 @@ func TestProcessCardUpdate_transitionToStaleFailsOnMessageGone(t *testing.T) {
 // EditCard succeeds → TransitionToLive("invalid") → default branch → error.
 func TestProcessCardUpdate_transitionToLiveFailsAfterEdit(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")

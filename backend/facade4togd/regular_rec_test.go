@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
@@ -1239,7 +1239,7 @@ func TestCancelRegular_NotFound(t *testing.T) {
 // via the EditPattern path (covered indirectly via TestEditPattern_WithOccurrences_NotifiedAndRegen above,
 // but here we add a direct coverage test via a variant with a DB get error path by using a bad key).
 func TestOccurrenceProcessed_DirectCoverage(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	f := newTestFacade(db)
 
 	// Non-existent → false, nil
@@ -1295,7 +1295,7 @@ func (tx *getErrorTx) Get(_ context.Context, _ dal.Record) error { return tx.err
 
 func TestOccurrenceProcessed_DBError(t *testing.T) {
 	dbErr := errors.New("db get error")
-	f := newTestFacade(getErrorDB{DB: dalgo2memory.NewDB(), err: dbErr})
+	f := newTestFacade(getErrorDB{DB: sneatcoretesting.NewMemoryDB(), err: dbErr})
 	_, err := f.occurrenceProcessed(context.Background(), "sp1", "hap1", "2026-07-16")
 	if err == nil {
 		t.Error("expected error from DB.Get")
@@ -1306,7 +1306,7 @@ func TestOccurrenceProcessed_DBError(t *testing.T) {
 
 func TestOwnIntentExists_DBGetError(t *testing.T) {
 	dbErr := errors.New("db get error")
-	f := newTestFacade(getErrorDB{DB: dalgo2memory.NewDB(), err: dbErr})
+	f := newTestFacade(getErrorDB{DB: sneatcoretesting.NewMemoryDB(), err: dbErr})
 	_, err := f.ownIntentExists(context.Background(), "u1", "sp1", "2026-07-16")
 	if err == nil {
 		t.Error("expected error from DB.Get in ownIntentExists")
@@ -1317,7 +1317,7 @@ func TestOwnIntentExists_DBGetError(t *testing.T) {
 
 func TestChangeOccurrence_OwnIntentExistsError(t *testing.T) {
 	dbErr := errors.New("db get error")
-	f := newTestFacade(getErrorDB{DB: dalgo2memory.NewDB(), err: dbErr})
+	f := newTestFacade(getErrorDB{DB: sneatcoretesting.NewMemoryDB(), err: dbErr})
 	req := validSetIntentRequest()
 	_, err := f.ChangeOccurrence(context.Background(), "u1", req)
 	if err == nil {

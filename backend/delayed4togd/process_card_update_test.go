@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
@@ -82,7 +82,7 @@ func seedCardForCardTest(t *testing.T, db dal.DB, card *models4togd.SpotDayCardD
 // posts a new card (NeedsRepost is true for a new projection record).
 func TestProcessCardUpdate_createOnFirstDate(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Lahinch Beach")
@@ -106,7 +106,7 @@ func TestProcessCardUpdate_createOnFirstDate(t *testing.T) {
 // if the content hash has not changed, no platform call is made.
 func TestProcessCardUpdate_noopOnSameHash(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	spotEntry := models4togd.NewSpotEntry("s1")
@@ -152,7 +152,7 @@ func TestProcessCardUpdate_noopOnSameHash(t *testing.T) {
 // changed content hash results in an EditCard call.
 func TestProcessCardUpdate_dirtyToLiveViaEdit(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -185,7 +185,7 @@ func TestProcessCardUpdate_dirtyToLiveViaEdit(t *testing.T) {
 // when EditCard returns ErrMessageGone.
 func TestProcessCardUpdate_editFailsStaleRepost(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -218,7 +218,7 @@ func TestProcessCardUpdate_editFailsStaleRepost(t *testing.T) {
 // when EditCard returns ErrEditRejected.
 func TestProcessCardUpdate_editRejectedRepost(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -248,7 +248,7 @@ func TestProcessCardUpdate_editRejectedRepost(t *testing.T) {
 // a non-count-changing reason within 30s of the last edit is skipped.
 func TestProcessCardUpdate_throttled(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
@@ -278,7 +278,7 @@ func TestProcessCardUpdate_throttled(t *testing.T) {
 // never edited, regardless of the trigger reason.
 func TestProcessCardUpdate_archivedNeverEdited(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
 
 	seedSpotForCardTest(t, db, "s1", "Beach")

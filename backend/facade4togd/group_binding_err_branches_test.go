@@ -31,18 +31,23 @@ func TestBindGroup_DeleteOldForwardError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 
-	// Only one Get call: the reverse record exists, pointing to old-spot.
-	// The function returns early after Delete fails — no second Get.
+	// The reverse record exists, pointing to old-spot. BindGroup loads the
+	// target forward record before attempting its first write.
+	getCount := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
 		DoAndReturn(func(_ context.Context, r dal.Record) error {
-			markFound(r)
-			if dbo, ok := r.Data().(*models4togd.GroupChatBindingDbo); ok {
+			getCount++
+			if getCount == 1 {
+				markFound(r)
+				dbo := r.Data().(*models4togd.GroupChatBindingDbo)
 				dbo.SpotID = "old-spot"
 				dbo.Platform = "telegram"
 				dbo.GroupChatID = "g1"
+				return nil
 			}
-			return nil
-		})
+			markNotFound(r)
+			return dal.ErrRecordNotFound
+		}).Times(2)
 	// Delete of old forward binding returns a non-not-found error.
 	mockTx.EXPECT().Delete(gomock.Any(), gomock.Any()).Return(errors.New("delete old forward error"))
 

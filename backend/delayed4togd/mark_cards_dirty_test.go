@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
@@ -18,7 +18,7 @@ import (
 // an ARCHIVED card for the same spot-day is skipped.
 func TestMarkCardsDirty_liveCardsMarkedDirty(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 20, 10, 0, 0, 0, time.UTC)
 
 	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
@@ -76,7 +76,7 @@ func TestMarkCardsDirty_liveCardsMarkedDirty(t *testing.T) {
 // no cards exist for the given spot-day.
 func TestMarkCardsDirty_emptyResultSet(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 
 	err := MarkCardsDirty(ctx, db, "spot-no-cards", "2026-07-20", ReasonIntentChanged)
 	if err != nil {
@@ -90,7 +90,7 @@ func TestMarkCardsDirty_queryError(t *testing.T) {
 	ctx := context.Background()
 	queryErr := errors.New("query engine down")
 
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	db := queryErrorDB{DB: memDB, queryErr: queryErr}
 
 	err := MarkCardsDirty(ctx, db, "spot1", "2026-07-20", ReasonIntentCreated)
@@ -106,7 +106,7 @@ func TestMarkCardsDirty_queryError(t *testing.T) {
 // (TransitionToDirty is idempotent for DIRTY state).
 func TestMarkCardsDirty_dirtyCardIdempotent(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 20, 10, 0, 0, 0, time.UTC)
 
 	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
@@ -137,7 +137,7 @@ func TestMarkCardsDirty_dirtyCardIdempotent(t *testing.T) {
 // MarkCardsDirty updates a LIVE card, re-reading the card from DB shows DIRTY.
 func TestMarkCardsDirty_getCardStateAfterUpdate(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	now := time.Date(2026, 7, 20, 10, 0, 0, 0, time.UTC)
 
 	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
@@ -169,7 +169,7 @@ func TestMarkCardsDirty_updateTransactionFails(t *testing.T) {
 	ctx := context.Background()
 	now := time.Date(2026, 7, 20, 10, 0, 0, 0, time.UTC)
 
-	memDB := dalgo2memory.NewDB()
+	memDB := sneatcoretesting.NewMemoryDB()
 	seedCardForCardTest(t, memDB, &models4togd.SpotDayCardDbo{
 		SpotID:      "spot4",
 		Platform:    "telegram",
@@ -196,7 +196,7 @@ func TestMarkCardsDirty_unknownStateCardWarned(t *testing.T) {
 	ctx := context.Background()
 	now := time.Date(2026, 7, 20, 10, 0, 0, 0, time.UTC)
 
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	// Seed a card with an unknown state — TransitionToDirty will return an error for it.
 	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
 		SpotID:      "spot5",

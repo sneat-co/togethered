@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
@@ -31,7 +31,7 @@ func seedSubscription(t *testing.T, db dal.DB, target models4togd.FollowTarget, 
 // weekends-only subscriber. The weekday predicate is applied in memory after
 // the Firestore query (two-array-field limitation).
 func TestWeekdayFilter_TuesdayIntentDoesNotNotifyWeekendsOnlySubscriber(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	sender := &fakeSender{}
 
 	// 2026-07-14 is a Tuesday.
@@ -62,7 +62,7 @@ func TestWeekdayFilter_TuesdayIntentDoesNotNotifyWeekendsOnlySubscriber(t *testi
 // same seeded harness: a Tuesday subscriber and an all-weekdays subscriber are
 // both notified for a Tuesday intent.
 func TestWeekdayFilter_MatchingWeekdayNotifies(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewMemoryDB()
 	sender := &fakeSender{}
 
 	seedIntent(t, db, "spot2", "intent-tue2", &models4togd.IntentDbo{

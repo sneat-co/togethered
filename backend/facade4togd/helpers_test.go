@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
 	"github.com/sneat-co/togethered/backend/models4togd"
@@ -140,7 +140,7 @@ func newTestFacade(db dal.DB) *testFacade {
 
 // newMemFacade builds a test Facade over a fresh in-memory DB.
 func newMemFacade() *testFacade {
-	return newTestFacade(dalgo2memory.NewDB())
+	return newTestFacade(sneatcoretesting.NewMemoryDB())
 }
 
 // newMockTxFacade builds a test Facade over a mock DB that runs read-write
