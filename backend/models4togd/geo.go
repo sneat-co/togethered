@@ -1,7 +1,7 @@
 package models4togd
 
 // GeoPoint is a latitude/longitude pair. It is an extension-owned copy of the
-// small platform type so this module stays dalgo-only.
+// small platform type so this core package stays dependency-light.
 type GeoPoint struct {
 	Lat, Lng float64
 }

@@ -1,8 +1,7 @@
-# sneat-ext-template
+# Togethered
 
-A template for starting a new **Sneat product / implementation / app repo** for
-an extension — an Nx workspace with an Angular + Ionic app that mounts the
-extension on the standard Sneat app shell (auth, spaces, UI).
+Togethered product and implementation repository. It contains the Angular/Ionic
+app and the Go backend implementation for the Togethered extension.
 
 It is the frontend counterpart to [`sneat-mod-template`](https://github.com/sneat-co/sneat-mod-template)
 (which scaffolds the Go module/backend).
@@ -51,6 +50,22 @@ internals in `<id>`.
 - **Firebase** auth via the shared Sneat platform packages (`@sneat/app`,
   `@sneat/auth-ui`, …)
 - **Vitest** unit tests, **Playwright** e2e
+
+## Backend ownership
+
+The Go module is rooted at `backend/` with module path
+`github.com/sneat-co/togethered/backend`.
+
+- Core domain/application code and ports live in `backend/facade4togd`,
+  `backend/models4togd`, `backend/delayed4togd`, and related core packages.
+- Concrete non-bot platform/cross-extension adapters live in
+  `backend/integration4togd`.
+- Bot delivery lives centrally in
+  [`sneat-bots/extensions/togethered`](https://github.com/sneat-co/sneat-bots/tree/main/extensions/togethered).
+- `sneat-go/pkg/modules/togethered` is executable composition only.
+
+See [`backend/README.md`](backend/README.md) and the shared
+[extension backend architecture](https://github.com/sneat-co/sneat-specs/blob/main/standards/extension-backend-architecture.md).
 
 ## Layout
 

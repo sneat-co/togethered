@@ -11,7 +11,7 @@ import (
 
 // Timezone is an IANA timezone reference stored on spot records.
 // It is an extension-owned copy of the small platform type so this module
-// stays dalgo-only (extension-backend-architecture.md decision ladder).
+// stays independent of concrete platform implementations.
 type Timezone struct { // https://www.iana.org/time-zones
 	Iana          string `json:"iana,omitempty" firestore:"iana,omitempty"`
 	OffsetMinutes int    `json:"offsetMinutes,omitempty" firestore:"offsetMinutes,omitempty"`

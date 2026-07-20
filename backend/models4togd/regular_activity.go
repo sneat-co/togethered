@@ -98,7 +98,7 @@ func (v RegularMember) Validate() error {
 //	  members: { userID: { defaultLikelihood, pausedUntil?, visibilityDefault? } },
 //	  notifyHorizonHours: 48 }
 //
-// The host adapter (RegularScheduleStore) marshals this to/from the happening's
+// The integration adapter (RegularScheduleStore) marshals this to/from the happening's
 // Ext raw-JSON overlay; this module never touches Calendarius DBOs directly.
 type RegularOverlay struct {
 	SpotID     string                   `json:"spotID" firestore:"spotID"`
@@ -110,7 +110,7 @@ type RegularOverlay struct {
 
 	// RegularsInSubcollection is the storage-mode flag. While false, regulars
 	// live inline in Members above (the common small-activity case). When an
-	// activity grows past RegularMembersEmbeddedMax, the host adapter spills them
+	// activity grows past RegularMembersEmbeddedMax, the integration adapter spills them
 	// to the happening's regularMembers subcollection, sets this flag, and leaves
 	// Members empty inline. Readers hydrate Members from the subcollection when
 	// this is true, so the engine always sees a populated map either way.
@@ -208,7 +208,7 @@ func (v RegularOverlay) ActiveMembersOn(date string) []string {
 // (RepeatPeriodWeekly + 2-char weekday codes). "When conditions suit" activities
 // have NO slots — occurrences exist only when a member posts (REC-010 MVP-lite).
 type RegularWeeklySlot struct {
-	// Weekday is a lowercase English weekday: monday..sunday. The host adapter
+	// Weekday is a lowercase English weekday: monday..sunday. The integration adapter
 	// maps it to the Calendarius 2-char code (mo/tu/we/th/fr/sa/su).
 	Weekday string `json:"weekday" firestore:"weekday"`
 	// Start is a "HH:MM" wall-clock arrival time in the spot's IANA timezone.
@@ -269,7 +269,7 @@ func OccurrenceRef(happeningID, date string) string {
 
 // OccurrenceInfo is the extension-owned view of one materialised occurrence,
 // returned by the facade4togd.OccurrenceExpander port. It mirrors the small
-// calendarius.OccurrenceInfo shape but stays dalgo-only: the host maps the
+// calendarius.OccurrenceInfo shape while this core package remains independent: the integration adapter maps the
 // Calendarius type into this one.
 //
 // Date is the occurrence date (yyyy-mm-dd) in the spot's timezone — the spot-day

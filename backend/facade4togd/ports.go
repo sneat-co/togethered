@@ -1,10 +1,10 @@
 // Package facade4togd holds ToGethered's application commands — the ONLY
 // writers of ToGethered records (conversation-model architecture layer 2).
 //
-// The package follows standards/extension-backend-architecture.md: it is
-// dalgo-only, and every platform capability it needs is expressed as a port
-// (a small interface below) satisfied by an adapter in the host composition
-// root (sneat-go/pkg/modules/togethered).
+// The package follows standards/extension-backend-architecture.md: every
+// platform capability it needs is expressed as a port. Concrete adapters live
+// in this implementation repo's integration4togd package; sneat-go only binds
+// the remaining executable-host callbacks.
 package facade4togd
 
 import (
@@ -24,7 +24,7 @@ type UserBrief struct {
 	IanaTimezone string
 }
 
-// UserBriefProvider resolves a user's brief. The real adapter (in sneat-go)
+// UserBriefProvider resolves a user's brief. The real adapter (in integration4togd)
 // reads dbo4userus; tests inject a fake. It returns an error when the user
 // does not exist.
 type UserBriefProvider interface {
@@ -54,7 +54,7 @@ type CoAttendeeEdge struct {
 // EdgeWriter records co-attendee relationship-graph edges. The DOMAIN RULE
 // (both ≥ likely + flex-window overlap, symmetric co-attendee) lives in this
 // package; only the write mechanics cross this port. The real adapter (in
-// sneat-go) owns the dbo4linkage embedding on a host-side projection; tests
+// integration4togd) owns the dbo4linkage embedding on an integration projection; tests
 // inject a fake.
 //
 // Both methods are idempotent: re-writing an existing edge and removing
@@ -95,10 +95,10 @@ type IntentScheduler interface {
 // Ext["togethered"] seam (recurring-activities.md §2). This module MUST NOT
 // import calendarius/backend — everything Calendarius crosses these two ports.
 // The port types are extension-owned primitives (models4togd.Regular*), never
-// Calendarius DBOs; the host adapter translates.
+// Calendarius DBOs; the integration adapter translates.
 
 // RegularActivitySpec is the extension-owned request to create a recurring
-// happening + overlay in the spot space. The host adapter builds a Calendarius
+// happening + overlay in the spot space. The integration adapter builds a Calendarius
 // recurring HappeningDbo (HappeningType "recurring", HappeningKind "activity")
 // from it: one weekly slot per Weekly entry (RepeatPeriodWeekly + the 2-char
 // weekday code derived from RegularWeeklySlot.Weekday; Start/End as wall-clock
@@ -146,7 +146,7 @@ type RegularOccurrenceAdjustment struct {
 // happening + ToGethered overlay in the spot space, and records per-occurrence
 // adjustments. It is the ONLY seam between this module and Calendarius.
 //
-// HOST-ADAPTER OBLIGATIONS (sneat-go wave — build precisely to these):
+// INTEGRATION-ADAPTER OBLIGATIONS (sneat-go wave — build precisely to these):
 //   - Create: build a recurring HappeningDbo (type "recurring", kind "activity")
 //     in spaces/spot~{SpotID}/ext/calendarius/happenings/{id}; one weekly slot
 //     per spec.Weekly entry (map weekday name → 2-char code, Start/End as slot
@@ -191,7 +191,7 @@ type RegularScheduleStore interface {
 // does NOT re-implement recurrence math (recurring-activities.md §4: "DST,
 // weekday math, adjustments … written once, in the module whose job they are").
 //
-// HOST-ADAPTER OBLIGATIONS: load the happening's slots + adjustments, load the
+// INTEGRATION-ADAPTER OBLIGATIONS: load the happening's slots + adjustments, load the
 // IANA location from the happening timezone (time.LoadLocation; UTC when empty),
 // call calendarius.Occurrences, and map each calendarius.OccurrenceInfo into a
 // models4togd.OccurrenceInfo (Date = Start.Format(time.DateOnly) in that loc;

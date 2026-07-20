@@ -1,8 +1,8 @@
 // Package delayed4togd holds the DECISION logic for delayed intent
 // processing: materiality of changes (SYS-NTF-030), the weekday filter and
 // fan-out targeting (SYS-NTF-020). The queue mechanics (enqueue/receive,
-// delayed-func registration) are host wiring and live in sneat-go; the host's
-// delayed handler calls ProcessIntentCreated.
+// delayed-func registration) are delivery/composition concerns; the bot
+// adapter's delayed handler calls ProcessIntentCreated.
 package delayed4togd
 
 import (
@@ -11,8 +11,8 @@ import (
 )
 
 // AddNotificationRequest is the extension-owned request handed to the
-// NotificationSender port. The host adapter translates it into the platform
-// notificator's request type (facade4notificator.AddNotificationRequest).
+// NotificationSender port. The integration adapter maps it to a host-neutral
+// request configured by executable composition.
 type AddNotificationRequest struct {
 	// Extension is the extension the notification belongs to ("togethered").
 	Extension string
@@ -36,8 +36,8 @@ type AddNotificationRequest struct {
 }
 
 // NotificationSender delivers a decided notification to a user. The real
-// adapter (in sneat-go) calls facade4notificator.AddNotification; tests
-// inject a fake.
+// adapter in integration4togd calls the configured host callback; tests inject
+// a fake.
 type NotificationSender interface {
 	AddNotification(ctx context.Context, r AddNotificationRequest) error
 }

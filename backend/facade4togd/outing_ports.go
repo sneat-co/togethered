@@ -5,9 +5,9 @@ import "context"
 // outing_ports.go — ports for the outing-options & voting feature.
 //
 // Per extension-backend-architecture.md, every platform capability is expressed
-// as a port satisfied by an adapter in the host (sneat-go). ToGethered MUST NOT
-// import paymentus/backend — instead it calls PrepayOfferer, whose adapter in
-// sneat-go translates to paymentus calls.
+// as a port satisfied by an adapter in integration4togd. Core ToGethered
+// packages do not import paymentus/backend — instead they call PrepayOfferer,
+// whose integration adapter translates to paymentus calls.
 
 // PrepayParticipant is the minimal information ToGethered hands to the prepay
 // port for each committed participant who should receive a prepay offer.
@@ -17,7 +17,7 @@ type PrepayParticipant struct {
 }
 
 // PrepayOfferRequest carries the information needed to trigger prepay offers
-// on selection. The host adapter translates this into a Paymentus call; the
+// on selection. The integration adapter translates this into a Paymentus call; the
 // payment terms, amount, and split logic are Paymentus's concern.
 type PrepayOfferRequest struct {
 	// OutingID is the ToGethered outing that was just confirmed.
@@ -35,7 +35,7 @@ type PrepayOfferRequest struct {
 }
 
 // PrepayOfferer is called on selection when the selected option references a
-// slot (non-empty SlotRef). The host adapter (in sneat-go) resolves the
+// slot (non-empty SlotRef). The integration adapter resolves the
 // PaymentTerms for the slot ref and, when terms exist, creates one
 // PrepayCommitment per participant in the "offered" state via Paymentus.
 //
@@ -49,7 +49,7 @@ type PrepayOfferer interface {
 
 // AttentionRaiser surfaces a below-min participation attention item on the
 // outing. This reuses the shared crossing-based/deduped pattern (same semantics
-// as Paymentus and eventius attention). The host adapter creates/resolves the
+// as Paymentus and eventius attention). The integration adapter creates/resolves the
 // attention item in the platform's attention system.
 //
 // RaiseAttention is called when confirmed count crosses below min (deduped via
