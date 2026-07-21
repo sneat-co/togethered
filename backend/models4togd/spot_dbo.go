@@ -1,8 +1,7 @@
 package models4togd
 
 import (
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/strongo/strongoapp/with"
 )
 
@@ -11,7 +10,7 @@ import (
 // itself is stored AT the spot space's module doc (see togd_key.go).
 const SpotsCollection = "spots"
 
-type SpotEntry = record.DataWithID[string, *SpotDbo]
+type SpotEntry = dalrecord.DataWithID[string, *SpotDbo]
 
 type SpotDbo struct {
 	SpotBase
@@ -50,16 +49,16 @@ func (v SpotDbo) Validate() error {
 
 func NewSpotEntry(id string) SpotEntry {
 	key := NewSpotKey(id)
-	return record.NewDataWithID(id, key, new(SpotDbo))
+	return dalrecord.NewDataWithID(id, key, new(SpotDbo))
 }
 
 func NewSpotEntryFromBase(id string, spotBase SpotBase) SpotEntry {
 	key := NewSpotKey(id)
-	return record.NewDataWithID(id, key, &SpotDbo{SpotBase: spotBase})
+	return dalrecord.NewDataWithID(id, key, &SpotDbo{SpotBase: spotBase})
 }
 
 // NewSpotKey returns the key the spot DBO is stored at: the ToGethered module
 // doc inside the spot's own space (/spaces/spot~{spotID}/ext/togethered).
-func NewSpotKey(spotID string) *dal.Key {
+func NewSpotKey(spotID string) *dalrecord.Key {
 	return NewSpotExtKey(spotID)
 }

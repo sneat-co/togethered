@@ -9,9 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/recordset"
+	"github.com/dal-go/record"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -23,7 +24,7 @@ type getMultiErrorDB struct {
 	err error
 }
 
-func (d getMultiErrorDB) GetMulti(_ context.Context, _ []dal.Record) error {
+func (d getMultiErrorDB) GetMulti(_ context.Context, _ []record.Record) error {
 	return d.err
 }
 
@@ -31,14 +32,14 @@ func (d getMultiErrorDB) GetMulti(_ context.Context, _ []dal.Record) error {
 // inner DB and then injects a custom error onto the first record in the list
 // for which the error is set.
 //
-// injectedErrors maps an index position (0-based within the []dal.Record slice)
+// injectedErrors maps an index position (0-based within the []record.Record slice)
 // to the error that should be set on that record after the real GetMulti call.
 type recordErrorInjectorDB struct {
 	dal.DB
 	injectedErrors map[int]error
 }
 
-func (d recordErrorInjectorDB) GetMulti(ctx context.Context, records []dal.Record) error {
+func (d recordErrorInjectorDB) GetMulti(ctx context.Context, records []record.Record) error {
 	if err := d.DB.GetMulti(ctx, records); err != nil {
 		return err
 	}
@@ -116,7 +117,7 @@ func TestProcessCardUpdate_spotDayNotFound(t *testing.T) {
 	// Inject not-found on spotDay (index 2) to exercise the "no spot-day yet" branch.
 	db := recordErrorInjectorDB{
 		DB:             memDB,
-		injectedErrors: map[int]error{idxSpotDay: dal.ErrRecordNotFound},
+		injectedErrors: map[int]error{idxSpotDay: record.ErrRecordNotFound},
 	}
 
 	fm := &fakeMessenger{}
@@ -400,7 +401,7 @@ func TestProcessCardUpdate_spotDayNotFoundEmptyIntents(t *testing.T) {
 	// Inject ErrRecordNotFound for spot-day to hit the empty-intents path.
 	db := recordErrorInjectorDB{
 		DB:             memDB,
-		injectedErrors: map[int]error{idxSpotDay: dal.ErrRecordNotFound},
+		injectedErrors: map[int]error{idxSpotDay: record.ErrRecordNotFound},
 	}
 
 	fm := &fakeMessenger{}

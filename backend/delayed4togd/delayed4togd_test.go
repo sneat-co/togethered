@@ -6,9 +6,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/recordset"
+	"github.com/dal-go/record"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -32,7 +33,7 @@ type getErrorDB struct {
 	getErr error
 }
 
-func (d getErrorDB) Get(_ context.Context, _ dal.Record) error {
+func (d getErrorDB) Get(_ context.Context, _ record.Record) error {
 	return d.getErr
 }
 

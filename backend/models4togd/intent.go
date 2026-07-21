@@ -2,14 +2,12 @@ package models4togd
 
 import (
 	"fmt"
+	dalrecord "github.com/dal-go/record"
+	"github.com/strongo/strongoapp/with"
+	"github.com/strongo/validation"
 	"reflect"
 	"strings"
 	"time"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
-	"github.com/strongo/strongoapp/with"
-	"github.com/strongo/validation"
 )
 
 // DefaultFlexMinutes is the default flex window (≈8h) when StartFlexMinutes or EndFlexMinutes is nil.
@@ -288,20 +286,20 @@ func (v *IntentDbo) Validate() error {
 
 const IntentsCollection = "intents"
 
-type IntentEntry = record.DataWithID[string, *IntentDbo]
+type IntentEntry = dalrecord.DataWithID[string, *IntentDbo]
 
 // NewIntentKey returns the key of an intent record inside the spot's space:
 // /spaces/spot~{spotID}/ext/togethered/intents/{id}.
-func NewIntentKey(spotID, id string) *dal.Key {
-	return dal.NewKeyWithParentAndID(NewSpotExtKey(spotID), IntentsCollection, id)
+func NewIntentKey(spotID, id string) *dalrecord.Key {
+	return dalrecord.NewKeyWithParentAndID(NewSpotExtKey(spotID), IntentsCollection, id)
 }
 
 func NewIntentEntry(spotID, id string) IntentEntry {
 	key := NewIntentKey(spotID, id)
-	return record.NewDataWithID(id, key, new(IntentDbo))
+	return dalrecord.NewDataWithID(id, key, new(IntentDbo))
 }
 
 func NewIntentEntryWithIncompleteKey(spotID string) IntentEntry {
-	key := dal.NewIncompleteKey(IntentsCollection, reflect.String, NewSpotExtKey(spotID))
-	return record.NewDataWithID("", key, new(IntentDbo))
+	key := dalrecord.NewIncompleteKey(IntentsCollection, reflect.String, NewSpotExtKey(spotID))
+	return dalrecord.NewDataWithID("", key, new(IntentDbo))
 }

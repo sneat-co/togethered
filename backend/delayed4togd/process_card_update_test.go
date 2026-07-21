@@ -5,8 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
+	dalrecord "github.com/dal-go/record"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -39,7 +40,7 @@ func (f *fakeMessenger) EditCard(_ context.Context, _ *models4togd.GroupBindingD
 
 // ---- seed helpers (mirrors facade4togd/helpers_test.go pattern) ----
 
-func seedRecordDirect(t *testing.T, db dal.DB, record dal.Record) {
+func seedRecordDirect(t *testing.T, db dal.DB, record dalrecord.Record) {
 	t.Helper()
 	if err := db.RunReadwriteTransaction(context.Background(), func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		return tx.Set(ctx, record)

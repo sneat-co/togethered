@@ -1,12 +1,10 @@
 package models4togd
 
 import (
+	dalrecord "github.com/dal-go/record"
+	"github.com/strongo/validation"
 	"strings"
 	"time"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
-	"github.com/strongo/validation"
 )
 
 const DaysCollection = "days"
@@ -59,16 +57,16 @@ func (v *SpotDayDbo) Validate() error {
 	return nil
 }
 
-type SpotDayEntry = record.DataWithID[string, *SpotDayDbo]
+type SpotDayEntry = dalrecord.DataWithID[string, *SpotDayDbo]
 
 // NewSpotDayKey returns the key of a spot-day record:
 // /spaces/spot~{spotID}/ext/togethered/days/{yyyy-mm-dd}.
-func NewSpotDayKey(spotID string, date time.Time) *dal.Key {
-	return dal.NewKeyWithParentAndID(NewSpotExtKey(spotID), DaysCollection, date.Format(time.DateOnly))
+func NewSpotDayKey(spotID string, date time.Time) *dalrecord.Key {
+	return dalrecord.NewKeyWithParentAndID(NewSpotExtKey(spotID), DaysCollection, date.Format(time.DateOnly))
 }
 
 func NewSpotDayEntry(spotID string, date time.Time) SpotDayEntry {
 	id := date.Format(time.DateOnly)
 	key := NewSpotDayKey(spotID, date)
-	return record.NewDataWithID(id, key, new(SpotDayDbo))
+	return dalrecord.NewDataWithID(id, key, new(SpotDayDbo))
 }

@@ -8,6 +8,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -212,12 +213,12 @@ func TestSetIntentTxWorker_GetMultiError(t *testing.T) {
 
 // getMultiFiller returns a GetMulti DoAndReturn that marks records:
 // records[0] = spot, records[1] = spotDay, records[2] = togdUser.
-func getMultiFiller(spotErr, spotDayErr, togdUserErr error, fillSpot func(*models4togd.SpotDbo)) func(context.Context, []dal.Record) error {
-	return func(_ context.Context, records []dal.Record) error {
-		setRecErr := func(r dal.Record, err error) {
+func getMultiFiller(spotErr, spotDayErr, togdUserErr error, fillSpot func(*models4togd.SpotDbo)) func(context.Context, []record.Record) error {
+	return func(_ context.Context, records []record.Record) error {
+		setRecErr := func(r record.Record, err error) {
 			if err == nil {
 				markFound(r)
-			} else if dal.IsNotFound(err) {
+			} else if record.IsNotFound(err) {
 				markNotFound(r)
 			} else {
 				r.SetError(err)
@@ -239,7 +240,7 @@ func TestSetIntentTxWorker_SpotRecordError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 	mockTx.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(getMultiFiller(errors.New("spot record error"), dal.ErrRecordNotFound, nil, nil))
+		DoAndReturn(getMultiFiller(errors.New("spot record error"), record.ErrRecordNotFound, nil, nil))
 
 	f := newMockTxFacade(t, mockTx)
 	if _, err := f.SetIntent(context.Background(), "u1", validSetIntentRequest()); err == nil {
@@ -251,7 +252,7 @@ func TestSetIntentTxWorker_TogdUserRecordError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 	mockTx.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(getMultiFiller(nil, dal.ErrRecordNotFound, errors.New("togd user record error"), nil))
+		DoAndReturn(getMultiFiller(nil, record.ErrRecordNotFound, errors.New("togd user record error"), nil))
 
 	f := newMockTxFacade(t, mockTx)
 	if _, err := f.SetIntent(context.Background(), "u1", validSetIntentRequest()); err == nil {
@@ -275,7 +276,7 @@ func TestSetIntentTxWorker_InsertIntentError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 	mockTx.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(getMultiFiller(nil, dal.ErrRecordNotFound, nil, nil))
+		DoAndReturn(getMultiFiller(nil, record.ErrRecordNotFound, nil, nil))
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any(), gomock.Any()).Return(errors.New("insert intent error"))
 
 	f := newMockTxFacade(t, mockTx)
@@ -288,10 +289,10 @@ func TestSetIntentTxWorker_InsertSpotDayError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 	mockTx.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(getMultiFiller(nil, dal.ErrRecordNotFound, nil, nil))
+		DoAndReturn(getMultiFiller(nil, record.ErrRecordNotFound, nil, nil))
 	// intent insert succeeds and assigns an ID
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record, _ ...dal.InsertOption) error {
+		DoAndReturn(func(_ context.Context, r record.Record, _ ...dal.InsertOption) error {
 			r.Key().ID = "int-gen"
 			return nil
 		})
@@ -306,8 +307,8 @@ func TestSetIntentTxWorker_InsertSpotDayError(t *testing.T) {
 
 // spotDayWithUserIntent returns a GetMulti filler where the spot-day exists
 // and already carries the user's intent under the given intent ID.
-func spotDayWithUserIntent(intentID string, base models4togd.IntentBase) func(context.Context, []dal.Record) error {
-	return func(_ context.Context, records []dal.Record) error {
+func spotDayWithUserIntent(intentID string, base models4togd.IntentBase) func(context.Context, []record.Record) error {
+	return func(_ context.Context, records []record.Record) error {
 		markFound(records[0])
 		markFound(records[1])
 		markFound(records[2])
@@ -344,7 +345,7 @@ func TestSetIntentTxWorker_ExistingIntentSetError(t *testing.T) {
 		}))
 	// Existing intent record found with same base (but request differs → Set)
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			fillIntentRecord(r, "sp1", "u1", "2025-08-01")
 			return nil
 		})
@@ -366,9 +367,9 @@ func TestSetIntentTxWorker_ExistingIntentNotInDB(t *testing.T) {
 			Likelihood: models4togd.LikelihoodLikely, TimeArrival: "10:00", Activities: []string{"run"},
 		}))
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			markNotFound(r)
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		})
 	mockTx.EXPECT().Set(gomock.Any(), gomock.Any()).Return(nil)
 	mockTx.EXPECT().Update(gomock.Any(), gomock.Any(), gomock.Any()).Return(nil)
@@ -393,7 +394,7 @@ func TestSetIntentTxWorker_UpdateSpotDayError(t *testing.T) {
 			Likelihood: models4togd.LikelihoodLikely, TimeArrival: "10:00", Activities: []string{"run"},
 		}))
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			fillIntentRecord(r, "sp1", "u1", "2025-08-01")
 			return nil
 		})
@@ -417,13 +418,13 @@ func TestSetIntentTxWorker_SetSpotDayFallback(t *testing.T) {
 			Likelihood: models4togd.LikelihoodLikely, TimeArrival: "10:00", Activities: []string{"run"},
 		}))
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			fillIntentRecord(r, "sp1", "u1", "2025-08-01")
 			return nil
 		})
 	setSeq := 0
 	mockTx.EXPECT().Set(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ dal.Record) error {
+		DoAndReturn(func(_ context.Context, _ record.Record) error {
 			setSeq++
 			return nil
 		}).Times(2) // intent Set + spotDay fallback Set
@@ -446,13 +447,13 @@ func TestSetIntentTxWorker_SetSpotDayFallbackError(t *testing.T) {
 			Likelihood: models4togd.LikelihoodLikely, TimeArrival: "10:00", Activities: []string{"run"},
 		}))
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			fillIntentRecord(r, "sp1", "u1", "2025-08-01")
 			return nil
 		})
 	setSeq := 0
 	mockTx.EXPECT().Set(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ dal.Record) error {
+		DoAndReturn(func(_ context.Context, _ record.Record) error {
 			setSeq++
 			if setSeq == 1 {
 				return nil // intent Set succeeds

@@ -25,7 +25,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/logus"
 )
@@ -74,7 +75,7 @@ func ProcessCardUpdate(
 	spotDayEntry := models4togd.NewSpotDayEntry(spotID, parsedDate)
 	bindingEntry := models4togd.NewGroupBindingEntry(spotID, platform, groupChatID)
 
-	if err = db.GetMulti(ctx, []dal.Record{
+	if err = db.GetMulti(ctx, []record.Record{
 		cardEntry.Record,
 		spotEntry.Record,
 		spotDayEntry.Record,
@@ -85,7 +86,7 @@ func ProcessCardUpdate(
 	}
 
 	// Card may not exist yet (first /date invocation creates it).
-	if err = cardEntry.Record.Error(); err != nil && !dal.IsNotFound(err) {
+	if err = cardEntry.Record.Error(); err != nil && !record.IsNotFound(err) {
 		return fmt.Errorf("card record error: %w", err)
 	}
 	if err = spotEntry.Record.Error(); err != nil {
@@ -119,7 +120,7 @@ func ProcessCardUpdate(
 	// Build content.
 	var intents map[string]*models4togd.SpotDayIntent
 	if err = spotDayEntry.Record.Error(); err != nil {
-		if !dal.IsNotFound(err) {
+		if !record.IsNotFound(err) {
 			return fmt.Errorf("spot day error: %w", err)
 		}
 		// No spot-day yet → empty intents (card still needs to be posted).
@@ -214,8 +215,8 @@ func MarkCardsDirty(ctx context.Context, db dal.DB, spotID, date string, reason 
 		WhereField("date", dal.Equal, date).
 		Limit(100)
 
-	query := q.SelectIntoRecord(func() dal.Record {
-		return dal.NewRecordWithIncompleteKey(models4togd.CardsCollection, reflect.String, new(models4togd.SpotDayCardDbo))
+	query := q.SelectIntoRecord(func() record.Record {
+		return record.NewRecordWithIncompleteKey(models4togd.CardsCollection, reflect.String, new(models4togd.SpotDayCardDbo))
 	})
 
 	records, err := dal.ExecuteQueryAndReadAllToRecords(ctx, query, db)

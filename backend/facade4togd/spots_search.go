@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -25,7 +26,7 @@ func (f Facade) SearchSpotsByTitlePrefix(ctx context.Context, userID, prefix str
 	var exists bool
 	if err := f.db.RunReadonlyTransaction(ctx, func(ctx context.Context, tx dal.ReadTransaction) error {
 		if err := tx.Get(ctx, togdUser.Record); err != nil {
-			if dal.IsNotFound(err) {
+			if record.IsNotFound(err) {
 				return nil
 			}
 			return err

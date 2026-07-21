@@ -11,6 +11,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -28,7 +29,7 @@ func newMockDBFacade(t *testing.T) (*testFacade, *mock_dal.MockDB) {
 func setupBindingGetCalls(mockDB *mock_dal.MockDB, spotID, platform, chatID string) {
 	callSeq := 0
 	mockDB.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			callSeq++
 			markFound(r)
 			switch callSeq {
@@ -62,7 +63,7 @@ func TestEnsureSpotDayCard_SpotRecordError(t *testing.T) {
 
 	// GetMulti returns no error but spot.Record has an error set.
 	mockDB.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			records[0].SetError(errors.New("spot record error"))
 			markNotFound(records[1])
 			markNotFound(records[2])
@@ -85,7 +86,7 @@ func TestEnsureSpotDayCard_SpotDayRecordError(t *testing.T) {
 	setupBindingGetCalls(mockDB, "s1", "telegram", "g1")
 
 	mockDB.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			// Spot: found OK
 			markFound(records[0])
 			if dbo, ok := records[0].Data().(*models4togd.SpotDbo); ok {
@@ -113,7 +114,7 @@ func TestEnsureSpotDayCard_SpotDayNotFound(t *testing.T) {
 	setupBindingGetCalls(mockDB, "s1", "telegram", "g1")
 
 	mockDB.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			// Spot: found OK
 			markFound(records[0])
 			if dbo, ok := records[0].Data().(*models4togd.SpotDbo); ok {
@@ -133,9 +134,9 @@ func TestEnsureSpotDayCard_SpotDayNotFound(t *testing.T) {
 			mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 			// Re-check inside tx: not found → insert
 			mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-				DoAndReturn(func(_ context.Context, r dal.Record) error {
+				DoAndReturn(func(_ context.Context, r record.Record) error {
 					markNotFound(r)
-					return dal.ErrRecordNotFound
+					return record.ErrRecordNotFound
 				})
 			mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).Return(nil)
 			return worker(ctx, mockTx)
@@ -159,7 +160,7 @@ func TestEnsureSpotDayCard_CardAlreadyCreatedInTx(t *testing.T) {
 	setupBindingGetCalls(mockDB, "s1", "telegram", "g1")
 
 	mockDB.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			markFound(records[0])
 			if dbo, ok := records[0].Data().(*models4togd.SpotDbo); ok {
 				dbo.Title = "Beach"
@@ -176,7 +177,7 @@ func TestEnsureSpotDayCard_CardAlreadyCreatedInTx(t *testing.T) {
 			ctrl := gomock.NewController(t)
 			mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 			mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-				DoAndReturn(func(_ context.Context, r dal.Record) error {
+				DoAndReturn(func(_ context.Context, r record.Record) error {
 					// Simulate: another handler created the card already.
 					markFound(r)
 					if dbo, ok := r.Data().(*models4togd.SpotDayCardDbo); ok {
@@ -210,7 +211,7 @@ func TestEnsureSpotDayCard_TxGetCheckError(t *testing.T) {
 	setupBindingGetCalls(mockDB, "s1", "telegram", "g1")
 
 	mockDB.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			markFound(records[0])
 			if dbo, ok := records[0].Data().(*models4togd.SpotDbo); ok {
 				dbo.Title = "Beach"
@@ -243,7 +244,7 @@ func TestEnsureSpotDayCard_CreateProjectionError(t *testing.T) {
 	setupBindingGetCalls(mockDB, "s1", "telegram", "g1")
 
 	mockDB.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			markFound(records[0])
 			if dbo, ok := records[0].Data().(*models4togd.SpotDbo); ok {
 				dbo.Title = "Beach"
@@ -259,9 +260,9 @@ func TestEnsureSpotDayCard_CreateProjectionError(t *testing.T) {
 			mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 			// Re-check: not found → Insert fails
 			mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-				DoAndReturn(func(_ context.Context, r dal.Record) error {
+				DoAndReturn(func(_ context.Context, r record.Record) error {
 					markNotFound(r)
-					return dal.ErrRecordNotFound
+					return record.ErrRecordNotFound
 				})
 			mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).Return(errors.New("insert projection error"))
 			return worker(ctx, mockTx)

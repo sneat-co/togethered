@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/logus"
 )
@@ -87,7 +88,7 @@ func evaluateCoPresenceTx(ctx context.Context, tx dal.ReadTransaction, spotID, i
 	// Load the trigger intent
 	intent := models4togd.NewIntentEntry(spotID, intentID)
 	if err = tx.Get(ctx, intent.Record); err != nil {
-		if dal.IsNotFound(err) {
+		if record.IsNotFound(err) {
 			logus.Infof(ctx, "intent %s not found, skipping co-presence eval", intentID)
 			return nil, nil
 		}
@@ -103,7 +104,7 @@ func evaluateCoPresenceTx(ctx context.Context, tx dal.ReadTransaction, spotID, i
 	intentDate, _ := time.Parse(time.DateOnly, intent.Data.Date)
 	spotDay := models4togd.NewSpotDayEntry(intent.Data.SpotID, intentDate)
 	if err = tx.Get(ctx, spotDay.Record); err != nil {
-		if dal.IsNotFound(err) {
+		if record.IsNotFound(err) {
 			return nil, nil
 		}
 		return nil, fmt.Errorf("failed to load spot day: %w", err)

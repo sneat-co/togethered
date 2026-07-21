@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -34,16 +34,16 @@ func (f Facade) LoadUserIntents(ctx context.Context, limit int, userID, spotID s
 	if limit == 0 {
 		limit = 100
 	}
-	query := qb.Limit(limit).SelectIntoRecord(func() dal.Record {
-		return dal.NewRecordWithIncompleteKey(models4togd.IntentsCollection, reflect.String, new(models4togd.IntentDbo))
+	query := qb.Limit(limit).SelectIntoRecord(func() dalrecord.Record {
+		return dalrecord.NewRecordWithIncompleteKey(models4togd.IntentsCollection, reflect.String, new(models4togd.IntentDbo))
 	})
 
-	var records []dal.Record
+	var records []dalrecord.Record
 	if records, err = dal.ExecuteQueryAndReadAllToRecords(ctx, query, f.db); err != nil {
 		return
 	}
 
-	var spotRecords []dal.Record
+	var spotRecords []dalrecord.Record
 
 	intents = make([]models4togd.IntentEntry, 0, len(records))
 
@@ -51,7 +51,7 @@ func (f Facade) LoadUserIntents(ctx context.Context, limit int, userID, spotID s
 		key := r.Key()
 		intentDbo := r.Data().(*models4togd.IntentDbo)
 		intents = append(intents, models4togd.IntentEntry{
-			RecordWithID: record.WithID[string]{
+			WithID: dalrecord.WithID[string]{
 				ID:     key.ID.(string),
 				Key:    key,
 				Record: r,
@@ -71,7 +71,7 @@ func (f Facade) LoadUserIntents(ctx context.Context, limit int, userID, spotID s
 		if err = f.db.GetMulti(ctx, spotRecords); err != nil {
 			return
 		}
-		if err = dal.AnyRecordWithError(records...); err != nil {
+		if err = dalrecord.AnyRecordWithError(records...); err != nil {
 			return
 		}
 	}

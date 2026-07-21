@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
-	"github.com/dal-go/dalgo/update"
+	dalrecord "github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/strongo/slice"
 	"github.com/strongo/strongoapp/with"
 	"github.com/strongo/validation"
@@ -158,13 +158,13 @@ func (v *SubscriptionDbo) Validate() error {
 	return v.CreatedAtField.Validate()
 }
 
-type SubscriptionEntry = record.DataWithID[string, *SubscriptionDbo]
+type SubscriptionEntry = dalrecord.DataWithID[string, *SubscriptionDbo]
 
 // newSubscriptionsParentKey returns the parent doc the target's subscriptions
 // collection hangs off:
 //   - spot targets:  /spaces/spot~{spotID}/ext/togethered (the spot's space)
 //   - user targets:  /users/{followedUserID}/ext/togethered (the FOLLOWED user's subtree)
-func newSubscriptionsParentKey(target FollowTarget) *dal.Key {
+func newSubscriptionsParentKey(target FollowTarget) *dalrecord.Key {
 	switch target.Kind {
 	case FollowSpot:
 		return NewSpotExtKey(target.ID)
@@ -177,9 +177,9 @@ func newSubscriptionsParentKey(target FollowTarget) *dal.Key {
 
 // NewSubscriptionKey returns the key of a subscription of the given user to
 // the given target, parented per newSubscriptionsParentKey.
-func NewSubscriptionKey(target FollowTarget, userID string) *dal.Key {
+func NewSubscriptionKey(target FollowTarget, userID string) *dalrecord.Key {
 	subscriptionID := SubscriptionID(target, userID)
-	return dal.NewKeyWithParentAndID(newSubscriptionsParentKey(target), SubscriptionsCollection, subscriptionID)
+	return dalrecord.NewKeyWithParentAndID(newSubscriptionsParentKey(target), SubscriptionsCollection, subscriptionID)
 }
 
 func NewSubscriptionEntry(target FollowTarget, userID string) SubscriptionEntry {
@@ -188,7 +188,7 @@ func NewSubscriptionEntry(target FollowTarget, userID string) SubscriptionEntry 
 	dbo := new(SubscriptionDbo)
 	dbo.UserID = userID
 	dbo.Target = target.String()
-	return record.NewDataWithID(subscriptionID, key, dbo)
+	return dalrecord.NewDataWithID(subscriptionID, key, dbo)
 }
 
 // NewSubscriptionsCollectionRef returns the dalgo collection ref holding all

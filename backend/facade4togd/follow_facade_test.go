@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -148,7 +148,7 @@ func TestAddFollowsTxWorker_GetSubscriptionError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				markFound(r) // spot found
@@ -173,7 +173,7 @@ func TestUnfollowTxWorker_DeleteError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				markFound(r) // spot found
@@ -207,7 +207,7 @@ func TestAddFollowsTxWorker_UpdateError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				markFound(r) // spot found
@@ -241,14 +241,14 @@ func TestAddFollowsTxWorker_InsertError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				markFound(r) // spot found
 				return nil
 			}
 			markNotFound(r) // subscription: new
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).Return(errors.New("insert error"))
 
@@ -270,7 +270,7 @@ func TestAddFollowsTxWorker_WeekdaysUpdate(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				markFound(r)

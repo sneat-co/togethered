@@ -5,7 +5,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -22,7 +22,7 @@ func (f Facade) GetSpot(ctx context.Context, spotID string) (models4togd.SpotEnt
 // entry, which is the normal empty-state for a date with no plans.
 func (f Facade) GetSpotDay(ctx context.Context, spotID string, date time.Time) (models4togd.SpotDayEntry, error) {
 	spotDay := models4togd.NewSpotDayEntry(spotID, date)
-	if err := f.DB().Get(ctx, spotDay.Record); err != nil && !dal.IsNotFound(err) {
+	if err := f.DB().Get(ctx, spotDay.Record); err != nil && !record.IsNotFound(err) {
 		return models4togd.SpotDayEntry{}, err
 	}
 	return spotDay, nil

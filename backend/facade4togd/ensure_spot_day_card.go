@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
@@ -95,7 +96,7 @@ func (f Facade) EnsureSpotDayCard(
 
 	now := time.Now()
 
-	if err = f.db.GetMulti(ctx, []dal.Record{
+	if err = f.db.GetMulti(ctx, []record.Record{
 		spotEntry.Record,
 		spotDayEntry.Record,
 		cardEntry.Record,
@@ -108,7 +109,7 @@ func (f Facade) EnsureSpotDayCard(
 
 	var intents map[string]*models4togd.SpotDayIntent
 	if err = spotDayEntry.Record.Error(); err != nil {
-		if !dal.IsNotFound(err) {
+		if !record.IsNotFound(err) {
 			return result, fmt.Errorf("EnsureSpotDayCard: spot day: %w", err)
 		}
 		intents = map[string]*models4togd.SpotDayIntent{}
@@ -147,7 +148,7 @@ func (f Facade) EnsureSpotDayCard(
 		if err = f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 			// Re-check under transaction to prevent races (SYS-CARD-040).
 			checkEntry := models4togd.NewSpotDayCardEntry(spotID, platform, groupChatID, dateStr)
-			if getErr := tx.Get(ctx, checkEntry.Record); getErr != nil && !dal.IsNotFound(getErr) {
+			if getErr := tx.Get(ctx, checkEntry.Record); getErr != nil && !record.IsNotFound(getErr) {
 				return getErr
 			}
 			if checkEntry.Record.Exists() {

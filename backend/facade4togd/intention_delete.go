@@ -7,7 +7,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/logus"
 	"github.com/strongo/validation"
@@ -35,7 +36,7 @@ func (f Facade) DeleteIntent(ctx context.Context, r DeleteIntentRequest) (intent
 	intent = models4togd.NewIntentEntry(r.SpotID, r.IntentID)
 	err = f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) (err error) {
 		if err = tx.Get(ctx, intent.Record); err != nil {
-			if dal.IsNotFound(err) {
+			if record.IsNotFound(err) {
 				return nil
 			}
 			return
@@ -46,7 +47,7 @@ func (f Facade) DeleteIntent(ctx context.Context, r DeleteIntentRequest) (intent
 		}
 		spotDay := models4togd.NewSpotDayEntry(intent.Data.SpotID, date)
 		if err = tx.Get(ctx, spotDay.Record); err != nil {
-			if dal.IsNotFound(err) {
+			if record.IsNotFound(err) {
 				return nil
 			}
 			return

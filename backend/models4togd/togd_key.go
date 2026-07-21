@@ -1,7 +1,7 @@
 package models4togd
 
 import (
-	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/const4togd"
 )
 
@@ -46,28 +46,28 @@ func SpotSpaceID(spotID string) string {
 }
 
 // NewSpotSpaceKey returns the key of the spot's space record: /spaces/spot~{spotID}.
-func NewSpotSpaceKey(spotID string) *dal.Key {
-	return dal.NewKeyWithID(SpacesCollection, SpotSpaceID(spotID))
+func NewSpotSpaceKey(spotID string) *record.Key {
+	return record.NewKeyWithID(SpacesCollection, SpotSpaceID(spotID))
 }
 
 // NewSpotExtKey returns the ToGethered module doc inside the spot's space:
 // /spaces/spot~{spotID}/ext/togethered. The spot DBO itself is stored at this
 // key, and spot-scoped collections (days, intents, subscriptions) are parented
 // under it.
-func NewSpotExtKey(spotID string) *dal.Key {
-	return dal.NewKeyWithParentAndID(NewSpotSpaceKey(spotID), ExtCollection, const4togd.ExtensionID)
+func NewSpotExtKey(spotID string) *record.Key {
+	return record.NewKeyWithParentAndID(NewSpotSpaceKey(spotID), ExtCollection, const4togd.ExtensionID)
 }
 
 // NewUserKey returns the key of a user record: /users/{userID}. The user
 // record itself is owned by the platform (userus); this module only uses the
 // key as the parent of its own user-ext subtree.
-func NewUserKey(userID string) *dal.Key {
-	return dal.NewKeyWithID(UsersCollection, userID)
+func NewUserKey(userID string) *record.Key {
+	return record.NewKeyWithID(UsersCollection, userID)
 }
 
 // NewTogetheredExtKey returns the root-namespace ext key /ext/togethered.
 // It parents ONLY the cross-spot spotCodes registry; all spot-scoped records
 // live in spot spaces (see the package doc above).
-func NewTogetheredExtKey() *dal.Key {
-	return dal.NewKeyWithID(ExtCollection, const4togd.ExtensionID)
+func NewTogetheredExtKey() *record.Key {
+	return record.NewKeyWithID(ExtCollection, const4togd.ExtensionID)
 }

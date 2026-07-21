@@ -6,6 +6,7 @@ import (
 
 	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/sneat-core-modules/spaceus/dbo4spaceus"
 	"github.com/sneat-co/sneat-core-modules/userus/dbo4userus"
 	"github.com/sneat-co/sneat-go-core/coretypes"
@@ -17,7 +18,7 @@ import (
 	"github.com/strongo/strongoapp/person"
 )
 
-func seed(t *testing.T, db dal.DB, rec dal.Record) {
+func seed(t *testing.T, db dal.DB, rec record.Record) {
 	t.Helper()
 	if err := db.RunReadwriteTransaction(context.Background(), func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		return tx.Set(ctx, rec)
@@ -79,7 +80,7 @@ func TestEdgeWriter_WriteAndRemove(t *testing.T) {
 			t.Errorf("projection key = %q", s)
 		}
 		dbo := new(intentRelatedDbo)
-		rec := dal.NewRecordWithData(key, dbo)
+		rec := record.NewRecordWithData(key, dbo)
 		if err := db.Get(ctx, rec); err != nil {
 			t.Fatalf("projection %s not persisted: %v", intentID, err)
 		}
@@ -97,7 +98,7 @@ func TestEdgeWriter_WriteAndRemove(t *testing.T) {
 	if err := w.RemoveCoAttendeeEdges(ctx, "sp1", "intA"); err != nil {
 		t.Fatalf("RemoveCoAttendeeEdges: %v", err)
 	}
-	rec := dal.NewRecordWithData(newIntentRelatedKey("sp1", "intA"), new(intentRelatedDbo))
+	rec := record.NewRecordWithData(newIntentRelatedKey("sp1", "intA"), new(intentRelatedDbo))
 	if err := db.Get(ctx, rec); err == nil && rec.Exists() {
 		t.Error("expected projection intA to be deleted")
 	}
@@ -122,7 +123,7 @@ func TestSpotSpaceEnsurer(t *testing.T) {
 	}
 
 	dbo := new(dbo4spaceus.SpaceDbo)
-	rec := dal.NewRecordWithData(newSpotSpaceKey("sp1"), dbo)
+	rec := record.NewRecordWithData(newSpotSpaceKey("sp1"), dbo)
 	if err = db.Get(ctx, rec); err != nil {
 		t.Fatalf("space record not created: %v", err)
 	}

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	dalrecord "github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/const4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/logus"
@@ -32,7 +33,7 @@ func ProcessIntentCreated(ctx context.Context, db dal.DB, sender NotificationSen
 	}
 	intent := models4togd.NewIntentEntry(spotID, intentID)
 	if err = db.Get(ctx, intent.Record); err != nil {
-		if dal.IsNotFound(err) {
+		if dalrecord.IsNotFound(err) {
 			logus.Infof(ctx, "intent record not found: %v", err)
 			return nil // It's OK, the user might delete intent by the time delay runs
 		}
@@ -111,11 +112,11 @@ func getSubscriptionsForIntent(ctx context.Context, db dal.DB, sender Notificati
 			//WhereField("weekdays", dal.In, []string{models4togd.All}). // The 'IN' filtering by 2 array fields does not work
 			Limit(100)
 
-		query := queryBuilder.SelectIntoRecord(func() dal.Record {
-			return dal.NewRecordWithIncompleteKey(models4togd.SubscriptionsCollection, reflect.String, new(models4togd.SubscriptionDbo))
+		query := queryBuilder.SelectIntoRecord(func() dalrecord.Record {
+			return dalrecord.NewRecordWithIncompleteKey(models4togd.SubscriptionsCollection, reflect.String, new(models4togd.SubscriptionDbo))
 		})
 
-		var records []dal.Record
+		var records []dalrecord.Record
 		if records, err = dal.ExecuteQueryAndReadAllToRecords(ctx, query, db); err != nil {
 			return
 		}

@@ -17,11 +17,9 @@ package models4togd
 
 import (
 	"fmt"
-	"strings"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/strongo/validation"
+	"strings"
 )
 
 // OutingsCollection is the Firestore collection name for outing records.
@@ -208,15 +206,15 @@ func (d *OutingDbo) Validate() error {
 }
 
 // OutingEntry is the typed record wrapper for outing documents.
-type OutingEntry = record.DataWithID[string, *OutingDbo]
+type OutingEntry = dalrecord.DataWithID[string, *OutingDbo]
 
-// NewOutingKey returns the dal.Key for an outing record.
-func NewOutingKey(spotID, outingID string) *dal.Key {
-	return dal.NewKeyWithParentAndID(NewSpotExtKey(spotID), OutingsCollection, outingID)
+// NewOutingKey returns the record.Key for an outing record.
+func NewOutingKey(spotID, outingID string) *dalrecord.Key {
+	return dalrecord.NewKeyWithParentAndID(NewSpotExtKey(spotID), OutingsCollection, outingID)
 }
 
 // NewOutingEntry returns a new OutingEntry for the given spot and outing IDs.
 func NewOutingEntry(spotID, outingID string) OutingEntry {
 	key := NewOutingKey(spotID, outingID)
-	return record.NewDataWithID(outingID, key, new(OutingDbo))
+	return dalrecord.NewDataWithID(outingID, key, new(OutingDbo))
 }
