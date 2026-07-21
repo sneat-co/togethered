@@ -5,7 +5,7 @@ import (
 	"errors"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/validation"
 )

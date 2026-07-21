@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
@@ -78,7 +79,7 @@ func TestEnsureSpotDayCard_BindingNotFound(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error for missing binding, got nil")
 	}
-	if !dal.IsNotFound(err) {
+	if !record.IsNotFound(err) {
 		t.Logf("note: error is not IsNotFound but it is non-nil (acceptable): %v", err)
 	}
 }

@@ -2,9 +2,7 @@ package models4togd
 
 import (
 	"fmt"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/const4togd"
 	"github.com/strongo/validation"
 )
@@ -33,27 +31,27 @@ func (v UserTogetheredDbo) Validate() error {
 	return nil
 }
 
-type UserTogetheredEntry = record.DataWithID[string, *UserTogetheredDbo]
+type UserTogetheredEntry = dalrecord.DataWithID[string, *UserTogetheredDbo]
 
 // NewUserTogetheredKey returns the ToGethered module doc under the user's ext
 // subtree: /users/{userID}/ext/togethered.
-func NewUserTogetheredKey(userID string) *dal.Key {
+func NewUserTogetheredKey(userID string) *dalrecord.Key {
 	userKey := NewUserKey(userID)
-	return dal.NewKeyWithParentAndID(userKey, ExtCollection, const4togd.ExtensionID)
+	return dalrecord.NewKeyWithParentAndID(userKey, ExtCollection, const4togd.ExtensionID)
 }
 
 func NewUserTogetheredEntry(userID string) *UserTogetheredEntry {
 	key := NewUserTogetheredKey(userID)
-	entry := record.NewDataWithID(userID, key, new(UserTogetheredDbo))
+	entry := dalrecord.NewDataWithID(userID, key, new(UserTogetheredDbo))
 	return &entry
 }
 
 func NewUserTogetheredWithoutData(userID string) *UserTogetheredEntry {
 	key := NewUserTogetheredKey(userID)
-	entry := record.DataWithID[string, *UserTogetheredDbo]{
-		RecordWithID: record.WithID[string]{
+	entry := dalrecord.DataWithID[string, *UserTogetheredDbo]{
+		WithID: dalrecord.WithID[string]{
 			ID:     userID,
-			Record: dal.NewRecordWithData(key, new(UserTogetheredDbo)),
+			Record: dalrecord.NewRecordWithData(key, new(UserTogetheredDbo)),
 		},
 	}
 	return &entry

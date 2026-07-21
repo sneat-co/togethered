@@ -8,6 +8,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -187,7 +188,7 @@ func TestDeleteIntent_GetIntentError(t *testing.T) {
 }
 
 // fillIntentRecord populates a mock-fetched intent record.
-func fillIntentRecord(r dal.Record, spotID, userID, date string) {
+func fillIntentRecord(r record.Record, spotID, userID, date string) {
 	markFound(r)
 	if dbo, ok := r.Data().(*models4togd.IntentDbo); ok {
 		dbo.Date = date
@@ -205,7 +206,7 @@ func TestDeleteIntent_GetSpotDayError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")
@@ -226,7 +227,7 @@ func TestDeleteIntent_DeleteIntentKeyError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")
@@ -252,7 +253,7 @@ func TestDeleteIntent_DeleteSpotDayError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")
@@ -266,7 +267,7 @@ func TestDeleteIntent_DeleteSpotDayError(t *testing.T) {
 		}).Times(2)
 	delSeq := 0
 	mockTx.EXPECT().Delete(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ *dal.Key) error {
+		DoAndReturn(func(_ context.Context, _ *record.Key) error {
 			delSeq++
 			if delSeq == 1 {
 				return nil // intent delete succeeds
@@ -286,7 +287,7 @@ func TestDeleteIntent_UpdateSpotDayError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")
@@ -316,7 +317,7 @@ func TestDeleteIntent_SpotDayValidateError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")
@@ -346,7 +347,7 @@ func TestDeleteIntent_NoDocumentToUpdate(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")
@@ -379,7 +380,7 @@ func TestDeleteIntent_NoDocumentToUpdate_InsertError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")

@@ -154,7 +154,7 @@ type RegularOccurrenceAdjustment struct {
 //     to Ext["togethered"]; status "active". Return the new happeningID.
 //   - Read: load the happening, unmarshal Ext["togethered"] into a
 //     RegularOverlay, and project the slots back into []RegularWeeklySlot and
-//     the tz into TzHint; Active = status == "active". Return dal.ErrRecordNotFound
+//     the tz into TzHint; Active = status == "active". Return record.ErrRecordNotFound
 //     semantics via a not-found error when absent.
 //   - UpdateOverlay: rewrite ONLY the Ext["togethered"] overlay (membership,
 //     defaults, pauses) — never touch slots. Idempotent last-write-wins.

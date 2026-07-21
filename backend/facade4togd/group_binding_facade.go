@@ -18,7 +18,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -45,14 +46,14 @@ func (f Facade) BindGroup(ctx context.Context, userID, spotID, platform, groupCh
 	return f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		// Load the reverse-lookup record to detect a prior binding to a different spot.
 		reverseEntry := models4togd.NewGroupChatBindingEntry(platform, groupChatID)
-		if err := tx.Get(ctx, reverseEntry.Record); err != nil && !dal.IsNotFound(err) {
+		if err := tx.Get(ctx, reverseEntry.Record); err != nil && !record.IsNotFound(err) {
 			return fmt.Errorf("BindGroup: load reverse binding: %w", err)
 		}
 
 		// Load the target forward record before making any change. This keeps the
 		// transaction compatible with Firestore's read-before-write requirement.
 		forwardEntry := models4togd.NewGroupBindingEntry(spotID, platform, groupChatID)
-		if err := tx.Get(ctx, forwardEntry.Record); err != nil && !dal.IsNotFound(err) {
+		if err := tx.Get(ctx, forwardEntry.Record); err != nil && !record.IsNotFound(err) {
 			return fmt.Errorf("BindGroup: load forward binding: %w", err)
 		}
 
@@ -64,7 +65,7 @@ func (f Facade) BindGroup(ctx context.Context, userID, spotID, platform, groupCh
 			oldForwardKey := models4togd.NewGroupBindingKey(oldSpotID, platform, groupChatID)
 			if err := tx.Delete(ctx, oldForwardKey); err != nil {
 				// Not found is acceptable (defensive).
-				if !dal.IsNotFound(err) {
+				if !record.IsNotFound(err) {
 					return fmt.Errorf("BindGroup: delete old forward binding: %w", err)
 				}
 			}
@@ -137,11 +138,11 @@ func (f Facade) UnbindGroup(ctx context.Context, spotID, platform, groupChatID s
 
 	return f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		forwardKey := models4togd.NewGroupBindingKey(spotID, platform, groupChatID)
-		if err := tx.Delete(ctx, forwardKey); err != nil && !dal.IsNotFound(err) {
+		if err := tx.Delete(ctx, forwardKey); err != nil && !record.IsNotFound(err) {
 			return fmt.Errorf("UnbindGroup: delete forward binding: %w", err)
 		}
 		reverseKey := models4togd.NewGroupChatBindingKey(platform, groupChatID)
-		if err := tx.Delete(ctx, reverseKey); err != nil && !dal.IsNotFound(err) {
+		if err := tx.Delete(ctx, reverseKey); err != nil && !record.IsNotFound(err) {
 			return fmt.Errorf("UnbindGroup: delete reverse binding: %w", err)
 		}
 		return nil
@@ -182,8 +183,8 @@ func (f Facade) ListSpotGroupBindings(ctx context.Context, spotID string) ([]mod
 	q := dal.From(dal.NewCollectionRef(models4togd.GroupBindingsCollection, "", extKey)).
 		NewQuery().
 		Limit(100)
-	query := q.SelectIntoRecord(func() dal.Record {
-		return dal.NewRecordWithIncompleteKey(models4togd.GroupBindingsCollection, reflect.String, new(models4togd.GroupBindingDbo))
+	query := q.SelectIntoRecord(func() record.Record {
+		return record.NewRecordWithIncompleteKey(models4togd.GroupBindingsCollection, reflect.String, new(models4togd.GroupBindingDbo))
 	})
 	records, err := dal.ExecuteQueryAndReadAllToRecords(ctx, query, f.db)
 	if err != nil {

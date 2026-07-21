@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/sneat-core-modules/linkage/dbo4linkage"
 	"github.com/sneat-co/sneat-core-modules/spaceus/dbo4spaceus"
 	"github.com/sneat-co/sneat-core-modules/userus/dbo4userus"
@@ -96,13 +97,13 @@ type intentRelatedDbo struct {
 // "spot~" prefix that sneat-go-core v0.59.0's coretypes.SpotSpaceID defines.
 // TODO(upstream): switch back to dbo4spaceus.NewSpaceKey once its validation
 // accepts coretypes.SpotSpaceIDPrefix.
-func newSpotSpaceKey(spotID string) *dal.Key {
-	return dal.NewKeyWithID(dbo4spaceus.SpacesCollection, string(coretypes.SpotSpaceID(spotID)))
+func newSpotSpaceKey(spotID string) *record.Key {
+	return record.NewKeyWithID(dbo4spaceus.SpacesCollection, string(coretypes.SpotSpaceID(spotID)))
 }
 
-func newIntentRelatedKey(spotID, intentID string) *dal.Key {
-	extKey := dal.NewKeyWithParentAndID(newSpotSpaceKey(spotID), "ext", const4togd.ExtensionID)
-	return dal.NewKeyWithParentAndID(extKey, intentsRelatedCollection, intentID)
+func newIntentRelatedKey(spotID, intentID string) *record.Key {
+	extKey := record.NewKeyWithParentAndID(newSpotSpaceKey(spotID), "ext", const4togd.ExtensionID)
+	return record.NewKeyWithParentAndID(extKey, intentsRelatedCollection, intentID)
 }
 
 // spotDayItemRef references the spot within its own space — the shared
@@ -137,8 +138,8 @@ func (a edgeWriter) WriteCoAttendeeEdge(ctx context.Context, edge facade4togd.Co
 		for _, side := range sides {
 			key := newIntentRelatedKey(edge.SpotID, side.intentID)
 			dbo := new(intentRelatedDbo)
-			rec := dal.NewRecordWithData(key, dbo)
-			if err := tx.Get(ctx, rec); err != nil && !dal.IsNotFound(err) {
+			rec := record.NewRecordWithData(key, dbo)
+			if err := tx.Get(ctx, rec); err != nil && !record.IsNotFound(err) {
 				return fmt.Errorf("failed to load intent relationship projection %s: %w", side.intentID, err)
 			}
 			updates, err := dbo4linkage.AddRelationshipAndID(now, side.userID, spaceID, &dbo.WithRelated, &dbo.WithRelatedIDs, command)
@@ -159,9 +160,9 @@ func (a edgeWriter) WriteCoAttendeeEdge(ctx context.Context, edge facade4togd.Co
 func (a edgeWriter) RemoveCoAttendeeEdges(ctx context.Context, spotID, intentID string) error {
 	key := newIntentRelatedKey(spotID, intentID)
 	return a.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
-		rec := dal.NewRecordWithData(key, new(intentRelatedDbo))
+		rec := record.NewRecordWithData(key, new(intentRelatedDbo))
 		if err := tx.Get(ctx, rec); err != nil {
-			if dal.IsNotFound(err) {
+			if record.IsNotFound(err) {
 				return nil // nothing to retract
 			}
 			return fmt.Errorf("failed to load intent relationship projection %s: %w", intentID, err)
@@ -186,8 +187,8 @@ func (a spotSpaceEnsurer) EnsureSpotSpace(ctx context.Context, spotID string) (s
 	key := newSpotSpaceKey(spotID)
 	err = a.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		dbo := new(dbo4spaceus.SpaceDbo)
-		rec := dal.NewRecordWithData(key, dbo)
-		if err := tx.Get(ctx, rec); err != nil && !dal.IsNotFound(err) {
+		rec := record.NewRecordWithData(key, dbo)
+		if err := tx.Get(ctx, rec); err != nil && !record.IsNotFound(err) {
 			return fmt.Errorf("failed to check spot space %s: %w", sid, err)
 		} else if err == nil && rec.Exists() {
 			return nil // already exists — idempotent

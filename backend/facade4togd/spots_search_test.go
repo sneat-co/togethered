@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -82,7 +83,7 @@ type errGetReadTx struct {
 	err error
 }
 
-func (t *errGetReadTx) Get(_ context.Context, _ dal.Record) error {
+func (t *errGetReadTx) Get(_ context.Context, _ record.Record) error {
 	return t.err
 }
 

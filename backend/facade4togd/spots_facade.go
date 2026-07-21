@@ -8,7 +8,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/gosimple/slug"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/logus"
@@ -98,7 +99,7 @@ func createSpotWorker(ctx context.Context, tx dal.ReadwriteTransaction, uid stri
 ) {
 	togetheredUser = models4togd.NewUserTogetheredEntry(uid)
 
-	if err = tx.Get(ctx, togetheredUser.Record); err != nil && !dal.IsNotFound(err) {
+	if err = tx.Get(ctx, togetheredUser.Record); err != nil && !record.IsNotFound(err) {
 		return
 	}
 	if r.Timezone == "" && userBrief.IanaTimezone != "" {
@@ -142,7 +143,7 @@ func createSpotWorker(ctx context.Context, tx dal.ReadwriteTransaction, uid stri
 		spotCode = models4togd.NewSpotCodeEntry(slug.Make(r.Title + " " + strings.Join(idItems, "-")))
 
 		if err = tx.Get(ctx, spotCode.Record); err != nil {
-			if dal.IsNotFound(err) {
+			if record.IsNotFound(err) {
 				spot = models4togd.SpotEntry{}
 				break
 			}
@@ -295,12 +296,12 @@ func getSpotAndTogdUserRecords(
 ) {
 	spot = models4togd.NewSpotEntry(spotID)
 
-	records := []dal.Record{spot.Record, togdUser.Record}
+	records := []record.Record{spot.Record, togdUser.Record}
 
 	if err = tx.GetMulti(ctx, records); err != nil {
 		return
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return
 	}
 	return

@@ -14,8 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/strongoapp/with"
@@ -66,7 +67,7 @@ func (s *fakeScheduleStore) ReadRegular(_ context.Context, _, happeningID string
 	}
 	a, ok := s.activities[happeningID]
 	if !ok {
-		return models4togd.RegularActivity{}, dal.ErrRecordNotFound
+		return models4togd.RegularActivity{}, record.ErrRecordNotFound
 	}
 	return a, nil
 }
@@ -1275,7 +1276,7 @@ type getErrorDB struct {
 	err error
 }
 
-func (d getErrorDB) Get(_ context.Context, _ dal.Record) error {
+func (d getErrorDB) Get(_ context.Context, _ record.Record) error {
 	return d.err
 }
 
@@ -1289,7 +1290,7 @@ type getErrorTx struct {
 	err error
 }
 
-func (tx *getErrorTx) Get(_ context.Context, _ dal.Record) error { return tx.err }
+func (tx *getErrorTx) Get(_ context.Context, _ record.Record) error { return tx.err }
 
 // ---- occurrenceProcessed: DB Get non-not-found error ----
 

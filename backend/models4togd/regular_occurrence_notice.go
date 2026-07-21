@@ -1,12 +1,10 @@
 package models4togd
 
 import (
-	"time"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/strongo/strongoapp/with"
 	"github.com/strongo/validation"
+	"time"
 )
 
 // Occurrence processing idempotency (SYS-SCH-010: "idempotent by (happeningID,
@@ -68,20 +66,20 @@ func RegularOccurrenceProcessedID(happeningID, date string) string {
 	return happeningID + "@" + date
 }
 
-type RegularOccurrenceProcessedEntry = record.DataWithID[string, *RegularOccurrenceProcessedDbo]
+type RegularOccurrenceProcessedEntry = dalrecord.DataWithID[string, *RegularOccurrenceProcessedDbo]
 
 // NewRegularOccurrenceProcessedKey returns the key of a processed marker inside
 // the spot space: /spaces/spot~{spotID}/ext/togethered/regularOccurrences/{happeningID@date}.
-func NewRegularOccurrenceProcessedKey(spotID, happeningID, date string) *dal.Key {
+func NewRegularOccurrenceProcessedKey(spotID, happeningID, date string) *dalrecord.Key {
 	id := RegularOccurrenceProcessedID(happeningID, date)
-	return dal.NewKeyWithParentAndID(NewSpotExtKey(spotID), RegularOccurrencesCollection, id)
+	return dalrecord.NewKeyWithParentAndID(NewSpotExtKey(spotID), RegularOccurrencesCollection, id)
 }
 
 // NewRegularOccurrenceProcessedEntry returns an entry for a processed marker.
 func NewRegularOccurrenceProcessedEntry(spotID, happeningID, date string) RegularOccurrenceProcessedEntry {
 	id := RegularOccurrenceProcessedID(happeningID, date)
 	key := NewRegularOccurrenceProcessedKey(spotID, happeningID, date)
-	return record.NewDataWithID(id, key, new(RegularOccurrenceProcessedDbo))
+	return dalrecord.NewDataWithID(id, key, new(RegularOccurrenceProcessedDbo))
 }
 
 // RegularOccurrenceNoticeDbo marks that a member has been sent the occurrence
@@ -119,18 +117,18 @@ func RegularOccurrenceNoticeID(happeningID, date, userID string) string {
 	return happeningID + "@" + date + "#" + userID
 }
 
-type RegularOccurrenceNoticeEntry = record.DataWithID[string, *RegularOccurrenceNoticeDbo]
+type RegularOccurrenceNoticeEntry = dalrecord.DataWithID[string, *RegularOccurrenceNoticeDbo]
 
 // NewRegularOccurrenceNoticeKey returns the key of a notice marker inside the
 // spot space: /spaces/spot~{spotID}/ext/togethered/regularNotices/{happeningID@date#userID}.
-func NewRegularOccurrenceNoticeKey(spotID, happeningID, date, userID string) *dal.Key {
+func NewRegularOccurrenceNoticeKey(spotID, happeningID, date, userID string) *dalrecord.Key {
 	id := RegularOccurrenceNoticeID(happeningID, date, userID)
-	return dal.NewKeyWithParentAndID(NewSpotExtKey(spotID), RegularNoticesCollection, id)
+	return dalrecord.NewKeyWithParentAndID(NewSpotExtKey(spotID), RegularNoticesCollection, id)
 }
 
 // NewRegularOccurrenceNoticeEntry returns an entry for a notice marker.
 func NewRegularOccurrenceNoticeEntry(spotID, happeningID, date, userID string) RegularOccurrenceNoticeEntry {
 	id := RegularOccurrenceNoticeID(happeningID, date, userID)
 	key := NewRegularOccurrenceNoticeKey(spotID, happeningID, date, userID)
-	return record.NewDataWithID(id, key, new(RegularOccurrenceNoticeDbo))
+	return dalrecord.NewDataWithID(id, key, new(RegularOccurrenceNoticeDbo))
 }

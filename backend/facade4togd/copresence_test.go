@@ -8,6 +8,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/strongoapp/with"
 	"go.uber.org/mock/gomock"
@@ -304,7 +305,7 @@ func TestEvaluateCoPresence_SpotDayGetError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				// intent: found with likely

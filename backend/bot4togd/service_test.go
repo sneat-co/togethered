@@ -10,6 +10,7 @@ import (
 	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	dalrecord "github.com/dal-go/record"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
@@ -57,7 +58,7 @@ func TestServiceGetIntentView(t *testing.T) {
 	spot := models4togd.NewSpotEntry("spot")
 	intent := models4togd.NewIntentEntry("spot", "intent")
 	subscription := models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, "spot"), "user")
-	for _, record := range []dal.Record{spot.Record, intent.Record, subscription.Record} {
+	for _, record := range []dalrecord.Record{spot.Record, intent.Record, subscription.Record} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
 		}
@@ -82,7 +83,7 @@ func TestServiceGetSpotView(t *testing.T) {
 	user := models4togd.NewUserTogetheredEntry("user")
 	date := time.Date(2026, time.July, 20, 0, 0, 0, 0, time.UTC)
 	spotDay := models4togd.NewSpotDayEntry("spot", date)
-	for _, record := range []dal.Record{spot.Record, subscription.Record, user.Record, spotDay.Record} {
+	for _, record := range []dalrecord.Record{spot.Record, subscription.Record, user.Record, spotDay.Record} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
 		}
@@ -128,7 +129,7 @@ func TestServiceGetIntentNotificationView(t *testing.T) {
 	spot := models4togd.NewSpotEntry("spot")
 	intent := models4togd.NewIntentEntry("spot", "intent")
 	user := NewUserEntry("user")
-	for _, record := range []dal.Record{spot.Record, intent.Record, user.Record} {
+	for _, record := range []dalrecord.Record{spot.Record, intent.Record, user.Record} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
 		}
@@ -162,7 +163,7 @@ func TestServiceReadAndMutationApplicationPaths(t *testing.T) {
 	subscription := models4togd.NewSubscriptionEntry(
 		models4togd.NewFollowTarget(models4togd.FollowUser, "target"), "user",
 	)
-	for _, record := range []dal.Record{
+	for _, record := range []dalrecord.Record{
 		spot.Record, spotDay.Record, user.Record, targetExtension.Record,
 		appUser.Record, targetUser.Record, subscription.Record,
 	} {

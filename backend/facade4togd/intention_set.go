@@ -8,7 +8,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/logus"
@@ -119,7 +120,7 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 	spotDay := models4togd.NewSpotDayEntry(r.SpotID, r.Arrival)
 	togetheredUser := models4togd.NewUserTogetheredEntry(uid)
 
-	if err = tx.GetMulti(ctx, []dal.Record{
+	if err = tx.GetMulti(ctx, []record.Record{
 		spot.Record,
 		spotDay.Record,
 		togetheredUser.Record,
@@ -134,7 +135,7 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 		err = fmt.Errorf("spot record has error: %s", err)
 		return
 	}
-	if err = spotDay.Record.Error(); err != nil && !dal.IsNotFound(err) {
+	if err = spotDay.Record.Error(); err != nil && !record.IsNotFound(err) {
 		err = fmt.Errorf("spot day record has error: %s", err)
 		return
 	}
@@ -216,7 +217,7 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 
 	if intent.ID != "" {
 		intent = models4togd.NewIntentEntry(r.SpotID, intent.ID)
-		if err = tx.Get(ctx, intent.Record); err != nil && !dal.IsNotFound(err) {
+		if err = tx.Get(ctx, intent.Record); err != nil && !record.IsNotFound(err) {
 			return
 		}
 

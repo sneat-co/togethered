@@ -7,7 +7,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/validation"
 )
@@ -130,7 +131,7 @@ func modifySubscriptionTxWorker(
 	}
 	subscription := models4togd.NewSubscriptionEntry(r.Target, userID)
 	result.Subscription = subscription
-	if err = tx.Get(ctx, subscription.Record); err != nil && !dal.IsNotFound(err) {
+	if err = tx.Get(ctx, subscription.Record); err != nil && !record.IsNotFound(err) {
 		err = fmt.Errorf("failed to load subscription record: %w", err)
 		return
 	}
@@ -140,7 +141,7 @@ func modifySubscriptionTxWorker(
 			if err = tx.Delete(ctx, subscription.Key); err != nil {
 				err = fmt.Errorf("failed to delete subscription record: %w", err)
 			}
-			subscription.Record.SetError(dal.ErrRecordNotFound)
+			subscription.Record.SetError(record.ErrRecordNotFound)
 		}
 	} else if len(updates) > 0 {
 		now := time.Now()

@@ -7,8 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/const4togd"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
@@ -96,7 +97,7 @@ type failGetDB struct {
 	err      error
 }
 
-func (d failGetDB) Get(ctx context.Context, r dal.Record) error {
+func (d failGetDB) Get(ctx context.Context, r record.Record) error {
 	if r.Key().Collection() == d.failColl {
 		return d.err
 	}
@@ -123,7 +124,7 @@ type failSetTx struct {
 	err      error
 }
 
-func (tx failSetTx) Set(ctx context.Context, r dal.Record) error {
+func (tx failSetTx) Set(ctx context.Context, r record.Record) error {
 	if r.Key().Collection() == tx.failColl {
 		return tx.err
 	}
@@ -166,7 +167,7 @@ func processedExists(t *testing.T, db dal.DB, date string) (*models4togd.Regular
 	t.Helper()
 	e := models4togd.NewRegularOccurrenceProcessedEntry("sp1", "hap1", date)
 	err := db.Get(context.Background(), e.Record)
-	if dal.IsNotFound(err) {
+	if record.IsNotFound(err) {
 		return nil, false
 	}
 	if err != nil {

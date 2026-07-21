@@ -5,7 +5,8 @@ import (
 	"slices"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/slice"
 )
@@ -22,7 +23,7 @@ func (f Facade) AddActivities(ctx context.Context, userID string, request AddAct
 	return f.runUserExtWorker(ctx, userID,
 		func(ctx context.Context, tx dal.ReadwriteTransaction, params *userExtWorkerParams) (err error) {
 			if err = tx.Get(ctx, params.UserExt.Record); err != nil {
-				if !dal.IsNotFound(err) {
+				if !record.IsNotFound(err) {
 					return err
 				}
 				err = nil // a new user-ext record will be inserted
@@ -49,7 +50,7 @@ func (f Facade) RemoveUserActivity(ctx context.Context, userID string, activity 
 	err = f.runUserExtWorker(ctx, userID,
 		func(ctx context.Context, tx dal.ReadwriteTransaction, params *userExtWorkerParams) (err error) {
 			if err = tx.Get(ctx, params.UserExt.Record); err != nil {
-				if !dal.IsNotFound(err) {
+				if !record.IsNotFound(err) {
 					return err
 				}
 				err = nil // no user-ext record — nothing to remove from

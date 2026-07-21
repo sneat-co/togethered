@@ -10,6 +10,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -36,7 +37,7 @@ func newMockOutingFacade(t *testing.T, mockTx *mock_dal.MockReadwriteTransaction
 
 // fillOutingRecord marks an outing record as found and fills it with minimal
 // valid data matching the given spotID and organizerID.
-func fillOutingRecord(r dal.Record, spotID, organizerID string, phase models4togd.OutingPhase, options map[string]*models4togd.OutingOption) {
+func fillOutingRecord(r record.Record, spotID, organizerID string, phase models4togd.OutingPhase, options map[string]*models4togd.OutingOption) {
 	r.SetError(nil)
 	if dbo, ok := r.Data().(*models4togd.OutingDbo); ok {
 		dbo.SpotID = spotID
@@ -188,7 +189,7 @@ func TestRemoveOutingOption_NonOrganizerRejected(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			fillOutingRecord(r, "sp1", "org1", models4togd.OutingPhaseDraft, nil)
 			return nil
 		})

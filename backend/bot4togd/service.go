@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/sneat-core-modules/invitus/facade4invitus"
 	"github.com/sneat-co/sneat-core-modules/userus/facade4userus"
 	"github.com/sneat-co/sneat-go-core/facade"
@@ -152,11 +152,11 @@ func (service) GetIntentView(ctx context.Context, userID, intentID, spotID strin
 		Spot:         models4togd.NewSpotEntry(spotID),
 		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, spotID), userID),
 	}
-	records := []dal.Record{view.Intent.Record, view.Spot.Record, view.Subscription.Record}
+	records := []record.Record{view.Intent.Record, view.Spot.Record, view.Subscription.Record}
 	if err = db.GetMulti(ctx, records); err != nil {
 		return IntentView{}, err
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return IntentView{}, err
 	}
 	return view, nil
@@ -187,11 +187,11 @@ func (service) GetIntentNotificationView(ctx context.Context, userID, intentID, 
 		Spot:   models4togd.NewSpotEntry(spotID),
 		User:   NewUserEntry(userID),
 	}
-	records := []dal.Record{view.Intent.Record, view.Spot.Record, view.User.Record}
+	records := []record.Record{view.Intent.Record, view.Spot.Record, view.User.Record}
 	if err = db.GetMulti(ctx, records); err != nil {
 		return IntentNotificationView{}, err
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return IntentNotificationView{}, err
 	}
 	return view, nil
@@ -210,11 +210,11 @@ func (service) GetUserProfileShareView(ctx context.Context, profileUserID, share
 		TogetheredUser: models4togd.NewUserTogetheredEntry(profileUserID),
 		SharerUser:     NewUserEntry(sharerUserID),
 	}
-	records := []dal.Record{view.ProfileUser.Record, view.TogetheredUser.Record, view.SharerUser.Record}
+	records := []record.Record{view.ProfileUser.Record, view.TogetheredUser.Record, view.SharerUser.Record}
 	if err = db.GetMulti(ctx, records); err != nil {
 		return UserProfileShareView{}, err
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return UserProfileShareView{}, err
 	}
 	return view, nil
@@ -230,11 +230,11 @@ func (service) GetUserProfileView(ctx context.Context, targetUserID, currentUser
 		TogetheredUser: models4togd.NewUserTogetheredEntry(currentUserID),
 		Subscription:   models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowUser, targetUserID), currentUserID),
 	}
-	records := []dal.Record{view.TargetUser.Record, view.TogetheredUser.Record, view.Subscription.Record}
+	records := []record.Record{view.TargetUser.Record, view.TogetheredUser.Record, view.Subscription.Record}
 	if err = db.GetMulti(ctx, records); err != nil {
 		return UserProfileView{}, err
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return UserProfileView{}, err
 	}
 	return view, nil
@@ -358,11 +358,11 @@ func (service) GetSpotView(ctx context.Context, userID, spotID string) (SpotView
 		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, spotID), userID),
 		User:         models4togd.NewUserTogetheredEntry(userID),
 	}
-	records := []dal.Record{view.Spot.Record, view.Subscription.Record, view.User.Record}
+	records := []record.Record{view.Spot.Record, view.Subscription.Record, view.User.Record}
 	if err = db.GetMulti(ctx, records); err != nil {
 		return SpotView{}, err
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return SpotView{}, err
 	}
 	return view, nil
@@ -389,11 +389,11 @@ func (service) GetSpotDayView(ctx context.Context, userID, spotID string, date t
 		SpotDay:      models4togd.NewSpotDayEntry(spotID, date),
 		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, spotID), userID),
 	}
-	records := []dal.Record{view.Spot.Record, view.SpotDay.Record, view.Subscription.Record}
+	records := []record.Record{view.Spot.Record, view.SpotDay.Record, view.Subscription.Record}
 	if err = db.GetMulti(ctx, records); err != nil {
 		return SpotDayView{}, err
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return SpotDayView{}, err
 	}
 	return view, nil
@@ -423,7 +423,7 @@ func (service) GetSpotDays(ctx context.Context, spotID string, startDate, endDat
 	days := make([]models4togd.SpotDayEntry, 0)
 	for date := startDate; date.Before(endDate); date = date.AddDate(0, 0, 1) {
 		day := models4togd.NewSpotDayEntry(spotID, date)
-		if err = db.Get(ctx, day.Record); err != nil && !dal.IsNotFound(err) {
+		if err = db.Get(ctx, day.Record); err != nil && !record.IsNotFound(err) {
 			return nil, err
 		}
 		days = append(days, day)
@@ -440,7 +440,7 @@ func (service) GetUser(ctx context.Context, userID string) (*models4togd.UserTog
 		return nil, err
 	}
 	user := models4togd.NewUserTogetheredEntry(userID)
-	if err = db.Get(ctx, user.Record); err != nil && !dal.IsNotFound(err) {
+	if err = db.Get(ctx, user.Record); err != nil && !record.IsNotFound(err) {
 		return nil, err
 	}
 	return user, nil
@@ -455,11 +455,11 @@ func (service) GetFollowView(ctx context.Context, userID string, targetKind mode
 		User:         models4togd.NewUserTogetheredEntry(userID),
 		Subscription: models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(targetKind, targetID), userID),
 	}
-	records := []dal.Record{view.User.Record, view.Subscription.Record}
+	records := []record.Record{view.User.Record, view.Subscription.Record}
 	if err = db.GetMulti(ctx, records); err != nil {
 		return FollowView{}, err
 	}
-	if err = dal.AnyRecordWithError(records...); err != nil {
+	if err = record.AnyRecordWithError(records...); err != nil {
 		return FollowView{}, err
 	}
 	return view, nil
@@ -648,7 +648,7 @@ func (service) ProcessIntentCreated(ctx context.Context, spotID, intentID string
 	}
 	intent := models4togd.NewIntentEntry(spotID, intentID)
 	if err = db.Get(ctx, intent.Record); err != nil {
-		if dal.IsNotFound(err) {
+		if record.IsNotFound(err) {
 			return nil
 		}
 		return fmt.Errorf("load intent: %w", err)

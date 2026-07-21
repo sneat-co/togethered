@@ -9,7 +9,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/validation"
@@ -134,7 +135,7 @@ func (f Facade) EditPattern(
 func (f Facade) occurrenceProcessed(ctx context.Context, spotID, happeningID, date string) (bool, error) {
 	entry := models4togd.NewRegularOccurrenceProcessedEntry(spotID, happeningID, date)
 	if err := f.db.Get(ctx, entry.Record); err != nil {
-		if dal.IsNotFound(err) {
+		if record.IsNotFound(err) {
 			return false, nil
 		}
 		return false, err
@@ -180,8 +181,8 @@ func (f Facade) cancelProvisionalIntents(ctx context.Context, spotID, happeningI
 	query := dal.From(source).NewQuery().
 		Where(dal.WhereField("origin", dal.Equal, models4togd.IntentOriginOccurrence)).
 		Limit(1000).
-		SelectIntoRecord(func() dal.Record {
-			return dal.NewRecordWithIncompleteKey(models4togd.IntentsCollection, reflectString, new(models4togd.IntentDbo))
+		SelectIntoRecord(func() record.Record {
+			return record.NewRecordWithIncompleteKey(models4togd.IntentsCollection, reflectString, new(models4togd.IntentDbo))
 		})
 	records, err := dal.ExecuteQueryAndReadAllToRecords(ctx, query, f.db)
 	if err != nil {
@@ -201,7 +202,7 @@ func (f Facade) cancelProvisionalIntents(ctx context.Context, spotID, happeningI
 		if e := f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 			intent := models4togd.NewIntentEntry(spotID, intentID)
 			if ge := tx.Get(ctx, intent.Record); ge != nil {
-				if dal.IsNotFound(ge) {
+				if record.IsNotFound(ge) {
 					return nil
 				}
 				return ge

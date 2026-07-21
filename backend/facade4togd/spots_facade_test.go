@@ -8,6 +8,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -304,11 +305,11 @@ func TestCreateSpotWorker_SpotCodeGetError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				markNotFound(r) // togdUser: new
-				return dal.ErrRecordNotFound
+				return record.ErrRecordNotFound
 			}
 			return errors.New("spot code get error")
 		}).Times(2)
@@ -327,12 +328,12 @@ func TestCreateSpotWorker_SpotGetError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			switch seq {
 			case 1:
 				markNotFound(r) // togdUser: new
-				return dal.ErrRecordNotFound
+				return record.ErrRecordNotFound
 			case 2:
 				// spotCode: found, references a spot
 				markFound(r)
@@ -359,10 +360,10 @@ func TestCreateSpotWorker_InsertSpotError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			markNotFound(r) // togdUser new, spotCode not found
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).Return(errors.New("insert spot error"))
 
@@ -380,14 +381,14 @@ func TestCreateSpotWorker_InsertSpotCodeError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			markNotFound(r)
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	insertSeq := 0
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ dal.Record, _ ...dal.InsertOption) error {
+		DoAndReturn(func(_ context.Context, _ record.Record, _ ...dal.InsertOption) error {
 			insertSeq++
 			if insertSeq == 1 {
 				return nil // spot insert succeeds
@@ -408,7 +409,7 @@ func TestSetSpotTimezone_UpdateError(t *testing.T) {
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			markFound(r)
 			if dbo, ok := r.Data().(*models4togd.SpotDbo); ok {
 				dbo.Title = "Spot"
@@ -430,7 +431,7 @@ func TestSetSpotTimezone_ValidateError(t *testing.T) {
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			markFound(r)
 			// Spot with empty Title → Validate fails after SetTimezone.
 			return nil

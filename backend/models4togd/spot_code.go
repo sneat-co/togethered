@@ -1,11 +1,9 @@
 package models4togd
 
 import (
-	"strings"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/strongo/validation"
+	"strings"
 )
 
 const SpotCodesCollection = "spotCodes"
@@ -24,14 +22,14 @@ func (v SpotCodeDbo) Validate() error {
 	return nil
 }
 
-type SpotCodeEntry = record.DataWithID[string, *SpotCodeDbo]
+type SpotCodeEntry = dalrecord.DataWithID[string, *SpotCodeDbo]
 
 func NewSpotCodeEntry(id string) SpotCodeEntry {
 	key := NewSpotCodeKey(id)
-	return record.NewDataWithID(id, key, new(SpotCodeDbo))
+	return dalrecord.NewDataWithID(id, key, new(SpotCodeDbo))
 }
 
-func NewSpotCodeKey(id string) *dal.Key {
+func NewSpotCodeKey(id string) *dalrecord.Key {
 	togetheredExtKey := NewTogetheredExtKey()
-	return dal.NewKeyWithParentAndID(togetheredExtKey, SpotCodesCollection, id)
+	return dalrecord.NewKeyWithParentAndID(togetheredExtKey, SpotCodesCollection, id)
 }

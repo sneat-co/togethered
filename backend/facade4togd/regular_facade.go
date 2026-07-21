@@ -7,7 +7,8 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/logus"
@@ -245,7 +246,7 @@ func (f Facade) changeOccurrenceLikelihood(ctx context.Context, userID, spotID, 
 	err = f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		spotDay := models4togd.NewSpotDayEntry(spotID, d)
 		if e := tx.Get(ctx, spotDay.Record); e != nil {
-			if dal.IsNotFound(e) {
+			if record.IsNotFound(e) {
 				return nil // no spot-day → no intent to change
 			}
 			return e
@@ -321,7 +322,7 @@ func (f Facade) ownIntentExists(ctx context.Context, userID, spotID, date string
 	}
 	spotDay := models4togd.NewSpotDayEntry(spotID, d)
 	if err = f.db.Get(ctx, spotDay.Record); err != nil {
-		if dal.IsNotFound(err) {
+		if record.IsNotFound(err) {
 			return false, nil
 		}
 		return false, err

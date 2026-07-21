@@ -8,6 +8,7 @@ import (
 	"reflect"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/ext-calendarius/backend/calendariusmodels"
 	calendariuscontract "github.com/sneat-co/ext-calendarius/backend/facade4calendarius"
 	"github.com/sneat-co/togethered/backend/const4togd"
@@ -136,9 +137,9 @@ func (s regularScheduleStore) hydrateMembers(ctx context.Context, spotID, happen
 func (s regularScheduleStore) loadOverflowMembers(ctx context.Context, spotID, happeningID string) (map[string]models4togd.RegularMember, error) {
 	q := dal.From(models4togd.RegularMembersCollectionRef(spotID, happeningID)).
 		NewQuery().
-		SelectIntoRecord(func() dal.Record {
-			return dal.NewRecordWithData(
-				dal.NewIncompleteKey(models4togd.RegularMembersCollection, reflect.String, nil),
+		SelectIntoRecord(func() record.Record {
+			return record.NewRecordWithData(
+				record.NewIncompleteKey(models4togd.RegularMembersCollection, reflect.String, nil),
 				new(models4togd.RegularMemberDbo),
 			).SetError(nil)
 		})
@@ -203,7 +204,7 @@ func (s regularScheduleStore) clearOverflowMembers(ctx context.Context, spotID, 
 	return nil
 }
 
-func (s regularScheduleStore) setMemberRecord(ctx context.Context, rec dal.Record) error {
+func (s regularScheduleStore) setMemberRecord(ctx context.Context, rec record.Record) error {
 	return s.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		return tx.Set(ctx, rec)
 	})

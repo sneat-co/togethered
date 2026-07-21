@@ -33,11 +33,9 @@ package models4togd
 
 import (
 	"fmt"
-	"time"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/strongo/validation"
+	"time"
 )
 
 const GroupBindingsCollection = "groupBindings"
@@ -87,20 +85,20 @@ func (v *GroupBindingDbo) Validate() error {
 	return nil
 }
 
-type GroupBindingEntry = record.DataWithID[string, *GroupBindingDbo]
+type GroupBindingEntry = dalrecord.DataWithID[string, *GroupBindingDbo]
 
 // NewGroupBindingKey returns the forward-lookup key inside the spot's space:
 // /spaces/spot~{spotID}/ext/togethered/groupBindings/{platform}:{groupChatID}
-func NewGroupBindingKey(spotID, platform, groupChatID string) *dal.Key {
+func NewGroupBindingKey(spotID, platform, groupChatID string) *dalrecord.Key {
 	id := GroupBindingID(platform, groupChatID)
-	return dal.NewKeyWithParentAndID(NewSpotExtKey(spotID), GroupBindingsCollection, id)
+	return dalrecord.NewKeyWithParentAndID(NewSpotExtKey(spotID), GroupBindingsCollection, id)
 }
 
 // NewGroupBindingEntry returns a new GroupBindingEntry for the given spot.
 func NewGroupBindingEntry(spotID, platform, groupChatID string) GroupBindingEntry {
 	id := GroupBindingID(platform, groupChatID)
 	key := NewGroupBindingKey(spotID, platform, groupChatID)
-	return record.NewDataWithID(id, key, new(GroupBindingDbo))
+	return dalrecord.NewDataWithID(id, key, new(GroupBindingDbo))
 }
 
 // GroupChatBindingDbo is the root-namespace reverse-lookup record.
@@ -127,18 +125,18 @@ func (v *GroupChatBindingDbo) Validate() error {
 	return nil
 }
 
-type GroupChatBindingEntry = record.DataWithID[string, *GroupChatBindingDbo]
+type GroupChatBindingEntry = dalrecord.DataWithID[string, *GroupChatBindingDbo]
 
 // NewGroupChatBindingKey returns the reverse-lookup key at the root namespace:
 // /ext/togethered/groupChatBindings/{platform}:{groupChatID}
-func NewGroupChatBindingKey(platform, groupChatID string) *dal.Key {
+func NewGroupChatBindingKey(platform, groupChatID string) *dalrecord.Key {
 	id := GroupBindingID(platform, groupChatID)
-	return dal.NewKeyWithParentAndID(NewTogetheredExtKey(), GroupChatBindingsCollection, id)
+	return dalrecord.NewKeyWithParentAndID(NewTogetheredExtKey(), GroupChatBindingsCollection, id)
 }
 
 // NewGroupChatBindingEntry returns a new GroupChatBindingEntry for reverse lookup.
 func NewGroupChatBindingEntry(platform, groupChatID string) GroupChatBindingEntry {
 	id := GroupBindingID(platform, groupChatID)
 	key := NewGroupChatBindingKey(platform, groupChatID)
-	return record.NewDataWithID(id, key, new(GroupChatBindingDbo))
+	return dalrecord.NewDataWithID(id, key, new(GroupChatBindingDbo))
 }

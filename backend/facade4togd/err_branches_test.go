@@ -6,11 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
 	"github.com/dal-go/dalgo/recordset"
-	"github.com/dal-go/dalgo/update"
+	"github.com/dal-go/record"
+	"github.com/dal-go/record/update"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -136,7 +137,7 @@ func TestSetIntentTxWorker_SpotDayValidateError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 	mockTx.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			markFound(records[0])
 			markFound(records[1])
 			markFound(records[2])
@@ -149,7 +150,7 @@ func TestSetIntentTxWorker_SpotDayValidateError(t *testing.T) {
 		})
 	// New intent insert succeeds and assigns an ID.
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record, _ ...dal.InsertOption) error {
+		DoAndReturn(func(_ context.Context, r record.Record, _ ...dal.InsertOption) error {
 			r.Key().ID = "int-gen"
 			return nil
 		})
@@ -184,7 +185,7 @@ func TestDeleteIntent_SpotDayNotExisting_Insert(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				fillIntentRecord(r, "sp1", "u1", "2025-08-01")
@@ -238,7 +239,7 @@ type getMultiErrorDB struct {
 	err error
 }
 
-func (d getMultiErrorDB) GetMulti(_ context.Context, _ []dal.Record) error {
+func (d getMultiErrorDB) GetMulti(_ context.Context, _ []record.Record) error {
 	return d.err
 }
 
@@ -286,12 +287,12 @@ func TestCreateSpotWorker_ExistingSpotDifferentBase(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			switch seq {
 			case 1:
 				markNotFound(r) // togdUser: new
-				return dal.ErrRecordNotFound
+				return record.ErrRecordNotFound
 			case 2:
 				// spotCode: found, references spot sp1
 				markFound(r)
@@ -311,7 +312,7 @@ func TestCreateSpotWorker_ExistingSpotDifferentBase(t *testing.T) {
 			default:
 				// second slug attempt: spotCode not found → new spot
 				markNotFound(r)
-				return dal.ErrRecordNotFound
+				return record.ErrRecordNotFound
 			}
 		}).Times(4)
 	// New spot + spotCode + togdUser inserts succeed.
@@ -336,12 +337,12 @@ func TestCreateSpotWorker_UpdateSpotActivitiesError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			switch seq {
 			case 1:
 				markNotFound(r)
-				return dal.ErrRecordNotFound
+				return record.ErrRecordNotFound
 			case 2:
 				markFound(r)
 				if dbo, ok := r.Data().(*models4togd.SpotCodeDbo); ok {
@@ -376,18 +377,18 @@ func TestCreateSpotWorker_UpdateTogdUserError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				markFound(r) // togdUser exists (empty, valid)
 				return nil
 			}
 			markNotFound(r) // spotCode: not found → new spot
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	insertSeq := 0
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ dal.Record, _ ...dal.InsertOption) error {
+		DoAndReturn(func(_ context.Context, _ record.Record, _ ...dal.InsertOption) error {
 			insertSeq++
 			return nil // spot + spotCode inserts succeed
 		}).Times(2)
@@ -406,13 +407,13 @@ func TestCreateSpotWorker_InsertTogdUserError(t *testing.T) {
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			markNotFound(r) // togdUser new; spotCode not found
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	insertSeq := 0
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ dal.Record, _ ...dal.InsertOption) error {
+		DoAndReturn(func(_ context.Context, _ record.Record, _ ...dal.InsertOption) error {
 			insertSeq++
 			if insertSeq <= 2 {
 				return nil // spot + spotCode inserts succeed
@@ -445,7 +446,7 @@ func TestAddSpotToFavoritesWorker_AnyRecordError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 	mockTx.EXPECT().GetMulti(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, records []dal.Record) error {
+		DoAndReturn(func(_ context.Context, records []record.Record) error {
 			records[0].SetError(errors.New("spot record error"))
 			markFound(records[1])
 			return nil

@@ -28,11 +28,9 @@ package models4togd
 //	LIVE ──date passes──▶ ARCHIVED
 
 import (
-	"time"
-
-	"github.com/dal-go/dalgo/dal"
-	"github.com/dal-go/dalgo/record"
+	dalrecord "github.com/dal-go/record"
 	"github.com/strongo/validation"
+	"time"
 )
 
 // SpotDayCardState is the lifecycle state of a group card projection.
@@ -110,7 +108,7 @@ func (v *SpotDayCardDbo) Validate() error {
 	return nil
 }
 
-type SpotDayCardEntry = record.DataWithID[string, *SpotDayCardDbo]
+type SpotDayCardEntry = dalrecord.DataWithID[string, *SpotDayCardDbo]
 
 // SpotDayCardID returns the document ID for a spot-day card.
 // Format: "{platform}:{groupChatID}:{date}".
@@ -122,14 +120,14 @@ func SpotDayCardID(platform, groupChatID, date string) string {
 // Cards are stored inside the spot's space to co-locate with intents/days:
 //
 //	spaces/spot~{spotID}/ext/togethered/cards/{platform}:{groupChatID}:{date}
-func NewSpotDayCardKey(spotID, platform, groupChatID, date string) *dal.Key {
+func NewSpotDayCardKey(spotID, platform, groupChatID, date string) *dalrecord.Key {
 	id := SpotDayCardID(platform, groupChatID, date)
-	return dal.NewKeyWithParentAndID(NewSpotExtKey(spotID), CardsCollection, id)
+	return dalrecord.NewKeyWithParentAndID(NewSpotExtKey(spotID), CardsCollection, id)
 }
 
 // NewSpotDayCardEntry returns a new SpotDayCardEntry.
 func NewSpotDayCardEntry(spotID, platform, groupChatID, date string) SpotDayCardEntry {
 	id := SpotDayCardID(platform, groupChatID, date)
 	key := NewSpotDayCardKey(spotID, platform, groupChatID, date)
-	return record.NewDataWithID(id, key, new(SpotDayCardDbo))
+	return dalrecord.NewDataWithID(id, key, new(SpotDayCardDbo))
 }

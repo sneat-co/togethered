@@ -10,6 +10,7 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"go.uber.org/mock/gomock"
 )
@@ -35,7 +36,7 @@ func TestBindGroup_DeleteOldForwardError(t *testing.T) {
 	// target forward record before attempting its first write.
 	getCount := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			getCount++
 			if getCount == 1 {
 				markFound(r)
@@ -46,7 +47,7 @@ func TestBindGroup_DeleteOldForwardError(t *testing.T) {
 				return nil
 			}
 			markNotFound(r)
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	// Delete of old forward binding returns a non-not-found error.
 	mockTx.EXPECT().Delete(gomock.Any(), gomock.Any()).Return(errors.New("delete old forward error"))
@@ -63,12 +64,12 @@ func TestBindGroup_LoadForwardError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				// Reverse record: not found (fresh bind)
 				markNotFound(r)
-				return dal.ErrRecordNotFound
+				return record.ErrRecordNotFound
 			}
 			// Forward record Get: returns a non-not-found error
 			return errors.New("load forward error")
@@ -85,9 +86,9 @@ func TestBindGroup_InsertForwardError(t *testing.T) {
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			markNotFound(r)
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).Return(errors.New("insert forward error"))
 
@@ -103,12 +104,12 @@ func TestBindGroup_UpdateForwardError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				// Reverse record: not found
 				markNotFound(r)
-				return dal.ErrRecordNotFound
+				return record.ErrRecordNotFound
 			}
 			// Forward record: exists with Muted=false (default)
 			markFound(r)
@@ -135,13 +136,13 @@ func TestBindGroup_InsertReverseError(t *testing.T) {
 	mockTx := mock_dal.NewMockReadwriteTransaction(ctrl)
 
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			markNotFound(r)
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	insertSeq := 0
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ dal.Record, _ ...dal.InsertOption) error {
+		DoAndReturn(func(_ context.Context, _ record.Record, _ ...dal.InsertOption) error {
 			insertSeq++
 			if insertSeq == 1 {
 				return nil // forward insert succeeds
@@ -161,7 +162,7 @@ func TestBindGroup_UpdateReverseError(t *testing.T) {
 
 	seq := 0
 	mockTx.EXPECT().Get(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, r dal.Record) error {
+		DoAndReturn(func(_ context.Context, r record.Record) error {
 			seq++
 			if seq == 1 {
 				// Reverse record: exists but pointing to "old-spot" (different from "s1")
@@ -175,10 +176,10 @@ func TestBindGroup_UpdateReverseError(t *testing.T) {
 			}
 			// Forward record: not found (new binding to s1)
 			markNotFound(r)
-			return dal.ErrRecordNotFound
+			return record.ErrRecordNotFound
 		}).Times(2)
 	// Delete of old-spot forward binding: not-found (defensive, acceptable).
-	mockTx.EXPECT().Delete(gomock.Any(), gomock.Any()).Return(dal.ErrRecordNotFound)
+	mockTx.EXPECT().Delete(gomock.Any(), gomock.Any()).Return(record.ErrRecordNotFound)
 	// Insert of new forward succeeds.
 	mockTx.EXPECT().Insert(gomock.Any(), gomock.Any()).Return(nil)
 	// Update of reverse (spotID changes from old-spot to s1) fails.
@@ -209,7 +210,7 @@ func TestUnbindGroup_ReverseDeleteError(t *testing.T) {
 
 	deleteSeq := 0
 	mockTx.EXPECT().Delete(gomock.Any(), gomock.Any()).
-		DoAndReturn(func(_ context.Context, _ *dal.Key) error {
+		DoAndReturn(func(_ context.Context, _ *record.Key) error {
 			deleteSeq++
 			if deleteSeq == 1 {
 				return nil // forward delete succeeds

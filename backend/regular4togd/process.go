@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/const4togd"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
@@ -107,7 +108,7 @@ func processOccurrence(
 	// Idempotency gate (SYS-SCH-010: keyed (happeningID, date)).
 	processed := models4togd.NewRegularOccurrenceProcessedEntry(spotID, happeningID, occ.Date)
 	if err := deps.DB.Get(ctx, processed.Record); err != nil {
-		if !dal.IsNotFound(err) {
+		if !record.IsNotFound(err) {
 			return fmt.Errorf("failed to read processed marker: %w", err)
 		}
 	} else {
@@ -187,7 +188,7 @@ func sendMemberNotice(
 ) (bool, error) {
 	notice := models4togd.NewRegularOccurrenceNoticeEntry(spotID, happeningID, date, userID)
 	if err := deps.DB.Get(ctx, notice.Record); err != nil {
-		if !dal.IsNotFound(err) {
+		if !record.IsNotFound(err) {
 			return false, fmt.Errorf("failed to read notice marker: %w", err)
 		}
 	} else {

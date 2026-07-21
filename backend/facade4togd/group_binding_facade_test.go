@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -123,7 +124,7 @@ func TestUnbindGroup_idempotent(t *testing.T) {
 	if err := f.db.RunReadonlyTransaction(ctx, func(ctx context.Context, tx dal.ReadTransaction) error {
 		entry := models4togd.NewGroupBindingEntry("s1", "telegram", "g1")
 		return tx.Get(ctx, entry.Record)
-	}); err == nil || !dal.IsNotFound(err) {
+	}); err == nil || !record.IsNotFound(err) {
 		t.Errorf("expected not-found after UnbindGroup, got %v", err)
 	}
 }
@@ -136,7 +137,7 @@ func TestGetGroupBindingByChat_notFound(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected not-found error, got nil")
 	}
-	if !dal.IsNotFound(err) {
+	if !record.IsNotFound(err) {
 		t.Errorf("expected IsNotFound error, got: %v", err)
 	}
 }
@@ -271,7 +272,7 @@ type errGetDB struct {
 	err error
 }
 
-func (d errGetDB) Get(_ context.Context, _ dal.Record) error {
+func (d errGetDB) Get(_ context.Context, _ record.Record) error {
 	return d.err
 }
 

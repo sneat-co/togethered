@@ -7,9 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
+	dalrecord "github.com/dal-go/record"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/models4togd"
 	"github.com/strongo/strongoapp/with"
 	"go.uber.org/mock/gomock"
@@ -174,17 +175,17 @@ func newMockReadFacade(t *testing.T, mockTx *mock_dal.MockReadTransaction) *test
 }
 
 // markFound marks a record as existing (no error).
-func markFound(r dal.Record) {
+func markFound(r dalrecord.Record) {
 	r.SetError(nil)
 }
 
 // markNotFound marks a record as not found.
-func markNotFound(r dal.Record) {
-	r.SetError(dal.ErrRecordNotFound)
+func markNotFound(r dalrecord.Record) {
+	r.SetError(dalrecord.ErrRecordNotFound)
 }
 
 // seedRecord inserts a record into the DB inside a transaction.
-func seedRecord(t *testing.T, db dal.DB, record dal.Record) {
+func seedRecord(t *testing.T, db dal.DB, record dalrecord.Record) {
 	t.Helper()
 	if err := db.RunReadwriteTransaction(context.Background(), func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		return tx.Set(ctx, record)
