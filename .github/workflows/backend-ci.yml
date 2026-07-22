@@ -4,6 +4,7 @@ name: Backend CI
 # github.com/sneat-co/togethered/backend).
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
