@@ -193,13 +193,27 @@ func (a spotSpaceEnsurer) EnsureSpotSpace(ctx context.Context, spotID string) (s
 		} else if err == nil && rec.Exists() {
 			return nil // already exists — idempotent
 		}
+		// The space's title mirrors the spot's own title (dbo4spaceus.SpaceDbo
+		// requires one for SpaceTypeSpot). EnsureSpotSpace is also called
+		// before the spot record itself is guaranteed to exist (e.g. from
+		// CreateRegularActivity), so fall back to the spotID when it isn't
+		// found yet rather than failing space creation on that lookup.
+		spot := models4togd.NewSpotEntry(spotID)
+		if err := tx.Get(ctx, spot.Record); err != nil && !record.IsNotFound(err) {
+			return fmt.Errorf("failed to load spot %s to title its space: %w", spotID, err)
+		}
+		dbo.Title = spot.Data.Title
+		if dbo.Title == "" {
+			dbo.Title = spotID
+		}
 		dbo.Type = coretypes.SpaceTypeSpot
 		dbo.Status = "active"
+		now := time.Now()
 		dbo.CreatedFields = with.CreatedFields{
-			CreatedAtField: with.CreatedAtField{CreatedAt: time.Now()},
+			CreatedAtField: with.CreatedAtField{CreatedAt: now},
 			CreatedByField: with.CreatedByField{CreatedBy: "togethered"},
 		}
-		dbo.Version = 1
+		dbo.IncreaseVersion(now, "togethered")
 		if err := tx.Insert(ctx, rec); err != nil {
 			return fmt.Errorf("failed to create spot space %s: %w", sid, err)
 		}

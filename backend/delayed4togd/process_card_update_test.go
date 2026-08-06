@@ -49,10 +49,26 @@ func seedRecordDirect(t *testing.T, db dal.DB, record dalrecord.Record) {
 	}
 }
 
+// seedRecordDirectUnvalidated is seedRecordDirect for records that are
+// deliberately invalid (e.g. an unknown SpotDayCardState), for tests that
+// exercise the app's handling of a corrupted/legacy record rather than the
+// happy path. It uses dal.WithoutValidation, dalgo's documented escape hatch
+// for "writing a record that is known invalid".
+func seedRecordDirectUnvalidated(t *testing.T, db dal.DB, record dalrecord.Record) {
+	t.Helper()
+	if err := db.RunReadwriteTransaction(context.Background(), func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		return dal.WithoutValidation(tx).Set(ctx, record)
+	}); err != nil {
+		t.Fatalf("seedRecordDirectUnvalidated: %v", err)
+	}
+}
+
 func seedSpotForCardTest(t *testing.T, db dal.DB, spotID, title string) {
 	t.Helper()
 	entry := models4togd.NewSpotEntry(spotID)
 	entry.Data.Title = title
+	entry.Data.CreatedAt = time.Now()
+	entry.Data.CreatedBy = "u1"
 	seedRecordDirect(t, db, entry.Record)
 }
 
@@ -75,6 +91,19 @@ func seedCardForCardTest(t *testing.T, db dal.DB, card *models4togd.SpotDayCardD
 		entry.Data.CreatedAt = now
 	}
 	seedRecordDirect(t, db, entry.Record)
+}
+
+// seedCardForCardTestUnvalidated is seedCardForCardTest for cards seeded with
+// a deliberately unknown State, to test the app's handling of a corrupted
+// projection (see seedRecordDirectUnvalidated).
+func seedCardForCardTestUnvalidated(t *testing.T, db dal.DB, card *models4togd.SpotDayCardDbo, now time.Time) {
+	t.Helper()
+	entry := models4togd.NewSpotDayCardEntry(card.SpotID, card.Platform, card.GroupChatID, card.Date)
+	*entry.Data = *card
+	if entry.Data.CreatedAt.IsZero() {
+		entry.Data.CreatedAt = now
+	}
+	seedRecordDirectUnvalidated(t, db, entry.Record)
 }
 
 // ---- tests ----
@@ -112,6 +141,8 @@ func TestProcessCardUpdate_noopOnSameHash(t *testing.T) {
 
 	spotEntry := models4togd.NewSpotEntry("s1")
 	spotEntry.Data.Title = "Beach"
+	spotEntry.Data.CreatedBy = "u1"
+	spotEntry.Data.CreatedAt = now
 	seedRecordDirect(t, db, spotEntry.Record)
 	bindingEntry := models4togd.NewGroupBindingEntry("s1", "telegram", "g1")
 	bindingEntry.Data.Platform = "telegram"

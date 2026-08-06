@@ -19,6 +19,11 @@ func (v UserTogetheredDbo) Validate() error {
 		if id == "" {
 			return validation.NewErrBadRecordFieldValue("spots", "has empty id")
 		}
+		if spotBrief == nil {
+			// A nil brief is tolerated, matching facade4togd.SearchSpotsByTitlePrefix,
+			// which already skips nil entries rather than treating them as an error.
+			continue
+		}
 		if err := spotBrief.Validate(); err != nil {
 			return validation.NewErrBadRecordFieldValue(fmt.Sprintf("spots[%s]", id), err.Error())
 		}

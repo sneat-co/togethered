@@ -270,7 +270,7 @@ func TestCreateSpot_TogdUserInvalid(t *testing.T) {
 	// Seed a togd user with an INVALID spot brief (empty title).
 	togdUser := models4togd.NewUserTogetheredEntry("u1")
 	togdUser.Data.Spots = map[string]*models4togd.SpotBrief{"spX": {}}
-	seedRecord(t, f.db, togdUser.Record)
+	seedRecordUnvalidated(t, f.db, togdUser.Record)
 
 	req := CreateSpotRequest{}
 	req.Title = "Spot"

@@ -125,7 +125,7 @@ func (f Facade) EnsureSpotDayCard(
 		card.SpotID = spotID
 		card.Date = dateStr
 		card.CreatedAt = now
-		card.State = "" // NONE → transition to LIVE handled by ProcessCardUpdate
+		card.State = models4togd.CardStateNone // transition to LIVE handled by ProcessCardUpdate
 	}
 
 	// Step 3: Build content.

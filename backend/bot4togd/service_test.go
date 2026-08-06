@@ -11,13 +11,61 @@ import (
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
 	dalrecord "github.com/dal-go/record"
+	"github.com/sneat-co/ext-contactus/backend/contactusmodels/briefs4contactus"
+	"github.com/sneat-co/sneat-core-modules/userus/dbo4userus"
 	"github.com/sneat-co/sneat-go-core/facade"
+	"github.com/sneat-co/sneat-go-core/models/dbmodels"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/sneat-co/togethered/backend/integration4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
+	"github.com/strongo/strongoapp/with"
 	"go.uber.org/mock/gomock"
 )
+
+// newValidUserEntry builds a userus UserDbo that satisfies UserDbo.Validate():
+// a person contact (Type/Status/Title) plus the CreatedInfo.Client host its
+// Validate also checks. Tests only care that the record exists and reads back
+// with the given ID, not its contact details.
+func newValidUserEntry(id string) dbo4userus.UserEntry {
+	entry := NewUserEntry(id)
+	entry.Data.Type = briefs4contactus.ContactTypePerson
+	entry.Data.Status = briefs4contactus.ContactStatusActive
+	entry.Data.Title = id
+	entry.Data.Gender = dbmodels.GenderTypeUndisclosed
+	entry.Data.AgeGroup = dbmodels.AgeGroupUndisclosed
+	entry.Data.Created.Client.HostOrApp = "test-bot@telegram"
+	return entry
+}
+
+// newValidIntent builds an IntentDbo that satisfies IntentDbo.Validate() with
+// the given spot/user, for tests that only need the record to exist and be
+// readable — not to exercise a specific intent field.
+func newValidIntent(spotID, userID string) *models4togd.IntentDbo {
+	return &models4togd.IntentDbo{
+		Date:   "2026-07-14",
+		SpotID: spotID,
+		UserID: userID,
+		CreatedAtField: with.CreatedAtField{
+			CreatedAt: time.Now(),
+		},
+		CreatedOn: "test-bot@telegram",
+		IntentBase: models4togd.IntentBase{
+			Likelihood:  models4togd.LikelihoodYes,
+			TimeArrival: "12:00",
+		},
+	}
+}
+
+// fillValidSubscription sets the fields SubscriptionDbo.Validate() requires
+// beyond what NewSubscriptionEntry already sets (UserID/Target): a follow-all
+// activities/weekdays subscription plus its created/updated timestamps.
+func fillValidSubscription(dbo *models4togd.SubscriptionDbo) {
+	dbo.Activities = []string{models4togd.All}
+	dbo.Weekdays = []string{models4togd.All}
+	dbo.CreatedAt = time.Now()
+	dbo.UpdatedAt = time.Now()
+}
 
 // The delivery boundary must fail explicitly when executable composition has
 // not supplied a database context. This also keeps the no-persistence-in-bot
@@ -40,6 +88,7 @@ func TestServiceUsesConfiguredDatabase(t *testing.T) {
 		t.Fatalf("ProcessIntentCreated() error = %v, want nil for an already-deleted intent", err)
 	}
 	intent := models4togd.NewIntentEntry("spot", "intent")
+	*intent.Data = *newValidIntent("spot", "user1")
 	if err := db.(dal.Setter).Set(ctx, intent.Record); err != nil {
 		t.Fatalf("seed intent: %v", err)
 	}
@@ -56,8 +105,13 @@ func TestServiceGetIntentView(t *testing.T) {
 		t.Fatal("memory DB does not implement dal.Setter")
 	}
 	spot := models4togd.NewSpotEntry("spot")
+	spot.Data.Title = "Test spot"
+	spot.Data.CreatedAt = time.Now()
+	spot.Data.CreatedBy = "u1"
 	intent := models4togd.NewIntentEntry("spot", "intent")
+	*intent.Data = *newValidIntent("spot", "user")
 	subscription := models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, "spot"), "user")
+	fillValidSubscription(subscription.Data)
 	for _, record := range []dalrecord.Record{spot.Record, intent.Record, subscription.Record} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
@@ -79,10 +133,20 @@ func TestServiceGetSpotView(t *testing.T) {
 	setter := db.(dal.Setter)
 	spot := models4togd.NewSpotEntry("spot")
 	spot.Data.Title = "Test spot"
+	spot.Data.CreatedAt = time.Now()
+	spot.Data.CreatedBy = "u1"
 	subscription := models4togd.NewSubscriptionEntry(models4togd.NewFollowTarget(models4togd.FollowSpot, "spot"), "user")
+	fillValidSubscription(subscription.Data)
 	user := models4togd.NewUserTogetheredEntry("user")
 	date := time.Date(2026, time.July, 20, 0, 0, 0, 0, time.UTC)
 	spotDay := models4togd.NewSpotDayEntry("spot", date)
+	spotDay.Data.Intents = map[string]*models4togd.SpotDayIntent{
+		"user": {
+			UserID:     "user",
+			UserTitle:  "Test User",
+			IntentBase: models4togd.IntentBase{Likelihood: models4togd.LikelihoodYes, TimeArrival: "12:00"},
+		},
+	}
 	for _, record := range []dalrecord.Record{spot.Record, subscription.Record, user.Record, spotDay.Record} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
@@ -127,8 +191,12 @@ func TestServiceGetIntentNotificationView(t *testing.T) {
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
 	setter := db.(dal.Setter)
 	spot := models4togd.NewSpotEntry("spot")
+	spot.Data.Title = "Test spot"
+	spot.Data.CreatedAt = time.Now()
+	spot.Data.CreatedBy = "u1"
 	intent := models4togd.NewIntentEntry("spot", "intent")
-	user := NewUserEntry("user")
+	*intent.Data = *newValidIntent("spot", "user")
+	user := newValidUserEntry("user")
 	for _, record := range []dalrecord.Record{spot.Record, intent.Record, user.Record} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
@@ -152,24 +220,44 @@ func TestServiceReadAndMutationApplicationPaths(t *testing.T) {
 
 	spot := models4togd.NewSpotEntry("spot")
 	spot.Data.Title = "Test park"
+	spot.Data.CreatedAt = time.Now()
+	spot.Data.CreatedBy = "u1"
 	spotDay := models4togd.NewSpotDayEntry("spot", date)
+	spotDay.Data.Intents = map[string]*models4togd.SpotDayIntent{
+		"user": {
+			UserID:     "user",
+			UserTitle:  "Test User",
+			IntentBase: models4togd.IntentBase{Likelihood: models4togd.LikelihoodYes, TimeArrival: "12:00"},
+		},
+	}
 	user := models4togd.NewUserTogetheredEntry("user")
 	user.Data.Spots = map[string]*models4togd.SpotBrief{
 		"spot": {SpotBase: models4togd.SpotBase{Title: spot.Data.Title}, IsFavorite: true},
 	}
 	targetExtension := models4togd.NewUserTogetheredEntry("target")
-	appUser := NewUserEntry("user")
-	targetUser := NewUserEntry("target")
+	appUser := NewUserEntry("user") // deliberately incomplete; see WithoutValidation seed below
+	targetUser := newValidUserEntry("target")
 	subscription := models4togd.NewSubscriptionEntry(
 		models4togd.NewFollowTarget(models4togd.FollowUser, "target"), "user",
 	)
+	fillValidSubscription(subscription.Data)
 	for _, record := range []dalrecord.Record{
 		spot.Record, spotDay.Record, user.Record, targetExtension.Record,
-		appUser.Record, targetUser.Record, subscription.Record,
+		targetUser.Record, subscription.Record,
 	} {
 		if err := setter.Set(ctx, record); err != nil {
 			t.Fatalf("seed record: %v", err)
 		}
+	}
+	// appUser (id "user") is seeded deliberately incomplete — a "legacy" userus
+	// UserDbo predating required fields — via dal.WithoutValidation, dalgo's
+	// documented escape hatch for "writing a record that is known invalid".
+	// dal4userus.RunUserWorkerTx explicitly re-validates the user record after
+	// Get (independent of dalgo's own BeforeSave-on-write), which is what the
+	// SetAppUserTimezone assertion below exercises; nothing else in this test
+	// reads appUser through that validated path.
+	if err := dal.WithoutValidation(db.(dal.WriteSession)).Set(ctx, appUser.Record); err != nil {
+		t.Fatalf("seed record: %v", err)
 	}
 
 	s := NewService()
@@ -290,6 +378,8 @@ func TestFacadeConvoServiceDelegates(t *testing.T) {
 	setter := db.(dal.Setter)
 	spot := models4togd.NewSpotEntry("spot")
 	spot.Data.Title = "Test spot"
+	spot.Data.CreatedAt = time.Now()
+	spot.Data.CreatedBy = "u1"
 	if err := setter.Set(ctx, spot.Record); err != nil {
 		t.Fatalf("seed spot: %v", err)
 	}
@@ -333,10 +423,10 @@ func TestFacadeConvoServiceDelegates(t *testing.T) {
 func TestServiceProcessIntentCreatedPropagatesLoadError(t *testing.T) {
 	wantErr := errors.New("load failed")
 	ctrl := gomock.NewController(t)
-	db := mock_dal.NewMockDB(ctrl)
+	db := mock_dal.NewMockBackend(ctrl)
 	db.EXPECT().Get(gomock.Any(), gomock.Any()).Return(wantErr)
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) {
-		return db, nil
+		return dal.NewDB(db), nil
 	})
 
 	if err := NewService().ProcessIntentCreated(ctx, "spot", "intent"); !errors.Is(err, wantErr) {

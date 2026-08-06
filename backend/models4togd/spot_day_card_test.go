@@ -61,7 +61,11 @@ func TestSpotDayCardDbo_Validate(t *testing.T) {
 		{"empty spotID", func(v *SpotDayCardDbo) { v.SpotID = "" }, true},
 		{"empty date", func(v *SpotDayCardDbo) { v.Date = "" }, true},
 		{"invalid date format", func(v *SpotDayCardDbo) { v.Date = "18-07-2026" }, true},
-		{"empty state", func(v *SpotDayCardDbo) { v.State = "" }, true},
+		// State "" is CardStateNone, the pre-first-post state EnsureSpotDayCard
+		// writes before ProcessCardUpdate ever runs (see card_state_machine.go's
+		// TransitionToLive, which treats "" the same as DIRTY/STALE) — it is a
+		// first-class state, not a missing value.
+		{"all states valid - none", func(v *SpotDayCardDbo) { v.State = CardStateNone }, false},
 		{"unknown state", func(v *SpotDayCardDbo) { v.State = SpotDayCardState("unknown") }, true},
 		{"zero createdAt", func(v *SpotDayCardDbo) { v.CreatedAt = time.Time{} }, true},
 	}

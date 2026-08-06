@@ -166,7 +166,7 @@ func TestDeleteIntent_BadDate(t *testing.T) {
 	intent.Data.Date = "not-a-date"
 	intent.Data.SpotID = "sp1"
 	intent.Data.UserID = "u1"
-	seedRecord(t, f.db, intent.Record)
+	seedRecordUnvalidated(t, f.db, intent.Record)
 
 	_, err := f.DeleteIntent(context.Background(), DeleteIntentRequest{SpotID: "sp1", IntentID: "int5"})
 	if err == nil {
@@ -197,6 +197,10 @@ func fillIntentRecord(r record.Record, spotID, userID, date string) {
 		dbo.Likelihood = models4togd.LikelihoodLikely
 		dbo.TimeArrival = "10:00"
 		dbo.Activities = []string{"run"}
+		dbo.CreatedOn = "test"
+		if dbo.CreatedAt.IsZero() {
+			dbo.CreatedAt = time.Now()
+		}
 	}
 }
 

@@ -20,13 +20,14 @@ import (
 func newMockOutingFacade(t *testing.T, mockTx *mock_dal.MockReadwriteTransaction) *testOutingFacade {
 	t.Helper()
 	ctrl := gomock.NewController(t)
-	mockDB := mock_dal.NewMockDB(ctrl)
-	mockDB.EXPECT().RunReadwriteTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
+	mockBackend := mock_dal.NewMockBackend(ctrl)
+	mockBackend.EXPECT().RunReadwriteTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
 		DoAndReturn(func(ctx context.Context, worker dal.RWTxWorker, _ ...dal.TransactionOption) error {
 			return worker(ctx, mockTx)
 		}).AnyTimes()
 	prepay := &fakePrepay{}
 	attention := &fakeAttention{}
+	mockDB := dal.NewDB(mockBackend)
 	return &testOutingFacade{
 		OutingFacade: NewOutingFacade(mockDB, prepay, attention),
 		db:           mockDB,
