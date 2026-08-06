@@ -8,6 +8,8 @@ github.com/bots-go-framework/bots-fw-store v0.11.1 h1:u6jCwCpA5jF9F8lXLok3ibOpek
 github.com/bots-go-framework/bots-fw-store v0.11.1/go.mod h1:0yS6Pg516jHIrIInv+kvWRWxXNGGqR4tlvRua8GfT20=
 github.com/crediterra/money v0.3.3 h1:kHdaJ8a/t8OF3npmWmbk0AUeu2LdWodfcAJVU1b0K40=
 github.com/crediterra/money v0.3.3/go.mod h1:0BT7dzPk4Wv+Wi8J6sxlFbCknYioLWVVQM4ciMJh6TI=
+github.com/crediterra/money v0.3.5 h1:H59COTzKEtRbl8Wlr2tNYWnBkoMOdOrEPVhGYez+VGU=
+github.com/crediterra/money v0.3.5/go.mod h1:0BT7dzPk4Wv+Wi8J6sxlFbCknYioLWVVQM4ciMJh6TI=
 github.com/dal-go/dalgo v0.64.4 h1:cecs5qLe/mPxM66+fg93+8Z57IB5oQiVDRAtC6PKPz0=
 github.com/dal-go/dalgo v0.64.4/go.mod h1:q3jCRh1hNvH6SA6YESJDcKAnoGN3/6fec9Gebn4IVEk=
 github.com/dal-go/record v0.1.2 h1:cDy296wwG3r2T+vy0yVJBouJ936oISiqiNB7G3ef5Og=
@@ -32,6 +34,7 @@ github.com/sneat-co/ext-contactus/backend v0.1.6 h1:TqxnRPo+3DkX1PW7TXeFnRh681GB
 github.com/sneat-co/ext-contactus/backend v0.1.6/go.mod h1:hH2u5MnGnID1wcr1ijWbRPW+KpTVMtyoalM/luJV0OE=
 github.com/sneat-co/sneat-core-modules v0.53.5 h1:I7a08hLtGeXehZN51u3kHq60giFybTOzbB3U3KE7ztc=
 github.com/sneat-co/sneat-core-modules v0.53.5/go.mod h1:D1qHZlEGGDAOvHjYa2IqTSZwszmzm15XNan4OirgGd4=
+github.com/sneat-co/sneat-core-modules v0.59.5/go.mod h1:rlRbMyHgi/4Hmhsb2sAewf6ll6Y0dHSJfH8Z929S9WE=
 github.com/sneat-co/sneat-go-core v0.60.4 h1:td5D1oFefxVbA5UVU68+fEQSBZ3C39jieecxAdObmH8=
 github.com/sneat-co/sneat-go-core v0.60.4/go.mod h1:iiU41fDzW+E51mhQKp1hH6lvw6eLWZC0Nve9SbmbEJo=
 github.com/sneat-co/sneat-translations v0.9.0 h1:S15JibDkveOzDZ/maHstmJiI1uQsC/4L9cH9GgGLdjw=
@@ -56,6 +59,8 @@ github.com/strongo/slice v0.3.5 h1:8qbn5ll6DBf0eIZ2KtQm1xbmKOr5+FgXZIShz3Qg5to=
 github.com/strongo/slice v0.3.5/go.mod h1:Tymvuhp8oV6T4vswWR4F/JmGFxOcMWFTM5qp0WlV0sk=
 github.com/strongo/strongoapp v0.31.48 h1:okboOhCYj9b0GKwhdYNZxaGcGkNjn2zIcfSuVRrHqc4=
 github.com/strongo/strongoapp v0.31.48/go.mod h1:cGuapHQAWUyahamwTYXrTs9HrI1cwcIiQW8CpR546Wk=
+github.com/strongo/strongoapp v0.31.50 h1:bLEnP/m0f5t/ikONHNN4CV8i+JNUVJtIxVajnuztaUY=
+github.com/strongo/strongoapp v0.31.50/go.mod h1:Tp9Slj/vMMVTpVqzbfUrIDHlrzlmh0v1vo80icONpCY=
 github.com/strongo/validation v0.0.10 h1:DDydmPl6O8YmRmSEtz7VimX6k0Q3Vs1CsUEWqtZg9oc=
 github.com/strongo/validation v0.0.10/go.mod h1:YUwoPEItLJd/Bc9X1OCUm03ofhvm3kwZvuihU7/jz58=
 go.uber.org/mock v0.6.0 h1:hyF9dfmbgIX5EfOdasqLsWD6xqpNZlXblLB/Dbnwv3Y=
