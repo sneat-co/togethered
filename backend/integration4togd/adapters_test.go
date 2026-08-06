@@ -7,6 +7,7 @@ import (
 	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/record"
+	"github.com/sneat-co/ext-contactus/backend/contactusmodels/briefs4contactus"
 	"github.com/sneat-co/sneat-core-modules/spaceus/dbo4spaceus"
 	"github.com/sneat-co/sneat-core-modules/userus/dbo4userus"
 	"github.com/sneat-co/sneat-go-core/coretypes"
@@ -36,6 +37,11 @@ func TestUserBriefProvider(t *testing.T) {
 	user := dbo4userus.NewUserEntry("u1")
 	user.Data.Names = &person.NameFields{FirstName: "Alice", LastName: "Smith"}
 	user.Data.Timezone = &dbmodels.Timezone{Iana: "Europe/Dublin"}
+	user.Data.Type = briefs4contactus.ContactTypePerson
+	user.Data.Status = briefs4contactus.ContactStatusActive
+	user.Data.Gender = dbmodels.GenderTypeUndisclosed
+	user.Data.AgeGroup = dbmodels.AgeGroupUndisclosed
+	user.Data.Created.Client.HostOrApp = "test-bot@telegram"
 	seed(t, db, user.Record)
 
 	brief, err := userBriefProvider{db: db}.GetUserBrief(ctx, "u1")

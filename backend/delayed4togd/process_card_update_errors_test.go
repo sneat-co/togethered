@@ -431,7 +431,7 @@ func TestProcessCardUpdate_transitionToLiveFailsAfterPost(t *testing.T) {
 	seedBindingForCardTest(t, db, "s1", "telegram", "g1", now)
 	// Seed a card with an unknown state and no MessageRef.
 	// NeedsRepost = true (empty MessageRef), IsArchived = false, ShouldEditNow = true.
-	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
+	seedCardForCardTestUnvalidated(t, db, &models4togd.SpotDayCardDbo{
 		SpotID:      "s1",
 		Platform:    "telegram",
 		GroupChatID: "g1",
@@ -468,7 +468,7 @@ func TestProcessCardUpdate_transitionToStaleFailsOnMessageGone(t *testing.T) {
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
 	seedBindingForCardTest(t, db, "s1", "telegram", "g1", now)
-	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
+	seedCardForCardTestUnvalidated(t, db, &models4togd.SpotDayCardDbo{
 		SpotID:          "s1",
 		Platform:        "telegram",
 		GroupChatID:     "g1",
@@ -515,7 +515,7 @@ func TestProcessCardUpdate_transitionToLiveFailsAfterEdit(t *testing.T) {
 
 	seedSpotForCardTest(t, db, "s1", "Beach")
 	seedBindingForCardTest(t, db, "s1", "telegram", "g1", now)
-	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
+	seedCardForCardTestUnvalidated(t, db, &models4togd.SpotDayCardDbo{
 		SpotID:          "s1",
 		Platform:        "telegram",
 		GroupChatID:     "g1",

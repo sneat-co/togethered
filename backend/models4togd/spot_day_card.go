@@ -37,6 +37,11 @@ import (
 type SpotDayCardState string
 
 const (
+	// CardStateNone is the zero value: the projection exists but has never
+	// been posted yet. TransitionToLive treats it the same as DIRTY/STALE
+	// (see card_state_machine.go) — it is a first-class state in the §3.3
+	// state machine (NONE ─▶ LIVE), not a missing value.
+	CardStateNone SpotDayCardState = ""
 	// CardStateLive means the card is posted and reflects current content.
 	CardStateLive SpotDayCardState = "live"
 	// CardStateDirty means domain state changed; an edit is pending throttle.
@@ -95,10 +100,8 @@ func (v *SpotDayCardDbo) Validate() error {
 		return validation.NewErrBadRecordFieldValue("date", "must be in yyyy-mm-dd format: "+err.Error())
 	}
 	switch v.State {
-	case CardStateLive, CardStateDirty, CardStateStale, CardStateArchived:
-		// OK
-	case "":
-		return validation.NewErrRecordIsMissingRequiredField("state")
+	case CardStateNone, CardStateLive, CardStateDirty, CardStateStale, CardStateArchived:
+		// OK — CardStateNone ("") is the pre-first-post state, not a missing value.
 	default:
 		return validation.NewErrBadRecordFieldValue("state", "unknown state: "+string(v.State))
 	}

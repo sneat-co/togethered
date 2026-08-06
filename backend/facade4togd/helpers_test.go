@@ -149,7 +149,7 @@ func newMemFacade() *testFacade {
 func newMockTxFacade(t *testing.T, mockTx *mock_dal.MockReadwriteTransaction) *testFacade {
 	t.Helper()
 	ctrl := gomock.NewController(t)
-	mockDB := mock_dal.NewMockDB(ctrl)
+	mockDB := mock_dal.NewMockBackend(ctrl)
 	mockDB.EXPECT().RunReadwriteTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
 		DoAndReturn(func(ctx context.Context, worker dal.RWTxWorker, _ ...dal.TransactionOption) error {
 			return worker(ctx, mockTx)
@@ -158,7 +158,7 @@ func newMockTxFacade(t *testing.T, mockTx *mock_dal.MockReadwriteTransaction) *t
 	// it is a no-op for these write-path error tests.
 	mockDB.EXPECT().RunReadonlyTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
 		Return(nil).AnyTimes()
-	return newTestFacade(mockDB)
+	return newTestFacade(dal.NewDB(mockDB))
 }
 
 // newMockReadFacade builds a test Facade over a mock DB that runs readonly
@@ -166,12 +166,12 @@ func newMockTxFacade(t *testing.T, mockTx *mock_dal.MockReadwriteTransaction) *t
 func newMockReadFacade(t *testing.T, mockTx *mock_dal.MockReadTransaction) *testFacade {
 	t.Helper()
 	ctrl := gomock.NewController(t)
-	mockDB := mock_dal.NewMockDB(ctrl)
+	mockDB := mock_dal.NewMockBackend(ctrl)
 	mockDB.EXPECT().RunReadonlyTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
 		DoAndReturn(func(ctx context.Context, worker dal.ROTxWorker, _ ...dal.TransactionOption) error {
 			return worker(ctx, mockTx)
 		}).AnyTimes()
-	return newTestFacade(mockDB)
+	return newTestFacade(dal.NewDB(mockDB))
 }
 
 // markFound marks a record as existing (no error).
@@ -191,6 +191,20 @@ func seedRecord(t *testing.T, db dal.DB, record dalrecord.Record) {
 		return tx.Set(ctx, record)
 	}); err != nil {
 		t.Fatalf("seedRecord failed: %v", err)
+	}
+}
+
+// seedRecordUnvalidated is seedRecord for records that are deliberately
+// invalid (e.g. a corrupted stored intent/togd-user), for tests that exercise
+// the facade's handling of bad data already in storage rather than the happy
+// path. It uses dal.WithoutValidation, dalgo's documented escape hatch for
+// "writing a record that is known invalid".
+func seedRecordUnvalidated(t *testing.T, db dal.DB, record dalrecord.Record) {
+	t.Helper()
+	if err := db.RunReadwriteTransaction(context.Background(), func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		return dal.WithoutValidation(tx).Set(ctx, record)
+	}); err != nil {
+		t.Fatalf("seedRecordUnvalidated failed: %v", err)
 	}
 }
 

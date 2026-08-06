@@ -230,6 +230,7 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 			intent.Data.SpotID = spot.ID
 			intent.Data.IntentBase = dayIntent.IntentBase
 			intent.Data.CreatedOn = r.CreatedOn
+			intent.Data.CreatedAt = time.Now()
 			intent.Data.UserID = uid
 			intent.Data.Date = r.Arrival.Format("2006-01-02")
 			intent.Data.WithLocationFields = spot.Data.WithLocationFields

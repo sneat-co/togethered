@@ -5,6 +5,7 @@ import (
 	"errors"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/recordset"
@@ -53,16 +54,51 @@ func (d queryErrorDB) ExecuteQueryToRecordsetReader(_ context.Context, _ dal.Que
 }
 
 // seedIntent inserts an IntentDbo record into the in-memory DB at its
-// spot-space key.
+// spot-space key. Callers set only the fields their test cares about; any
+// other field IntentDbo.Validate requires is backfilled here with a fixed,
+// otherwise-inert value, so a test exercising e.g. Activities routing doesn't
+// have to restate Date/Likelihood/TimeArrival/CreatedOn/CreatedAt boilerplate.
 func seedIntent(t *testing.T, db dal.DB, spotID, id string, data *models4togd.IntentDbo) {
 	t.Helper()
 	ctx := context.Background()
 	entry := models4togd.NewIntentEntry(spotID, id)
 	*entry.Data = *data
+	if entry.Data.Date == "" {
+		entry.Data.Date = "2026-07-14"
+	}
+	if entry.Data.Likelihood == "" {
+		entry.Data.Likelihood = models4togd.LikelihoodYes
+	}
+	if entry.Data.TimeArrival == "" {
+		entry.Data.TimeArrival = "12:00"
+	}
+	if entry.Data.CreatedOn == "" {
+		entry.Data.CreatedOn = "test-bot@telegram"
+	}
+	if entry.Data.CreatedAt.IsZero() {
+		entry.Data.CreatedAt = time.Now()
+	}
 	if err := db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		return tx.Set(ctx, entry.Record)
 	}); err != nil {
 		t.Fatalf("seedIntent: %v", err)
+	}
+}
+
+// seedIntentUnvalidated inserts an IntentDbo that is deliberately incomplete
+// (e.g. missing SpotID), for tests that exercise the app's handling of
+// legacy/corrupt records rather than the happy path. It uses
+// dal.WithoutValidation, dalgo's documented escape hatch for "writing a
+// record that is known invalid" — unlike seedIntent, it backfills nothing.
+func seedIntentUnvalidated(t *testing.T, db dal.DB, spotID, id string, data *models4togd.IntentDbo) {
+	t.Helper()
+	ctx := context.Background()
+	entry := models4togd.NewIntentEntry(spotID, id)
+	*entry.Data = *data
+	if err := db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		return dal.WithoutValidation(tx).Set(ctx, entry.Record)
+	}); err != nil {
+		t.Fatalf("seedIntentUnvalidated: %v", err)
 	}
 }
 
@@ -96,7 +132,7 @@ func TestProcessIntentCreated_IntentNotFound(t *testing.T) {
 
 func TestProcessIntentCreated_NoSpotID(t *testing.T) {
 	db := sneatcoretesting.NewMemoryDB()
-	seedIntent(t, db, "spot1", "intent1", &models4togd.IntentDbo{
+	seedIntentUnvalidated(t, db, "spot1", "intent1", &models4togd.IntentDbo{
 		SpotID: "", // no spot in DBO → getSubscriptionsForIntent not called
 		UserID: "user1",
 	})

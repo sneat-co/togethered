@@ -98,6 +98,9 @@ func TestOccurrenceExpanderUsesCalendariusContract(t *testing.T) {
 	ctx := context.Background()
 	db := dalgo2memory.NewDB()
 	spot := models4togd.NewSpotEntry("spot1")
+	spot.Data.Title = "Spot One"
+	spot.Data.CreatedAt = time.Now()
+	spot.Data.CreatedBy = "u1"
 	spot.Data.Timezone = &models4togd.Timezone{Iana: "Europe/Dublin"}
 	if err := db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 		return tx.Set(ctx, spot.Record)

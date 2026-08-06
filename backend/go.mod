@@ -4,7 +4,7 @@ go 1.26.1
 
 require (
 	github.com/crediterra/money v0.3.3
-	github.com/dal-go/dalgo v0.63.1
+	github.com/dal-go/dalgo v0.64.4
 	github.com/gosimple/slug v1.15.0
 	github.com/sneat-co/ext-bookius/backend v0.0.2
 	github.com/sneat-co/ext-calendarius/backend v0.0.2
@@ -21,11 +21,11 @@ require (
 )
 
 require (
-	github.com/RoaringBitmap/roaring/v2 v2.21.0 // indirect
+	github.com/RoaringBitmap/roaring/v2 v2.24.0 // indirect
 	github.com/alexsergivan/transliterator v1.0.1 // indirect
 	github.com/bits-and-blooms/bitset v1.24.4 // indirect
 	github.com/bots-go-framework/bots-fw-store v0.11.1 // indirect
-	github.com/dal-go/record v0.1.0
+	github.com/dal-go/record v0.1.2
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/gosimple/unidecode v1.0.1 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect

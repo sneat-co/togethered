@@ -16,17 +16,17 @@ import (
 	"go.uber.org/mock/gomock"
 )
 
-// newMockDBFacade builds a Facade over a freshly-controlled MockDB.
-func newMockDBFacade(t *testing.T) (*testFacade, *mock_dal.MockDB) {
+// newMockDBFacade builds a Facade over a freshly-controlled MockBackend.
+func newMockDBFacade(t *testing.T) (*testFacade, *mock_dal.MockBackend) {
 	t.Helper()
 	ctrl := gomock.NewController(t)
-	mockDB := mock_dal.NewMockDB(ctrl)
-	return newTestFacade(mockDB), mockDB
+	mockDB := mock_dal.NewMockBackend(ctrl)
+	return newTestFacade(dal.NewDB(mockDB)), mockDB
 }
 
 // fillGetBinding fills a Get call sequence for the reverse + forward binding lookups.
 // It marks both records as found with the given spotID.
-func setupBindingGetCalls(mockDB *mock_dal.MockDB, spotID, platform, chatID string) {
+func setupBindingGetCalls(mockDB *mock_dal.MockBackend, spotID, platform, chatID string) {
 	callSeq := 0
 	mockDB.EXPECT().Get(gomock.Any(), gomock.Any()).
 		DoAndReturn(func(_ context.Context, r record.Record) error {

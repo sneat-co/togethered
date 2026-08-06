@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 
@@ -198,7 +198,7 @@ func TestMarkCardsDirty_unknownStateCardWarned(t *testing.T) {
 
 	db := sneatcoretesting.NewMemoryDB()
 	// Seed a card with an unknown state — TransitionToDirty will return an error for it.
-	seedCardForCardTest(t, db, &models4togd.SpotDayCardDbo{
+	seedCardForCardTestUnvalidated(t, db, &models4togd.SpotDayCardDbo{
 		SpotID:      "spot5",
 		Platform:    "telegram",
 		GroupChatID: "g1",
