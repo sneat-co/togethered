@@ -85,6 +85,30 @@ func TestCreateSchedulingRequestRejectsUntrustedServerCaller(t *testing.T) {
 	}
 }
 
+func TestCreateSchedulingRequestRejectsMalformedPayloadBeforeAuthority(t *testing.T) {
+	service, authority := newTestService(t)
+	for name, request := range map[string]Request{
+		"missing command": {
+			CompetitionID: "crcc-season-1", ContestID: "round-1-contest-1",
+			WindowStartsAt: time.Now(), WindowEndsAt: time.Now().Add(time.Hour), DeadlineAt: time.Now(),
+		},
+		"untrimmed competition": func() Request { r := validRequest(); r.CompetitionID = " crcc-season-1"; return r }(),
+		"empty window":          func() Request { r := validRequest(); r.WindowStartsAt = time.Time{}; return r }(),
+		"reversed window":       func() Request { r := validRequest(); r.WindowEndsAt = r.WindowStartsAt; return r }(),
+		"deadline too early":    func() Request { r := validRequest(); r.DeadlineAt = r.WindowStartsAt.Add(-time.Minute); return r }(),
+		"deadline too late":     func() Request { r := validRequest(); r.DeadlineAt = r.WindowEndsAt.Add(time.Minute); return r }(),
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, err := service.CreateSchedulingRequest(context.Background(), request); !errors.Is(err, ErrInvalidSchedule) {
+				t.Fatalf("CreateSchedulingRequest error = %v, want ErrInvalidSchedule", err)
+			}
+		})
+	}
+	if authority.requestCalls != 0 {
+		t.Fatalf("authority called %d times for malformed requests, want 0", authority.requestCalls)
+	}
+}
+
 func TestScheduleConfirmationRequiresTrustedEvidenceBoundToExactIdentity(t *testing.T) {
 	service, authority := newTestService(t)
 	request := validRequest()
@@ -102,6 +126,9 @@ func TestScheduleConfirmationRequiresTrustedEvidenceBoundToExactIdentity(t *test
 	if authority.confirmCalls != 1 {
 		t.Fatalf("confirmation verifier calls = %d, want 1", authority.confirmCalls)
 	}
+	if err = service.RecordScheduleConfirmation(context.Background(), evidence); err != nil {
+		t.Fatalf("RecordScheduleConfirmation replay: %v", err)
+	}
 
 	wrongContest := evidence.ConfirmationAuthorization
 	wrongContest.ContestID = "other-contest"
@@ -117,6 +144,45 @@ func TestScheduleConfirmationRequiresTrustedEvidenceBoundToExactIdentity(t *test
 	wrongTime.StartsAt = wrongTime.StartsAt.Add(time.Hour)
 	if err = service.AuthorizeScheduleConfirmation(context.Background(), wrongTime); !errors.Is(err, ErrConfirmationMismatch) {
 		t.Fatalf("wrong start authorization error = %v, want ErrConfirmationMismatch", err)
+	}
+}
+
+func TestScheduleConfirmationRejectsMissingAndMismatchedRequestEvidence(t *testing.T) {
+	service, authority := newTestService(t)
+	request := validRequest()
+	requestID, err := service.CreateSchedulingRequest(context.Background(), request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	evidence := evidenceFor(request, requestID)
+
+	missingProof := evidence
+	missingProof.Proof = ""
+	if err = service.RecordScheduleConfirmation(context.Background(), missingProof); !errors.Is(err, ErrInvalidSchedule) {
+		t.Fatalf("missing proof error = %v, want ErrInvalidSchedule", err)
+	}
+	if authority.confirmCalls != 0 {
+		t.Fatalf("authority called %d times for malformed evidence, want 0", authority.confirmCalls)
+	}
+
+	wrongRequest := evidence
+	wrongRequest.RequestID = "togd-schedule-other"
+	if err = service.RecordScheduleConfirmation(context.Background(), wrongRequest); !errors.Is(err, ErrConfirmationMismatch) {
+		t.Fatalf("wrong request evidence error = %v, want ErrConfirmationMismatch", err)
+	}
+	wrongContest := evidence
+	wrongContest.ContestID = "round-1-contest-2"
+	if err = service.RecordScheduleConfirmation(context.Background(), wrongContest); !errors.Is(err, ErrConfirmationMismatch) {
+		t.Fatalf("wrong contest evidence error = %v, want ErrConfirmationMismatch", err)
+	}
+
+	if err = service.RecordScheduleConfirmation(context.Background(), evidence); err != nil {
+		t.Fatalf("RecordScheduleConfirmation: %v", err)
+	}
+	differentTime := evidence
+	differentTime.StartsAt = differentTime.StartsAt.Add(time.Hour)
+	if err = service.RecordScheduleConfirmation(context.Background(), differentTime); !errors.Is(err, ErrConfirmationMismatch) {
+		t.Fatalf("conflicting confirmation error = %v, want ErrConfirmationMismatch", err)
 	}
 }
 
@@ -146,5 +212,26 @@ func TestScheduleConfirmationCannotUseBrowserOrOutOfWindowEvidence(t *testing.T)
 func TestNewServiceFailsClosedWithoutServerAuthority(t *testing.T) {
 	if _, err := NewService(sneatcoretesting.NewMemoryDB(), nil); err == nil {
 		t.Fatal("NewService accepted a nil server authority")
+	}
+	if _, err := NewService(nil, new(testAuthority)); err == nil {
+		t.Fatal("NewService accepted a nil database")
+	}
+}
+
+func TestConfirmationAuthorizationValidatesAndFailsForMissingRequest(t *testing.T) {
+	service, _ := newTestService(t)
+	for name, authorization := range map[string]ConfirmationAuthorization{
+		"missing request": {CommandID: "command", CompetitionID: "competition", ContestID: "contest", StartsAt: time.Now()},
+		"missing time":    {RequestID: "request", CommandID: "command", CompetitionID: "competition", ContestID: "contest"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if err := service.AuthorizeScheduleConfirmation(context.Background(), authorization); !errors.Is(err, ErrInvalidSchedule) {
+				t.Fatalf("AuthorizeScheduleConfirmation error = %v, want ErrInvalidSchedule", err)
+			}
+		})
+	}
+	missingRequest := ConfirmationAuthorization{RequestID: "request", CommandID: "missing-command", CompetitionID: "competition", ContestID: "contest", StartsAt: time.Now()}
+	if err := service.AuthorizeScheduleConfirmation(context.Background(), missingRequest); err == nil {
+		t.Fatal("missing scheduling request was authorized")
 	}
 }
