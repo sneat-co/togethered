@@ -4,7 +4,7 @@ go 1.26.1
 
 require (
 	github.com/crediterra/money v0.3.5
-	github.com/dal-go/dalgo v0.64.4
+	github.com/dal-go/dalgo v0.64.6
 	github.com/gosimple/slug v1.15.0
 	github.com/sneat-co/ext-bookius/backend v0.0.3
 	github.com/sneat-co/ext-calendarius/backend v0.0.4
