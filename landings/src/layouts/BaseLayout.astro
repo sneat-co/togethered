@@ -125,8 +125,13 @@ const graph = [
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <set:html
-      value={`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`}
+    {/* `set:html` is a directive on a real element, not an element of its own:
+        `<set:html value={…} />` compiles to a literal <set> tag with the script
+        escaped inside an attribute, which emits no structured data at all. */}
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}
     />
 
     <GoogleAnalytics id={site.gaId} />
