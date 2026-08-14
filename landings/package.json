@@ -5,13 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/check-og.mjs",
+    "build": "pnpm --dir .. exec nx run togethered-app:build && astro check && astro build && node scripts/assemble-app.mjs && node scripts/check-og.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "pnpm build && wrangler deploy",
     "deploy:preview": "pnpm build && wrangler versions upload",
     "og:generate": "node scripts/make-og.mjs",
-    "build:ci": "astro check && astro build && (npx --yes playwright install chromium && node scripts/make-og.mjs --dist || echo \"og: generation unavailable — falling back to committed cards\") && node scripts/check-og.mjs"
+    "build:ci": "pnpm --dir .. exec nx run togethered-app:build && astro check && astro build && node scripts/assemble-app.mjs && (npx --yes playwright install chromium && node scripts/make-og.mjs --dist || echo \"og: generation unavailable — falling back to committed cards\") && node scripts/check-og.mjs",
+    "test:worker": "node --test scripts/worker.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.2.6",

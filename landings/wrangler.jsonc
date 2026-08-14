@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "togethered-app",
-  "compatibility_date": "2026-07-14",
+  "compatibility_date": "2026-08-15",
+  "compatibility_flags": ["nodejs_compat"],
 
   // Edge router: 301s legacy unprefixed English URLs to their /en/ twins and
   // folds /en/ -> / (see worker.js). run_worker_first makes the Worker
@@ -10,9 +11,12 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page",
+    "not_found_handling": "none",
     "run_worker_first": true
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
   },
 
   // NOTE: `www` is attached as a second custom domain, which serves duplicate

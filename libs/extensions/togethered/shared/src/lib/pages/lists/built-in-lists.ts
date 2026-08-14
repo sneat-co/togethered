@@ -6,7 +6,7 @@ import { IListGroup } from '@sneat/extension-togethered-contract';
 // get To Buy / To Do; other space types have no built-ins. Shared by the lists
 // page and the template space menu so they stay consistent.
 export function builtInListGroups(spaceType?: SpaceType): IListGroup[] {
-  if (spaceType !== 'family' && spaceType !== 'private') {
+  if (spaceType !== 'family' && spaceType !== 'personal') {
     return [];
   }
   return [

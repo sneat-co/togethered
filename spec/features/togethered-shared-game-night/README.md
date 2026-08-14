@@ -51,15 +51,9 @@ by the capability link.
 
 ## Open Questions
 
-1. Explicit owner approval is required before the frontend sends attendance
-   drafts (arrival time and optional note) to `https://api.sneat.cloud/v0/` via
-   the authenticated Sneat API client. The API and bot seams can be prepared,
-   but that egress wiring remains paused until approved.
-2. Explicit owner approval is required before the existing `togethered-app`
-   Cloudflare Worker is cut over from landing-only deployment to the combined
-   Astro landing plus root-mounted Angular application. That change alters the
-   production Worker router and main-push deployment behavior, so it remains
-   paused even though the proven assembly pattern is identified.
+None. The owner approved authenticated attendance egress to
+`https://api.sneat.cloud/v0/` and the production `togethered.app` Worker
+cutover on 2026-08-15. Public output remains aggregate-only.
 
 ---
 *This document follows the https://specscore.md/feature-specification*
