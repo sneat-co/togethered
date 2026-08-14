@@ -131,9 +131,15 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 		err = fmt.Errorf("spot record has error: %s", err)
 		return
 	}
-	if err = togetheredUser.Record.Error(); err != nil {
-		err = fmt.Errorf("spot record has error: %s", err)
+	if err = togetheredUser.Record.Error(); err != nil && !record.IsNotFound(err) {
+		err = fmt.Errorf("togethered user record has error: %s", err)
 		return
+	}
+	if togetheredUser.Record.Exists() {
+		if err = togetheredUser.Data.Validate(); err != nil {
+			err = fmt.Errorf("togethered user data is invalid (id=%s): %w", uid, err)
+			return
+		}
 	}
 	if err = spotDay.Record.Error(); err != nil && !record.IsNotFound(err) {
 		err = fmt.Errorf("spot day record has error: %s", err)
@@ -161,6 +167,17 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 	}
 
 	arrival := withTimezone(r.Arrival)
+
+	// Web participants may authenticate before ever opening ToGethered in a bot.
+	// The extension owns this record, so initialize its valid empty document in
+	// the same transaction as the first intent rather than rejecting the shared
+	// link journey or creating a competing onboarding store.
+	if !togetheredUser.Record.Exists() {
+		if err = tx.Insert(ctx, togetheredUser.Record); err != nil {
+			err = fmt.Errorf("failed to initialize togethered user: %w", err)
+			return
+		}
+	}
 
 	var dayIntent *models4togd.SpotDayIntent
 	intent.ID, dayIntent = spotDay.Data.GetIntentByUserID(uid)

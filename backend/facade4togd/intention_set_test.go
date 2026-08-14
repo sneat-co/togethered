@@ -78,6 +78,41 @@ func TestSetIntent_FullPath(t *testing.T) {
 	}
 }
 
+func TestSetIntent_FreshSharedLinkUserInitializesExtensionAndIsIdempotent(t *testing.T) {
+	f := newMemFacade()
+	seedSpot(t, f.db, "sp1", "Spot")
+	f.users.briefs["fresh-web-user"] = UserBrief{FullName: "Fresh Web User"}
+
+	req := validSetIntentRequest()
+	req.Visibility = "public"
+	first, err := f.SetIntent(context.Background(), "fresh-web-user", req)
+	if err != nil {
+		t.Fatalf("first SetIntent for fresh web user: %v", err)
+	}
+
+	userExt := models4togd.NewUserTogetheredEntry("fresh-web-user")
+	if err := f.db.Get(context.Background(), userExt.Record); err != nil {
+		t.Fatalf("fresh web user extension was not initialized: %v", err)
+	}
+	if !userExt.Record.Exists() {
+		t.Fatal("fresh web user extension does not exist after first intent")
+	}
+
+	second, err := f.SetIntent(context.Background(), "fresh-web-user", req)
+	if err != nil {
+		t.Fatalf("idempotent second SetIntent: %v", err)
+	}
+	if second.ID != first.ID {
+		t.Fatalf("second intent ID = %q, want existing %q", second.ID, first.ID)
+	}
+	if len(f.scheduler.created) != 1 {
+		t.Fatalf("ScheduleIntentCreated calls = %d, want 1", len(f.scheduler.created))
+	}
+	if len(f.scheduler.changed) != 0 {
+		t.Fatalf("ScheduleIntentChanged calls = %d, want 0 for idempotent update", len(f.scheduler.changed))
+	}
+}
+
 func TestSetIntent_UpdateExisting_MaterialChange(t *testing.T) {
 	f := newMemFacade()
 	seedSpot(t, f.db, "sp1", "Spot")
