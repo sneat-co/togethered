@@ -20,8 +20,12 @@ export const togetheredAppEnvironmentConfig: IEnvironmentConfig =
       // authDomain intentionally omitted: appEnvironmentConfig uses the serving
       // origin, keeping Firebase redirect sign-in first-party. In production the
       // togethered.app Worker transparently proxies /__/auth/* to Firebase
-      // Hosting, as Firebase requires for this custom-domain design. Before
-      // release, authorize https://togethered.app/__/auth/handler in Firebase.
+      // Hosting, as Firebase requires for this custom-domain design. The release
+      // prerequisites are three distinct console entries:
+      // - Firebase Auth Authorized Domains: togethered.app (bare hostname)
+      // - Google OAuth Authorized JavaScript origins: https://togethered.app
+      // - Google OAuth Authorized redirect URIs:
+      //   https://togethered.app/__/auth/handler
       messagingSenderId: '588648831063',
       measurementId: 'G-TYBDTV738R',
     },

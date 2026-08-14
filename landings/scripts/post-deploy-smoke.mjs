@@ -26,9 +26,12 @@ for (const [path, predicate, label] of checks) {
 // so this is a routing marker rather than an OAuth attempt: it must reach the
 // upstream helper, never a 404 or the Angular shell.
 const authHelper = await fetch(base + '/__/auth/handler', { redirect: 'manual' });
-const authBody = authHelper.status < 500 ? await authHelper.text() : '';
-if (authHelper.status === 404 || authHelper.status >= 500 || isApp(authBody)) {
-  failures.push(`GET /__/auth/handler → ${authHelper.status}; expected Firebase Auth helper, not app shell`);
+const authBody = await authHelper.text();
+const isFirebaseAuthHelper =
+  authBody.includes('nonce="firebase-auth-helper"') ||
+  authBody.includes('fireauth.oauthhelper.widget.initialize();');
+if (authHelper.status !== 200 || !isFirebaseAuthHelper || isApp(authBody)) {
+  failures.push(`GET /__/auth/handler → ${authHelper.status}; expected a marked Firebase Auth helper 200, not app shell`);
 }
 if (failures.length) {
   console.error(`Smoke failed for ${base}:\n${failures.map((failure) => `  - ${failure}`).join('\n')}`);
