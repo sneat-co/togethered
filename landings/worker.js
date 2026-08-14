@@ -5,6 +5,12 @@
 // survives a cold browser load without turning typoed marketing URLs into app.
 import { redirectLegacy, localizedNotFound } from '@sneat/astro/scripts/worker.mjs';
 
+// Firebase Auth redirect sign-in uses this same-origin helper path. The Worker
+// owns togethered.app rather than Firebase Hosting, so Firebase's documented
+// custom-domain setup requires a transparent reverse proxy to the project
+// hosting origin: https://firebase.google.com/docs/auth/web/redirect-best-practices
+const FIREBASE_AUTH_HOST = 'sneat-eur3-1.firebaseapp.com';
+
 const LEGACY_SECTIONS = [
   'how-it-works', 'spots', 'chat-bots', 'moments', 'about', 'faq', 'privacy',
   'terms', 'activities',
@@ -29,6 +35,30 @@ export function isReservedMarketingPath(pathname) {
   return /^\/sitemap[-\w]*\.xml$/.test(path);
 }
 
+function isFirebaseAuthPath(pathname) {
+  return pathname === '/__/auth' || pathname.startsWith('/__/auth/');
+}
+
+function firebaseAuthRequest(request, url) {
+  const upstream = new URL(url);
+  upstream.protocol = 'https:';
+  upstream.hostname = FIREBASE_AUTH_HOST;
+  upstream.port = '';
+  const headers = new Headers(request.headers);
+  // Fetch derives Host from the upstream URL. Forwarding the public hostname
+  // would make Firebase route the helper request incorrectly.
+  headers.delete('host');
+  return fetch(upstream, {
+    method: request.method,
+    headers,
+    // Never consume a GET/HEAD body. Other methods retain their request stream.
+    body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
+    // Return Firebase's response and Location verbatim; do not turn this into
+    // an app redirect or an SPA fallback.
+    redirect: 'manual',
+  });
+}
+
 async function appShell(request, env, url) {
   let shell = await env.ASSETS.fetch(new Request(new URL('/index.app.html', url.origin), request));
   if (shell.status >= 301 && shell.status <= 308) {
@@ -47,6 +77,8 @@ async function appShell(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (isFirebaseAuthPath(url.pathname)) return firebaseAuthRequest(request, url);
+
     const legacy = redirectLegacy(url, { sections: LEGACY_SECTIONS, defaultLocale: 'en' });
     if (legacy) return legacy;
 

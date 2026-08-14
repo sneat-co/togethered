@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Auth } from '@angular/fire/auth';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { SneatApiService } from '@sneat/api';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { PublicNightPageComponent } from './public-night-page.component';
 
@@ -107,5 +107,20 @@ describe('PublicNightPageComponent', () => {
     expect(api.get).toHaveBeenCalledWith(endpoint);
     expect(fixture.nativeElement.textContent).toContain('You’re marked');
     expect(fixture.nativeElement.textContent).toContain('3');
+  });
+
+  it('retries the authenticated refresh after a transient token or API failure', async () => {
+    const fixture = TestBed.createComponent(PublicNightPageComponent);
+    const component = fixture.componentInstance;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    api.get.mockReturnValueOnce(throwError(() => new Error('temporary failure')));
+
+    auth.currentUser = { uid: 'participant', getIdToken: vi.fn().mockResolvedValue('id-token') };
+    await component['loadAuthenticatedNight']();
+    expect(api.get).toHaveBeenCalledTimes(1);
+
+    await component['loadAuthenticatedNight']();
+    expect(api.get).toHaveBeenCalledTimes(2);
   });
 });

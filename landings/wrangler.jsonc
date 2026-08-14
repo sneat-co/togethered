@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "togethered-app",
-  "compatibility_date": "2026-08-15",
+  "compatibility_date": "2026-08-14",
   "compatibility_flags": ["nodejs_compat"],
 
   // Edge router: 301s legacy unprefixed English URLs to their /en/ twins and

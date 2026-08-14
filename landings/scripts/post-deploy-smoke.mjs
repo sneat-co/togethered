@@ -22,6 +22,14 @@ for (const [path, predicate, label] of checks) {
     failures.push(`GET ${path} → ${response.status}; expected ${label}`);
   }
 }
+// Firebase's OAuth handler needs query parameters to complete a real sign-in,
+// so this is a routing marker rather than an OAuth attempt: it must reach the
+// upstream helper, never a 404 or the Angular shell.
+const authHelper = await fetch(base + '/__/auth/handler', { redirect: 'manual' });
+const authBody = authHelper.status < 500 ? await authHelper.text() : '';
+if (authHelper.status === 404 || authHelper.status >= 500 || isApp(authBody)) {
+  failures.push(`GET /__/auth/handler → ${authHelper.status}; expected Firebase Auth helper, not app shell`);
+}
 if (failures.length) {
   console.error(`Smoke failed for ${base}:\n${failures.map((failure) => `  - ${failure}`).join('\n')}`);
   process.exit(1);

@@ -184,7 +184,6 @@ export class PublicNightPageComponent implements OnInit, OnDestroy {
   private async loadAuthenticatedNight(): Promise<void> {
     const user = this.auth.currentUser;
     if (!this.loaded || !user || this.refreshedUserID === user.uid) return;
-    this.refreshedUserID = user.uid;
     try {
       await this.prepareAuthenticatedApi();
       const response = await firstValueFrom(
@@ -199,6 +198,9 @@ export class PublicNightPageComponent implements OnInit, OnDestroy {
           note: response.currentIntent?.note ?? '',
         });
       }
+      // Latch only a completed authenticated read. A transient token/network
+      // failure must leave the auth listener able to retry for this account.
+      this.refreshedUserID = user.uid;
     } catch {
       // Keep the successfully loaded public view usable; a later Submit will
       // retry token preparation and show an actionable saving error if needed.
