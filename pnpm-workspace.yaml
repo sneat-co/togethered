@@ -15,7 +15,10 @@ overrides:
   # Angular compiler build; they clear when Angular itself is bumped (blocked on a
   # coordinated @angular/* + @ionic/angular upgrade — 21.2.17 breaks Ionic 8.8.6's
   # proxy re-exports with NG3004).
-  '@babel/core': '>=7.29.6'
+  # Angular's linker currently supports Babel 7, not Babel 8. A bare >= range
+  # selected Babel 8 and made the first root lockfile non-buildable.
+  '@babel/core': '>=7.29.6 <8'
+  '@babel/types': '>=7.29.6 <8'
   '@vitest/ui': '>=4.1.0'
   form-data: '>=4.0.6'
   vite: '>=7.3.5'

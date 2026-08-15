@@ -1,5 +1,6 @@
 // Main entry point for template.app
 import { bootstrapApplication } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import {
   getStandardSneatProviders,
@@ -16,6 +17,7 @@ import { registerIonicons } from './register-ionicons';
 
 bootstrapApplication(App, {
   providers: [
+    provideHttpClient(),
     ...getStandardSneatProviders(togetheredAppEnvironmentConfig),
     // Bind the template contract token (TOGETHERED_SERVICE) to its concrete
     // implementation. The app is the composition root and may wire -internal.

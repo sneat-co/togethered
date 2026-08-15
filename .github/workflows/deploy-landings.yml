@@ -1,13 +1,9 @@
-name: Deploy landing (Cloudflare)
+name: Deploy landing + app (Cloudflare)
 
-# Deploys the ToGethered marketing site (landings/, a static Astro build) to
-# Cloudflare Workers static assets via the shared reusable cf-deploy workflow
-# (sneat-co/cicd), so every deploy is visible/auditable in GitHub Actions.
-#
-# LANDING-ONLY. The Angular app + libs triad in this repo are scaffolded but
-# dormant, so this workflow builds and ships only landings/ — no Nx/app build,
-# no root install. When the app is built out, restore `extra-install-directory`
-# and an app-assembly step (see sneat-ext-template's deploy-landings.yml).
+# Deploys the combined ToGethered marketing site and root-mounted Angular app
+# to one Cloudflare Worker. `landings/scripts/assemble-app.mjs` preserves the
+# Astro `index.html` for marketing while storing the app shell as
+# `index.app.html`; worker.js serves that shell only for app routes.
 #
 # Auth is org-level: CLOUDFLARE_API_TOKEN org secret + CLOUDFLARE_ACCOUNT_ID
 # org variable (an identifier, not a secret). No per-repo secrets needed.
@@ -21,6 +17,10 @@ on:
     branches: [main]
     paths:
       - landings/**
+      - apps/togethered-app/**
+      - libs/**
+      - package.json
+      - pnpm-lock.yaml
       - .github/workflows/deploy-landings.yml
 
 concurrency:
@@ -34,5 +34,7 @@ jobs:
       working-directory: landings
       build-command: pnpm build
       cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      extra-install-directory: "."
+      smoke-command: node scripts/post-deploy-smoke.mjs https://togethered.app
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
