@@ -46,6 +46,7 @@ github.com/sneat-co/sneat-core-modules v0.53.5 h1:I7a08hLtGeXehZN51u3kHq60giFybT
 github.com/sneat-co/sneat-core-modules v0.53.5/go.mod h1:D1qHZlEGGDAOvHjYa2IqTSZwszmzm15XNan4OirgGd4=
 github.com/sneat-co/sneat-core-modules v0.59.5/go.mod h1:rlRbMyHgi/4Hmhsb2sAewf6ll6Y0dHSJfH8Z929S9WE=
 github.com/sneat-co/sneat-core-modules v0.59.6/go.mod h1:+5UP5TpALPjE0Bo5UaEEmu8H9OfONEcqUFnggN5kNNQ=
+github.com/sneat-co/sneat-core-modules v0.62.0/go.mod h1:QUeNe0I9sXnVgYKown6Aqs8ABcOthoQzv/ICJ+XAYas=
 github.com/sneat-co/sneat-go-core v0.60.4 h1:td5D1oFefxVbA5UVU68+fEQSBZ3C39jieecxAdObmH8=
 github.com/sneat-co/sneat-go-core v0.60.4/go.mod h1:iiU41fDzW+E51mhQKp1hH6lvw6eLWZC0Nve9SbmbEJo=
 github.com/sneat-co/sneat-go-core v0.62.2 h1:xBMjb/p1lP56oz0Wl29C/DTS/Ixv+2719HFFGYHopE8=
@@ -74,6 +75,8 @@ github.com/strongo/strongoapp v0.31.48 h1:okboOhCYj9b0GKwhdYNZxaGcGkNjn2zIcfSuVR
 github.com/strongo/strongoapp v0.31.48/go.mod h1:cGuapHQAWUyahamwTYXrTs9HrI1cwcIiQW8CpR546Wk=
 github.com/strongo/strongoapp v0.31.50 h1:bLEnP/m0f5t/ikONHNN4CV8i+JNUVJtIxVajnuztaUY=
 github.com/strongo/strongoapp v0.31.50/go.mod h1:Tp9Slj/vMMVTpVqzbfUrIDHlrzlmh0v1vo80icONpCY=
+github.com/strongo/strongoapp v0.31.51 h1:NN1z3hlbtO88MM+ittEzHU3yDr93HcIMd0BnUuhJmWE=
+github.com/strongo/strongoapp v0.31.51/go.mod h1:HlxrIyelE3yHYsP8ZXTBLqZlNHcuYXV+r2/Wh5FzIXw=
 github.com/strongo/validation v0.0.10 h1:DDydmPl6O8YmRmSEtz7VimX6k0Q3Vs1CsUEWqtZg9oc=
 github.com/strongo/validation v0.0.10/go.mod h1:YUwoPEItLJd/Bc9X1OCUm03ofhvm3kwZvuihU7/jz58=
 go.uber.org/mock v0.6.0 h1:hyF9dfmbgIX5EfOdasqLsWD6xqpNZlXblLB/Dbnwv3Y=
