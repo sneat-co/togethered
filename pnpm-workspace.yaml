@@ -43,11 +43,14 @@ overrides:
   '@sneat/ui': 0.26.4
   '@sneat/wizard': 0.26.4
   '@angular/compiler': 22.1.3
-  # @angular-devkit/core is pulled transitively at multiple versions via
-  # @angular/fire's bundled schematics; two runtime instances trip a real
-  # NG0201 (duplicate DI token). Track @angular/build's pinned version instead
-  # ($-ref, self-maintaining). Same approach as sibling sneat-co repos.
+  # @angular-devkit/core and @angular-devkit/schematics are pulled transitively
+  # at multiple versions via @angular/fire's bundled schematics; two runtime
+  # instances of @angular-devkit/core trip a real NG0201 (duplicate DI token),
+  # and the unpinned schematics package resolves to a sub-22 Angular version
+  # (violates the no-angular-<22 rule). Track @angular/build's pinned version
+  # instead ($-ref, self-maintaining). Same approach as sibling sneat-co repos.
   '@angular-devkit/core': '$@angular/build'
+  '@angular-devkit/schematics': '$@angular/build'
   # Dependabot CVE fixes forced onto transitive deps (firebase@12 / dev tooling).
   # `>=` floors so pnpm resolves the highest compatible patched version rather
   # than pinning. Prune an entry once the direct dep that pulls the vulnerable
