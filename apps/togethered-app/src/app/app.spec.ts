@@ -4,17 +4,6 @@ import { getStandardSneatProviders } from '@sneat/app';
 import { togetheredAppEnvironmentConfig } from '../environments/environment';
 import { App } from './app';
 
-Object.defineProperty(window, 'matchMedia', {
-  writable: true,
-  value: () => ({
-    matches: false,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-    addListener: () => undefined,
-    removeListener: () => undefined,
-  }),
-});
-
 describe('App', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
