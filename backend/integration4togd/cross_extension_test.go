@@ -7,7 +7,7 @@ import (
 	"github.com/crediterra/money"
 	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
-	bookiuscontract "github.com/sneat-co/ext-bookius/backend/facade4bookius"
+	bookiuscontract "github.com/sneat-co/sneat-ext-contracts/bookius/facade4bookius"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/strongo/decimal"

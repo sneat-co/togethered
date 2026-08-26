@@ -1,9 +1,10 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Auth, onAuthStateChanged } from '@angular/fire/auth';
+import { onAuthStateChanged } from 'firebase/auth';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonButton, IonContent, IonHeader, IonSpinner, IonTitle, IonToolbar } from '@ionic/angular';
 import { SneatApiService } from '@sneat/api';
+import { SNEAT_FIREBASE_AUTH } from '@sneat/core';
 import { firstValueFrom } from 'rxjs';
 
 interface NightView {
@@ -69,7 +70,7 @@ type Draft = { activities: string[]; likelihood: string; arrivalTime: string; no
 export class PublicNightPageComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly auth = inject(Auth);
+  private readonly auth = inject(SNEAT_FIREBASE_AUTH);
   private readonly api = inject(SneatApiService);
   private removeAuthListener?: () => void;
   private loaded = false;

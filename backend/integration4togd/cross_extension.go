@@ -7,8 +7,8 @@ import (
 
 	"github.com/crediterra/money"
 	"github.com/dal-go/dalgo/dal"
-	bookiuscontract "github.com/sneat-co/ext-bookius/backend/facade4bookius"
-	calendariuscontract "github.com/sneat-co/ext-calendarius/backend/facade4calendarius"
+	bookiuscontract "github.com/sneat-co/sneat-ext-contracts/bookius/facade4bookius"
+	calendariuscontract "github.com/sneat-co/sneat-ext-contracts/calendarius/facade4calendarius"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 )

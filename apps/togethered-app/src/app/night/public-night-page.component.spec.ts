@@ -1,17 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-import { Auth } from '@angular/fire/auth';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { SneatApiService } from '@sneat/api';
+import { SNEAT_FIREBASE_AUTH } from '@sneat/core';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { PublicNightPageComponent } from './public-night-page.component';
 
 const authState = vi.hoisted(() => ({ listener: undefined as ((user: unknown) => void) | undefined }));
 
-vi.mock('@angular/fire/auth', () => {
-  class Auth {}
+vi.mock('firebase/auth', () => {
   return {
-    Auth,
     onAuthStateChanged: (_auth: unknown, listener: (user: unknown) => void) => {
       authState.listener = listener;
       return () => { authState.listener = undefined; };
@@ -51,7 +49,7 @@ describe('PublicNightPageComponent', () => {
       imports: [PublicNightPageComponent],
       providers: [
         provideRouter([]),
-        { provide: Auth, useValue: auth },
+        { provide: SNEAT_FIREBASE_AUTH, useValue: auth },
         { provide: SneatApiService, useValue: api },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: new Map([['spotID', 'spot'], ['date', '2026-08-15']]) } } },
       ],
