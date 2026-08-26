@@ -350,6 +350,15 @@ func (f OutingFacade) AdvancePhase(ctx context.Context, organizerUserID string, 
 	)
 
 	if err := f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		// Reset every value captured out of this closure on entry: a retried
+		// attempt (e.g. after a write-conflict abort) must not inherit a prior
+		// attempt's quorumNudge/selectedOptionID/selectedSlotRef/
+		// participantsForPrepay when this run's conditions no longer hold.
+		selectedSlotRef = ""
+		selectedOptionID = ""
+		participantsForPrepay = nil
+		quorumNudge = false
+
 		entry := models4togd.NewOutingEntry(req.SpotID, req.OutingID)
 		if err := tx.Get(ctx, entry.Record); err != nil {
 			return fmt.Errorf("failed to get outing: %w", err)
@@ -453,6 +462,13 @@ func (f OutingFacade) ConfirmParticipation(ctx context.Context, req ConfirmParti
 	)
 
 	if err := f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		// Reset every value captured out of this closure on entry: a retried
+		// attempt (e.g. after a write-conflict abort) must not inherit a prior
+		// attempt's raiseAttn/resolveAttn when this run's crossing conditions no
+		// longer hold against the freshly re-read entry.
+		raiseAttn = false
+		resolveAttn = false
+
 		entry := models4togd.NewOutingEntry(spotID, outingID)
 		if err := tx.Get(ctx, entry.Record); err != nil {
 			return fmt.Errorf("failed to get outing: %w", err)

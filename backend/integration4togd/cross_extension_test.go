@@ -5,10 +5,10 @@ import (
 	"testing"
 
 	"github.com/crediterra/money"
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
 	bookiuscontract "github.com/sneat-co/sneat-ext-contracts/bookius/facade4bookius"
 	"github.com/sneat-co/sneat-go-core/facade"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/strongo/decimal"
 )
@@ -60,7 +60,7 @@ func (fakeVendorBots) ResolveVendorBotBySpace(_ context.Context, vendorSpaceID s
 }
 
 func TestCrossExtensionPorts(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := facade.WithSneatDB(context.Background(), db)
 	payments := new(fakeOutingPayments)
 	ConfigureCrossExtensionFactories(
