@@ -7,7 +7,7 @@ require (
 	github.com/dal-go/dalgo v0.74.0
 	github.com/dal-go/record v0.1.3
 	github.com/gosimple/slug v1.15.0
-	github.com/sneat-co/sneat-core-modules v0.53.5
+	github.com/sneat-co/sneat-core-modules v0.65.13
 	github.com/sneat-co/sneat-ext-contracts/bookius v0.4.1
 	github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.3
 	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.3
@@ -26,12 +26,12 @@ require (
 	github.com/RoaringBitmap/roaring/v2 v2.25.0 // indirect
 	github.com/alexsergivan/transliterator v1.0.1 // indirect
 	github.com/bits-and-blooms/bitset v1.24.6 // indirect
-	github.com/bots-go-framework/bots-fw-store v0.11.1 // indirect
+	github.com/bots-go-framework/bots-fw-store v0.14.1 // indirect
 	github.com/gosimple/unidecode v1.0.1 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
-	github.com/sneat-co/ext-contactus/backend v0.1.6-0.20260721215756-58026a4fbd40 // indirect
-	github.com/sneat-co/sneat-translations v0.9.0 // indirect
+	github.com/sneat-co/sneat-translations v0.10.1 // indirect
 	github.com/strongo/analytics v0.2.5 // indirect
-	github.com/strongo/i18n v0.8.13 // indirect
-	golang.org/x/crypto v0.53.0 // indirect
+	github.com/strongo/i18n v0.8.17 // indirect
+	golang.org/x/crypto v0.55.0 // indirect
+	golang.org/x/text v0.41.0 // indirect
 )
