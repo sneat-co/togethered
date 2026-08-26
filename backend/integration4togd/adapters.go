@@ -134,7 +134,18 @@ func (a edgeWriter) WriteCoAttendeeEdge(ctx context.Context, edge facade4togd.Co
 		{edge.IntentID, edge.UserID},
 		{edge.OtherIntentID, edge.OtherUserID},
 	}
+	// pendingSide carries one side's read result across to the apply pass.
+	type pendingSide struct {
+		intentID string
+		rec      record.Record
+		dirty    bool
+	}
 	return a.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		// Collect: read every projection before writing any of them. Firestore
+		// (and dalgo2memory >= v0.68.0) rejects a read that follows a write
+		// inside the same read-write transaction, so both Get calls must
+		// happen before either Set call.
+		pending := make([]pendingSide, 0, len(sides))
 		for _, side := range sides {
 			key := newIntentRelatedKey(edge.SpotID, side.intentID)
 			dbo := new(intentRelatedDbo)
@@ -146,11 +157,16 @@ func (a edgeWriter) WriteCoAttendeeEdge(ctx context.Context, edge facade4togd.Co
 			if err != nil {
 				return fmt.Errorf("failed to add co-attendee edge for intent %s: %w", side.intentID, err)
 			}
-			if len(updates) > 0 {
-				// Set (not Update) so create-if-absent works for new projections.
-				if err = tx.Set(ctx, rec); err != nil {
-					return fmt.Errorf("failed to persist co-attendee edge for intent %s: %w", side.intentID, err)
-				}
+			pending = append(pending, pendingSide{intentID: side.intentID, rec: rec, dirty: len(updates) > 0})
+		}
+		// Apply: only after every read above has completed.
+		for _, p := range pending {
+			if !p.dirty {
+				continue
+			}
+			// Set (not Update) so create-if-absent works for new projections.
+			if err := tx.Set(ctx, p.rec); err != nil {
+				return fmt.Errorf("failed to persist co-attendee edge for intent %s: %w", p.intentID, err)
 			}
 		}
 		return nil
