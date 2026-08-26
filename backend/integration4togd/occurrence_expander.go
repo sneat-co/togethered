@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/dal-go/dalgo/dal"
-	calendariuscontract "github.com/sneat-co/ext-calendarius/backend/facade4calendarius"
+	calendariuscontract "github.com/sneat-co/sneat-ext-contracts/calendarius/facade4calendarius"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
 

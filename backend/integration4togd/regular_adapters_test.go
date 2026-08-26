@@ -8,7 +8,7 @@ import (
 
 	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
-	"github.com/sneat-co/ext-calendarius/backend/calendariusmodels"
+	"github.com/sneat-co/sneat-ext-contracts/calendarius/calendariusmodels"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )

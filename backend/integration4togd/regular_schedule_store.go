@@ -9,8 +9,8 @@ import (
 
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/record"
-	"github.com/sneat-co/ext-calendarius/backend/calendariusmodels"
-	calendariuscontract "github.com/sneat-co/ext-calendarius/backend/facade4calendarius"
+	"github.com/sneat-co/sneat-ext-contracts/calendarius/calendariusmodels"
+	calendariuscontract "github.com/sneat-co/sneat-ext-contracts/calendarius/facade4calendarius"
 	"github.com/sneat-co/togethered/backend/const4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
