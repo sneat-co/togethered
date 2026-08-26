@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/record"
 	"github.com/sneat-co/sneat-core-modules/spaceus/dbo4spaceus"
@@ -12,6 +11,7 @@ import (
 	"github.com/sneat-co/sneat-ext-contracts/contactus/contactusmodels/briefs4contactus"
 	"github.com/sneat-co/sneat-go-core/coretypes"
 	"github.com/sneat-co/sneat-go-core/models/dbmodels"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/delayer4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
@@ -31,7 +31,7 @@ func seed(t *testing.T, db dal.DB, rec record.Record) {
 // ---- userBriefProvider ----
 
 func TestUserBriefProvider(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := context.Background()
 
 	user := dbo4userus.NewUserEntry("u1")
@@ -63,7 +63,7 @@ func TestUserBriefProvider(t *testing.T) {
 // ---- edgeWriter ----
 
 func TestEdgeWriter_WriteAndRemove(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := context.Background()
 	w := edgeWriter{db: db}
 
@@ -116,7 +116,7 @@ func TestEdgeWriter_WriteAndRemove(t *testing.T) {
 // ---- spotSpaceEnsurer ----
 
 func TestSpotSpaceEnsurer(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := context.Background()
 	e := spotSpaceEnsurer{db: db}
 
@@ -205,7 +205,7 @@ func TestNewNotificationSender(t *testing.T) {
 // ---- GetFacade / delayed handler error paths ----
 
 func TestNewFacade(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	f := NewFacade(db)
 	if f.DB() != db {
 		t.Error("facade must carry the given db")

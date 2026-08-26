@@ -7,7 +7,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/dal-go/dalgo/mocks/mock_dal"
 	dalrecord "github.com/dal-go/record"
@@ -15,6 +14,7 @@ import (
 	"github.com/sneat-co/sneat-ext-contracts/contactus/contactusmodels/briefs4contactus"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/sneat-go-core/models/dbmodels"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/delayed4togd"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/sneat-co/togethered/backend/integration4togd"
@@ -72,7 +72,7 @@ func fillValidSubscription(dbo *models4togd.SubscriptionDbo) {
 // guarantee testable without a Telegram adapter.
 func TestServiceUsesConfiguredDatabase(t *testing.T) {
 	s := NewService()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
 	resolveDisplay, err := s.ResolveDisplay(ctx)
 	if err != nil {
@@ -98,7 +98,7 @@ func TestServiceUsesConfiguredDatabase(t *testing.T) {
 }
 
 func TestServiceGetIntentView(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
 	setter, ok := db.(dal.Setter)
 	if !ok {
@@ -128,7 +128,7 @@ func TestServiceGetIntentView(t *testing.T) {
 }
 
 func TestServiceGetSpotView(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
 	setter := db.(dal.Setter)
 	spot := models4togd.NewSpotEntry("spot")
@@ -187,7 +187,7 @@ func TestServiceGetSpotView(t *testing.T) {
 }
 
 func TestServiceGetIntentNotificationView(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
 	setter := db.(dal.Setter)
 	spot := models4togd.NewSpotEntry("spot")
@@ -213,7 +213,7 @@ func TestServiceGetIntentNotificationView(t *testing.T) {
 }
 
 func TestServiceReadAndMutationApplicationPaths(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
 	setter := db.(dal.Setter)
 	date := time.Date(2026, time.July, 20, 0, 0, 0, 0, time.UTC)
@@ -373,7 +373,7 @@ func TestServiceReadAndMutationApplicationPaths(t *testing.T) {
 }
 
 func TestFacadeConvoServiceDelegates(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := context.Background()
 	setter := db.(dal.Setter)
 	spot := models4togd.NewSpotEntry("spot")
@@ -435,7 +435,7 @@ func TestServiceProcessIntentCreatedPropagatesLoadError(t *testing.T) {
 }
 
 func TestServiceOutingUseCases(t *testing.T) {
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) { return db, nil })
 	service := NewService()
 	entry, err := service.CreateOuting(ctx, CreateOutingRequest{SpotID: "spot", OrganizerUserID: "organizer"})

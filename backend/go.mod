@@ -4,14 +4,14 @@ go 1.27.0
 
 require (
 	github.com/crediterra/money v0.3.6
-	github.com/dal-go/dalgo v0.68.0
+	github.com/dal-go/dalgo v0.74.0
 	github.com/dal-go/record v0.1.3
 	github.com/gosimple/slug v1.15.0
 	github.com/sneat-co/sneat-core-modules v0.53.5
 	github.com/sneat-co/sneat-ext-contracts/bookius v0.4.1
 	github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.3
 	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.3
-	github.com/sneat-co/sneat-go-core v0.63.0
+	github.com/sneat-co/sneat-go-core v0.66.6
 	github.com/strongo/decimal v0.1.2
 	github.com/strongo/delaying v0.2.3
 	github.com/strongo/logus v0.4.1

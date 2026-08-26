@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/sneat-ext-contracts/calendarius/calendariusmodels"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/togethered/backend/facade4togd"
 	"github.com/sneat-co/togethered/backend/models4togd"
 )
@@ -68,7 +68,7 @@ func testRecurringCalendar(t *testing.T) *fakeRecurringCalendar {
 func TestRegularScheduleStoreUsesCalendariusContract(t *testing.T) {
 	ctx := context.Background()
 	calendar := testRecurringCalendar(t)
-	store := regularScheduleStore{db: dalgo2memory.NewDB(), calendar: calendar}
+	store := regularScheduleStore{db: sneatcoretesting.NewInMemoryTestDB(), calendar: calendar}
 	listed, err := store.ListActiveRegulars(ctx)
 	if err != nil || len(listed) != 1 || listed[0].HappeningID != "h1" {
 		t.Fatalf("ListActiveRegulars = (%+v, %v)", listed, err)
@@ -88,7 +88,7 @@ func TestRegularScheduleStoreUsesCalendariusContract(t *testing.T) {
 }
 
 func TestRegularSchedulePatternMutationsStayInCalendarius(t *testing.T) {
-	store := regularScheduleStore{db: dalgo2memory.NewDB()}
+	store := regularScheduleStore{db: sneatcoretesting.NewInMemoryTestDB()}
 	if _, err := store.CreateRegular(context.Background(), facade4togd.RegularActivitySpec{}); err == nil {
 		t.Fatal("CreateRegular should direct pattern mutation through Calendarius")
 	}
@@ -96,7 +96,7 @@ func TestRegularSchedulePatternMutationsStayInCalendarius(t *testing.T) {
 
 func TestOccurrenceExpanderUsesCalendariusContract(t *testing.T) {
 	ctx := context.Background()
-	db := dalgo2memory.NewDB()
+	db := sneatcoretesting.NewInMemoryTestDB()
 	spot := models4togd.NewSpotEntry("spot1")
 	spot.Data.Title = "Spot One"
 	spot.Data.CreatedAt = time.Now()

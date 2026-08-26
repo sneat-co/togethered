@@ -244,6 +244,13 @@ func (f Facade) changeOccurrenceLikelihood(ctx context.Context, userID, spotID, 
 	var intentID string
 	var material bool
 	err = f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		// Reset every value captured out of this closure on entry: a retried
+		// attempt (e.g. after a write-conflict abort) must not inherit a prior
+		// attempt's intentID/material/changed when this run takes an earlier
+		// no-op return path.
+		intentID = ""
+		material = false
+		changed = false
 		spotDay := models4togd.NewSpotDayEntry(spotID, d)
 		if e := tx.Get(ctx, spotDay.Record); e != nil {
 			if record.IsNotFound(e) {
