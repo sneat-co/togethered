@@ -13,6 +13,9 @@ Use the current Sneat repo split:
 
 Do not recreate a local Togethered contract package. Consume the published
 contract and keep implementation internals in this repo.
+The `@sneat/extension-togethered-internal` and
+`@sneat/extension-togethered-shared` libraries are workspace-private and must
+not be published to npm.
 
 Build against the shared platform standards.
 

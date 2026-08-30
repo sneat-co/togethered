@@ -1,9 +1,7 @@
 {
   "name": "@sneat/extension-togethered-internal",
   "version": "0.0.1",
-  "publishConfig": {
-    "access": "public"
-  },
+  "private": true,
   "peerDependencies": {
     "@angular/core": ">=22.0.0 <23.0.0",
     "@angular/common": ">=22.0.0 <23.0.0",

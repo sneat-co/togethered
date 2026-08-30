@@ -40,6 +40,10 @@ Togethered consumes the published
 `sneat-ext-contracts/libs/togethered`. This implementation repo keeps only
 deployable app code and implementation internals.
 
+The `@sneat/extension-togethered-internal` and
+`@sneat/extension-togethered-shared` libraries are workspace-private. They are
+built for the Togethered app and are not npm release targets.
+
 ## Stack
 
 - **Nx** workspace (`@nx/angular` 22)

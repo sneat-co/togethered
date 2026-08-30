@@ -4,15 +4,6 @@
   "sourceRoot": "libs/extensions/togethered/internal/src",
   "prefix": "lib",
   "projectType": "library",
-  "release": {
-    "version": {
-      "manifestRootsToUpdate": [
-        "dist/{projectRoot}"
-      ],
-      "currentVersionResolver": "git-tag",
-      "fallbackCurrentVersionResolver": "disk"
-    }
-  },
   "tags": [
     "type:internal",
     "scope:togethered"
@@ -34,11 +25,6 @@
         "development": {}
       },
       "defaultConfiguration": "production"
-    },
-    "nx-release-publish": {
-      "options": {
-        "packageRoot": "dist/{projectRoot}"
-      }
     },
     "test": {
       "executor": "@nx/angular:unit-test",
