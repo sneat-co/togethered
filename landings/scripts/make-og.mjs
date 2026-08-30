@@ -75,7 +75,7 @@ const TYPES = {
 // A static server just big enough to render the cards. The pages use absolute
 // /_astro/... paths and webfonts, so file:// would not do.
 const server = createServer(async (req, res) => {
-  let p = decodeURIComponent(req.url.split('?')[0]);
+  const p = decodeURIComponent(req.url.split('?')[0]);
   let file = `${dist}${p.replace(/^\//, '')}`;
   const isDir = await stat(file).then((s) => s.isDirectory()).catch(() => false);
   if (isDir || p.endsWith('/')) file = `${file.replace(/\/$/, '')}/index.html`;

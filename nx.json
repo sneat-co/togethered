@@ -93,7 +93,6 @@
   },
   "release": {
     "projects": [
-      "ext-togethered-contract",
       "ext-togethered-internal",
       "ext-togethered-shared"
     ],

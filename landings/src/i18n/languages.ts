@@ -53,7 +53,7 @@ export const langs = i18n.langs;
 export const langByCode = (code: string): Lang => i18n.langByCode(code);
 export const localeFromPath = (path: string): LangCode => i18n.localeFromPath(path) as LangCode;
 export const routeFromPath = (path: string): string => i18n.routeFromPath(path);
-export const localeHref = (code: string, route: string = '/'): string => i18n.localeHref(code, route);
-export const ogImageFor = (code: string, slug: string = 'default'): string => i18n.ogImageFor(code, slug);
+export const localeHref = (code: string, route = '/'): string => i18n.localeHref(code, route);
+export const ogImageFor = (code: string, slug = 'default'): string => i18n.ogImageFor(code, slug);
 export const localeParams = (): { params: { locale: LangCode } }[] =>
   i18n.localeParams() as { params: { locale: LangCode } }[];
