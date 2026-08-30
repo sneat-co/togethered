@@ -14,9 +14,6 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "paths": {
-      "@sneat/extension-togethered-contract": [
-        "./libs/extensions/togethered/contract/src/index.ts"
-      ],
       "@sneat/extension-togethered-shared": [
         "./libs/extensions/togethered/shared/src/index.ts"
       ],

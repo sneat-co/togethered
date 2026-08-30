@@ -13,8 +13,8 @@ Sneat extensions use the repository naming convention from
 
 - `<id>` — product / implementation / app repo. This is what this template
   creates.
-- `ext-<id>` — public extension-definition repo containing the stable cross-repo
-  boundary.
+- `sneat-ext-contracts` — the central public contract repo containing stable
+  cross-repo boundaries for extension families.
 
 Repo names and package names are different on purpose:
 
@@ -28,20 +28,21 @@ gameboard      # private product/app/implementation repo
 ext-gameboard  # public extension-definition repo
 ```
 
-The public `ext-<id>` repo has the standard top-level layout:
+Public frontend contracts are published from sibling libraries in
+`sneat-ext-contracts`:
 
 ```text
-typespec/
-backend/
-frontend/
+libs/<id>/
 ```
 
-This template keeps a local `contract` library so the app can compile from day
-one. For extensions with cross-repo consumers, move or publish that public
-contract surface from `ext-<id>/frontend` as
-`@sneat/extension-<id>-contract`, and have the implementation repo import it
-like any other dependency. Keep deployable app code and implementation
-internals in `<id>`.
+Togethered consumes the published
+`@sneat/extension-togethered-contract` package from
+`sneat-ext-contracts/libs/togethered`. This implementation repo keeps only
+deployable app code and implementation internals.
+
+The `@sneat/extension-togethered-internal` and
+`@sneat/extension-togethered-shared` libraries are workspace-private. They are
+built for the Togethered app and are not npm release targets.
 
 ## Stack
 
@@ -78,7 +79,6 @@ apps/
   togethered-app/        # the Ionic app (composition root)
   togethered-app-e2e/    # Playwright e2e
 libs/extensions/togethered/
-  contract/            # starter public surface; graduates to ext-<id>/frontend
   internal/            # @sneat/extension-togethered-internal   — service impls + provideTogetheredInternal()
   shared/              # @sneat/extension-togethered-shared     — pages/components
 landings/              # static Astro marketing site (the public apex) — see docs/HOSTING.md
@@ -161,10 +161,8 @@ backend/
 frontend/
 ```
 
-The `libs/extensions/<id>/contract` starter library in this app repo should then
-either move to `ext-<id>/frontend` or become a thin compatibility wrapper around
-the package published from `ext-<id>/frontend`
-(`@sneat/extension-<id>-contract`).
+Add the new family contract to `sneat-ext-contracts/libs/<id>` and consume the
+published `@sneat/extension-<id>-contract` package from the implementation repo.
 
 ### Adjust these placeholders after scaffolding
 

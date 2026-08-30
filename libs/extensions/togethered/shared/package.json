@@ -1,9 +1,7 @@
 {
   "name": "@sneat/extension-togethered-shared",
   "version": "0.0.2",
-  "publishConfig": {
-    "access": "public"
-  },
+  "private": true,
   "peerDependencies": {
     "@angular/common": ">=22.0.0 <23.0.0",
     "@angular/core": ">=22.0.0 <23.0.0",
@@ -22,7 +20,7 @@
     "@sneat/space-models": "^0.27.0",
     "@sneat/space-services": "^0.27.0",
     "@sneat/ui": "^0.27.0",
-    "@sneat/extension-togethered-contract": "workspace:^",
+    "@sneat/extension-togethered-contract": "^0.0.3",
     "vitest": "^4.0.9",
     "@sneat/extension-contactus": "^0.14.2",
     "@sneat/extension-contactus-ui": "^0.14.2"
