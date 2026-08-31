@@ -12,8 +12,8 @@ require (
 	github.com/sneat-co/sneat-core-modules v0.65.13
 	github.com/sneat-co/sneat-ext-contracts/bookius v0.4.1
 	github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.3
-	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.3
-	github.com/sneat-co/sneat-go-core v0.66.7
+	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.4
+	github.com/sneat-co/sneat-go-core v0.67.2
 	github.com/strongo/decimal v0.1.2
 	github.com/strongo/delaying v0.2.5
 	github.com/strongo/logus v0.4.3
@@ -32,7 +32,7 @@ require (
 	github.com/gosimple/unidecode v1.0.1 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
 	github.com/sneat-co/sneat-translations v0.10.1 // indirect
-	github.com/strongo/analytics v0.2.5 // indirect
+	github.com/strongo/analytics v0.2.8 // indirect
 	github.com/strongo/i18n v0.8.17 // indirect
 	golang.org/x/crypto v0.55.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
