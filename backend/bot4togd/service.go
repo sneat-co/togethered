@@ -333,6 +333,12 @@ func (service) CreateProfileShareInvite(ctx context.Context, request ProfileShar
 			Created:    dbmodels.CreatedInfo{Client: dbmodels.RemoteClientInfo{HostOrApp: request.BotCode, RemoteAddr: request.RemoteAddr}},
 			TargetType: "user", TargetIDs: []string{request.ProfileUserID}, FromUserID: request.SharerUserID, CreatedAt: time.Now(),
 		},
+	}, func() dbmodels.RemoteClientInfo {
+		// sneat-core-modules v0.68.0 added this argument as the invite's
+		// server-recorded audit-trail client info (closes a zero-auth
+		// mass-invite minting hole). Return the same value this call site
+		// already set on Created.Client above, so behavior is unchanged.
+		return dbmodels.RemoteClientInfo{HostOrApp: request.BotCode, RemoteAddr: request.RemoteAddr}
 	})
 	if err != nil {
 		return ProfileShareInvite{}, err
