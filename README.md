@@ -248,3 +248,21 @@ This is a **Sneat extension** — build it against the shared platform standards
 - **[Sneat extension standards](https://github.com/sneat-co/sneat-libs/blob/main/docs/extension-standards/README.md)** — backend wiring, frontend apps, and UX conventions.
 - **[Frontend UX standards](https://github.com/sneat-co/sneat-specs/blob/main/standards/frontend-ux/README.md)** — cards, buttons, lists, page layout, forms, modals, and loading/empty/error states.
 - **[Screen flows & the UI component checklist](https://github.com/sneat-co/sneat-specs/blob/main/standards/frontend-ux/flows.md)** — read **before** building any form, page, or wizard: it covers how screens connect (entry → action → exit) so they don't end up orphaned.
+
+## Funnel channels
+
+Runtime user-flow hand-offs this product takes part in — how it feeds, and is
+fed by, the rest of the Sneat ecosystem. Canonical map (all products, chains
+and statuses): [backstage `docs/architecture/funnel-map.md`](https://github.com/sneat-co/backstage/blob/main/docs/architecture/funnel-map.md); [the record format](https://github.com/sneat-co/backstage/blob/main/docs/standards/funnel-channels-format.md).
+
+These are **not** spec dependencies — see this product's backstage Idea doc
+(`Related Ideas`) for those. Rows are verbatim excerpts of the canonical map;
+edit them there, not here.
+
+### Outbound
+
+| ID | Source | Target | Channel | Trigger | Payload | Acquisition role | Status | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| FC-togethered-eventius-01 | togethered | eventius | outing-locks-to-formal-event | Host promotes a locked outing to a formal event | Happening (`kind=event`) | internal | planned | [feature spec](https://github.com/sneat-co/backstage/blob/main/spec/features/eventius/mini-products/togethered/README.md) — explicitly out of MVP |
+| FC-togethered-calendarius-01 | togethered | calendarius | spot-day-to-calendar | Someone posts an intent for a spot-day | Happening on the participant's calendar | acquires:sneat-app — spot regular | planned | [`togethered` idea](https://github.com/sneat-co/backstage/blob/main/spec/ideas/togethered.md) lists it under "Aspirational (not built)" |
+| FC-togethered-contactus-01 | togethered | contactus | co-presence-to-relationship-graph | Someone posts an intent that overlaps another's | `linkage` co-attendee edge + contactus person | retains:sneat-app — regular | planned | [`togethered` idea](https://github.com/sneat-co/backstage/blob/main/spec/ideas/togethered.md) lists the write-back under "Aspirational (not built)" |
