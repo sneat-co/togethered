@@ -33,6 +33,8 @@ github.com/sneat-co/sneat-core-modules v0.68.0 h1:uhgBIcWmml7cQDThUxfn53N5Zeta62
 github.com/sneat-co/sneat-core-modules v0.68.0/go.mod h1:btMJykZu5HgAcRYVF5VLcdagTOOuzMemKk5S9EXnBvE=
 github.com/sneat-co/sneat-core-modules v0.68.1 h1:yRuKR6Mj8JUmwjH42Qmj6MK9Grn3TbondCZg7Nr1Xj8=
 github.com/sneat-co/sneat-core-modules v0.68.1/go.mod h1:btMJykZu5HgAcRYVF5VLcdagTOOuzMemKk5S9EXnBvE=
+github.com/sneat-co/sneat-core-modules v0.69.1 h1:34KMtcthDDpFhfqAZZ2PSIsiGWsSfprfHuC11CkoQeg=
+github.com/sneat-co/sneat-core-modules v0.69.1/go.mod h1:btMJykZu5HgAcRYVF5VLcdagTOOuzMemKk5S9EXnBvE=
 github.com/sneat-co/sneat-ext-contracts/bookius v0.4.1 h1:pyzKacfAWIYsnmIT/jRu3v7ebSzzohfaqYFA0i/9C4M=
 github.com/sneat-co/sneat-ext-contracts/bookius v0.4.1/go.mod h1:hhRmH/myvpynoK/eQCHsHZSu6XJQK5TDlkc5QoelR3U=
 github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.3 h1:Y7B4MOvk6uJGa5Vh/oVrcLTbawcQAWOPNc2NPzVONCo=
