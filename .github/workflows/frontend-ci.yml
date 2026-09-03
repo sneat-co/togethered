@@ -1,0 +1,48 @@
+name: Frontend CI
+
+# Nx/Angular CI for the frontend workspace at the repo root (apps/, landings/,
+# libs/ — everything except backend/, which has its own separate Go CI in
+# backend-ci.yml). A distinct file rather than a job folded into backend-ci.yml
+# because the two stacks have unrelated toolchains, triggers and failure
+# domains: keeping them separate lets each show up independently and by name in
+# the PR checks list, and keeps a change to one from forcing a run of the other.
+#
+# Until this workflow existed, NOTHING checked the frontend on pull_request —
+# a green PR never meant the frontend built. backend-ci.yml is filtered to
+# 'backend/**', so a pull request touching only pnpm-lock.yaml, package.json or
+# pnpm-workspace.yaml matched no workflow at all and merged with zero checks.
+#
+# That is not hypothetical. sourcer#24 was a Renovate lockfile-only PR bumping
+# @sneat/extension-contactus 0.14.10 -> 0.14.11; it reported "no checks" and was
+# mergeable immediately. Renovate's rangeStrategy is now "update-lockfile" for
+# @sneat/** (sneat-co/cicd#30), so in-range own-library patches arrive as
+# lockfile-only PRs routinely — exactly the shape that had no coverage.
+#
+# There is deliberately no `paths:` filter here. The frontend's inputs include
+# the lockfile and the manifests, and enumerating them is how the gap above
+# reappears the next time a new file matters.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nx:
+    name: lint · test · build
+    uses: sneat-co/cicd/.github/workflows/nx-ci.yml@main
+    with:
+      working-directory: "."
+      targets: "lint test build"
+      # landings/ is its own pnpm workspace (own package.json + lockfile), so
+      # the root install does not reach it. Without this, the landing's build
+      # target fails with a bare `sh: 1: astro: not found` — which says nothing
+      # about the real cause. See sneat-co/cicd#16.
+      extra-install-directory: landings
