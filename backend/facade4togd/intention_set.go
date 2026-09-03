@@ -168,10 +168,32 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 
 	arrival := withTimezone(r.Arrival)
 
+	// Resolve the user's existing intent for this spot-day and read its record
+	// NOW, while the transaction is still read-only.
+	//
+	// intent.ID comes from the SPOT-DAY document, which is a different record
+	// from the togethered-user one initialised just below — so a user can have
+	// an existing spot-day intent while their togethered-user record is missing.
+	// That is precisely the legacy shape the initialisation exists to repair,
+	// and when both held, this read used to run AFTER that Insert. Firestore
+	// requires every read in a transaction to precede every write, so the read
+	// was rejected and the client then refused the commit: setting an intention
+	// failed outright for those users, saving nothing at all.
+	var dayIntent *models4togd.SpotDayIntent
+	intent.ID, dayIntent = spotDay.Data.GetIntentByUserID(uid)
+	if intent.ID != "" {
+		intent = models4togd.NewIntentEntry(r.SpotID, intent.ID)
+		if err = tx.Get(ctx, intent.Record); err != nil && !record.IsNotFound(err) {
+			return
+		}
+	}
+
 	// Web participants may authenticate before ever opening ToGethered in a bot.
 	// The extension owns this record, so initialize its valid empty document in
 	// the same transaction as the first intent rather than rejecting the shared
 	// link journey or creating a competing onboarding store.
+	//
+	// THIS IS THE TRANSACTION'S FIRST WRITE. Every read must stay above it.
 	if !togetheredUser.Record.Exists() {
 		if err = tx.Insert(ctx, togetheredUser.Record); err != nil {
 			err = fmt.Errorf("failed to initialize togethered user: %w", err)
@@ -179,8 +201,6 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 		}
 	}
 
-	var dayIntent *models4togd.SpotDayIntent
-	intent.ID, dayIntent = spotDay.Data.GetIntentByUserID(uid)
 	departure := arrival.Add(time.Hour)
 
 	newIntentBase := func() models4togd.IntentBase {
@@ -233,10 +253,7 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 	var oldDate, oldSpotID string
 
 	if intent.ID != "" {
-		intent = models4togd.NewIntentEntry(r.SpotID, intent.ID)
-		if err = tx.Get(ctx, intent.Record); err != nil && !record.IsNotFound(err) {
-			return
-		}
+		// Already loaded above, before the first write.
 
 		// Capture old state before overwriting for materiality check
 		oldIntentBase = intent.Data.IntentBase
