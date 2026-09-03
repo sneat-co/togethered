@@ -11,7 +11,7 @@
     "@sneat/core": "^0.27.0",
     "@sneat/space-models": "^0.27.0",
     "@sneat/space-services": "^0.27.0",
-    "@sneat/extension-togethered-contract": "^0.0.3",
+    "@sneat/extension-togethered-contract": "^0.0.3 || ^0.0.5",
     "vitest": "^4.0.9"
   },
   "sideEffects": false
