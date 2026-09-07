@@ -9,14 +9,14 @@ require (
 	github.com/dal-go/dalgo v0.79.4
 	github.com/dal-go/record v0.1.3
 	github.com/gosimple/slug v1.15.0
-	github.com/sneat-co/sneat-core-modules v0.70.4
+	github.com/sneat-co/sneat-core-modules v0.73.3
 	github.com/sneat-co/sneat-ext-contracts/bookius v0.4.3
-	github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.4
-	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.8
-	github.com/sneat-co/sneat-go-core v0.67.4
+	github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.8
+	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.9
+	github.com/sneat-co/sneat-go-core v0.69.1
 	github.com/strongo/decimal v0.1.2
 	github.com/strongo/delaying v0.2.6
-	github.com/strongo/logus v0.4.3
+	github.com/strongo/logus v0.4.4
 	github.com/strongo/random v0.0.2
 	github.com/strongo/slice v0.3.10
 	github.com/strongo/strongoapp v0.31.58
@@ -31,10 +31,10 @@ require (
 	github.com/bots-go-framework/bots-fw-store v0.14.1 // indirect
 	github.com/gosimple/unidecode v1.0.1 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
-	github.com/sneat-co/sneat-translations v0.10.5 // indirect
+	github.com/sneat-co/sneat-translations v0.10.6 // indirect
 	github.com/strongo/analytics v0.2.8 // indirect
-	github.com/strongo/i18n v0.8.19 // indirect
-	golang.org/x/crypto v0.55.0 // indirect
+	github.com/strongo/i18n v0.8.20 // indirect
+	golang.org/x/crypto v0.56.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.41.0 // indirect
 )
