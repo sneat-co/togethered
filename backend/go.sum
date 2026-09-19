@@ -48,6 +48,8 @@ github.com/sneat-co/sneat-core-modules v0.75.10 h1:CfYO+wb3C9iMRwFKxBvmxiL6UmUkC
 github.com/sneat-co/sneat-core-modules v0.75.10/go.mod h1:CkzVulYfplsztjYr1Q4Ynr/EDXB0bEVeJS8D7Jwj4xs=
 github.com/sneat-co/sneat-core-modules v0.75.14 h1:KeRaie6HNmumWrbbh+S7o5uCH9YUVQeYMZofPKbOxSE=
 github.com/sneat-co/sneat-core-modules v0.75.14/go.mod h1:s7VAscaBW4DN2aw+qAOAnVb1tRXDCTNiV6c/VPKU9TU=
+github.com/sneat-co/sneat-core-modules v0.76.2 h1:SuoWk9hgVJZwRr5sszFuFZoUUF557sMSneFZ6F+3roY=
+github.com/sneat-co/sneat-core-modules v0.76.2/go.mod h1:s7VAscaBW4DN2aw+qAOAnVb1tRXDCTNiV6c/VPKU9TU=
 github.com/sneat-co/sneat-ext-contracts/bookius v0.4.1 h1:pyzKacfAWIYsnmIT/jRu3v7ebSzzohfaqYFA0i/9C4M=
 github.com/sneat-co/sneat-ext-contracts/bookius v0.4.1/go.mod h1:hhRmH/myvpynoK/eQCHsHZSu6XJQK5TDlkc5QoelR3U=
 github.com/sneat-co/sneat-ext-contracts/bookius v0.4.3 h1:b0GFBMwx31Zjy/yGebsPUL4rq0TLryeyXpmURwKM38U=
