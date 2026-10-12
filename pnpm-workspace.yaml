@@ -1,12 +1,12 @@
 overrides:
-  '@angular/router': 22.2.1
-  '@angular/platform-server': 22.2.1
-  '@angular/platform-browser-dynamic': 22.2.1
-  '@angular/platform-browser': 22.2.1
-  '@angular/forms': 22.2.1
-  '@angular/core': 22.2.1
-  '@angular/common': 22.2.1
-  '@angular/animations': 22.2.1
+  '@angular/router': 22.2.2
+  '@angular/platform-server': 22.2.2
+  '@angular/platform-browser-dynamic': 22.2.2
+  '@angular/platform-browser': 22.2.2
+  '@angular/forms': 22.2.2
+  '@angular/core': 22.2.2
+  '@angular/common': 22.2.2
+  '@angular/animations': 22.2.2
   '@sneat/api-firebase-auth': ^0.27.0
   '@sneat/api-public': ^0.27.0
   '@sneat/api': ^0.27.0
@@ -35,7 +35,7 @@ overrides:
   '@sneat/space-services': ^0.27.0
   '@sneat/ui': ^0.27.0
   '@sneat/wizard': ^0.27.0
-  '@angular/compiler': 22.2.1
+  '@angular/compiler': 22.2.2
   # @angular-devkit/core and @angular-devkit/schematics are pulled transitively
   # at multiple versions via @angular/fire's bundled schematics; two runtime
   # instances of @angular-devkit/core trip a real NG0201 (duplicate DI token),
