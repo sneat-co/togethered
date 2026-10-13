@@ -2,12 +2,12 @@ module github.com/sneat-co/togethered/backend
 
 go 1.27.0
 
-toolchain go1.27.1
+toolchain go1.27.2
 
 require (
 	github.com/crediterra/money v0.4.2
-	github.com/dal-go/dalgo v0.93.5
-	github.com/dal-go/record v0.1.4
+	github.com/dal-go/dalgo v0.93.7
+	github.com/dal-go/record v0.1.5
 	github.com/gosimple/slug v1.15.0
 	github.com/sneat-co/sneat-core-modules v0.97.3
 	github.com/sneat-co/sneat-ext-contracts/bookius v0.4.3
@@ -19,7 +19,7 @@ require (
 	github.com/strongo/logus v0.4.7
 	github.com/strongo/random v0.0.3
 	github.com/strongo/slice v0.3.13
-	github.com/strongo/strongoapp v0.31.68
+	github.com/strongo/strongoapp v0.31.69
 	github.com/strongo/validation v0.0.15
 	go.uber.org/mock v0.6.0
 )
