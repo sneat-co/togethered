@@ -194,30 +194,29 @@ and
   |---|---|
   | `/`, `/{locale}/*`, `/static/*`, `/.well-known/*`, `/robots.txt`, `/sitemap*.xml`, `/favicon.*`, `/manifest.webmanifest` | `/space/...`, `/my`, `/my/settings`, `/event/:id`, `/u/:handle`, `/login`, … |
 
-- **Locales are an explicit allow-list** (`RESERVED_LOCALES` in `worker.js`), not
-  "any two-letter segment" — otherwise `/my` (the personal dashboard) collides
-  with a locale.
+- **Landing paths are real files**: any path with a file in `dist/` is served as
+  is; any other path falls back to the app shell (no 404 for landing typos).
 - **Content pages live under `/{locale}/*`** (`landings/src/pages/en/*`); the home
   stays at `/`. Don't create flat `/about`, `/pricing`, `/privacy` — use
   `/en/about`, `/en/pricing`, `/en/privacy`.
 - `/my` is an application **section**, never the global app prefix (many app pages
   are shared/public: `/event/:id`, `/u/:handle`). Do **not** mount the app under
-  `/pwa/` or `/app/` — `worker.js` keeps a `/pwa/*` → `/*` 301 as legacy compat
+  `/pwa/` or `/app/` — `public/_redirects` keeps a `/pwa/*` → `/*` 301 as legacy compat
   only.
 - **The service worker stays disabled**; when enabled it must not intercept the
   reserved public paths.
 
 ### How it's wired
 
-- `landings/worker.js` — the edge split (`isReservedPublicPath`): reserved →
-  landing asset (or its own 404); else → the app SPA shell (`index.app.html`),
-  returned as 200 at the requested URL.
-- `landings/wrangler.jsonc` — `main: worker.js` + `assets.binding: ASSETS` +
-  `run_worker_first: true` so the Worker is authoritative.
+- `landings/wrangler.jsonc` — no `main`; `assets.not_found_handling:
+  single-page-application` serves the app shell (`dist/index.html`) for every
+  path without a file.
+- `landings/public/_redirects` — `/` → `/landing` (200 rewrite to the landing
+  home), `/landing` → `/`, `/en` → `/`, legacy sections → `/en/<section>/`.
 - `landings/scripts/assemble-app.mjs` — `pnpm build` builds the Astro landing,
   builds the app (`--base-href=/`), and merges the app into `landings/dist`,
-  renaming the app `index.html` → `index.app.html` so it doesn't clobber the
-  landing home. Angular's hashed JS/CSS + `assets/` don't collide with Astro's
+  moving the landing home to `landing.html` and placing the app `index.html`
+  at the root as the SPA shell. Angular's hashed JS/CSS + `assets/` don't collide with Astro's
   `_astro/`.
 
 ## Topology recap
@@ -225,6 +224,6 @@ and
 - **Landing (this `landings/`)** = Astro static build.
 - **App** = the Angular SPA in `apps/<id>-app`, built with `--base-href=/`.
 - **One origin, two builds, one distribution**, served by **one** Cloudflare
-  Worker (`landings/worker.js`) that splits landing vs app per the
+  assets-only Worker (no script) that splits landing vs app per the
   [Routing model](#routing-model). See the
   [site-hosting-pattern spec](https://github.com/sneat-co/backstage/blob/main/spec/features/site-hosting-pattern/README.md).

@@ -1,3 +1,47 @@
+# togethered.app routing: Cloudflare Workers static assets, NO Worker script
+# (wrangler.jsonc has no `main`). Rules are first-match, evaluated before assets.
+#   /               -> marketing home (dist/landing.html), 200 rewrite
+#   path with file  -> that file (/en/*, /ru/*, /og/*, ...)
+#   anything else   -> Angular SPA shell (dist/index.html), 200, URL kept
+# `/` rewrites to `/landing`, not `/landing.html` (that answers 307).
+# Firebase /__/auth/* never reaches this deployment: a zone route sends it to the
+# sneat-firebase-auth-proxy Worker. Do not add /__ rules here.
+/               /landing        200
+/landing        /               301
+
+# English is the default locale and owns the bare root.
+/en             /               301
+/en/            /               301
+
+# Legacy unprefixed sections -> /en/<section>/ (sub-paths keep their tail).
+/how-it-works  /en/how-it-works/  301
+/how-it-works/  /en/how-it-works/  301
+/how-it-works/*  /en/how-it-works/:splat/  301
+/spots  /en/spots/  301
+/spots/  /en/spots/  301
+/spots/*  /en/spots/:splat/  301
+/chat-bots  /en/chat-bots/  301
+/chat-bots/  /en/chat-bots/  301
+/chat-bots/*  /en/chat-bots/:splat/  301
+/moments  /en/moments/  301
+/moments/  /en/moments/  301
+/moments/*  /en/moments/:splat/  301
+/about  /en/about/  301
+/about/  /en/about/  301
+/about/*  /en/about/:splat/  301
+/faq  /en/faq/  301
+/faq/  /en/faq/  301
+/faq/*  /en/faq/:splat/  301
+/privacy  /en/privacy/  301
+/privacy/  /en/privacy/  301
+/privacy/*  /en/privacy/:splat/  301
+/terms  /en/terms/  301
+/terms/  /en/terms/  301
+/terms/*  /en/terms/:splat/  301
+/activities  /en/activities/  301
+/activities/  /en/activities/  301
+/activities/*  /en/activities/:splat/  301
+
 # /telegram-bot/ was the page's URL while Telegram was the only channel. It is
 # /chat-bots/ now that WhatsApp and the AI assistant share it — but the old URL
 # shipped on the live site, so it may be indexed or linked. 301, not 302: the

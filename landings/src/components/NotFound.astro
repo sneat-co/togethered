@@ -1,7 +1,8 @@
 ---
 /**
  * The 404 body, shared by the English root 404 (/404.html) and the Russian
- * /ru/404/. worker.js serves the Russian one for asset misses under /ru/*.
+ * /ru/404/. Reachable directly only: asset misses get the app shell (SPA
+ * fallback), not a 404.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from './PageHero.astro';
