@@ -1,9 +1,11 @@
+# COOP/Referrer-Policy match what the Worker used to set on the app shell
+# (Firebase redirect/popup sign-in needs the opener channel); now site-wide.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  Referrer-Policy: strict-origin-when-cross-origin
+  Referrer-Policy: strict-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
-  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 # Astro fingerprints everything under /_astro, so it can be cached hard.
 /_astro/*

@@ -2,8 +2,8 @@ name: Deploy landing + app (Cloudflare)
 
 # Deploys the combined ToGethered marketing site and root-mounted Angular app
 # to one Cloudflare Worker. `landings/scripts/assemble-app.mjs` preserves the
-# Astro `index.html` for marketing while storing the app shell as
-# `index.app.html`; worker.js serves that shell only for app routes.
+# marketing home as `landing.html` and makes the app shell `index.html`; the
+# assets-only Worker (no script) serves it as the SPA fallback.
 #
 # Auth is org-level: CLOUDFLARE_API_TOKEN org secret + CLOUDFLARE_ACCOUNT_ID
 # org variable (an identifier, not a secret). No per-repo secrets needed.

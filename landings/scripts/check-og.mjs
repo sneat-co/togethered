@@ -73,9 +73,10 @@ const walk = async (dir) => {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = `${dir}${e.name}`;
     if (e.isDirectory()) await walk(`${p}/`);
-    // index.app.html is the Angular SPA shell assembled after Astro builds.
+    // The root index.html is the Angular SPA shell assembled after Astro builds
+    // (the marketing home is landing.html).
     // It is not a public marketing document and intentionally has no OG card.
-    else if (e.name.endsWith('.html') && !p.includes('/og-card/') && !p.endsWith('/index.app.html')) pages.push(p);
+    else if (e.name.endsWith('.html') && !p.includes('/og-card/') && p !== `${dist}index.html`) pages.push(p);
   }
 };
 await walk(dist);
