@@ -12,6 +12,7 @@ func TestUserTogetheredDbo_Validate(t *testing.T) {
 		wantErr bool
 	}{
 		{"valid", UserTogetheredDbo{Spots: map[string]*SpotBrief{"spot1": validSpot}}, false},
+		{"nil spot brief", UserTogetheredDbo{Spots: map[string]*SpotBrief{"spot1": nil}}, false},
 		{"empty spot id", UserTogetheredDbo{Spots: map[string]*SpotBrief{"": validSpot}}, true},
 		{"invalid spot", UserTogetheredDbo{Spots: map[string]*SpotBrief{"spot1": {}}}, true},
 		{"bad activities", UserTogetheredDbo{WithActivities: WithActivities{Activities: []string{" hiking "}}}, true},

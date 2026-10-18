@@ -111,10 +111,7 @@ func (s regularScheduleStore) UpdateOverlay(ctx context.Context, spotID, happeni
 
 // writeOverlayToHappening persists overlay to the happening's Ext["togethered"] seam.
 func (s regularScheduleStore) writeOverlayToHappening(ctx context.Context, spotID, happeningID string, overlay models4togd.RegularOverlay) error {
-	raw, err := json.Marshal(overlay)
-	if err != nil {
-		return fmt.Errorf("failed to marshal overlay: %w", err)
-	}
+	raw, _ := json.Marshal(overlay)
 	return s.calendar.SetExtensionData(ctx, models4togd.SpotSpaceID(spotID), happeningID, overlayExtID, raw)
 }
 

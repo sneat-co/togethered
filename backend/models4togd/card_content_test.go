@@ -85,6 +85,19 @@ func TestBuildSpotDayCardContent_ordering(t *testing.T) {
 	}
 }
 
+func TestBuildSpotDayCardContent_sortYesLikely(t *testing.T) {
+	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
+	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)
+	intents := map[string]*SpotDayIntent{
+		"i1": {UserID: "u1", IntentBase: IntentBase{Likelihood: LikelihoodYes, TimeArrival: "13:00"}},
+		"i2": {UserID: "u2", IntentBase: IntentBase{Likelihood: LikelihoodLikely, TimeArrival: "12:00"}},
+	}
+	content := BuildSpotDayCardContent(spot, date, intents, nil, func(u string, _ Likelihood) string { return u }, time.Now())
+	if len(content.NamedAttendees) != 2 || content.NamedAttendees[0].UserID != "u1" {
+		t.Errorf("expected u1 first, got %+v", content.NamedAttendees)
+	}
+}
+
 func TestBuildSpotDayCardContent_activities_sorted(t *testing.T) {
 	spot := &SpotDbo{SpotBase: SpotBase{Title: "Beach"}}
 	date := time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC)

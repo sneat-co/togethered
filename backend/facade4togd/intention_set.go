@@ -294,9 +294,6 @@ func (f Facade) setIntentTxWorker(ctx context.Context, uid string, userBrief Use
 			return
 		}
 		intent.ID = intent.Record.Key().ID.(string)
-		if spotDay.Data.Intents == nil {
-			spotDay.Data.Intents = make(map[string]*models4togd.SpotDayIntent, 1)
-		}
 		spotDay.Data.Intents[intent.ID] = dayIntent
 	}
 	if spotDay.Record.HasChanged() {

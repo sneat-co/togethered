@@ -31,3 +31,20 @@ func TestNewRegularMemberKey_Path(t *testing.T) {
 		t.Errorf("member key leaf id = %q, want u1", id)
 	}
 }
+
+func TestNewRegularMemberEntry(t *testing.T) {
+	entry := NewRegularMemberEntry("spot1", "hap1", "u1")
+	if entry.ID != "u1" {
+		t.Errorf("entry.ID = %q, want 'u1'", entry.ID)
+	}
+	if entry.Data == nil {
+		t.Fatal("expected non-nil data")
+	}
+}
+
+func TestRegularMembersCollectionRef(t *testing.T) {
+	ref := RegularMembersCollectionRef("spot1", "hap1")
+	if ref.Path() == "" {
+		t.Error("expected non-empty collection path")
+	}
+}

@@ -47,10 +47,7 @@ func TestWithTimezone_SetTimezone(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		updates, err := v.SetTimezone(loc)
-		if err != nil {
-			t.Fatalf("SetTimezone() error = %v", err)
-		}
+		updates := v.SetTimezone(loc)
 		if len(updates) != 1 {
 			t.Fatalf("expected 1 update, got %d", len(updates))
 		}
@@ -61,13 +58,8 @@ func TestWithTimezone_SetTimezone(t *testing.T) {
 	t.Run("no update when unchanged", func(t *testing.T) {
 		v := WithTimezone{}
 		loc := time.UTC
-		if _, err := v.SetTimezone(loc); err != nil {
-			t.Fatal(err)
-		}
-		updates, err := v.SetTimezone(loc)
-		if err != nil {
-			t.Fatalf("SetTimezone() error = %v", err)
-		}
+		_ = v.SetTimezone(loc)
+		updates := v.SetTimezone(loc)
 		if len(updates) != 0 {
 			t.Errorf("expected no updates, got %d", len(updates))
 		}
@@ -79,7 +71,7 @@ func TestWithTimezone_SetTimezone(t *testing.T) {
 			}
 		}()
 		v := WithTimezone{}
-		_, _ = v.SetTimezone(nil)
+		_ = v.SetTimezone(nil)
 	})
 }
 

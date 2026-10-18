@@ -86,8 +86,6 @@ func emojiForVenueFromTitle(title string) string {
 		return "⛪"
 	case containsAny(title, "school", "college", "university", "школа", "école", "schule", "escuela", "scuola", "szkoła", "школа", "مدرسه", "maktab"):
 		return "🏫"
-	case containsAny(title, "parking", "парковка", "parking", "aparcamiento", "parcheggio", "estacionamento", "паркінг", "پارکینگ", "avtoturargoh"):
-		return "🅿️"
 	case containsAny(title, "campground", "camping", "кемпинг", "camping", "zeltplatz", "campamento", "campeggio", "pole namiotowe", "кемпінг", "کمپینگ", "lager joyi"):
 		return "🏕️"
 	case containsAny(title, "mountain", "hill", "гора", "montagne", "berg", "montaña", "montagna", "góra", "гора", "کوه", "tog‘"):
@@ -120,8 +118,6 @@ func emojiForVenueFromTitle(title string) string {
 		return "💦"
 	case containsAny(title, "resort", "курорт", "station", "resort", "resort", "resort", "kurort", "курорт", "تفرجگاه", "kurort"):
 		return "🏝️"
-	case containsAny(title, "amusement", "theme park", "парк развлечений", "parc d'attractions", "vergnügungspark", "parque de atracciones", "parco divertimenti", "park rozrywki", "парк розваг", "پارک تفریحی", "attraksion parki"):
-		return "🎡"
 	case containsAny(title, "spa", "wellness", "спа", "spa", "spa", "spa", "spa", "spa", "спа", "اسپا", "spa"):
 		return "💆"
 	case containsAny(title, "vineyard", "winery", "виноградник", "vignoble", "weingut", "viñedo", "vigneto", "winnica", "виноградник", "تاکستان", "uzumzor"):

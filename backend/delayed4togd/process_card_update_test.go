@@ -106,6 +106,13 @@ func seedCardForCardTestUnvalidated(t *testing.T, db dal.DB, card *models4togd.S
 	seedRecordDirectUnvalidated(t, db, entry.Record)
 }
 
+func seedSpotDayForCardTest(t *testing.T, db dal.DB, spotID string, date time.Time, day *models4togd.SpotDayDbo) {
+	t.Helper()
+	entry := models4togd.NewSpotDayEntry(spotID, date)
+	*entry.Data = *day
+	seedRecordDirect(t, db, entry.Record)
+}
+
 // ---- tests ----
 
 // TestProcessCardUpdate_createOnFirstDate verifies that the first /date call
@@ -117,6 +124,19 @@ func TestProcessCardUpdate_createOnFirstDate(t *testing.T) {
 
 	seedSpotForCardTest(t, db, "s1", "Lahinch Beach")
 	seedBindingForCardTest(t, db, "s1", "telegram", "g1", now)
+	seedSpotDayForCardTest(t, db, "s1", time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC), &models4togd.SpotDayDbo{
+		Intents: map[string]*models4togd.SpotDayIntent{
+			"u1": {
+				UserID:    "u1",
+				UserTitle: "Alice",
+				IntentBase: models4togd.IntentBase{
+					Likelihood:    models4togd.LikelihoodYes,
+					TimeArrival:   "10:00",
+					TimeDeparture: "12:00",
+				},
+			},
+		},
+	})
 
 	fm := &fakeMessenger{}
 	err := ProcessCardUpdate(ctx, db, fm, "s1", "telegram", "g1", "2026-07-18", nil, ReasonIntentCreated, now)
@@ -331,5 +351,30 @@ func TestProcessCardUpdate_archivedNeverEdited(t *testing.T) {
 	}
 	if fm.editCalls != 0 || fm.postCalls != 0 {
 		t.Errorf("archived card must never be edited; PostCard=%d EditCard=%d", fm.postCalls, fm.editCalls)
+	}
+}
+
+func TestProcessCardUpdate_noSpotDayYet(t *testing.T) {
+	ctx := context.Background()
+	db := sneatcoretesting.NewMemoryDB()
+	now := time.Date(2026, 7, 18, 12, 0, 0, 0, time.UTC)
+
+	seedSpotForCardTest(t, db, "s1", "Beach")
+	seedBindingForCardTest(t, db, "s1", "telegram", "g1", now)
+
+	injDB := recordErrorInjectorDB{
+		DB: db,
+		injectedErrors: map[int]error{
+			3: dalrecord.ErrRecordNotFound,
+		},
+	}
+
+	fm := &fakeMessenger{}
+	err := ProcessCardUpdate(ctx, injDB, fm, "s1", "telegram", "g1", "2026-07-18", nil, ReasonIntentCreated, now)
+	if err != nil {
+		t.Fatalf("ProcessCardUpdate: %v", err)
+	}
+	if fm.postCalls != 1 {
+		t.Errorf("expected 1 PostCard call, got %d", fm.postCalls)
 	}
 }
