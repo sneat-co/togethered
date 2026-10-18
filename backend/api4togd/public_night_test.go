@@ -67,6 +67,19 @@ func (i *recordingIdentity) UserID(_ context.Context, token string) (string, boo
 	return i.userID, i.userID != ""
 }
 
+type failingReloadDB struct {
+	dal.DB
+	getCount int
+}
+
+func (db *failingReloadDB) Get(ctx context.Context, r record.Record) error {
+	db.getCount++
+	if db.getCount >= 2 {
+		return errors.New("private datastore detail")
+	}
+	return db.DB.Get(ctx, r)
+}
+
 func TestNightViewCountsOnlyExplicitPublicIntents(t *testing.T) {
 	db := sneatcoretesting.NewMemoryDB()
 	date := time.Date(2026, time.August, 15, 0, 0, 0, 0, time.UTC)
@@ -460,5 +473,22 @@ func TestPublicNightHandlerMapsDatastoreFailuresToSafeOperationErrors(t *testing
 		handler := NewHandler(func(context.Context) (facade4togd.Facade, error) { return f, nil }, testIdentity("signed-in-user"))
 		request := httptest.NewRequest(http.MethodPost, PublicNightPath+"spot/2026-08-15", strings.NewReader(requestBody))
 		assertSafe500(t, handler, request, "unable to submit attendance")
+	})
+
+	t.Run("SetIntentReloadFails", func(t *testing.T) {
+		memDB := sneatcoretesting.NewMemoryDB()
+		spot := models4togd.NewSpotEntry("spot")
+		spot.Data.Title = "The Gathering"
+		spot.Data.Activities = []string{"board games"}
+		if err := memDB.RunReadwriteTransaction(context.Background(), func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+			return dal.WithoutValidation(tx).Set(ctx, spot.Record)
+		}); err != nil {
+			t.Fatalf("seed spot: %v", err)
+		}
+		failDB := &failingReloadDB{DB: memDB}
+		f := facade4togd.NewFacade(failDB, testUsers{}, testEdges{}, testSpaces{}, testScheduler{})
+		handler := NewHandler(func(context.Context) (facade4togd.Facade, error) { return f, nil }, testIdentity("signed-in-user"))
+		request := httptest.NewRequest(http.MethodPost, PublicNightPath+"spot/2026-08-15", strings.NewReader(requestBody))
+		assertSafe500(t, handler, request, "attendance saved but unable to reload the night")
 	})
 }

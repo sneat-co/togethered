@@ -199,6 +199,7 @@ func (f Facade) cancelProvisionalIntents(ctx context.Context, spotID, happeningI
 			continue // already cancelled
 		}
 		intentID := rec.Key().ID.(string)
+		var cancelled bool
 		if e := f.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
 			intent := models4togd.NewIntentEntry(spotID, intentID)
 			if ge := tx.Get(ctx, intent.Record); ge != nil {
@@ -208,13 +209,19 @@ func (f Facade) cancelProvisionalIntents(ctx context.Context, spotID, happeningI
 				return ge
 			}
 			intent.Data.Likelihood = models4togd.LikelihoodNo
-			return tx.Update(ctx, intent.Key, []update.Update{
+			if ue := tx.Update(ctx, intent.Key, []update.Update{
 				update.ByFieldName("likelihood", models4togd.LikelihoodNo),
-			})
+			}); ue != nil {
+				return ue
+			}
+			cancelled = true
+			return nil
 		}); e != nil {
 			return affected, fmt.Errorf("failed to silently cancel provisional intent %s: %w", intentID, e)
 		}
-		affected = append(affected, intentID)
+		if cancelled {
+			affected = append(affected, intentID)
+		}
 	}
 	sort.Strings(affected)
 	return affected, nil

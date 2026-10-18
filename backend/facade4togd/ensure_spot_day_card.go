@@ -109,12 +109,12 @@ func (f Facade) EnsureSpotDayCard(
 
 	var intents map[string]*models4togd.SpotDayIntent
 	if err = spotDayEntry.Record.Error(); err != nil {
-		if !record.IsNotFound(err) {
-			return result, fmt.Errorf("EnsureSpotDayCard: spot day: %w", err)
-		}
-		intents = map[string]*models4togd.SpotDayIntent{}
-	} else {
+		return result, fmt.Errorf("EnsureSpotDayCard: spot day: %w", err)
+	}
+	if spotDayEntry.Record.Exists() {
 		intents = spotDayEntry.Data.Intents
+	} else {
+		intents = map[string]*models4togd.SpotDayIntent{}
 	}
 
 	card := cardEntry.Data

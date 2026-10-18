@@ -236,3 +236,18 @@ func TestProcessIntentCreated_SenderError(t *testing.T) {
 		t.Error("expected error from failing sender")
 	}
 }
+
+func TestProcessIntentCreated_ActivitiesWithAll(t *testing.T) {
+	db := sneatcoretesting.NewMemoryDB()
+	seedIntent(t, db, "spot1", "intent-all", &models4togd.IntentDbo{
+		SpotID: "spot1",
+		UserID: "user1",
+		IntentBase: models4togd.IntentBase{
+			Activities: []string{models4togd.All},
+		},
+	})
+	err := ProcessIntentCreated(context.Background(), db, &fakeSender{}, "spot1", "intent-all")
+	if err != nil {
+		t.Errorf("unexpected error: %v", err)
+	}
+}

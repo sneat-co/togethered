@@ -71,7 +71,7 @@ func (f Facade) LoadUserIntents(ctx context.Context, limit int, userID, spotID s
 		if err = f.db.GetMulti(ctx, spotRecords); err != nil {
 			return
 		}
-		if err = dalrecord.AnyRecordWithError(records...); err != nil {
+		if err = dalrecord.AnyRecordWithError(spotRecords...); err != nil {
 			return
 		}
 	}

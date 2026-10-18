@@ -52,7 +52,7 @@ func (v *WithTimezone) Validate() error {
 }
 
 // SetTimezone sets the timezone from a location and returns the field updates.
-func (v *WithTimezone) SetTimezone(loc *time.Location) (updates []update.Update, err error) {
+func (v *WithTimezone) SetTimezone(loc *time.Location) (updates []update.Update) {
 	if loc == nil {
 		panic("required argument is nil: WithTimezone.SetTimezone(loc==nil)")
 	}

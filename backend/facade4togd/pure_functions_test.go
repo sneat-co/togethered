@@ -72,6 +72,22 @@ func TestSetIntentRequest_Validate(t *testing.T) {
 		{"zero liftSeats ok", func(r *SetIntentRequest) { r.LiftSeats = 0 }, false},
 		{"liftArea with spaces", func(r *SetIntentRequest) { r.LiftArea = " north " }, true},
 		{"liftArea ok", func(r *SetIntentRequest) { r.LiftArea = "north gate" }, false},
+		// Origin & OccurrenceRef
+		{"unknown origin", func(r *SetIntentRequest) { r.Origin = "invalid" }, true},
+		{"occurrence missing ref", func(r *SetIntentRequest) { r.Origin = models4togd.IntentOriginOccurrence }, true},
+		{"occurrence with yes likelihood", func(r *SetIntentRequest) {
+			r.Origin = models4togd.IntentOriginOccurrence
+			r.OccurrenceRef = "h1@2026-08-01"
+			r.Likelihood = models4togd.LikelihoodYes
+		}, true},
+		{"occurrence valid", func(r *SetIntentRequest) {
+			r.Origin = models4togd.IntentOriginOccurrence
+			r.OccurrenceRef = "h1@2026-08-01"
+			r.Likelihood = models4togd.LikelihoodLikely
+		}, false},
+		{"manual with occurrenceRef", func(r *SetIntentRequest) {
+			r.OccurrenceRef = "h1@2026-08-01"
+		}, true},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -199,6 +215,52 @@ func TestSetLiftSignalRequest_Validate(t *testing.T) {
 		{"rideNote without flags", SetLiftSignalRequest{SpotID: "sp1", IntentID: "int1", RideNote: "need lift"}, true},
 		{"rideNote with rideNeeded", SetLiftSignalRequest{SpotID: "sp1", IntentID: "int1", RideNote: "need lift", RideNeeded: true}, false},
 		{"rideNote with rideAvailable", SetLiftSignalRequest{SpotID: "sp1", IntentID: "int1", RideNote: "offering lift", RideAvailable: true}, false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := tc.req.Validate()
+			if (err != nil) != tc.wantErr {
+				t.Errorf("Validate() error = %v, wantErr %v", err, tc.wantErr)
+			}
+		})
+	}
+}
+
+func TestAddOutingOptionRequest_Validate(t *testing.T) {
+	validOption := models4togd.OutingOption{
+		Label: "Option 1",
+	}
+	tests := []struct {
+		name    string
+		req     AddOutingOptionRequest
+		wantErr bool
+	}{
+		{"empty spotID", AddOutingOptionRequest{OutingID: "out1", Option: validOption}, true},
+		{"empty outingID", AddOutingOptionRequest{SpotID: "sp1", Option: validOption}, true},
+		{"invalid option", AddOutingOptionRequest{SpotID: "sp1", OutingID: "out1"}, true},
+		{"valid", AddOutingOptionRequest{SpotID: "sp1", OutingID: "out1", Option: validOption}, false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := tc.req.Validate()
+			if (err != nil) != tc.wantErr {
+				t.Errorf("Validate() error = %v, wantErr %v", err, tc.wantErr)
+			}
+		})
+	}
+}
+
+func TestCastVoteRequest_Validate(t *testing.T) {
+	tests := []struct {
+		name    string
+		req     CastVoteRequest
+		wantErr bool
+	}{
+		{"empty spotID", CastVoteRequest{OutingID: "out1", ParticipantID: "p1", OptionID: "opt1"}, true},
+		{"empty outingID", CastVoteRequest{SpotID: "sp1", ParticipantID: "p1", OptionID: "opt1"}, true},
+		{"empty participantID", CastVoteRequest{SpotID: "sp1", OutingID: "out1", OptionID: "opt1"}, true},
+		{"empty optionID", CastVoteRequest{SpotID: "sp1", OutingID: "out1", ParticipantID: "p1"}, true},
+		{"valid", CastVoteRequest{SpotID: "sp1", OutingID: "out1", ParticipantID: "p1", OptionID: "opt1"}, false},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {

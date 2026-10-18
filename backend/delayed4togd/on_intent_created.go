@@ -39,35 +39,14 @@ func ProcessIntentCreated(ctx context.Context, db dal.DB, sender NotificationSen
 		}
 		return err
 	}
-	var wg sync.WaitGroup
-
-	var errs []error
-	var mutex sync.Mutex
-
 	if intent.Data.SpotID != "" {
-		wg.Add(1)
-		go func() {
-			if err = getSubscriptionsForIntent(ctx, db, sender, intent); err != nil {
-				mutex.Lock()
-				errs = append(errs, fmt.Errorf("faield in getSubscriptionsForIntent(intent=%s): %v", intentID, err))
-				mutex.Unlock()
-			}
-			wg.Done()
-		}()
+		if err = getSubscriptionsForIntent(ctx, db, sender, intent); err != nil {
+			err = fmt.Errorf("failed in getSubscriptionsForIntent(intent=%s): %w", intentID, err)
+			logus.Errorf(ctx, "failed in ProcessIntentCreated(spotID=%s, intentID=%s): %v", spotID, intentID, err)
+			return err
+		}
 	}
-
-	wg.Wait()
-
-	switch errCount := len(errs); errCount {
-	case 0:
-		return nil
-	case 1:
-		err = errs[0]
-	default:
-		err = fmt.Errorf("got %d errors: %w", errCount, errors.Join(errs...))
-	}
-	logus.Errorf(ctx, "failed in ProcessIntentCreated(spotID=%s, intentID=%s): %v", spotID, intentID, err)
-	return err
+	return nil
 }
 
 func getSubscriptionsForIntent(ctx context.Context, db dal.DB, sender NotificationSender, intent models4togd.IntentEntry) (err error) {
@@ -141,10 +120,10 @@ func getSubscriptionsForIntent(ctx context.Context, db dal.DB, sender Notificati
 		const maxBatchSize = 10
 
 		var activities []string
-		if slices.Contains(activities, models4togd.All) {
+		if slices.Contains(intent.Data.Activities, models4togd.All) {
 			activities = intent.Data.Activities
 		} else {
-			activities = append(intent.Data.Activities, models4togd.All)
+			activities = append(slices.Clone(intent.Data.Activities), models4togd.All)
 		}
 		for {
 			batchActivities := make([]string, min(maxBatchSize, len(activities)))
@@ -152,7 +131,7 @@ func getSubscriptionsForIntent(ctx context.Context, db dal.DB, sender Notificati
 			wg.Add(2)
 			go loadSubscriptions(spotTarget, batchActivities)
 			go loadSubscriptions(userTarget, batchActivities)
-			if len(batchActivities) <= len(activities) {
+			if len(batchActivities) >= len(activities) {
 				break
 			}
 			activities = activities[len(batchActivities):]

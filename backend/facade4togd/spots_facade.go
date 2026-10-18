@@ -207,10 +207,7 @@ func createSpotWorker(ctx context.Context, tx dal.ReadwriteTransaction, uid stri
 			if tzLoc, err = time.LoadLocation(r.Timezone); err != nil {
 				return
 			}
-			if _, err = spot.Data.SetTimezone(tzLoc); err != nil {
-				err = fmt.Errorf("failed to set timezone to '%s': %w", r.Timezone, err)
-				return
-			}
+			spot.Data.SetTimezone(tzLoc)
 		}
 
 		if err = tx.Insert(ctx, spot.Record); err != nil {
@@ -343,10 +340,7 @@ func (f Facade) SetSpotTimezone(ctx context.Context, spotID string, tzLoc *time.
 		if err = tx.Get(ctx, spot.Record); err != nil {
 			return err
 		}
-		var updates []update.Update
-		if updates, err = spot.Data.SetTimezone(tzLoc); err != nil {
-			return
-		}
+		updates := spot.Data.SetTimezone(tzLoc)
 		if len(updates) == 0 {
 			return
 		}

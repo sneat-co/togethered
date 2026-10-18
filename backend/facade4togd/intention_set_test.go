@@ -164,9 +164,7 @@ func TestSetIntent_WithSpotTimezone(t *testing.T) {
 	spot.Data.CreatedBy = "u1"
 	spot.Data.CreatedAt = time.Now()
 	loc, _ := time.LoadLocation("Europe/Dublin")
-	if _, err := spot.Data.SetTimezone(loc); err != nil {
-		t.Fatalf("SetTimezone: %v", err)
-	}
+	spot.Data.SetTimezone(loc)
 	seedRecord(t, f.db, spot.Record)
 	seedTogdUser(t, f.db, "u1")
 

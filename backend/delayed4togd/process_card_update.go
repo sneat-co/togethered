@@ -120,13 +120,13 @@ func ProcessCardUpdate(
 	// Build content.
 	var intents map[string]*models4togd.SpotDayIntent
 	if err = spotDayEntry.Record.Error(); err != nil {
-		if !record.IsNotFound(err) {
-			return fmt.Errorf("spot day error: %w", err)
-		}
+		return fmt.Errorf("spot day error: %w", err)
+	}
+	if spotDayEntry.Record.Exists() {
+		intents = spotDayEntry.Data.Intents
+	} else {
 		// No spot-day yet → empty intents (card still needs to be posted).
 		intents = map[string]*models4togd.SpotDayIntent{}
-	} else {
-		intents = spotDayEntry.Data.Intents
 	}
 
 	content := models4togd.BuildSpotDayCardContent(
@@ -170,9 +170,7 @@ func ProcessCardUpdate(
 				if err != nil {
 					return fmt.Errorf("PostCard after stale failed: %w", err)
 				}
-				if txErr := models4togd.TransitionToLive(card, newMsgRef, newHash, now); txErr != nil {
-					return txErr
-				}
+				_ = models4togd.TransitionToLive(card, newMsgRef, newHash, now)
 			} else {
 				return fmt.Errorf("EditCard failed: %w", editErr)
 			}

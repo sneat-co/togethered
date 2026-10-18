@@ -6,6 +6,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/dal-go/dalgo/dal"
+	dalrecord "github.com/dal-go/record"
 	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 )
 
@@ -233,5 +235,60 @@ func TestConfirmationAuthorizationValidatesAndFailsForMissingRequest(t *testing.
 	missingRequest := ConfirmationAuthorization{RequestID: "request", CommandID: "missing-command", CompetitionID: "competition", ContestID: "contest", StartsAt: time.Now()}
 	if err := service.AuthorizeScheduleConfirmation(context.Background(), missingRequest); err == nil {
 		t.Fatal("missing scheduling request was authorized")
+	}
+}
+
+type failingGetDB struct {
+	dal.DB
+	getErr error
+}
+
+func (f failingGetDB) RunReadwriteTransaction(ctx context.Context, fTx func(ctx context.Context, tx dal.ReadwriteTransaction) error, options ...dal.TransactionOption) error {
+	return f.DB.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		return fTx(ctx, failingGetTx{ReadwriteTransaction: tx, getErr: f.getErr})
+	}, options...)
+}
+
+type failingGetTx struct {
+	dal.ReadwriteTransaction
+	getErr error
+}
+
+func (f failingGetTx) Get(ctx context.Context, record dalrecord.Record) error {
+	if f.getErr != nil {
+		return f.getErr
+	}
+	return f.ReadwriteTransaction.Get(ctx, record)
+}
+
+func TestConfirmationEvidenceValidate_InvalidAuth(t *testing.T) {
+	ev := ConfirmationEvidence{
+		ConfirmationAuthorization: ConfirmationAuthorization{},
+		Proof:                     "valid-proof",
+	}
+	if err := ev.Validate(); err == nil {
+		t.Fatal("expected error for invalid confirmation authorization, got nil")
+	}
+}
+
+func TestRecordScheduleConfirmation_NotFound(t *testing.T) {
+	service, _ := newTestService(t)
+	evidence := evidenceFor(validRequest(), "req-id")
+	err := service.RecordScheduleConfirmation(context.Background(), evidence)
+	if err == nil {
+		t.Fatal("expected error for non-existent scheduling request, got nil")
+	}
+}
+
+func TestCreateSchedulingRequest_GetError(t *testing.T) {
+	memDB := sneatcoretesting.NewMemoryDB()
+	db := failingGetDB{DB: memDB, getErr: errors.New("db disk failure")}
+	service, err := NewService(db, new(testAuthority))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = service.CreateSchedulingRequest(context.Background(), validRequest())
+	if err == nil {
+		t.Fatal("expected error, got nil")
 	}
 }
