@@ -2,11 +2,11 @@ module github.com/sneat-co/togethered/backend
 
 go 1.27.0
 
-toolchain go1.27.2
+toolchain go1.27.3
 
 require (
 	github.com/crediterra/money v0.4.2
-	github.com/dal-go/dalgo v0.94.2
+	github.com/dal-go/dalgo v0.95.1
 	github.com/dal-go/record v0.1.5
 	github.com/gosimple/slug v1.15.0
 	github.com/sneat-co/sneat-core-modules v0.98.3
