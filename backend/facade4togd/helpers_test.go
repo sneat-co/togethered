@@ -150,6 +150,7 @@ func newMockTxFacade(t *testing.T, mockTx *mock_dal.MockReadwriteTransaction) *t
 	t.Helper()
 	ctrl := gomock.NewController(t)
 	mockDB := mock_dal.NewMockBackend(ctrl)
+	mockDB.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 	mockDB.EXPECT().RunReadwriteTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
 		DoAndReturn(func(ctx context.Context, worker dal.RWTxWorker, _ ...dal.TransactionOption) error {
 			return worker(ctx, mockTx)
@@ -167,6 +168,7 @@ func newMockReadFacade(t *testing.T, mockTx *mock_dal.MockReadTransaction) *test
 	t.Helper()
 	ctrl := gomock.NewController(t)
 	mockDB := mock_dal.NewMockBackend(ctrl)
+	mockDB.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 	mockDB.EXPECT().RunReadonlyTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
 		DoAndReturn(func(ctx context.Context, worker dal.ROTxWorker, _ ...dal.TransactionOption) error {
 			return worker(ctx, mockTx)
