@@ -1,0 +1,24 @@
+name: Frontend CI
+
+# Check every pull request, including manifest-only and lockfile-only changes.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nx:
+    name: lint · test · build
+    uses: sneat-co/cicd/.github/workflows/nx-ci.yml@main
+    with:
+      working-directory: "."
+      targets: "lint test build"
+      # The landing has a separate pnpm workspace and needs its own install.
+      extra-install-directory: landings
