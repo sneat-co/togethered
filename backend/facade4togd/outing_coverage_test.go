@@ -21,6 +21,7 @@ func newMockOutingFacade(t *testing.T, mockTx *mock_dal.MockReadwriteTransaction
 	t.Helper()
 	ctrl := gomock.NewController(t)
 	mockBackend := mock_dal.NewMockBackend(ctrl)
+	mockBackend.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 	mockBackend.EXPECT().RunReadwriteTransaction(gomock.Any(), gomock.Any(), gomock.Any()).
 		DoAndReturn(func(ctx context.Context, worker dal.RWTxWorker, _ ...dal.TransactionOption) error {
 			return worker(ctx, mockTx)

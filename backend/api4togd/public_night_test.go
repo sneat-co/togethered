@@ -446,6 +446,7 @@ func TestPublicNightHandlerMapsDatastoreFailuresToSafeOperationErrors(t *testing
 	t.Run("GetSpot", func(t *testing.T) {
 		ctrl := gomock.NewController(t)
 		backend := mock_dal.NewMockBackend(ctrl)
+		backend.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 		backend.EXPECT().Get(gomock.Any(), gomock.Any()).Return(errors.New(privateError))
 		f := newFacade(backend)
 		handler := NewHandler(func(context.Context) (facade4togd.Facade, error) { return f, nil }, testIdentity("signed-in-user"))
@@ -455,6 +456,7 @@ func TestPublicNightHandlerMapsDatastoreFailuresToSafeOperationErrors(t *testing
 	t.Run("GetSpotDay", func(t *testing.T) {
 		ctrl := gomock.NewController(t)
 		backend := mock_dal.NewMockBackend(ctrl)
+		backend.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 		gomock.InOrder(
 			backend.EXPECT().Get(gomock.Any(), gomock.Any()).DoAndReturn(fillSpot),
 			backend.EXPECT().Get(gomock.Any(), gomock.Any()).Return(errors.New(privateError)),
@@ -467,6 +469,7 @@ func TestPublicNightHandlerMapsDatastoreFailuresToSafeOperationErrors(t *testing
 	t.Run("SetIntent", func(t *testing.T) {
 		ctrl := gomock.NewController(t)
 		backend := mock_dal.NewMockBackend(ctrl)
+		backend.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 		backend.EXPECT().Get(gomock.Any(), gomock.Any()).DoAndReturn(fillSpot)
 		backend.EXPECT().RunReadwriteTransaction(gomock.Any(), gomock.Any(), gomock.Any()).Return(errors.New(privateError))
 		f := newFacade(backend)
