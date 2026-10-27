@@ -424,6 +424,7 @@ func TestServiceProcessIntentCreatedPropagatesLoadError(t *testing.T) {
 	wantErr := errors.New("load failed")
 	ctrl := gomock.NewController(t)
 	db := mock_dal.NewMockBackend(ctrl)
+	db.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 	db.EXPECT().Get(gomock.Any(), gomock.Any()).Return(wantErr)
 	ctx := facade.WithSneatDBProvider(context.Background(), func(context.Context) (dal.DB, error) {
 		return dal.NewDB(db), nil

@@ -21,6 +21,7 @@ func newMockDBFacade(t *testing.T) (*testFacade, *mock_dal.MockBackend) {
 	t.Helper()
 	ctrl := gomock.NewController(t)
 	mockDB := mock_dal.NewMockBackend(ctrl)
+	mockDB.EXPECT().Adapter().Return(dal.NewAdapter("memory", "test")).AnyTimes()
 	return newTestFacade(dal.NewDB(mockDB)), mockDB
 }
 
