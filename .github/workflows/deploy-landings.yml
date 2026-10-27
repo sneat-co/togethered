@@ -33,6 +33,7 @@ jobs:
     with:
       working-directory: landings
       build-command: pnpm build
+      node-version: "22.23.4"
       cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       extra-install-directory: "."
       smoke-command: node scripts/post-deploy-smoke.mjs https://togethered.app
