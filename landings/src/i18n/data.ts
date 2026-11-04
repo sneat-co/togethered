@@ -128,6 +128,7 @@ export interface LocalizedSite {
   headline: string;
   tagline: string;
   cta: string;
+  navCtaShort: string;
   description: string;
   botUrl: string;
   companyUrl: string;
@@ -137,7 +138,13 @@ export interface LocalizedSite {
 export function getSite(locale: LangCode): LocalizedSite {
   const s: SiteStrings =
     locale === 'en'
-      ? { headline: SITE.headline, tagline: SITE.tagline, cta: SITE.cta, description: SITE.description }
+      ? {
+          headline: SITE.headline,
+          tagline: SITE.tagline,
+          cta: SITE.cta,
+          navCtaShort: SITE.navCtaShort,
+          description: SITE.description,
+        }
       : OVERLAY[locale].site;
   return {
     name: SITE.name,
@@ -149,6 +156,7 @@ export function getSite(locale: LangCode): LocalizedSite {
     headline: s.headline,
     tagline: s.tagline,
     cta: s.cta,
+    navCtaShort: s.navCtaShort,
     description: s.description,
   };
 }

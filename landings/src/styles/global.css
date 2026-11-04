@@ -373,6 +373,11 @@ a {
 .nav-cta {
   padding: 11px 22px;
   font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.nav-cta .cta-short {
+  display: none;
 }
 
 /* Right-hand cluster: language switcher + CTA. */
@@ -380,6 +385,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 /* Language dropdown trigger colours, fed to the LangSwitcher's --lang-* contract
@@ -404,8 +410,34 @@ a {
 }
 
 @media (max-width: 860px) {
+  .nav-primary,
   .nav-links {
     display: none;
+  }
+  .nav-inner {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand {
+    font-size: 1.15rem;
+  }
+  .nav-inner {
+    gap: 8px;
+  }
+  .nav-end {
+    gap: 6px;
+  }
+  .nav-cta {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+  .nav-cta .cta-full {
+    display: none;
+  }
+  .nav-cta .cta-short {
+    display: inline;
   }
 }
 
@@ -828,10 +860,10 @@ a {
   gap: 22px;
 }
 .grid-2 {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 }
 .grid-3 {
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
 }
 
 .card {

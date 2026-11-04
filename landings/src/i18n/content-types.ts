@@ -57,6 +57,7 @@ export interface SiteStrings {
   headline: string;
   tagline: string;
   cta: string;
+  navCtaShort: string;
   description: string;
 }
 

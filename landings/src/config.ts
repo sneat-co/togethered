@@ -16,6 +16,8 @@ export const SITE = {
   tagline: 'Less coordination. More together.',
   /** Canonical primary call to action. */
   cta: 'Get ToGethered',
+  /** Compact header call to action for narrow phone viewports. */
+  navCtaShort: 'Open',
 
   description:
     'ToGethered makes recurring informal gatherings effortless — pickup sports, outdoor sessions, hobby communities and casual get-togethers. Say where you will be, see who else is in, and go.',

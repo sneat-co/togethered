@@ -26,7 +26,7 @@ const home = localeHref(locale, '/');
 <header class:list={['nav', !transparent && 'nav-solid']}>
   <div class="container nav-inner">
     <a class="brand" href={home}>To<span class="brand-g">G</span>ethered</a>
-    <nav aria-label={ui.navPrimaryAria}>
+    <nav class="nav-primary" aria-label={ui.navPrimaryAria}>
       <ul class="nav-links">
         {
           nav.map((link) => (
@@ -41,7 +41,10 @@ const home = localeHref(locale, '/');
     </nav>
     <div class="nav-end">
       {langSwitcher && <LangSwitcher i18n={i18n} locale={locale} label={ui.langLabel} />}
-      <a class="btn btn-primary nav-cta" href={site.botUrl} data-track="nav-get">{site.cta}</a>
+      <a class="btn btn-primary nav-cta" href={site.botUrl} data-track="nav-get">
+        <span class="cta-full">{site.cta}</span>
+        <span class="cta-short">{site.navCtaShort}</span>
+      </a>
     </div>
   </div>
 </header>
