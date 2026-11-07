@@ -1,3 +1,5 @@
+# Login, account and private space URLs are noindexed with X-Robots-Tag.
+# Do not Disallow them: a disallow stops crawlers from seeing the noindex.
 User-agent: *
 Allow: /
 

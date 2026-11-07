@@ -10,3 +10,38 @@
 # Astro fingerprints everything under /_astro, so it can be cached hard.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Login, account and private space documents are served by worker.js, which
+# sets X-Robots-Tag itself (Worker responses do not inherit this file).
+# These rules cover the same paths if a response is ever served as an asset.
+# Do not also Disallow them in robots.txt — crawlers must be able to see noindex.
+/login
+  X-Robots-Tag: noindex
+/login/
+  X-Robots-Tag: noindex
+/my
+  X-Robots-Tag: noindex
+/my/*
+  X-Robots-Tag: noindex
+/signed-out
+  X-Robots-Tag: noindex
+/signed-out/
+  X-Robots-Tag: noindex
+/sign-in-from-email-link
+  X-Robots-Tag: noindex
+/sign-in-from-email-link/
+  X-Robots-Tag: noindex
+/sso
+  X-Robots-Tag: noindex
+/sso/*
+  X-Robots-Tag: noindex
+/space/*
+  X-Robots-Tag: noindex
+/spaces/*
+  X-Robots-Tag: noindex
+# Raw shell file. App routes are served by worker.js, which strips this
+# header and adds it back only on login, account and private space URLs.
+/app-shell
+  X-Robots-Tag: noindex
+/app-shell.html
+  X-Robots-Tag: noindex

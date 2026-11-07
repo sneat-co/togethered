@@ -7,8 +7,8 @@ hobby communities and casual get-togethers.
 This is the `landings/` site of the **`sneat-co/togethered`** product repo. It
 was migrated here from `sneat-co/sneat-sites` (`websites/togethered.app/`) in
 July 2026; that repo retains the pre-migration history. The Angular app + libs
-triad at the repo root are scaffolded from `sneat-ext-template` but **dormant** —
-only this landing is built and deployed today.
+triad at the repo root are built and deployed with this landing. Unknown URLs
+404; real app routes (shared nights, sign-in, spaces) serve the Angular shell.
 
 Canonical marketing assets (defined by the spec, not by this repo — see
 `backstage/spec/ideas/togethered.md`):

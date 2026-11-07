@@ -30,6 +30,8 @@ const site = getSite(locale);
 const categories = getCategories(locale);
 
 interface Copy {
+  /** Category and the live channel. The slogan stays the line under this. */
+  h1: string;
   question: string;
   whoIn: string;
   whatWhen: string;
@@ -42,6 +44,7 @@ interface Copy {
 }
 const COPY: Record<LangCode, Copy> = {
   en: {
+    h1: 'Recurring meetups and pickup games on Telegram',
     question: 'What do you love doing?',
     whoIn: "Who's in",
     whatWhen: 'What & when',
@@ -52,6 +55,7 @@ const COPY: Record<LangCode, Copy> = {
     allActivities: 'All {name} activities →',
   },
   ru: {
+    h1: 'Регулярные встречи и дворовые игры в Telegram',
     question: 'Чем ты любишь заниматься?',
     whoIn: 'Кто в деле',
     whatWhen: 'Что и когда',
@@ -70,10 +74,10 @@ const heroes = await Promise.all(
     cat,
     img: await getImage({
       src: cat.photos[0].src,
-      widths: [640, 960, 1440, 2000],
+      widths: [640, 960, 1280, 1600],
       sizes: '100vw',
       format: 'webp',
-      quality: 72,
+      quality: 64,
     }),
   }))
 );
@@ -105,8 +109,8 @@ const heroes = await Promise.all(
 
     <div class="hero-body">
       <div class="hero-text">
-        <h1>{site.headline}</h1>
-        <p class="hero-tagline">{site.tagline}</p>
+        <h1>{c.h1}</h1>
+        <p class="hero-tagline">{site.headline} {site.tagline}</p>
       </div>
 
       <div class="hero-side">

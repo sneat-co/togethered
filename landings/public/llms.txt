@@ -1,0 +1,53 @@
+# ToGethered
+
+> ToGethered is for recurring informal gatherings — pickup games, outdoor sessions, hobby communities and casual get-togethers. It is not an event planner. The live product is a Telegram bot plus shared night links on the web. WhatsApp, an AI assistant and an AI skill are not live. There are no payments and no automatic matching.
+
+## Canonical
+
+- English: https://togethered.app/
+- Russian: https://togethered.app/ru/
+- Sitemap: https://togethered.app/sitemap-index.xml
+- Telegram bot: https://t.me/ToGetheredBot
+
+## English
+
+- https://togethered.app/en/how-it-works/ — spots, intents, following, spot-days
+- https://togethered.app/en/activities/ — pickup games, outdoor sessions, hobby meetups
+- https://togethered.app/en/spots/ — courts, beaches, cafés, trailheads
+- https://togethered.app/en/chat-bots/ — which channels are live
+- https://togethered.app/en/moments/ — concept only; Moments is not shipping
+- https://togethered.app/en/faq/
+- https://togethered.app/en/about/
+- https://togethered.app/en/privacy/
+- https://togethered.app/en/terms/
+
+## Русский
+
+- https://togethered.app/ru/how-it-works/
+- https://togethered.app/ru/activities/
+- https://togethered.app/ru/spots/
+- https://togethered.app/ru/chat-bots/
+- https://togethered.app/ru/moments/
+- https://togethered.app/ru/faq/
+- https://togethered.app/ru/about/
+- https://togethered.app/ru/privacy/
+- https://togethered.app/ru/terms/
+
+## Live in this product
+
+- Telegram bot (https://t.me/ToGetheredBot). The chat-bots page is the status source: Telegram is the only channel marked live. Commands shown there are indicative; the bot is in active development.
+- Web routes implemented in this product: a shared night link at `/nights/{spot}/{date}` (the attendance count is public; names are not) and sign-in at `/login`.
+- Price: free. No paid tier.
+
+## Not live
+
+- WhatsApp: in plans, no date.
+- AI assistant (the bot understanding plain language): not shipping. The marketing page marks it coming soon and gives no date.
+- AI skill (a third-party agent driving ToGethered): in plans, no date.
+- ToGethered Moments: illustrations only. No real contributions.
+- Payments: the product does not take or send money, including for lifts.
+- Matching: nothing pairs people, assigns seats or plans a route. A lift is two people who were already going to the same place.
+
+## Crawling
+
+Login, account and private space URLs (`/login`, `/my`, `/space/…`, `/sso`, `/sign-in-from-email-link`, `/signed-out`) respond with `X-Robots-Tag: noindex`. robots.txt does not Disallow them, so a crawler can see the noindex. Do not treat them as public pages. The marketing site, sitemap and structured data do not list private groups, member identities or precise locations.

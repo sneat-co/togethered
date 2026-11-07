@@ -22,3 +22,18 @@ jobs:
       targets: "lint test build"
       # The landing has a separate pnpm workspace and needs its own install.
       extra-install-directory: landings
+
+  landing-seo:
+    name: landing SEO contract
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: landings
+    steps:
+      - uses: actions/checkout@v7
+      - uses: sneat-co/cicd/actions/setup-pnpm-node@main
+        with:
+          working-directory: landings
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: node scripts/seo-contract.mjs
