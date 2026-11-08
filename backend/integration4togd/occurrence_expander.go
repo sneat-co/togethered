@@ -31,9 +31,21 @@ func (a occurrenceExpander) Occurrences(ctx context.Context, spotID, happeningID
 	}
 	out := make([]models4togd.OccurrenceInfo, 0, len(occs))
 	for _, o := range occs {
+		if o.Cancelled {
+			continue // a cancelled occurrence is never materialised or notified
+		}
+		// Date is the occurrence identity (processed markers, intents): the
+		// ORIGINAL local date from Calendarius, so a rescheduled occurrence keeps
+		// its key instead of re-notifying under its moved date or colliding
+		// with another occurrence on that date. Older providers that do not
+		// report LocalDate fall back to the start's date in the spot zone.
+		date := o.LocalDate
+		if date == "" {
+			date = o.Start.In(loc).Format(time.DateOnly)
+		}
 		out = append(out, models4togd.OccurrenceInfo{
 			HappeningID: happeningID,
-			Date:        o.Start.In(loc).Format(time.DateOnly),
+			Date:        date,
 			Start:       o.Start,
 			End:         o.End,
 		})
