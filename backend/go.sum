@@ -132,6 +132,8 @@ github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.8 h1:5OCEV+UjzOY/AqUBV
 github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.8/go.mod h1:YdSXtRm3Wn3KKiIxhdTTHoSlaU4JtFm+jTFubBDx2MU=
 github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.9-0.20261108132348-5f77df1b50f8 h1:Bt91iQWExNbE5EUyAHshbYchWj+jBX+PX7xRB3D0sS4=
 github.com/sneat-co/sneat-ext-contracts/calendarius v0.27.9-0.20261108132348-5f77df1b50f8/go.mod h1:yE5S8JhFE5tx2iu29TiVUfeni1ZL8bNNEsHhilfENK8=
+github.com/sneat-co/sneat-ext-contracts/calendarius v0.28.0 h1:4mMCFWqu8Ettkb4FfUMfouHr/dPM3jaE+Gmrf/1q2MQ=
+github.com/sneat-co/sneat-ext-contracts/calendarius v0.28.0/go.mod h1:yE5S8JhFE5tx2iu29TiVUfeni1ZL8bNNEsHhilfENK8=
 github.com/sneat-co/sneat-ext-contracts/contactus v0.12.4 h1:qP0bu62EMJ0VKYIUNVKN8Y21tSfEgmwAj9hPU9rNn9E=
 github.com/sneat-co/sneat-ext-contracts/contactus v0.12.4/go.mod h1:XVBZyG6/VU80XR5MTH8k4z3ItX00IyMDpvUOOcUhts4=
 github.com/sneat-co/sneat-ext-contracts/contactus v0.12.8 h1:3K5YSRoy1fNyN4snyFYfIeHiU95m1ej83xaP65YtnVc=
