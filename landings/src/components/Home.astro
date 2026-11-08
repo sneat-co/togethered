@@ -14,6 +14,10 @@ interface Props {
 }
 const { locale } = Astro.props;
 const site = getSite(locale);
+const exactTitle =
+  locale === 'en'
+    ? 'ToGethered — Recurring Meetups & Pickup Games on Telegram'
+    : 'ToGethered — Регулярные встречи и дворовые игры в Telegram';
 
 const jsonld = [
   {
@@ -28,7 +32,7 @@ const jsonld = [
 ];
 ---
 
-<BaseLayout locale={locale} title={site.name} description={site.description} transparentNav jsonld={jsonld}>
+<BaseLayout locale={locale} title={site.name} exactTitle={exactTitle} description={site.description} transparentNav jsonld={jsonld}>
   <ActivityHero locale={locale} />
   <HomeSections locale={locale} />
 </BaseLayout>

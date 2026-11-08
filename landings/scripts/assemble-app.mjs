@@ -1,9 +1,8 @@
-// Assemble the root-mounted Angular app into the Astro landing distribution
-// served by Cloudflare static assets (no Worker script). The app owns
-// dist/index.html: the SPA shell that assets.not_found_handling
-// "single-page-application" serves (200, URL kept) for every path without a
-// file. The marketing home moves to dist/landing.html and public/_redirects
-// rewrites exactly `/` to it.
+// Assemble the root-mounted Angular app into the Astro landing distribution.
+// The app owns dist/index.html. worker.js serves that shell only for real app
+// routes (200, URL kept). Unknown paths are a 404 page, not this shell. The
+// marketing home moves to dist/landing.html and public/_redirects rewrites
+// exactly `/` to it.
 import { access, cp, readFile, rename } from 'node:fs/promises';
 import { sep } from 'node:path';
 
@@ -32,5 +31,8 @@ await cp(browser, dist, {
   filter: (source) => !source.endsWith(`${sep}index.html`),
 });
 await cp(`${browser}/index.html`, `${dist}/index.html`, { force: true });
+// html_handling 307s /index.html to `/` (the marketing home). The worker
+// fetches /app-shell, which serves this file without that redirect.
+await cp(`${browser}/index.html`, `${dist}/app-shell.html`, { force: true });
 
 console.log('Assembled ToGethered Angular app into landing dist (shell: index.html, home: landing.html).');

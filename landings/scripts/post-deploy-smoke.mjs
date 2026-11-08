@@ -22,6 +22,15 @@ for (const [path, predicate, label] of checks) {
     failures.push(`GET ${path} → ${response.status}; expected ${label}`);
   }
 }
+const missing = await fetch(base + '/does-not-exist-seo-audit/', { redirect: 'manual' });
+const missingBody = await missing.text();
+if (
+  missing.status !== 404 ||
+  isApp(missingBody) ||
+  (!missingBody.includes("Nobody's at this spot") && !missingBody.includes('Nobody&#39;s at this spot'))
+) {
+  failures.push(`GET /does-not-exist-seo-audit/ → ${missing.status}; expected a helpful 404, not the app shell`);
+}
 // Firebase's OAuth handler needs query parameters to complete a real sign-in,
 // so this is a routing marker rather than an OAuth attempt: it must reach the
 // upstream helper, never a 404 or the Angular shell.

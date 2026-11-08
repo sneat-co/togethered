@@ -31,7 +31,7 @@ npx wrangler dev        # preview the REAL routing (landing + app) locally
 merges it into `landings/dist` via `scripts/assemble-app.mjs`, so it needs the
 repo-root workspace deps installed (`pnpm install` at the repo root), not just
 `landings/`. Preview with `wrangler dev` rather than `astro preview` — only the
-Worker reproduces the landing/app split and the SPA-shell fallback.
+Worker reproduces the landing/app split and the 404-versus-shell split.
 
 ---
 
@@ -188,14 +188,19 @@ and
 [sneat-libs `routing-and-deployment.md`](https://github.com/sneat-co/sneat-libs/blob/main/docs/extension-standards/routing-and-deployment.md):
 
 - The **Angular app is mounted at the root** (`<base href="/">`). Reserved public
-  paths serve the **landing**; everything else is an application route:
+  paths serve the **landing**. Only real app routes serve the shell:
 
-  | Landing (reserved) | App (everything else) |
+  | Landing (a real file, or a 404) | App shell (`worker.js`, 200) |
   |---|---|
-  | `/`, `/{locale}/*`, `/static/*`, `/.well-known/*`, `/robots.txt`, `/sitemap*.xml`, `/favicon.*`, `/manifest.webmanifest` | `/space/...`, `/my`, `/my/settings`, `/event/:id`, `/u/:handle`, `/login`, … |
+  | `/`, `/{locale}/*`, `/llms.txt`, `/robots.txt`, `/sitemap-index.xml`, `/favicon.*`, `/manifest.webmanifest`, and any other unknown path (404) | `/nights/:spot/:date`, `/login`, `/my`, `/space/...`, `/sso`, `/sign-in-from-email-link`, `/signed-out` |
 
-- **Landing paths are real files**: any path with a file in `dist/` is served as
-  is; any other path falls back to the app shell (no 404 for landing typos).
+- **Landing paths are real files**. A path with a file in `dist/` is served as
+  that file. A genuinely unknown path returns the nearest `404.html` with
+  status 404 (English at the root, Russian for misses under `/ru/`).
+- **Login, account and private space responses carry `X-Robots-Tag: noindex`.**
+  Public night links do not. robots.txt does not Disallow those URLs.
+- **`/sitemap.xml` 301s to `/sitemap-index.xml`.** `/__/auth/*` stays on the
+  Firebase auth zone route and never hits this worker.
 - **Content pages live under `/{locale}/*`** (`landings/src/pages/en/*`); the home
   stays at `/`. Don't create flat `/about`, `/pricing`, `/privacy` — use
   `/en/about`, `/en/pricing`, `/en/privacy`.
@@ -208,9 +213,10 @@ and
 
 ### How it's wired
 
-- `landings/wrangler.jsonc` — no `main`; `assets.not_found_handling:
-  single-page-application` serves the app shell (`dist/index.html`) for every
-  path without a file.
+- `landings/wrangler.jsonc` — `assets.not_found_handling: "404-page"`.
+  `worker.js` runs first only for real app routes and `/sitemap.xml`, and
+  serves `dist/index.html` for those app routes. Do not set
+  `not_found_handling` back to `single-page-application`.
 - `landings/public/_redirects` — `/` → `/landing` (200 rewrite to the landing
   home), `/landing` → `/`, `/en` → `/`, legacy sections → `/en/<section>/`.
 - `landings/scripts/assemble-app.mjs` — `pnpm build` builds the Astro landing,
@@ -224,6 +230,6 @@ and
 - **Landing (this `landings/`)** = Astro static build.
 - **App** = the Angular SPA in `apps/<id>-app`, built with `--base-href=/`.
 - **One origin, two builds, one distribution**, served by **one** Cloudflare
-  assets-only Worker (no script) that splits landing vs app per the
+  Worker that splits landing vs app per the
   [Routing model](#routing-model). See the
   [site-hosting-pattern spec](https://github.com/sneat-co/backstage/blob/main/spec/features/site-hosting-pattern/README.md).

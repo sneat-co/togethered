@@ -1,0 +1,411 @@
+// Pre-deploy SEO contract for togethered.app.
+//
+// Builds the Astro landing, then asserts:
+//   - the sitemap lists 52 URLs and each has a title, meta description,
+//     a self canonical, and an en/ru/x-default hreflang cluster
+//   - marketing pages are not noindex
+//   - wrangler dev: unknown paths 404, /sitemap.xml 301s, auth/account/private
+//     app URLs serve the shell with noindex, public night links serve the
+//     shell without noindex
+import { spawn } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { isPrivateApp, isPublicNight } from '../app-paths.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const dist = path.join(root, 'dist');
+const SITE = 'https://togethered.app';
+const EXPECTED_URLS = 52;
+const PORT = 8791;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
+
+const failures = [];
+const fail = (message) => failures.push(message);
+
+function decode(value) {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
+function tags(html, name) {
+  return [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map((match) => match[0]);
+}
+
+function attr(tag, name) {
+  const match = tag.match(new RegExp(`${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'));
+  return match ? decode(match[1] ?? match[2]) : '';
+}
+
+function titleOf(html) {
+  const match = html.match(/<title>([^<]*)<\/title>/i);
+  return match ? decode(match[1]).trim() : '';
+}
+
+function descriptionOf(html) {
+  for (const tag of tags(html, 'meta')) {
+    if (attr(tag, 'name').toLowerCase() === 'description') return attr(tag, 'content').trim();
+  }
+  return '';
+}
+
+function canonicalOf(html) {
+  for (const tag of tags(html, 'link')) {
+    if (attr(tag, 'rel').toLowerCase().split(/\s+/).includes('canonical')) return attr(tag, 'href');
+  }
+  return '';
+}
+
+function hreflangOf(html) {
+  const out = {};
+  for (const tag of tags(html, 'link')) {
+    const rel = attr(tag, 'rel').toLowerCase().split(/\s+/);
+    if (!rel.includes('alternate')) continue;
+    const lang = attr(tag, 'hreflang');
+    if (lang) out[lang] = attr(tag, 'href');
+  }
+  return out;
+}
+
+function hasNoindex(html) {
+  for (const tag of tags(html, 'meta')) {
+    if (attr(tag, 'name').toLowerCase() === 'robots' && /noindex/i.test(attr(tag, 'content'))) return true;
+  }
+  return false;
+}
+
+function urlToFile(loc) {
+  const pathname = new URL(loc).pathname;
+  if (pathname === '/') return path.join(dist, 'index.html');
+  return path.join(dist, pathname.replace(/^\//, ''), 'index.html');
+}
+
+function run(command, args) {
+  return new Promise((resolve) => {
+    const child = spawn(command, args, { cwd: root, stdio: 'inherit' });
+    child.on('exit', (code) => resolve(code ?? 1));
+  });
+}
+
+async function assertBuiltPages() {
+  const indexXml = await readFile(path.join(dist, 'sitemap-index.xml'), 'utf8');
+  const children = [...indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
+  if (children.length === 0) fail('sitemap-index.xml has no child sitemaps');
+
+  const locs = [];
+  for (const child of children) {
+    const name = new URL(child).pathname.split('/').pop();
+    const xml = await readFile(path.join(dist, name), 'utf8');
+    locs.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => decode(match[1].trim())));
+  }
+
+  if (locs.length !== EXPECTED_URLS) {
+    fail(`sitemap has ${locs.length} URLs, expected ${EXPECTED_URLS}`);
+  }
+  const unique = new Set(locs);
+  if (unique.size !== locs.length) fail('sitemap contains duplicate URLs');
+
+  const pages = new Map();
+  for (const loc of locs) {
+    if (!loc.startsWith(`${SITE}/`) && loc !== `${SITE}/` && loc !== SITE) {
+      fail(`${loc} is not on ${SITE}`);
+    }
+    let html;
+    try {
+      html = await readFile(urlToFile(loc), 'utf8');
+    } catch {
+      fail(`${loc} has no built HTML at ${urlToFile(loc)}`);
+      continue;
+    }
+    const title = titleOf(html);
+    const description = descriptionOf(html);
+    const canonical = canonicalOf(html);
+    const hreflang = hreflangOf(html);
+    if (!title) fail(`${loc} has an empty <title>`);
+    if (!description) fail(`${loc} has an empty meta description`);
+    if (canonical !== loc) fail(`${loc} canonical is ${canonical || '(missing)'}`);
+    for (const lang of ['en', 'ru', 'x-default']) {
+      if (!hreflang[lang]) fail(`${loc} is missing hreflang ${lang}`);
+    }
+    if (hreflang.en && hreflang['x-default'] && hreflang['x-default'] !== hreflang.en) {
+      fail(`${loc} x-default ${hreflang['x-default']} is not the English URL ${hreflang.en}`);
+    }
+    if (hasNoindex(html)) fail(`${loc} is a sitemap URL carrying noindex`);
+    const banned = [
+      'Activities · ToGethered',
+      'Spots · ToGethered',
+      'Questions · ToGethered',
+      'Занятия · ToGethered',
+      'Места · ToGethered',
+      'Вопросы · ToGethered',
+    ];
+    if (banned.includes(title)) fail(`${loc} still has generic title ${title}`);
+    pages.set(loc, { html, hreflang, title });
+  }
+
+  for (const [loc, page] of pages) {
+    for (const lang of ['en', 'ru']) {
+      const alt = page.hreflang[lang];
+      if (!alt) continue;
+      if (!pages.has(alt)) fail(`${loc} hreflang ${lang} points at ${alt}, which is not in the sitemap`);
+      else if (pages.get(alt).hreflang.en !== page.hreflang.en || pages.get(alt).hreflang.ru !== page.hreflang.ru) {
+        fail(`${loc} and ${alt} do not share the same hreflang pair`);
+      }
+    }
+  }
+
+  const home = pages.get(`${SITE}/`);
+  const homeRu = pages.get(`${SITE}/ru/`);
+  if (home && home.title !== 'ToGethered — Recurring Meetups & Pickup Games on Telegram') {
+    fail(`English home title is ${home.title}`);
+  }
+  if (homeRu && homeRu.title !== 'ToGethered — Регулярные встречи и дворовые игры в Telegram') {
+    fail(`Russian home title is ${homeRu.title}`);
+  }
+  if (home && !/<h1>[^<]*Telegram/i.test(home.html)) fail('English home H1 does not mention Telegram');
+  if (homeRu && !/<h1>[^<]*Telegram/i.test(homeRu.html)) fail('Russian home H1 does not mention Telegram');
+  if (home && !home.html.includes('Making it effortless to get together.')) {
+    fail('English home dropped the slogan');
+  }
+  if (homeRu && !homeRu.html.includes('Собираться вместе — без лишних хлопот.')) {
+    fail('Russian home dropped the slogan');
+  }
+
+  const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
+  if (/^\s*disallow:/im.test(robots)) fail('robots.txt Disallows a path; auth URLs must stay crawlable so noindex is visible');
+  if (!robots.includes('Sitemap: https://togethered.app/sitemap-index.xml')) {
+    fail('robots.txt is missing the sitemap-index line');
+  }
+
+  const llms = await readFile(path.join(dist, 'llms.txt'), 'utf8');
+  for (const needle of [
+    'https://togethered.app/',
+    'https://togethered.app/ru/',
+    'Telegram',
+    'WhatsApp',
+    'no payments',
+    'no automatic matching',
+  ]) {
+    if (!llms.includes(needle)) fail(`llms.txt is missing ${needle}`);
+  }
+  if (/open[\s-]?source/i.test(llms)) fail('llms.txt claims the product is open source');
+
+  const config = await readFile(path.join(root, 'wrangler.jsonc'), 'utf8');
+  if (!/"not_found_handling"\s*:\s*"404-page"/.test(config)) fail('wrangler.jsonc is not using 404-page');
+  if (/"not_found_handling"\s*:\s*"single-page-application"/.test(config)) {
+    fail('wrangler.jsonc still sets single-page-application');
+  }
+  const patterns = [...config.matchAll(/"(\/[^"]*)"/g)].map((match) => match[1]);
+  const covered = (pathname) =>
+    patterns.some((pattern) => {
+      const expression = new RegExp(`^${pattern.split('*').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*')}$`);
+      return expression.test(pathname);
+    });
+  for (const pathname of ['/login', '/my', '/space/family/example', '/nights/smoke-spot/2026-08-15', '/sitemap.xml', '/sso/callback']) {
+    if (!covered(pathname)) fail(`run_worker_first does not cover ${pathname}`);
+  }
+  if (covered('/does-not-exist-seo-audit/') || covered('/en/activities/')) {
+    fail('run_worker_first covers a marketing or unknown path');
+  }
+  if (!isPrivateApp('/login') || !isPublicNight('/nights/smoke-spot/2026-08-15') || isPrivateApp('/nights/smoke-spot/2026-08-15')) {
+    fail('app path classification drifted');
+  }
+
+  console.log(`SEO files: ${pages.size} sitemap URLs checked.`);
+}
+
+async function withWrangler(check) {
+  const state = await mkdtemp(path.join(tmpdir(), 'togethered-wrangler-'));
+  const child = spawn(
+    'pnpm',
+    [
+      'exec',
+      'wrangler',
+      'dev',
+      '--config',
+      'wrangler.jsonc',
+      '--local',
+      '--ip',
+      '127.0.0.1',
+      '--port',
+      String(PORT),
+      '--inspector-port',
+      '0',
+      '--show-interactive-dev-session',
+      'false',
+      '--persist-to',
+      state,
+      '--log-level',
+      'error',
+    ],
+    { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1' } },
+  );
+  let logs = '';
+  const collect = (chunk) => {
+    logs += chunk.toString();
+    if (logs.length > 20_000) logs = logs.slice(-20_000);
+  };
+  child.stdout?.on('data', collect);
+  child.stderr?.on('data', collect);
+
+  const deadline = Date.now() + 45_000;
+  let ready = false;
+  while (Date.now() < deadline) {
+    if (child.exitCode !== null) break;
+    try {
+      const probe = await fetch(`${ORIGIN}/robots.txt`);
+      if (probe.ok) {
+        ready = true;
+        break;
+      }
+    } catch {
+      // wrangler is still booting
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  if (!ready) {
+    fail(`wrangler dev did not become ready\n${logs}`);
+  } else {
+    try {
+      await check();
+    } catch (error) {
+      fail(error instanceof Error ? error.stack ?? error.message : String(error));
+    }
+  }
+  child.kill('SIGTERM');
+  await new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      resolve();
+    }, 5_000);
+    child.on('exit', () => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+  await rm(state, { recursive: true, force: true });
+}
+
+async function assertRouting() {
+  const marketingHome = await readFile(path.join(dist, 'index.html'));
+  const landingPath = path.join(dist, 'landing.html');
+  const shellHtml =
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>togethered-app</title><base href="/"></head><body><togethered-root></togethered-root></body></html>';
+  await writeFile(landingPath, marketingHome);
+  await writeFile(path.join(dist, 'index.html'), shellHtml);
+  await writeFile(path.join(dist, 'app-shell.html'), shellHtml);
+
+  const navigate = { 'Sec-Fetch-Mode': 'navigate' };
+  const get = (pathname, headers = navigate) => fetch(`${ORIGIN}${pathname}`, { headers, redirect: 'manual' });
+
+  try {
+    await withWrangler(async () => {
+      const unknown = await get('/does-not-exist-seo-audit/');
+      const unknownBody = await unknown.text();
+      if (unknown.status !== 404) fail(`GET /does-not-exist-seo-audit/ → ${unknown.status}, expected 404`);
+      if (unknownBody.includes('<togethered-root>')) fail('unknown path served the Angular shell');
+      if (!unknownBody.includes("Nobody's at this spot") && !unknownBody.includes('Nobody&#39;s at this spot')) {
+        fail('unknown path did not serve the helpful 404 page');
+      }
+
+      const asset = await fetch(`${ORIGIN}/does-not-exist-seo-audit/`, { redirect: 'manual' });
+      if (asset.status !== 404) fail(`non-navigation GET /does-not-exist-seo-audit/ → ${asset.status}, expected 404`);
+
+      const russian = await get('/ru/does-not-exist-seo-audit/');
+      const russianBody = await russian.text();
+      if (russian.status !== 404) fail(`GET /ru/does-not-exist-seo-audit/ → ${russian.status}, expected 404`);
+      if (!russianBody.includes('На этом месте никого')) fail('a miss under /ru/ did not serve the Russian 404');
+
+      const llms = await get('/llms.txt');
+      if (llms.status !== 200) fail(`GET /llms.txt → ${llms.status}, expected 200`);
+      const llmsBody = await llms.text();
+      if (!llmsBody.includes('Telegram') || llmsBody.includes('<togethered-root>')) {
+        fail('/llms.txt is not the published file');
+      }
+
+      const sitemap = await get('/sitemap.xml');
+      const location = sitemap.headers.get('location') ?? '';
+      if (sitemap.status !== 301 || !location.endsWith('/sitemap-index.xml')) {
+        fail(`GET /sitemap.xml → ${sitemap.status} location ${location}, expected 301 to /sitemap-index.xml`);
+      }
+
+      const home = await fetch(`${ORIGIN}/`, { headers: navigate });
+      const homeBody = await home.text();
+      if (home.status !== 200 || homeBody.includes('<togethered-root>') || !homeBody.includes('Recurring meetups')) {
+        fail(`GET / → ${home.status}, expected the marketing home`);
+      }
+      if (/noindex/i.test(home.headers.get('x-robots-tag') ?? '')) fail('marketing home sends X-Robots-Tag noindex');
+
+      const activities = await get('/en/activities/');
+      const activitiesBody = await activities.text();
+      if (activities.status !== 200 || !activitiesBody.includes('Pickup games, outdoor sessions and hobby meetups')) {
+        fail(`GET /en/activities/ → ${activities.status}, expected the marketing page`);
+      }
+      if (/noindex/i.test(activities.headers.get('x-robots-tag') ?? '')) fail('/en/activities/ sends noindex');
+
+      const night = await get('/nights/smoke-spot/2026-08-15');
+      const nightBody = await night.text();
+      if (night.status !== 200 || !nightBody.includes('<togethered-root>')) {
+        fail(`GET /nights/smoke-spot/2026-08-15 → ${night.status}, expected the app shell`);
+      }
+      if (/noindex/i.test(night.headers.get('x-robots-tag') ?? '') || /name="robots"[^>]*noindex/i.test(nightBody)) {
+        fail('public night link is noindex');
+      }
+      const nightMiss = await get('/nights/only-one-segment');
+      if (nightMiss.status !== 404) fail(`GET /nights/only-one-segment → ${nightMiss.status}, expected 404`);
+
+      const privatePaths = ['/login', '/login/', '/my', '/signed-out', '/sign-in-from-email-link', '/sso', '/sso/callback', '/space/family/example', '/spaces/example/settings/sso'];
+      for (const pathname of privatePaths) {
+        const response = await get(pathname);
+        const body = await response.text();
+        const robots = response.headers.get('x-robots-tag') ?? '';
+        if (response.status !== 200 || !body.includes('<togethered-root>')) {
+          fail(`GET ${pathname} → ${response.status}, expected the app shell`);
+          continue;
+        }
+        if (!/noindex/i.test(robots)) fail(`GET ${pathname} is missing X-Robots-Tag: noindex`);
+        if (!/name="robots"[^>]*content="noindex"/i.test(body)) fail(`GET ${pathname} shell is missing meta robots noindex`);
+        if (!/same-origin-allow-popups/i.test(response.headers.get('cross-origin-opener-policy') ?? '')) {
+          fail(`GET ${pathname} is missing Cross-Origin-Opener-Policy`);
+        }
+      }
+
+      const rawShell = await get('/app-shell');
+      const rawShellBody = await rawShell.text();
+      if (rawShell.status !== 200 || !rawShellBody.includes('<togethered-root>')) {
+        fail(`GET /app-shell → ${rawShell.status}, expected the shell file`);
+      }
+      if (!/noindex/i.test(rawShell.headers.get('x-robots-tag') ?? '')) {
+        fail('GET /app-shell is missing X-Robots-Tag: noindex');
+      }
+
+      const robots = await get('/robots.txt');
+      const robotsBody = await robots.text();
+      if (/disallow:\s*\/login/i.test(robotsBody)) fail('robots.txt disallows /login');
+    });
+  } finally {
+    await writeFile(path.join(dist, 'index.html'), marketingHome);
+    await rm(landingPath, { force: true });
+    await rm(path.join(dist, 'app-shell.html'), { force: true });
+  }
+}
+
+const buildCode = await run('pnpm', ['exec', 'astro', 'build']);
+if (buildCode !== 0) process.exit(buildCode);
+const localeCode = await run('node', ['scripts/locale-404.mjs']);
+if (localeCode !== 0) process.exit(localeCode);
+
+await assertBuiltPages();
+await assertRouting();
+
+if (failures.length) {
+  console.error(`\nSEO contract failed (${failures.length}):`);
+  for (const failure of failures) console.error(`  - ${failure}`);
+  process.exit(1);
+}
+console.log('SEO contract OK.');

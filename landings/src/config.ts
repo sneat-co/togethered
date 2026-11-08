@@ -20,7 +20,7 @@ export const SITE = {
   navCtaShort: 'Open',
 
   description:
-    'ToGethered makes recurring informal gatherings effortless — pickup sports, outdoor sessions, hobby communities and casual get-togethers. Say where you will be, see who else is in, and go.',
+    'Recurring meetups and pickup games on Telegram — pickup sports, outdoor sessions, hobby communities and casual get-togethers.',
 
   botUrl: 'https://t.me/ToGetheredBot',
   companyUrl: 'https://sneat.co',

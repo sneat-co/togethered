@@ -35,6 +35,11 @@ interface Props {
    * they fetch this or show nothing.
    */
   ogImage?: string;
+  /**
+   * Use this exact document title. The homepage needs the brand and the
+   * category in one string; the default formula would append the name again.
+   */
+  exactTitle?: string;
 }
 
 const {
@@ -46,6 +51,7 @@ const {
   langSwitcher = true,
   jsonld = [],
   ogImage,
+  exactTitle,
 } = Astro.props;
 
 const site = getSite(locale);
@@ -58,7 +64,7 @@ const ogImagePath = ogImage ?? ogImageFor(locale);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImagePath, Astro.site);
 const fullTitle =
-  title === site.name ? `${site.name} — ${site.headline}` : `${title} · ${site.name}`;
+  exactTitle ?? (title === site.name ? `${site.name} — ${site.headline}` : `${title} · ${site.name}`);
 
 // The locale-independent route, so each hreflang alternate points at THIS page
 // in that language rather than at its home.

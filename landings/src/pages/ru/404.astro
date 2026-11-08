@@ -1,8 +1,8 @@
 ---
 /**
  * Russian 404, built to /ru/404/. Not the platform 404 (that's the root
- * src/pages/404.astro) — worker.js serves this one for asset misses under
- * /ru/*, so a Russian visitor who hits a dead link stays in Russian.
+ * src/pages/404.astro). The build copies it to dist/ru/404.html so Cloudflare's
+ * nearest-404.html rule serves it for asset misses under /ru/*.
  */
 import NotFound from '../../components/NotFound.astro';
 ---

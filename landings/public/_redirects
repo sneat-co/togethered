@@ -1,8 +1,8 @@
-# togethered.app routing: Cloudflare Workers static assets, NO Worker script
-# (wrangler.jsonc has no `main`). Rules are first-match, evaluated before assets.
+# togethered.app routing. Rules are first-match, evaluated before assets, and
+# they do not apply to requests worker.js serves (app routes and /sitemap.xml).
 #   /               -> marketing home (dist/landing.html), 200 rewrite
-#   path with file  -> that file (/en/*, /ru/*, /og/*, ...)
-#   anything else   -> Angular SPA shell (dist/index.html), 200, URL kept
+#   path with file  -> that file (/en/*, /ru/*, /og/*, /llms.txt, ...)
+#   unknown path    -> nearest 404.html, status 404 (not the Angular shell)
 # `/` rewrites to `/landing`, not `/landing.html` (that answers 307).
 # Firebase /__/auth/* never reaches this deployment: a zone route sends it to the
 # sneat-firebase-auth-proxy Worker. Do not add /__ rules here.
@@ -52,3 +52,6 @@
 # /og.jpg was the single site-wide card before each page got its own. Social
 # platforms cache og:image hard, so anything already shared keeps resolving.
 /og.jpg  /og/default.jpg  301
+
+# Backup for clients that never hit worker.js. The worker 301s this too.
+/sitemap.xml  /sitemap-index.xml  301
