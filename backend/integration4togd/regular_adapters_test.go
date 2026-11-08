@@ -116,3 +116,19 @@ func TestOccurrenceExpanderUsesCalendariusContract(t *testing.T) {
 		t.Fatalf("Occurrences = (%+v, %v), timezone=%q", got, err, calendar.timezone)
 	}
 }
+
+func TestOccurrenceExpanderKeysByLocalDateAndSkipsCancelled(t *testing.T) {
+	ctx := context.Background()
+	db := sneatcoretesting.NewInMemoryTestDB()
+	moved := time.Date(2026, time.July, 24, 9, 0, 0, 0, time.UTC)
+	calendar := testRecurringCalendar(t)
+	calendar.occurrences = []calendariusmodels.Occurrence{
+		{Start: moved, End: moved.Add(time.Hour), LocalDate: "2026-07-23", Rescheduled: true},
+		{Start: moved.AddDate(0, 0, 7), LocalDate: "2026-07-30", Cancelled: true},
+	}
+	expander := occurrenceExpander{db: db, calendar: calendar}
+	got, err := expander.Occurrences(ctx, "spot1", "h1", moved.Add(-48*time.Hour), moved.AddDate(0, 0, 14))
+	if err != nil || len(got) != 1 || got[0].Date != "2026-07-23" || !got[0].Start.Equal(moved) {
+		t.Fatalf("Occurrences = (%+v, %v), want only the moved occurrence keyed by its original date", got, err)
+	}
+}
