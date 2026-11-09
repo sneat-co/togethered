@@ -14,6 +14,11 @@
  * to run `pnpm og:generate`. Without this, that ships a page whose social card
  * 404s — invisible until someone shares the link.
  *
+ * The assembled Angular shell is not one of those pages. `assemble-app.mjs`
+ * writes it to dist/index.html and, because Cloudflare html_handling 307s
+ * /index.html to the marketing home, also to dist/app-shell.html. worker.js
+ * fetches /app-shell. Neither copy is a marketing page, and neither has a card.
+ *
  * Cards nest by locale: English at /og/<slug>.jpg, others at
  * /og/<locale>/<slug>.jpg, mirroring the /og-card/** render routes. Discovery
  * is recursive so both levels are covered.
@@ -69,14 +74,13 @@ const orphans = cards.filter((c) => !routes.includes(c));
 
 /** Every og:image an actual built page asks for. */
 const pages = [];
+// Shell copies are app documents, not marketing pages. See the file header.
+const appShells = new Set([`${dist}index.html`, `${dist}app-shell.html`]);
 const walk = async (dir) => {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = `${dir}${e.name}`;
     if (e.isDirectory()) await walk(`${p}/`);
-    // The root index.html is the Angular SPA shell assembled after Astro builds
-    // (the marketing home is landing.html).
-    // It is not a public marketing document and intentionally has no OG card.
-    else if (e.name.endsWith('.html') && !p.includes('/og-card/') && p !== `${dist}index.html`) pages.push(p);
+    else if (e.name.endsWith('.html') && !p.includes('/og-card/') && !appShells.has(p)) pages.push(p);
   }
 };
 await walk(dist);
