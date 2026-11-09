@@ -37,3 +37,24 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: node scripts/seo-contract.mjs
+
+  # Same build the deploy workflow runs (`pnpm build` in landings, after
+  # installing the root Nx workspace). The SEO contract job builds Astro only,
+  # so it never sees dist/app-shell.html and cannot catch a check-og failure
+  # that blocks production.
+  landing-deploy-build:
+    name: landing deploy build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: sneat-co/cicd/actions/setup-pnpm-node@main
+        with:
+          working-directory: landings
+          node-version: "22.23.4"
+      - uses: sneat-co/cicd/actions/setup-pnpm-node@main
+        with:
+          working-directory: "."
+          node-version: "22.23.4"
+      - name: Build
+        working-directory: landings
+        run: pnpm build
