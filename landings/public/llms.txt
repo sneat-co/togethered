@@ -18,6 +18,7 @@
 - https://togethered.app/en/moments/ — concept only; Moments is not shipping
 - https://togethered.app/en/faq/
 - https://togethered.app/en/about/
+- https://togethered.app/en/about/tech-stack/ — the website and product stack
 - https://togethered.app/en/privacy/
 - https://togethered.app/en/terms/
 
@@ -30,6 +31,7 @@
 - https://togethered.app/ru/moments/
 - https://togethered.app/ru/faq/
 - https://togethered.app/ru/about/
+- https://togethered.app/ru/about/tech-stack/ — технологии сайта и продукта
 - https://togethered.app/ru/privacy/
 - https://togethered.app/ru/terms/
 

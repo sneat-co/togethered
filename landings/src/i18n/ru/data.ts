@@ -466,6 +466,7 @@ export const ruData: DataStrings = {
       'https://rsvp.express': 'RSVP.express',
       'https://eventius.app': 'Eventius',
       '/about/': 'О ToGethered',
+      '/about/tech-stack/': 'Технологии',
       '/faq/': 'Вопросы',
       '/privacy/': 'Приватность',
       '/terms/': 'Условия',

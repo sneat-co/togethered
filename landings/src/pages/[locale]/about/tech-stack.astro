@@ -1,0 +1,63 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localeHref, localeParams, type LangCode } from '../../../i18n/languages';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+const locale = Astro.params.locale as LangCode;
+const ru = locale === 'ru';
+const url = `https://togethered.app${localeHref(locale, '/about/tech-stack/')}`;
+const home = `https://togethered.app${localeHref(locale, '/')}`;
+const about = `https://togethered.app${localeHref(locale, '/about/')}`;
+const c = ru ? {
+  title: 'Технологии ToGethered',
+  description: 'Как устроены сайт и приложение ToGethered: Astro, Angular, Ionic, Capacitor, Firebase, Go, DALgo и SpecScore.',
+  crumb: 'Технологии',
+  intro: 'Технологический стек — это языки, библиотеки и сервисы, из которых собран продукт. ToGethered помогает людям снова и снова собираться для спорта, прогулок и других общих занятий.',
+  website: 'Этот сайт',
+  websiteText: 'Страницы о продукте собраны на Astro и @sneat/astro. Они публикуются вместе с Angular-приложением через Cloudflare Worker: так можно прочитать о встречах до входа в приложение.',
+  product: 'Приложение',
+  productText: 'Интерфейс приложения написан на Angular и Ionic; Capacitor подключает мобильные возможности. Firebase используется в клиенте, а Go-сервисы обрабатывают данные встреч и расписание.',
+  tools: 'Наши инструменты',
+  toolsText: 'Go-код ToGethered использует DALgo для доступа к данным. Спецификации продукта хранятся в формате SpecScore, чтобы изменения в сценариях встреч можно было обсуждать вместе с кодом.',
+  related: 'Связанные проекты',
+  relatedText: 'ToGethered входит в экосистему Sneat Co.; GameBoard.live помогает вести счёт на совместных играх.',
+  back: 'О проекте',
+} : {
+  title: 'How ToGethered is built',
+  description: 'The website and app stack behind ToGethered gatherings: Astro, Angular, Ionic, Capacitor, Firebase, Go, DALgo and SpecScore.',
+  crumb: 'Tech stack',
+  intro: 'A tech stack is the languages, libraries and services used to build a product. ToGethered helps people keep meeting for pickup sports, outdoor sessions and other recurring gatherings.',
+  website: 'This website',
+  websiteText: 'The pages explaining the product use Astro and @sneat/astro. They are published alongside the Angular app through a Cloudflare Worker, so people can learn about a gathering before opening the app.',
+  product: 'The product',
+  productText: 'The app interface uses Angular and Ionic, with Capacitor for mobile capabilities. Firebase is used by the client, while Go services handle gathering and scheduling data.',
+  tools: 'Our tools used here',
+  toolsText: 'ToGethered Go code uses DALgo for data access. Product specifications live in SpecScore, so changes to how recurring gatherings work can be discussed alongside the code.',
+  related: 'Related projects',
+  relatedText: 'ToGethered is part of the Sneat Co. ecosystem; GameBoard.live helps score the games people arrange.',
+  back: 'About',
+};
+const jsonld = [
+  { '@type': 'AboutPage', name: c.title, description: c.description, url, inLanguage: locale },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ToGethered', item: home },
+    { '@type': 'ListItem', position: 2, name: c.back, item: about },
+    { '@type': 'ListItem', position: 3, name: c.crumb, item: url },
+  ] },
+];
+---
+
+<BaseLayout locale={locale} title={c.crumb} description={c.description} jsonld={jsonld}>
+  <section class="section">
+    <div class="container-narrow prose">
+      <nav aria-label="Breadcrumb"><a href={localeHref(locale, '/')}>ToGethered</a> / <a href={localeHref(locale, '/about/')}>{c.back}</a> / {c.crumb}</nav>
+      <h1>{c.title}</h1>
+      <p>{c.intro}</p>
+      <h2>{c.website}</h2><p>{c.websiteText}</p>
+      <h2>{c.product}</h2><p>{c.productText}</p>
+      <h2>{c.tools}</h2><p>{c.toolsText} <a href="https://dalgo.io/">DALgo</a> · <a href="https://specscore.md/">SpecScore</a></p>
+      <h2>{c.related}</h2><p>{c.relatedText} <a href="https://sneat.co/about/tech-stack/">Sneat Co.</a> · <a href="https://gameboard.live/about/tech-stack">GameBoard.live</a></p>
+    </div>
+  </section>
+</BaseLayout>
