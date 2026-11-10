@@ -50,6 +50,7 @@ export const footerGroups: FooterGroup[] = [
     title: 'About',
     links: [
       { label: 'About ToGethered', href: '/about/' },
+      { label: 'Tech stack', href: '/about/tech-stack/' },
       { label: 'Questions', href: '/faq/' },
       { label: 'Privacy', href: '/privacy/' },
       { label: 'Terms', href: '/terms/' },

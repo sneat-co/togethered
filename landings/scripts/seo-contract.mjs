@@ -1,7 +1,7 @@
 // Pre-deploy SEO contract for togethered.app.
 //
 // Builds the Astro landing, then asserts:
-//   - the sitemap lists 52 URLs and each has a title, meta description,
+//   - the sitemap lists 54 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
 //   - marketing pages are not noindex
 //   - wrangler dev: unknown paths 404, /sitemap.xml 301s, auth/account/private
@@ -17,7 +17,7 @@ import { isPrivateApp, isPublicNight } from '../app-paths.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 52;
+const EXPECTED_URLS = 54;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -169,6 +169,15 @@ async function assertBuiltPages() {
   }
   if (home && !/<h1>[^<]*Telegram/i.test(home.html)) fail('English home H1 does not mention Telegram');
   if (homeRu && !/<h1>[^<]*Telegram/i.test(homeRu.html)) fail('Russian home H1 does not mention Telegram');
+  for (const [locale, heading] of [['en', 'How ToGethered is built'], ['ru', 'Технологии ToGethered']]) {
+    const loc = `${SITE}/${locale}/about/tech-stack/`;
+    const page = pages.get(loc);
+    if (!page) fail(`${loc} is missing from the sitemap`);
+    else {
+      if (!page.html.includes(`<h1>${heading}</h1>`)) fail(`${loc} has no own H1`);
+      if (!page.html.includes('AboutPage') || !page.html.includes('BreadcrumbList')) fail(`${loc} has no AboutPage breadcrumbs`);
+    }
+  }
   if (home && !home.html.includes('Making it effortless to get together.')) {
     fail('English home dropped the slogan');
   }
@@ -190,6 +199,8 @@ async function assertBuiltPages() {
     'WhatsApp',
     'no payments',
     'no automatic matching',
+    'https://togethered.app/en/about/tech-stack/',
+    'https://togethered.app/ru/about/tech-stack/',
   ]) {
     if (!llms.includes(needle)) fail(`llms.txt is missing ${needle}`);
   }
