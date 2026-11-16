@@ -9,11 +9,11 @@ require (
 	github.com/dal-go/dalgo v0.102.4
 	github.com/dal-go/record v0.1.5
 	github.com/gosimple/slug v1.15.0
-	github.com/sneat-co/sneat-core-modules v0.112.1
+	github.com/sneat-co/sneat-core-modules v0.120.6
 	github.com/sneat-co/sneat-ext-contracts/bookius v0.5.0
 	github.com/sneat-co/sneat-ext-contracts/calendarius v0.28.0
-	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.14-0.20261102200843-5369c566c639
-	github.com/sneat-co/sneat-go-core v0.75.0
+	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.14-0.20261115060709-e43f72be49fe
+	github.com/sneat-co/sneat-go-core v0.79.1
 	github.com/strongo/decimal v0.1.5
 	github.com/strongo/delaying v0.2.11
 	github.com/strongo/logus v0.4.9
