@@ -14,12 +14,24 @@ const locale = Astro.params.locale as LangCode;
 const pagePhotos = getPagePhotos(locale);
 
 const faq = localeHref(locale, '/faq/');
+const spots = localeHref(locale, '/spots/');
+const chatBots = localeHref(locale, '/chat-bots/');
+const activities = localeHref(locale, '/activities/');
 
 interface IdeaCard {
   name: string;
   body: string;
 }
 interface Copy {
+  exactTitle: string;
+  crumb: string;
+  introBody: string;
+  exampleEyebrow: string;
+  exampleTitle: string;
+  exampleSteps: string[];
+  exampleNote: string;
+  differH: string;
+  differBody: string;
   metaTitle: string;
   metaDescription: string;
   heroEyebrow: string;
@@ -72,11 +84,25 @@ interface Copy {
 
 const COPY: Record<LangCode, Copy> = {
   en: {
+    exactTitle: `How ToGethered works: recurring meetups without an organiser`,
+    crumb: `How it works`,
+    introBody: `ToGethered is a free Telegram bot that keeps a recurring informal meetup going without anyone acting as its organiser: each person says where they plan to be, and everyone can see who else is coming. A <a href="${spots}">spot</a> is a place people keep coming back to. An <strong>intent</strong> is one person's plan to be at a spot on a date, with how likely they are. A <strong>subscription</strong> is following a spot or a person, so you hear about the plans you care about. A <strong>spot-day</strong> is everyone's intents for one spot on one date: the answer to "who's coming?". Today all of this runs in the <a href="${chatBots}">ToGethered Telegram bot</a>; it works for <a href="${activities}">pickup games, outdoor sessions and hobby meetups</a>, and the <a href="${faq}">FAQ</a> covers the details.`,
+    exampleEyebrow: `Example`,
+    exampleTitle: `A weekly pickup game, start to finish`,
+    exampleSteps: [
+      `<strong>The spot.</strong> One of the regulars adds the neighbourhood court as a spot in the bot. It stays there week after week; nobody has to create a new event each time.`,
+      `<strong>The subscriptions.</strong> The regulars follow the court, filtered to basketball and to the weekdays they actually play.`,
+      `<strong>The intents.</strong> On Monday, Ana posts that she plans to be at the court on Thursday around seven, and that it is likely. People following the court hear about it. Sam posts a maybe for the same evening; Jo posts a no, which notifies nobody.`,
+      `<strong>The spot-day.</strong> By Thursday the court's spot-day shows who is going and how many more say maybe. The bot gives a link to that day, which anyone can paste into the team's group chat: people without an account see how many are coming, but not their names.`,
+    ],
+    exampleNote: `Illustration of the flow, not a real group or place.`,
+    differH: `How this differs from event tools`,
+    differBody: `Event tools start with a host: someone creates the event, invites guests and chases RSVPs (replies to the invitation). That works for a one-off party and wears people out for a game that happens every week. In ToGethered the place stays, nobody sends invitations, and each person posts their own plan, with "maybe" as an honest answer.`,
     metaTitle: `How it works`,
-    metaDescription: `ToGethered has four ideas: spots, intents, subscriptions and spot-days. No host, no guest list, no invitations. Here is how a gathering actually comes together.`,
+    metaDescription: `How recurring meetups work without an organiser: follow a spot, post an intent with how likely you are, and see who's coming on the spot-day, in Telegram.`,
     heroEyebrow: `How it works`,
-    heroTitle: `No host. No guest list. No invitations.`,
-    heroLede: `Most tools for getting people together assume someone is in charge. Recurring informal gatherings do not work that way — so ToGethered does not either.`,
+    heroTitle: `How recurring meetups work on ToGethered`,
+    heroLede: `No host. No guest list. No invitations. Most tools for getting people together assume someone is in charge. Recurring informal gatherings do not work that way — so ToGethered does not either.`,
     whatH: `The whole idea in one paragraph`,
     whatBody: `A <strong>spot</strong> is a place that keeps existing — a court, a beach, a café, a trailhead. You <strong>follow</strong> the spots you care about. When you are planning to be at one, you post an <strong>intent</strong>: a date, roughly when, and how likely you are. Everyone following that spot hears about it. All the intents for one place on one day make a <strong>spot-day</strong> — which is really just the answer to <em>who else is going to be here?</em>`,
     ideaTitle: `Four ideas, so that nobody has to be in charge of Saturday.`,
@@ -134,11 +160,25 @@ const COPY: Record<LangCode, Copy> = {
     seenFooter: `You can fill anything in before you have an account. You'll be asked to sign in when you submit — and what you typed will still be there. <a class="link-arrow" href="${faq}">More in the FAQ →</a>`,
   },
   ru: {
+    exactTitle: `Как работает ToGethered: регулярные встречи без организатора`,
+    crumb: `Как это работает`,
+    introBody: `ToGethered — бесплатный бот в Telegram, который поддерживает регулярные неформальные встречи без организатора: каждый сам говорит, где собирается быть, и все видят, кто ещё придёт. <a href="${spots}">Место</a> — это точка, куда люди возвращаются снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день, с указанием, насколько это вероятно. <strong>Подписка</strong> — это когда ты следишь за местом или человеком и узнаёшь о нужных тебе планах. <strong>День на месте</strong> — все планы для одного места на одну дату, то есть ответ на вопрос «кто придёт?». Сейчас всё это работает в <a href="${chatBots}">Telegram-боте ToGethered</a>; он подходит для <a href="${activities}">дворовых игр, занятий на природе и встреч по интересам</a>, а подробности — в <a href="${faq}">FAQ</a>.`,
+    exampleEyebrow: `Пример`,
+    exampleTitle: `Еженедельная игра во дворе — от начала до конца`,
+    exampleSteps: [
+      `<strong>Место.</strong> Кто-то из постоянных игроков добавляет площадку во дворе как место в боте. Оно остаётся из недели в неделю — никому не нужно каждый раз заводить новое событие.`,
+      `<strong>Подписки.</strong> Постоянные игроки подписываются на площадку — только на баскетбол и только на те дни недели, когда они правда играют.`,
+      `<strong>Планы.</strong> В понедельник Ана публикует план: в четверг около семи на площадке, скорее всего. Подписчики площадки об этом узнают. Сэм публикует «может быть» на тот же вечер, Джо — «нет», и это никого не дёргает.`,
+      `<strong>День на месте.</strong> К четвергу в дне на месте видно, кто точно идёт и сколько ещё человек ответили «может быть». Бот даёт ссылку на этот день, которую можно скинуть в общий чат команды: без аккаунта видно, сколько людей придёт, но не их имена.`,
+    ],
+    exampleNote: `Иллюстрация того, как это устроено, а не реальная группа или место.`,
+    differH: `Чем это отличается от сервисов для мероприятий`,
+    differBody: `Сервисы для мероприятий начинаются с организатора: он создаёт событие, рассылает приглашения и собирает ответы. Для разовой вечеринки это работает, а для игры, которая бывает каждую неделю, — утомляет. В ToGethered место остаётся, приглашений никто не рассылает, и каждый сам публикует свой план, где «может быть» — честный ответ.`,
     metaTitle: `Как это работает`,
-    metaDescription: `У ToGethered четыре идеи: места, планы, подписки и дни на месте. Без организатора, без списка гостей, без приглашений. Вот как сбор на самом деле складывается.`,
+    metaDescription: `Как устроены регулярные встречи без организатора: подпишись на место, опубликуй план с вероятностью и смотри, кто придёт в день на месте. Всё в Telegram.`,
     heroEyebrow: `Как это работает`,
-    heroTitle: `Без организатора. Без списка гостей. Без приглашений.`,
-    heroLede: `Большинство инструментов для того, чтобы собрать людей, исходят из того, что кто-то главный. Регулярные неформальные сборы устроены не так — и ToGethered тоже.`,
+    heroTitle: `Как устроены регулярные встречи в ToGethered`,
+    heroLede: `Без организатора. Без списка гостей. Без приглашений. Большинство инструментов для того, чтобы собрать людей, исходят из того, что кто-то главный. Регулярные неформальные сборы устроены не так — и ToGethered тоже.`,
     whatH: `Вся идея в одном абзаце`,
     whatBody: `<strong>Место</strong> — это то, что никуда не девается: площадка, пляж, кафе, начало тропы. Ты <strong>подписываешься</strong> на места, которые тебе важны. Когда собираешься там быть, ты публикуешь <strong>план</strong>: дату, примерно когда и насколько это вероятно. Все, кто подписан на это место, об этом узнают. Все планы для одного места на один день складываются в <strong>день на месте</strong> — а это, по сути, просто ответ на вопрос <em>кто ещё тут будет?</em>`,
     ideaTitle: `Четыре идеи — чтобы никому не пришлось отвечать за субботу.`,
@@ -197,23 +237,40 @@ const COPY: Record<LangCode, Copy> = {
   },
 };
 const c = COPY[locale];
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: c.exactTitle, description: c.metaDescription, inLanguage: locale, isPartOf: { '@id': 'https://togethered.app/#site' } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ToGethered', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: c.crumb, item: pageUrl },
+  ] },
+];
 ---
 
 <BaseLayout
   locale={locale}
   title={c.metaTitle}
+  exactTitle={c.exactTitle}
   description={c.metaDescription}
   transparentNav
+  jsonld={jsonld}
 >
   <PhotoHero
-    eyebrow={c.heroEyebrow}
     title={c.heroTitle}
     lede={c.heroLede}
     photo={pagePhotos.howItWorks}
-  />
+  >
+    <Fragment slot="eyebrow">
+      <a class="crumb" href={localeHref(locale, '/')}>ToGethered</a>
+      <span aria-hidden="true"> / </span>
+      {c.crumb}
+    </Fragment>
+  </PhotoHero>
 
   <section class="section">
     <div class="container-narrow prose">
+      <p set:html={c.introBody} />
       <h2>{c.whatH}</h2>
       <p set:html={c.whatBody} />
     </div>
@@ -394,6 +451,20 @@ const c = COPY[locale];
       </div>
 
       <p style="margin-top: 30px; color: var(--ink-soft); max-width: 58ch;" set:html={c.seenFooter} />
+    </div>
+  </section>
+
+  <!-- A worked example: the four ideas in the order a weekly game uses them. -->
+  <section class="section">
+    <div class="container-narrow prose">
+      <p class="eyebrow">{c.exampleEyebrow}</p>
+      <h2>{c.exampleTitle}</h2>
+      <ol>
+        {c.exampleSteps.map((step) => <li set:html={step} />)}
+      </ol>
+      <p class="sketch-tag" style="display: inline-block;">{c.exampleNote}</p>
+      <h2>{c.differH}</h2>
+      <p>{c.differBody}</p>
     </div>
   </section>
 

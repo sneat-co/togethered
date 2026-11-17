@@ -13,13 +13,14 @@ import CtaBand from '../../components/CtaBand.astro';
 import Sketch from '../../components/Sketch.astro';
 import { Image } from 'astro:assets';
 import { getCategory, getPagePhotos, getSite } from '../../i18n/data';
-import { localeParams, type LangCode } from '../../i18n/languages';
+import { localeHref, localeParams, type LangCode } from '../../i18n/languages';
 
 export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
 
 const locale = Astro.params.locale as LangCode;
 const site = getSite(locale);
 const pagePhotos = getPagePhotos(locale);
+const hiw = localeHref(locale, '/how-it-works/');
 
 type Status = 'live' | 'soon' | 'planned';
 interface Channel {
@@ -133,7 +134,7 @@ const COPY: Record<LangCode, Copy> = {
       {
         emoji: '🙋',
         h: 'Say you\'re going',
-        body: 'Date, rough time, activity, and how likely you are — from <em>maybe</em> to <em>yes</em>.',
+        body: `Date, rough time, activity, and how likely you are — from <em>maybe</em> to <em>yes</em>. <a href="${hiw}">How recurring meetups work</a>.`,
       },
       {
         emoji: '🔔',
@@ -252,7 +253,7 @@ const COPY: Record<LangCode, Copy> = {
       {
         emoji: '🙋',
         h: 'Скажи, что идёшь',
-        body: 'Дата, примерное время, занятие и насколько вероятно, что придёшь, — от <em>«может быть»</em> до <em>«точно»</em>.',
+        body: `Дата, примерное время, занятие и насколько вероятно, что придёшь, — от <em>«может быть»</em> до <em>«точно»</em>. <a href="${hiw}">Как устроены регулярные встречи</a>.`,
       },
       {
         emoji: '🔔',

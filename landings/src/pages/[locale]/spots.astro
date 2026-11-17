@@ -5,7 +5,7 @@ import PhotoHero from '../../components/PhotoHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Sketch from '../../components/Sketch.astro';
 import { getCategory, getPagePhotos } from '../../i18n/data';
-import { localeParams, type LangCode } from '../../i18n/languages';
+import { localeHref, localeParams, type LangCode } from '../../i18n/languages';
 
 export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
 
@@ -247,6 +247,11 @@ const c = COPY[locale];
           </ul>
         </div>
       </div>
+      <p style="margin-top: 28px;">
+        <a class="link-arrow" href={localeHref(locale, '/how-it-works/')}>
+          {locale === 'ru' ? 'Как устроены регулярные встречи без организатора →' : 'How recurring meetups work without an organiser →'}
+        </a>
+      </p>
     </div>
   </section>
 
