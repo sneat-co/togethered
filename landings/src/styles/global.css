@@ -529,6 +529,20 @@ a {
   max-width: 36ch;
 }
 
+.hero-definition {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(251, 247, 240, 0.86);
+  max-width: 52ch;
+  margin: -0.6em 0 1.4em;
+}
+
+.hero-definition a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

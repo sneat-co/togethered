@@ -15,6 +15,7 @@ import {
   type LangCode,
 } from '../i18n/languages';
 import { getSite } from '../i18n/data';
+import { SITE } from '../config';
 import { uiCopy } from '../i18n/copy/ui';
 
 interface Props {
@@ -75,7 +76,11 @@ const graph = [
     '@type': 'Organization',
     '@id': `${site.url}/#org`,
     name: site.name,
+    alternateName: SITE.alternateNames,
     url: site.url,
+    logo: `${SITE.url}${SITE.logoPath}`,
+    // Only official, live profiles: the Telegram bot every site CTA opens.
+    sameAs: [SITE.botUrl],
     description: site.description,
     parentOrganization: { '@type': 'Organization', name: 'Sneat Co.', url: site.companyUrl },
   },
@@ -84,6 +89,7 @@ const graph = [
     '@id': `${site.url}/#site`,
     url: site.url,
     name: site.name,
+    alternateName: SITE.alternateNames,
     description: site.description,
     inLanguage: lang.tag,
     publisher: { '@id': `${site.url}/#org` },
