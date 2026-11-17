@@ -22,12 +22,15 @@ const exactTitle =
 const jsonld = [
   {
     '@type': 'SoftwareApplication',
+    '@id': `${site.url}/#app`,
     name: site.name,
     applicationCategory: 'LifestyleApplication',
     operatingSystem: 'Web, Telegram',
     url: site.url,
     description: site.description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    sameAs: [site.botUrl],
+    publisher: { '@id': `${site.url}/#org` },
   },
 ];
 ---

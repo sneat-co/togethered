@@ -23,6 +23,15 @@ export const SITE = {
     'Recurring meetups and pickup games on Telegram — pickup sports, outdoor sessions, hobby communities and casual get-togethers.',
 
   botUrl: 'https://t.me/ToGetheredBot',
+
+  /**
+   * Other spellings people search for the brand under (Search Console):
+   * the lower-case name, the spoken form, common misspellings and the
+   * Russian transliterations. Emitted as schema.org alternateName.
+   */
+  alternateNames: ['Togethered', 'Together Ed', 'Gethered', 'Togader', 'Тугедер', 'Тогезер'],
+  /** The brand mark (two overlapping circles), served from public/. */
+  logoPath: '/favicon.svg',
   companyUrl: 'https://sneat.co',
 
   /**
