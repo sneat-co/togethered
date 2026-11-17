@@ -101,6 +101,11 @@ const jsonld = [
           <ul>
             {activity.why.map((w) => <li>{w}</li>)}
           </ul>
+          <p>
+            <a class="link-arrow" href={localeHref(locale, '/how-it-works/')}>
+              {locale === 'ru' ? 'Как устроены регулярные встречи без организатора →' : 'How recurring meetups work without an organiser →'}
+            </a>
+          </p>
 
           <p style="margin-top: 30px;">
             <a class="btn btn-ink" href={site.botUrl} data-track={`activity-get-${slug}`}>
