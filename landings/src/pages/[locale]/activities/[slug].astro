@@ -18,6 +18,8 @@ import PhotoHero from '../../../components/PhotoHero.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import { langs, localeHref, ogImageFor, type LangCode } from '../../../i18n/languages';
 import { getActivities, getActivity, getCategory, activitiesIn, getSite } from '../../../i18n/data';
+import { getActivityGuide } from '../../../i18n/activity-guides';
+import ActivityGuide from '../../../components/ActivityGuide.astro';
 
 export const getStaticPaths = (() =>
   langs.flatMap((l) =>
@@ -30,6 +32,7 @@ const activity = getActivity(locale, slug)!;
 const category = getCategory(locale, activity.category)!;
 const siblings = activitiesIn(locale, activity.category).filter((a) => a.slug !== slug);
 const site = getSite(locale);
+const guide = getActivityGuide(locale, slug);
 
 interface Copy {
   activities: string;
@@ -59,7 +62,7 @@ const c = COPY[locale];
 
 const activitiesHref = localeHref(locale, '/activities/');
 
-const jsonld = [
+const jsonld: Record<string, unknown>[] = [
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -73,6 +76,16 @@ const jsonld = [
     ],
   },
 ];
+if (guide?.faqs.length) {
+  jsonld.push({
+    '@type': 'FAQPage',
+    mainEntity: guide.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
 ---
 
 <BaseLayout
@@ -96,6 +109,7 @@ const jsonld = [
       <div class="grid grid-2" style="align-items: start; gap: clamp(32px, 5vw, 72px);">
         <div class="prose">
           <p class="lede" style="color: var(--ink);">{activity.intro}</p>
+          {guide?.followUp.map((paragraph) => <p set:html={paragraph} />)}
 
           <h2>{c.whyFits}</h2>
           <ul>
@@ -147,6 +161,16 @@ const jsonld = [
   </section>
 
   {
+    guide && (
+      <section class="section">
+        <div class="container-narrow">
+          <ActivityGuide guide={guide} />
+        </div>
+      </section>
+    )
+  }
+
+  {
     siblings.length > 0 && (
       <section class="section section-tint">
         <div class="container">
@@ -160,7 +184,7 @@ const jsonld = [
                 <span class="card-emoji" aria-hidden="true">
                   {s.emoji}
                 </span>
-                <h3>{s.name}</h3>
+                <h3>{s.linkAnchor ?? s.name}</h3>
                 <p>{s.tagline}</p>
               </a>
             ))}

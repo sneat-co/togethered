@@ -92,6 +92,11 @@ export interface Activity {
   why: string[];
   seoTitle: string;
   seoDescription: string;
+  /**
+   * Descriptive link text used on the activities hub and sibling cards.
+   * Falls back to `name` when omitted.
+   */
+  linkAnchor?: string;
 }
 
 export const categories: Category[] = [
@@ -359,16 +364,17 @@ export const activities: Activity[] = [
     emoji: '🐉',
     tagline: 'The campaign dies of scheduling, not of plot.',
     intro:
-      'A tabletop campaign needs the same four or five humans, repeatedly, for months. No plot twist has ever killed as many campaigns as a calendar.',
+      'Dungeons & Dragons (D&D) is a tabletop roleplaying game (TTRPG) where a Dungeon Master (DM) runs the story for a small group of players over repeated sessions. A campaign is that series of sessions with the same group.',
     why: [
       'Recurring by nature — exactly the shape ToGethered is built for.',
       'The group sees the likely table forming without the DM chasing anyone.',
       'A standing spot and a standing night, with flexible reality on top.',
       'Optional lift coordination for whoever hauls the books.',
     ],
-    seoTitle: 'D&D groups — keep the campaign on the calendar',
+    seoTitle: 'D&D scheduling for a regular group: keep the campaign going',
     seoDescription:
-      'Keep a D&D or tabletop campaign running. See who is likely at the table this week without chasing the group. Less coordination. More together.',
+      'Keep a Dungeons & Dragons (D&D) campaign meeting: pick a standing night, agree a quorum, and see who is likely at the table — in the ToGethered Telegram bot.',
+    linkAnchor: 'D&D group scheduling',
   },
 
   // ---- Outdoor -----------------------------------------------------------

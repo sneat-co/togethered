@@ -2076,6 +2076,24 @@ a.card:hover {
   padding-right: 40px;
 }
 
+/* ---------- activity guide (practical activity pages) -------------------- */
+
+.guide-template {
+  margin: 1.1rem 0 0;
+  padding: 1rem 1.15rem;
+  background: var(--canvas-2);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--pine);
+  white-space: pre-wrap;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-family: inherit;
+}
+.guide-faqs {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
 /* ---------- placeholder (no screenshots yet) ----------------------------- */
 
 /* Deliberately schematic. It illustrates the shape of the experience and must

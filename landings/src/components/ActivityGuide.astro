@@ -1,0 +1,41 @@
+---
+/**
+ * Practical sections + short FAQ for an activity page that has a guide.
+ * Used by [locale]/activities/[slug].astro when getActivityGuide() returns one.
+ */
+import type { ActivityGuide } from '../i18n/activity-guides';
+
+interface Props {
+  guide: ActivityGuide;
+}
+
+const { guide } = Astro.props;
+---
+
+<div class="prose">
+  <h2>{guide.sectionsHeading}</h2>
+  {
+    guide.sections.map((section) => (
+      <>
+        <h3>{section.heading}</h3>
+        {section.paragraphs.map((paragraph) => (
+          <p set:html={paragraph} />
+        ))}
+        {section.template && <pre class="guide-template">{section.template.text}</pre>}
+      </>
+    ))
+  }
+  {
+    guide.faqs.length > 0 && (
+      <div class="guide-faqs">
+        <h2>{guide.faqHeading}</h2>
+        {guide.faqs.map((f, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    )
+  }
+</div>
