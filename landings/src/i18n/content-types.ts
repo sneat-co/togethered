@@ -36,6 +36,8 @@ export interface ActivityStrings {
   why: [string, string, string, string];
   seoTitle: string;
   seoDescription: string;
+  /** Descriptive hub/sibling link text; optional even in locales that have it in English. */
+  linkAnchor?: string;
 }
 
 export interface MomentStrings {

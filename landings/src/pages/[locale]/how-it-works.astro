@@ -17,6 +17,7 @@ const faq = localeHref(locale, '/faq/');
 const spots = localeHref(locale, '/spots/');
 const chatBots = localeHref(locale, '/chat-bots/');
 const activities = localeHref(locale, '/activities/');
+const dnd = localeHref(locale, '/activities/dungeons-and-dragons/');
 
 interface IdeaCard {
   name: string;
@@ -86,7 +87,7 @@ const COPY: Record<LangCode, Copy> = {
   en: {
     exactTitle: `How ToGethered works: recurring meetups without an organiser`,
     crumb: `How it works`,
-    introBody: `ToGethered is a free Telegram bot that keeps a recurring informal meetup going without anyone acting as its organiser: each person says where they plan to be, and everyone can see who else is coming. A <a href="${spots}">spot</a> is a place people keep coming back to. An <strong>intent</strong> is one person's plan to be at a spot on a date, with how likely they are. A <strong>subscription</strong> is following a spot or a person, so you hear about the plans you care about. A <strong>spot-day</strong> is everyone's intents for one spot on one date: the answer to "who's coming?". Today all of this runs in the <a href="${chatBots}">ToGethered Telegram bot</a>; it works for <a href="${activities}">pickup games, outdoor sessions and hobby meetups</a>, and the <a href="${faq}">FAQ</a> covers the details.`,
+    introBody: `ToGethered is a free Telegram bot that keeps a recurring informal meetup going without anyone acting as its organiser: each person says where they plan to be, and everyone can see who else is coming. A <a href="${spots}">spot</a> is a place people keep coming back to. An <strong>intent</strong> is one person's plan to be at a spot on a date, with how likely they are. A <strong>subscription</strong> is following a spot or a person, so you hear about the plans you care about. A <strong>spot-day</strong> is everyone's intents for one spot on one date: the answer to "who's coming?". Today all of this runs in the <a href="${chatBots}">ToGethered Telegram bot</a>; it works for <a href="${activities}">pickup games, outdoor sessions and hobby meetups</a>, including <a href="${dnd}">D&amp;D group scheduling</a>, and the <a href="${faq}">FAQ</a> covers the details.`,
     exampleEyebrow: `Example`,
     exampleTitle: `A weekly pickup game, start to finish`,
     exampleSteps: [
@@ -162,7 +163,7 @@ const COPY: Record<LangCode, Copy> = {
   ru: {
     exactTitle: `Как работает ToGethered: регулярные встречи без организатора`,
     crumb: `Как это работает`,
-    introBody: `ToGethered — бесплатный бот в Telegram, который поддерживает регулярные неформальные встречи без организатора: каждый сам говорит, где собирается быть, и все видят, кто ещё придёт. <a href="${spots}">Место</a> — это точка, куда люди возвращаются снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день, с указанием, насколько это вероятно. <strong>Подписка</strong> — это когда ты следишь за местом или человеком и узнаёшь о нужных тебе планах. <strong>День на месте</strong> — все планы для одного места на одну дату, то есть ответ на вопрос «кто придёт?». Сейчас всё это работает в <a href="${chatBots}">Telegram-боте ToGethered</a>; он подходит для <a href="${activities}">дворовых игр, занятий на природе и встреч по интересам</a>, а подробности — в <a href="${faq}">FAQ</a>.`,
+    introBody: `ToGethered — бесплатный бот в Telegram, который поддерживает регулярные неформальные встречи без организатора: каждый сам говорит, где собирается быть, и все видят, кто ещё придёт. <a href="${spots}">Место</a> — это точка, куда люди возвращаются снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день, с указанием, насколько это вероятно. <strong>Подписка</strong> — это когда ты следишь за местом или человеком и узнаёшь о нужных тебе планах. <strong>День на месте</strong> — все планы для одного места на одну дату, то есть ответ на вопрос «кто придёт?». Сейчас всё это работает в <a href="${chatBots}">Telegram-боте ToGethered</a>; он подходит для <a href="${activities}">дворовых игр, занятий на природе и встреч по интересам</a>, в том числе для <a href="${dnd}">расписания группы D&amp;D</a>, а подробности — в <a href="${faq}">FAQ</a>.`,
     exampleEyebrow: `Пример`,
     exampleTitle: `Еженедельная игра во дворе — от начала до конца`,
     exampleSteps: [
