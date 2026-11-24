@@ -328,16 +328,17 @@ export const activities: Activity[] = [
     emoji: '🎲',
     tagline: 'Keep the table alive.',
     intro:
-      'Everyone wants the games night to continue. Nobody wants to run the poll that keeps it alive. So it quietly stops.',
+      'A board game night is a regular get-together where the same loose group meets to play tabletop games at a home, café or club. A table is one group playing one game together.',
     why: [
       'A casual recurring community needs just enough visibility to know a table will form.',
       'Interest is visible without anyone hosting.',
       'A standing spot — a café, a flat, a club — that regulars can return to.',
       'Grow into a proper tournament only when it deserves one.',
     ],
-    seoTitle: 'Board game nights — keep the regular table going',
+    seoTitle: 'Board game night organiser: keep a regular games night going',
     seoDescription:
-      'Keep a board games night alive without a weekly poll. A standing spot, a light signal, and enough people for a table. Less coordination. More together.',
+      'Organise a recurring board game night: a standing place, a go/no-go cut-off, and who is likely at the table — in the ToGethered Telegram bot.',
+    linkAnchor: 'board game night guide',
   },
   {
     slug: 'chess',
