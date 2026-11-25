@@ -20,6 +20,8 @@ import { langs, localeHref, ogImageFor, type LangCode } from '../../../i18n/lang
 import { getActivities, getActivity, getCategory, activitiesIn, getSite } from '../../../i18n/data';
 import { getActivityGuide } from '../../../i18n/activity-guides';
 import ActivityGuide from '../../../components/ActivityGuide.astro';
+import GuideUpdated from '../../../components/GuideUpdated.astro';
+import { getGuideDates } from '../../../data/guide-pages.mjs';
 
 export const getStaticPaths = (() =>
   langs.flatMap((l) =>
@@ -33,6 +35,7 @@ const category = getCategory(locale, activity.category)!;
 const siblings = activitiesIn(locale, activity.category).filter((a) => a.slug !== slug);
 const site = getSite(locale);
 const guide = getActivityGuide(locale, slug);
+const guideDates = getGuideDates(`/activities/${slug}/`, locale);
 
 interface Copy {
   activities: string;
@@ -95,6 +98,15 @@ if (guide?.faqs.length) {
   jsonld={jsonld}
   transparentNav
   ogImage={ogImageFor(locale, slug)}
+  article={
+    guideDates
+      ? {
+          datePublished: guideDates.datePublished,
+          dateModified: guideDates.dateModified,
+          headline: activity.name,
+        }
+      : undefined
+  }
 >
   <PhotoHero title={activity.name} lede={activity.tagline} photo={category.photos[0]}>
     <Fragment slot="eyebrow">
@@ -108,6 +120,7 @@ if (guide?.faqs.length) {
     <div class="container">
       <div class="grid grid-2" style="align-items: start; gap: clamp(32px, 5vw, 72px);">
         <div class="prose">
+          {guideDates && <GuideUpdated locale={locale} dateModified={guideDates.dateModified} />}
           <p class="lede" style="color: var(--ink);">{activity.intro}</p>
           {guide?.followUp.map((paragraph) => <p set:html={paragraph} />)}
 

@@ -2094,6 +2094,15 @@ a.card:hover {
   margin-top: clamp(28px, 4vw, 48px);
 }
 
+.guide-updated {
+  margin: 0 0 1.15rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.prose .guide-updated {
+  color: var(--ink-soft);
+}
+
 /* ---------- placeholder (no screenshots yet) ----------------------------- */
 
 /* Deliberately schematic. It illustrates the shape of the experience and must

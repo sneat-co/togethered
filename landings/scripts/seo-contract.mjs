@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isPrivateApp, isPublicNight } from '../app-paths.mjs';
+import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -227,8 +228,106 @@ async function assertBuiltPages() {
     fail('app path classification drifted');
   }
 
+  assertGuideArticles(pages);
   console.log(`SEO files: ${pages.size} sitemap URLs checked.`);
 }
+
+function routeKey(loc) {
+  const pathname = new URL(loc).pathname;
+  if (pathname === '/') return '/';
+  return pathname.replace(/^\/(en|ru)(?=\/)/, '') || '/';
+}
+
+function pageLocale(loc) {
+  const pathname = new URL(loc).pathname;
+  if (pathname === '/' || pathname === '/en/' || pathname.startsWith('/en/')) return 'en';
+  if (pathname === '/ru/' || pathname.startsWith('/ru/')) return 'ru';
+  return '';
+}
+
+function jsonLdNodes(html) {
+  const nodes = [];
+  const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const block of blocks) {
+    let data;
+    try {
+      data = JSON.parse(block[1]);
+    } catch (error) {
+      throw new Error(`JSON-LD did not parse: ${error instanceof Error ? error.message : error}`, { cause: error });
+    }
+    if (data && Array.isArray(data['@graph'])) nodes.push(...data['@graph']);
+    else if (data) nodes.push(data);
+  }
+  return nodes;
+}
+
+function isIso8601(value) {
+  if (typeof value !== 'string') return false;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(value)) return false;
+  return !Number.isNaN(Date.parse(value));
+}
+
+function metaProperty(html, property) {
+  for (const tag of tags(html, 'meta')) {
+    if (attr(tag, 'property').toLowerCase() === property) return attr(tag, 'content').trim();
+  }
+  return '';
+}
+
+function isArticle(node) {
+  const type = node && node['@type'];
+  return type === 'Article' || (Array.isArray(type) && type.includes('Article'));
+}
+
+function assertGuideArticles(pages) {
+  const expectedRoutes = new Set(Object.keys(GUIDE_PAGES));
+  let guidePagesSeen = 0;
+
+  for (const [loc, page] of pages) {
+    const route = routeKey(loc);
+    const expected = GUIDE_PAGES[route]?.[pageLocale(loc)];
+    let nodes;
+    try {
+      nodes = jsonLdNodes(page.html);
+    } catch (error) {
+      fail(`${loc} ${error instanceof Error ? error.message : error}`);
+      continue;
+    }
+    const articles = nodes.filter(isArticle);
+    if (!expected) {
+      if (articles.length) fail(`${loc} has an Article JSON-LD node but is not an opted-in guide`);
+      continue;
+    }
+    guidePagesSeen += 1;
+    if (articles.length !== 1) {
+      fail(`${loc} should have exactly one Article JSON-LD node, found ${articles.length}`);
+      continue;
+    }
+    const article = articles[0];
+    if (!isIso8601(article.datePublished) || !isIso8601(article.dateModified)) {
+      fail(`${loc} Article dates are not ISO 8601 instants (datePublished=${article.datePublished}, dateModified=${article.dateModified})`);
+    } else if (Date.parse(article.datePublished) > Date.parse(article.dateModified)) {
+      fail(`${loc} datePublished ${article.datePublished} is after dateModified ${article.dateModified}`);
+    }
+    if (article.datePublished !== expected.datePublished || article.dateModified !== expected.dateModified) {
+      fail(`${loc} Article dates ${article.datePublished} / ${article.dateModified} do not match guide-pages.mjs`);
+    }
+    const publishedMeta = metaProperty(page.html, 'article:published_time');
+    const modifiedMeta = metaProperty(page.html, 'article:modified_time');
+    if (publishedMeta !== expected.datePublished) {
+      fail(`${loc} article:published_time is ${publishedMeta || '(missing)'}`);
+    }
+    if (modifiedMeta !== expected.dateModified) {
+      fail(`${loc} article:modified_time is ${modifiedMeta || '(missing)'}`);
+    }
+  }
+
+  const expectedCount = expectedRoutes.size * 2; // en + ru
+  if (guidePagesSeen !== expectedCount) {
+    fail(`expected ${expectedCount} opted-in guide pages in the sitemap, found ${guidePagesSeen}`);
+  }
+}
+
 
 async function withWrangler(check) {
   const state = await mkdtemp(path.join(tmpdir(), 'togethered-wrangler-'));

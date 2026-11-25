@@ -7,6 +7,8 @@ import EcosystemLadder from '../../components/EcosystemLadder.astro';
 import { Image } from 'astro:assets';
 import { getPagePhotos } from '../../i18n/data';
 import { localeHref, localeParams, type LangCode } from '../../i18n/languages';
+import GuideUpdated from '../../components/GuideUpdated.astro';
+import { getGuideDates } from '../../data/guide-pages.mjs';
 
 export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
 
@@ -239,6 +241,7 @@ const COPY: Record<LangCode, Copy> = {
   },
 };
 const c = COPY[locale];
+const guideDates = getGuideDates('/how-it-works/', locale);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
 const jsonld = [
@@ -257,6 +260,15 @@ const jsonld = [
   description={c.metaDescription}
   transparentNav
   jsonld={jsonld}
+  article={
+    guideDates
+      ? {
+          datePublished: guideDates.datePublished,
+          dateModified: guideDates.dateModified,
+          headline: c.heroTitle,
+        }
+      : undefined
+  }
 >
   <PhotoHero
     title={c.heroTitle}
@@ -272,6 +284,7 @@ const jsonld = [
 
   <section class="section">
     <div class="container-narrow prose">
+      {guideDates && <GuideUpdated locale={locale} dateModified={guideDates.dateModified} />}
       <p set:html={c.introBody} />
       <h2>{c.whatH}</h2>
       <p set:html={c.whatBody} />
