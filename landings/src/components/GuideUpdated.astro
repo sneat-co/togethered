@@ -1,0 +1,27 @@
+---
+/**
+ * A short "Updated <date>" line for opted-in guide pages. Dates are ISO 8601
+ * instants formatted as a localised calendar day in UTC, matching the git
+ * history dates stored in src/data/guide-pages.mjs.
+ */
+import type { LangCode } from '../i18n/languages';
+
+interface Props {
+  locale: LangCode;
+  dateModified: string;
+}
+
+const { locale, dateModified } = Astro.props;
+const formatted = new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(dateModified));
+const prefix = locale === 'ru' ? 'Обновлено' : 'Updated';
+---
+
+<p class="guide-updated">
+  {prefix}{' '}
+  <time datetime={dateModified}>{formatted}</time>
+</p>
