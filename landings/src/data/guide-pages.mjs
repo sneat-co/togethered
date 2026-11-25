@@ -1,55 +1,71 @@
 /**
  * Opt-in long-form guides that emit Article JSON-LD and an "Updated" line.
  *
- * Dates are set by hand from git history of the pull request that first
- * published the guide content (datePublished) and of the last pull request
- * that changed that page's visible guide copy (dateModified). They are not
- * derived from build time, so a routine deploy does not move them.
+ * Dates are set by hand from git history and are not derived from build time,
+ * so a routine deploy does not move them.
+ *
+ * datePublished is when each URL first served content on main (following the
+ * July 2026 landings migration and the /en + /ru move). dateModified is the
+ * last pull request that changed that page's visible guide copy.
  *
  * Keys are locale-independent routes (the same values localeHref() takes).
- * Both /en/… and /ru/… pages share these dates because they carry the same
- * guide, updated together.
+ * English and Russian can differ: /en/… follows the unprefixed July URLs;
+ * /ru/… first went live when Russian routing landed on main the next day.
  *
- * Sources (committer dates, ISO 8601, from sneat-co/togethered on main):
+ * Sources (committer dates converted to UTC ISO 8601, sneat-co/togethered,
+ * first-parent of main):
  *
- *   /how-it-works/
- *     datePublished  2026-11-17T11:01:34Z  merge 9641f5e, PR #122
- *                    (guide content first landed in e343acc the same day;
- *                    98d615a tightened the example to live bot behaviour
- *                    before the merge. The URL itself is older: the short
- *                    page existed from the landings migration in July 2026.
- *                    Article dates describe the long-form guide, not the
- *                    original promo.)
+ *   English (/en/how-it-works/, /en/activities/dungeons-and-dragons/,
+ *            /en/activities/board-games/)
+ *     datePublished  2026-07-16T08:59:19Z  2b8719e70aae7a91ca6952f0b1935de9f19284e1
+ *                    (committer 2026-07-16T09:59:19+01:00). This commit is on
+ *                    first-parent of main and first served the pages at the
+ *                    unprefixed paths /how-it-works/, /activities/board-games/
+ *                    and /activities/dungeons-and-dragons/. Those paths were
+ *                    renamed to /en/… when Russian routing landed.
+ *
+ *   Russian (/ru/how-it-works/, /ru/activities/dungeons-and-dragons/,
+ *            /ru/activities/board-games/)
+ *     datePublished  2026-07-17T17:45:41Z  1997b286e73f48f5caac362e64e8eba5f90fcb2d
+ *                    (committer 2026-07-17T18:45:41+01:00), "Merge branch
+ *                    'feat/i18n-russian'". This is the first first-parent
+ *                    commit on main that contains
+ *                    60176cb15ab23105159c349efa4dc737bf2b0095, which moved
+ *                    pages to /en/… and /ru/… . 60176cb itself is not on
+ *                    first-parent of main.
+ *
+ *   All six pages
  *     dateModified   2026-11-24T10:44:43Z  merge 2122e39, PR #127
- *                    (internal links added in #126 and #127; #127 is last.)
- *
- *   /activities/dungeons-and-dragons/
- *     datePublished  2026-11-23T11:31:32Z  merge 69a766b, PR #126
- *                    (guide first committed as de1fc0e the same day.)
- *     dateModified   2026-11-24T10:44:43Z  merge 2122e39, PR #127
- *                    (follow-up link text on the D&D guide was updated.)
- *
- *   /activities/board-games/
- *     datePublished  2026-11-24T10:44:43Z  merge 2122e39, PR #127
- *                    (guide first committed as 9ccbd0b the same day.)
- *     dateModified   2026-11-24T10:44:43Z  no later content change.
+ *                    (board-games guide first landed; D&D follow-up link
+ *                    text; How it works gained a board-games link).
  */
+const DATE_MODIFIED = '2026-11-24T10:44:43Z';
+const PUBLISHED_EN = '2026-07-16T08:59:19Z';
+const PUBLISHED_RU = '2026-07-17T17:45:41Z';
+
+function localeDates(datePublished) {
+  return { datePublished, dateModified: DATE_MODIFIED };
+}
+
 export const GUIDE_PAGES = {
   '/how-it-works/': {
-    datePublished: '2026-11-17T11:01:34Z',
-    dateModified: '2026-11-24T10:44:43Z',
+    en: localeDates(PUBLISHED_EN),
+    ru: localeDates(PUBLISHED_RU),
   },
   '/activities/dungeons-and-dragons/': {
-    datePublished: '2026-11-23T11:31:32Z',
-    dateModified: '2026-11-24T10:44:43Z',
+    en: localeDates(PUBLISHED_EN),
+    ru: localeDates(PUBLISHED_RU),
   },
   '/activities/board-games/': {
-    datePublished: '2026-11-24T10:44:43Z',
-    dateModified: '2026-11-24T10:44:43Z',
+    en: localeDates(PUBLISHED_EN),
+    ru: localeDates(PUBLISHED_RU),
   },
 };
 
-/** @param {string} route locale-independent path, e.g. '/how-it-works/' */
-export function getGuideDates(route) {
-  return GUIDE_PAGES[route];
+/**
+ * @param {string} route locale-independent path, e.g. '/how-it-works/'
+ * @param {'en' | 'ru'} locale
+ */
+export function getGuideDates(route, locale) {
+  return GUIDE_PAGES[route]?.[locale];
 }

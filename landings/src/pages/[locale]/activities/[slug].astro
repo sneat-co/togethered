@@ -35,7 +35,7 @@ const category = getCategory(locale, activity.category)!;
 const siblings = activitiesIn(locale, activity.category).filter((a) => a.slug !== slug);
 const site = getSite(locale);
 const guide = getActivityGuide(locale, slug);
-const guideDates = getGuideDates(`/activities/${slug}/`);
+const guideDates = getGuideDates(`/activities/${slug}/`, locale);
 
 interface Copy {
   activities: string;

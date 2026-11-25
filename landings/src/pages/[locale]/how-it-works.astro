@@ -241,7 +241,7 @@ const COPY: Record<LangCode, Copy> = {
   },
 };
 const c = COPY[locale];
-const guideDates = getGuideDates('/how-it-works/');
+const guideDates = getGuideDates('/how-it-works/', locale);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
 const jsonld = [

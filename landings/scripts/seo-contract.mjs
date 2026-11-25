@@ -238,6 +238,13 @@ function routeKey(loc) {
   return pathname.replace(/^\/(en|ru)(?=\/)/, '') || '/';
 }
 
+function pageLocale(loc) {
+  const pathname = new URL(loc).pathname;
+  if (pathname === '/' || pathname === '/en/' || pathname.startsWith('/en/')) return 'en';
+  if (pathname === '/ru/' || pathname.startsWith('/ru/')) return 'ru';
+  return '';
+}
+
 function jsonLdNodes(html) {
   const nodes = [];
   const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
@@ -278,7 +285,7 @@ function assertGuideArticles(pages) {
 
   for (const [loc, page] of pages) {
     const route = routeKey(loc);
-    const expected = GUIDE_PAGES[route];
+    const expected = GUIDE_PAGES[route]?.[pageLocale(loc)];
     let nodes;
     try {
       nodes = jsonLdNodes(page.html);
