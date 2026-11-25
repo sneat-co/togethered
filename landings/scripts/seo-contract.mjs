@@ -246,7 +246,7 @@ function jsonLdNodes(html) {
     try {
       data = JSON.parse(block[1]);
     } catch (error) {
-      throw new Error(`JSON-LD did not parse: ${error instanceof Error ? error.message : error}`);
+      throw new Error(`JSON-LD did not parse: ${error instanceof Error ? error.message : error}`, { cause: error });
     }
     if (data && Array.isArray(data['@graph'])) nodes.push(...data['@graph']);
     else if (data) nodes.push(data);
