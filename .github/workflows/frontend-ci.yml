@@ -36,6 +36,7 @@ jobs:
           working-directory: landings
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm test
       - run: node scripts/seo-contract.mjs
 
   # Same build the deploy workflow runs (`pnpm build` in landings, after

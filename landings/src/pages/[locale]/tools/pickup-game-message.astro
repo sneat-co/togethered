@@ -1,0 +1,454 @@
+---
+/**
+ * Free, ungated pickup-game message generator.
+ *
+ * Runs entirely in the browser. The form is not a submitting <form>, values
+ * are never written to the URL, and the generator module performs no network
+ * or storage I/O. A static default is rendered in HTML so the page still
+ * shows usable example messages with JavaScript disabled.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { localeHref, localeParams, type LangCode } from '../../../i18n/languages';
+import { activitiesIn } from '../../../i18n/data';
+import {
+  VARIANTS,
+  WEEKDAY_ORDER,
+  buildMessages,
+  defaultInput,
+  weekdayLabel,
+} from '../../../tools/pickup-game-message.mjs';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const sports = activitiesIn(locale, 'field-games');
+const defaults = defaultInput(locale);
+const defaultMessages = buildMessages(defaults, locale);
+const footballHref = localeHref(locale, '/activities/football/');
+const basketballHref = localeHref(locale, '/activities/basketball/');
+const howItWorksHref = localeHref(locale, '/how-it-works/');
+const chatBotsHref = localeHref(locale, '/chat-bots/');
+const spotsHref = localeHref(locale, '/spots/');
+
+interface Faq {
+  q: string;
+  a: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  lede: string;
+  introHtml: string;
+  generatorHeading: string;
+  privacy: string;
+  fields: {
+    sport: string;
+    weekday: string;
+    time: string;
+    place: string;
+    minPlayers: string;
+    maxPlayers: string;
+    haveSoFar: string;
+    bring: string;
+    replyWording: string;
+  };
+  variants: Record<(typeof VARIANTS)[number], string>;
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  tipsHeading: string;
+  tips: string[];
+  productHeading: string;
+  productHtml: string;
+  faqHeading: string;
+  faqs: Faq[];
+  ctaHeading: string;
+  ctaCopy: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Pickup game message template — free generator',
+    metaDescription:
+      "A free pickup game message template for your football group chat. Generate a who's-in message in the browser — no signup, nothing is stored or sent.",
+    eyebrow: 'Free tool',
+    title: 'Pickup game message template',
+    lede: 'Write the message you post in a group chat to get a casual game together. Free, no signup, and it never leaves your browser.',
+    introHtml: `A <strong>pickup game</strong> is an informal game among whoever turns up, with no fixed team or league. A <strong>minimum player count</strong>, sometimes called a <strong>quorum</strong>, is the smallest number of players needed for the game to go ahead. A <strong>group chat</strong> here means the Telegram- or WhatsApp-style chat the group already uses. This free generator writes a pickup game message template you can paste into that chat — for <a href="${footballHref}">football</a>, <a href="${basketballHref}">basketball</a>, or another casual game. If you would rather see who is coming without running the thread, <a href="${howItWorksHref}">how ToGethered works</a> explains the live Telegram bot.`,
+    generatorHeading: 'Message generator',
+    privacy:
+      'This runs entirely in your browser. Nothing you type is sent, stored, logged, or added to the URL.',
+    fields: {
+      sport: 'Sport',
+      weekday: 'Day',
+      time: 'Time',
+      place: 'Place (a general name is enough)',
+      minPlayers: 'Minimum players',
+      maxPlayers: 'Maximum players (optional)',
+      haveSoFar: 'Players in so far (optional)',
+      bring: 'What to bring (optional)',
+      replyWording: 'Reply wording',
+    },
+    variants: {
+      'first-call': 'First call',
+      reminder: 'Reminder the day before',
+      short: "We're short",
+      'game-on': 'Game is on',
+      'game-off': 'Game is off',
+    },
+    copy: 'Copy',
+    copied: 'Copied',
+    copyFailed: 'Copy failed — select the text instead',
+    tipsHeading: 'Tips for getting enough players',
+    tips: [
+      'Post at a consistent time, so people know when to look at the chat.',
+      'Set a cut-off ("please reply by Friday noon") so you can decide while there is still time to change plans.',
+      'State the minimum player count in the first message, so it is obvious when the game is at risk.',
+      'Follow up with anyone who said maybe. A short, direct check is enough.',
+      'Send a reminder the day before, and if you are short, say exactly how many more people you need.',
+    ],
+    productHeading: 'How ToGethered helps with the same job',
+    productHtml: `The template above is for a message you still post yourself in the group chat. If you want the same job without chasing the thread, the <a href="${chatBotsHref}">ToGethered Telegram bot</a> can do it. A <a href="${spotsHref}">spot</a> is a place the group comes back to. Anyone can post an <strong>intent</strong> — a plan to be there on a day, with how likely they are — and people who follow the spot see the likely headcount before they travel. Lift offers can sit on the same session. <a href="${howItWorksHref}">How it works</a> walks through that flow. WhatsApp is not a live ToGethered channel; paste the message into whichever chat the group already uses.`,
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'What is a pickup game message template?',
+        a: 'A pickup game message template is a ready-made group chat message you can copy to call a casual game, remind people, say you are short, or announce that the game is on or off. This page fills one in from the details you type.',
+      },
+      {
+        q: 'Does this store or send what I type?',
+        a: 'No. The generator runs in your browser. Nothing is sent to a server, saved in localStorage or cookies, or added to the URL. There is no signup.',
+      },
+      {
+        q: 'Can I use this for a football group message?',
+        a: 'Yes. Football is the default example, and you can also choose basketball or hockey. After you copy the text, you can edit any detail before you paste it into the chat.',
+      },
+      {
+        q: 'Do I need an account?',
+        a: 'No. There is no account and no signup. Copy the text and paste it into the group chat you already use.',
+      },
+      {
+        q: 'How does ToGethered fit in?',
+        a: 'The template is for the message you still post yourself. ToGethered is a Telegram bot that can do the same job inside the bot: a spot, an intent with how likely you are, and a visible headcount, without running the chat thread.',
+      },
+    ],
+    ctaHeading: 'Prefer not to run the group chat?',
+    ctaCopy:
+      'Open the ToGethered Telegram bot, add the usual pitch as a spot, and let people say when they are going.',
+  },
+  ru: {
+    metaTitle: 'Шаблон сообщения для дворовой игры — бесплатно',
+    metaDescription:
+      'Бесплатный шаблон сообщения для дворовой игры и футбольного чата. Соберите текст в браузере — без регистрации, ничего не отправляется и не хранится.',
+    eyebrow: 'Бесплатный инструмент',
+    title: 'Шаблон сообщения для дворовой игры',
+    lede: 'Соберите сообщение в групповой чат, чтобы созвать дворовую игру. Бесплатно, без регистрации, всё остаётся в браузере.',
+    introHtml: `<strong>Дворовая (открытая) игра</strong>, по-английски pickup game, — это неформальная игра среди тех, кто пришёл, без постоянного состава и лиги. <strong>Минимум игроков</strong>, или <strong>кворум</strong>, — наименьшее число людей, при котором игра состоится. <strong>Групповой чат</strong> в этом контексте — чат в Telegram, WhatsApp или похожем мессенджере, которым группа уже пользуется. Этот бесплатный генератор собирает шаблон сообщения, который можно вставить в такой чат — для <a href="${footballHref}">футбола</a>, <a href="${basketballHref}">баскетбола</a> или другой дворовой игры. Если удобнее видеть, кто придёт, не ведя переписку, в разделе <a href="${howItWorksHref}">как это работает</a> описан живой Telegram-бот ToGethered.`,
+    generatorHeading: 'Генератор сообщений',
+    privacy:
+      'Всё работает только в вашем браузере. То, что вы вводите, не отправляется, не сохраняется, не пишется в журнал и не попадает в адресную строку.',
+    fields: {
+      sport: 'Вид спорта',
+      weekday: 'День',
+      time: 'Время',
+      place: 'Место (достаточно общего названия)',
+      minPlayers: 'Минимум игроков',
+      maxPlayers: 'Максимум игроков (необязательно)',
+      haveSoFar: 'Уже подтвердились (необязательно)',
+      bring: 'Что взять с собой (необязательно)',
+      replyWording: 'Как просить ответ',
+    },
+    variants: {
+      'first-call': 'Первый сбор',
+      reminder: 'Напоминание накануне',
+      short: 'Не хватает людей',
+      'game-on': 'Игра состоится',
+      'game-off': 'Игра не состоится',
+    },
+    copy: 'Копировать',
+    copied: 'Скопировано',
+    copyFailed: 'Не скопировалось — выделите текст вручную',
+    tipsHeading: 'Как набрать достаточно игроков',
+    tips: [
+      'Пишите в чат в одно и то же время, чтобы люди знали, когда туда заглянуть.',
+      'Поставьте крайний срок («ответьте до пятницы к полудню»), чтобы решение можно было принять, пока ещё есть время изменить планы.',
+      'Укажите минимум игроков уже в первом сообщении — тогда сразу видно, когда игра под угрозой.',
+      'Напишите тем, кто ответил «может быть». Короткой прямой проверки достаточно.',
+      'Напомните накануне, а если людей не хватает, скажите точно, сколько ещё нужно.',
+    ],
+    productHeading: 'Как ToGethered помогает с той же задачей',
+    productHtml: `Шаблон выше — для сообщения, которое вы по-прежнему сами отправляете в групповой чат. Если ту же задачу хочется решить, не гоняясь за перепиской, это умеет <a href="${chatBotsHref}">Telegram-бот ToGethered</a>. <a href="${spotsHref}">Место</a> — точка, куда группа возвращается. Любой может опубликовать <strong>план</strong> (намерение быть там в определённый день и насколько это вероятно), а те, кто следит за местом, видят вероятное число игроков до того, как выехать. Предложение подвезти можно повесить на ту же сессию. Подробности — в разделе <a href="${howItWorksHref}">как это работает</a>. WhatsApp у ToGethered сейчас не подключён: вставьте сообщение в тот чат, которым группа уже пользуется.`,
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Что такое шаблон сообщения для дворовой игры?',
+        a: 'Это готовый текст для группового чата: созвать игру, напомнить, сказать, что людей не хватает, или объявить, что игра состоится или не состоится. Эта страница заполняет шаблон по тем данным, которые вы вводите.',
+      },
+      {
+        q: 'Сохраняется или отправляется ли то, что я ввожу?',
+        a: 'Нет. Генератор работает в браузере. Ничего не уходит на сервер, не пишется в localStorage или cookie и не попадает в адресную строку. Регистрация не нужна.',
+      },
+      {
+        q: 'Можно ли собрать сообщение в футбольный чат?',
+        a: 'Да. Футбол стоит в примере по умолчанию, можно также выбрать баскетбол или хоккей. После копирования любой фрагмент можно поправить перед тем, как вставить текст в чат.',
+      },
+      {
+        q: 'Нужен ли аккаунт?',
+        a: 'Нет. Нет ни аккаунта, ни регистрации. Скопируйте текст и вставьте его в тот групповой чат, которым вы уже пользуетесь.',
+      },
+      {
+        q: 'При чём здесь ToGethered?',
+        a: 'Шаблон — для сообщения, которое вы по-прежнему отправляете сами. ToGethered — это Telegram-бот, который решает ту же задачу внутри бота: место, план с вероятностью прихода и видимое число игроков, без ведения переписки в чате.',
+      },
+    ],
+    ctaHeading: 'Не хотите вести групповой чат?',
+    ctaCopy:
+      'Откройте Telegram-бота ToGethered, добавьте привычное поле как место и пусть люди сами скажут, когда придут.',
+  },
+};
+const c = COPY[locale];
+const defaultSportSlug =
+  sports.find((s) => s.name === defaults.sport)?.slug ??
+  sports.find((s) => s.slug === 'football')?.slug ??
+  sports[0]?.slug;
+
+const jsonld = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} jsonld={jsonld}>
+  <PageHero eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <p set:html={c.introHtml} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;" aria-labelledby="pickup-generator-heading">
+    <div class="container-narrow">
+      <h2 id="pickup-generator-heading" class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">
+        {c.generatorHeading}
+      </h2>
+      <p class="pickup-privacy">{c.privacy}</p>
+
+      <div
+        class="pickup-tool"
+        data-pickup-tool
+        data-locale={locale}
+        data-copy-label={c.copy}
+        data-copied-label={c.copied}
+        data-copy-failed-label={c.copyFailed}
+      >
+        <div class="pickup-fields">
+          <label class="pickup-field">
+            <span>{c.fields.sport}</span>
+            <select data-field="sport" autocomplete="off">
+              {
+                sports.map((sport) => (
+                  <option value={sport.slug} selected={sport.slug === defaultSportSlug}>
+                    {sport.name}
+                  </option>
+                ))
+              }
+            </select>
+          </label>
+          <label class="pickup-field">
+            <span>{c.fields.weekday}</span>
+            <select data-field="weekday" autocomplete="off">
+              {
+                WEEKDAY_ORDER.map((day) => (
+                  <option value={day} selected={day === defaults.weekday}>
+                    {weekdayLabel(day, locale)}
+                  </option>
+                ))
+              }
+            </select>
+          </label>
+          <label class="pickup-field">
+            <span>{c.fields.time}</span>
+            <input type="time" data-field="time" value={String(defaults.time)} autocomplete="off" />
+          </label>
+          <label class="pickup-field pickup-field-wide">
+            <span>{c.fields.place}</span>
+            <input type="text" data-field="place" value={String(defaults.place)} autocomplete="off" />
+          </label>
+          <label class="pickup-field">
+            <span>{c.fields.minPlayers}</span>
+            <input
+              type="number"
+              inputmode="numeric"
+              min="2"
+              data-field="minPlayers"
+              value={String(defaults.minPlayers)}
+              autocomplete="off"
+            />
+          </label>
+          <label class="pickup-field">
+            <span>{c.fields.maxPlayers}</span>
+            <input
+              type="number"
+              inputmode="numeric"
+              min="2"
+              data-field="maxPlayers"
+              value={String(defaults.maxPlayers)}
+              autocomplete="off"
+            />
+          </label>
+          <label class="pickup-field">
+            <span>{c.fields.haveSoFar}</span>
+            <input
+              type="number"
+              inputmode="numeric"
+              min="0"
+              data-field="haveSoFar"
+              value={String(defaults.haveSoFar)}
+              autocomplete="off"
+            />
+          </label>
+          <label class="pickup-field pickup-field-wide">
+            <span>{c.fields.bring}</span>
+            <input type="text" data-field="bring" value={String(defaults.bring)} autocomplete="off" />
+          </label>
+          <label class="pickup-field pickup-field-wide">
+            <span>{c.fields.replyWording}</span>
+            <input
+              type="text"
+              data-field="replyWording"
+              value={String(defaults.replyWording)}
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div class="pickup-messages">
+          {
+            VARIANTS.map((variant) => (
+              <article class="pickup-message" data-variant={variant}>
+                <div class="pickup-message-head">
+                  <h3>{c.variants[variant]}</h3>
+                  <button type="button" class="btn btn-ink" data-copy>
+                    {c.copy}
+                  </button>
+                </div>
+                <pre data-output>{defaultMessages[variant]}</pre>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container-narrow prose">
+      <h2>{c.tipsHeading}</h2>
+      <ul>
+        {c.tips.map((tip) => <li>{tip}</li>)}
+      </ul>
+
+      <h2>{c.productHeading}</h2>
+      <p set:html={c.productHtml} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">{c.faqHeading}</h2>
+      {
+        c.faqs.map((f, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand locale={locale} heading={c.ctaHeading} copy={c.ctaCopy} />
+</BaseLayout>
+
+<script>
+  import { buildMessages } from '../../../tools/pickup-game-message.mjs';
+
+  const root = document.querySelector('[data-pickup-tool]');
+  if (root instanceof HTMLElement) {
+    const locale = root.dataset.locale === 'ru' ? 'ru' : 'en';
+    const copyLabel = root.dataset.copyLabel ?? 'Copy';
+    const copiedLabel = root.dataset.copiedLabel ?? 'Copied';
+    const copyFailedLabel = root.dataset.copyFailedLabel ?? 'Copy failed';
+
+    const fieldValue = (name: string) => {
+      const el = root.querySelector(`[data-field="${name}"]`);
+      if (el instanceof HTMLSelectElement) {
+        if (name === 'sport') {
+          return el.selectedOptions[0]?.textContent?.trim() ?? '';
+        }
+        return el.value.trim();
+      }
+      if (el instanceof HTMLInputElement) return el.value.trim();
+      return '';
+    };
+
+    const readInput = () => ({
+      sport: fieldValue('sport'),
+      weekday: fieldValue('weekday'),
+      time: fieldValue('time'),
+      place: fieldValue('place'),
+      minPlayers: fieldValue('minPlayers'),
+      maxPlayers: fieldValue('maxPlayers'),
+      haveSoFar: fieldValue('haveSoFar'),
+      bring: fieldValue('bring'),
+      replyWording: fieldValue('replyWording'),
+    });
+
+    const render = () => {
+      const messages = buildMessages(readInput(), locale);
+      for (const [variant, text] of Object.entries(messages)) {
+        const output = root.querySelector(`[data-variant="${variant}"] [data-output]`);
+        if (output) output.textContent = text;
+      }
+    };
+
+    root.addEventListener('input', render);
+    root.addEventListener('change', render);
+
+    const copyText = async (text: string) => {
+      if (!navigator.clipboard?.writeText) return false;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    for (const button of root.querySelectorAll('[data-copy]')) {
+      if (!(button instanceof HTMLButtonElement)) continue;
+      button.addEventListener('click', async () => {
+        const article = button.closest('[data-variant]');
+        const output = article?.querySelector('[data-output]');
+        const text = output?.textContent ?? '';
+        const ok = text ? await copyText(text) : false;
+        button.textContent = ok ? copiedLabel : copyFailedLabel;
+        window.setTimeout(() => {
+          button.textContent = copyLabel;
+        }, 2000);
+      });
+    }
+  }
+</script>

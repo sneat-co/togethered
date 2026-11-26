@@ -9,6 +9,7 @@
     "seo": "node scripts/seo-contract.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test src/tools/*.test.mjs",
     "deploy": "pnpm build && wrangler deploy",
     "deploy:preview": "pnpm build && wrangler versions upload",
     "og:generate": "node scripts/make-og.mjs",

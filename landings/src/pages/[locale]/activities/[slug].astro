@@ -64,6 +64,18 @@ const COPY: Record<LangCode, Copy> = {
 const c = COPY[locale];
 
 const activitiesHref = localeHref(locale, '/activities/');
+const toolHref = localeHref(locale, '/tools/pickup-game-message/');
+const TOOL_NOTE: Partial<Record<string, Record<LangCode, string>>> = {
+  football: {
+    en: `If you still put the call out in a group chat, a free <a href="${toolHref}">pickup game message template</a> can help you write the first message, a reminder, or a we're-short note — it runs in the browser and stores nothing.`,
+    ru: `Если набор в игру вы по-прежнему ведёте в групповом чате, бесплатный <a href="${toolHref}">шаблон сообщения для дворовой игры</a> поможет написать первый сбор, напоминание или короткую просьбу ещё о двух игроках — всё работает в браузере и ничего не сохраняет.`,
+  },
+  basketball: {
+    en: `If you still organise the headcount in a group chat, use the free <a href="${toolHref}">pickup game message template</a> to draft a who's-in message for the court — nothing is sent or stored.`,
+    ru: `Если явку вы по-прежнему собираете в групповом чате, бесплатный <a href="${toolHref}">шаблон сообщения для дворовой игры</a> поможет набросать текст «кто будет?» для площадки — ничего не отправляется и не сохраняется.`,
+  },
+};
+const toolNote = TOOL_NOTE[slug]?.[locale];
 
 const jsonld: Record<string, unknown>[] = [
   {
@@ -122,6 +134,7 @@ if (guide?.faqs.length) {
         <div class="prose">
           {guideDates && <GuideUpdated locale={locale} dateModified={guideDates.dateModified} />}
           <p class="lede" style="color: var(--ink);">{activity.intro}</p>
+          {toolNote && <p set:html={toolNote} />}
           {guide?.followUp.map((paragraph) => <p set:html={paragraph} />)}
 
           <h2>{c.whyFits}</h2>

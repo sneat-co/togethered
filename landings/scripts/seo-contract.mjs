@@ -1,7 +1,7 @@
 // Pre-deploy SEO contract for togethered.app.
 //
 // Builds the Astro landing, then asserts:
-//   - the sitemap lists 54 URLs and each has a title, meta description,
+//   - the sitemap lists 56 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
 //   - marketing pages are not noindex
 //   - wrangler dev: unknown paths 404, /sitemap.xml 301s, auth/account/private
@@ -18,7 +18,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 54;
+const EXPECTED_URLS = 56;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
