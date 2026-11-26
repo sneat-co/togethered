@@ -461,6 +461,7 @@ export const ruData: DataStrings = {
     footerLinks: {
       '/how-it-works/': 'Как это работает',
       '/activities/': 'Занятия',
+      '/tools/pickup-game-message/': 'Сообщение для дворовой игры',
       '/spots/': 'Места',
       '/chat-bots/': 'Чат-боты',
       '/moments/': 'Моменты ToGethered',

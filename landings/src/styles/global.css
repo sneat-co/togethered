@@ -2103,6 +2103,85 @@ a.card:hover {
   color: var(--ink-soft);
 }
 
+
+/* ---------- pickup game message tool -------------------------------------- */
+
+.pickup-privacy {
+  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+  max-width: 60ch;
+}
+.pickup-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-bottom: 28px;
+}
+.pickup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.pickup-field-wide {
+  grid-column: 1 / -1;
+}
+.pickup-field input,
+.pickup-field select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-xs);
+  padding: 0.65rem 0.8rem;
+  width: 100%;
+}
+.pickup-field input:focus,
+.pickup-field select:focus {
+  outline: 2px solid var(--pine);
+  outline-offset: 1px;
+}
+.pickup-messages {
+  display: grid;
+  gap: 18px;
+}
+.pickup-message {
+  background: var(--canvas-2);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--pine);
+  padding: 1rem 1.15rem 1.1rem;
+}
+.pickup-message-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0.7rem;
+}
+.pickup-message-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'opsz' 40, 'wght' 600;
+  font-size: 1.12rem;
+}
+.pickup-message pre {
+  margin: 0;
+  white-space: pre-wrap;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-family: inherit;
+}
+@media (max-width: 640px) {
+  .pickup-fields {
+    grid-template-columns: 1fr;
+  }
+  .pickup-field-wide {
+    grid-column: auto;
+  }
+}
+
 /* ---------- placeholder (no screenshots yet) ----------------------------- */
 
 /* Deliberately schematic. It illustrates the shape of the experience and must
