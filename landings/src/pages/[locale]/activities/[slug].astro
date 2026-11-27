@@ -77,16 +77,18 @@ const TOOL_NOTE: Partial<Record<string, Record<LangCode, string>>> = {
 };
 const toolNote = TOOL_NOTE[slug]?.[locale];
 
+const activitiesUrl = new URL(activitiesHref, Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const jsonld: Record<string, unknown>[] = [
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: c.activities, item: `${site.url}/activities/` },
+      { '@type': 'ListItem', position: 1, name: c.activities, item: activitiesUrl },
       {
         '@type': 'ListItem',
         position: 2,
         name: activity.name,
-        item: `${site.url}/activities/${slug}/`,
+        item: pageUrl,
       },
     ],
   },
