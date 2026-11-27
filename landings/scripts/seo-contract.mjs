@@ -3,6 +3,9 @@
 // Builds the Astro landing, then asserts:
 //   - the sitemap lists 56 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
+//   - BreadcrumbList item URLs are localized canonical pages (no unprefixed
+//     /activities/… URLs that 301 to /en/), and the last item equals the
+//     page canonical
 //   - marketing pages are not noindex
 //   - wrangler dev: unknown paths 404, /sitemap.xml 301s, auth/account/private
 //     app URLs serve the shell with noindex, public night links serve the
@@ -229,6 +232,7 @@ async function assertBuiltPages() {
   }
 
   assertGuideArticles(pages);
+  assertBreadcrumbUrls(pages);
   console.log(`SEO files: ${pages.size} sitemap URLs checked.`);
 }
 
@@ -277,6 +281,83 @@ function metaProperty(html, property) {
 function isArticle(node) {
   const type = node && node['@type'];
   return type === 'Article' || (Array.isArray(type) && type.includes('Article'));
+}
+
+function isBreadcrumbList(node) {
+  const type = node && node['@type'];
+  return type === 'BreadcrumbList' || (Array.isArray(type) && type.includes('BreadcrumbList'));
+}
+
+function breadcrumbItemUrl(element) {
+  if (!element || typeof element !== 'object') return '';
+  const item = element.item;
+  if (typeof item === 'string') return item;
+  if (item && typeof item === 'object') return item['@id'] || item.url || '';
+  return typeof element['@id'] === 'string' ? element['@id'] : '';
+}
+
+function normalizeSitePageUrl(url) {
+  if (typeof url !== 'string' || !url) return '';
+  const page = url.split('#')[0];
+  if (page === SITE) return `${SITE}/`;
+  return page;
+}
+
+function isHomeUrl(url) {
+  const page = normalizeSitePageUrl(url);
+  return page === `${SITE}/`;
+}
+
+/** Breadcrumb URLs must be this page's locale prefix, or the English home. */
+function isLocalizedOrHome(url, locale) {
+  const page = normalizeSitePageUrl(url);
+  if (!page) return false;
+  if (isHomeUrl(page)) return true;
+  return page === `${SITE}/${locale}/` || page.startsWith(`${SITE}/${locale}/`);
+}
+
+function assertBreadcrumbUrls(pages) {
+  const sitemap = new Set(pages.keys());
+  for (const [loc, page] of pages) {
+    let nodes;
+    try {
+      nodes = jsonLdNodes(page.html);
+    } catch (error) {
+      fail(`${loc} ${error instanceof Error ? error.message : error}`);
+      continue;
+    }
+    const locale = pageLocale(loc);
+    const canonical = canonicalOf(page.html);
+    for (const crumb of nodes.filter(isBreadcrumbList)) {
+      const elements = [...(crumb.itemListElement || [])].sort(
+        (a, b) => (a?.position ?? 0) - (b?.position ?? 0),
+      );
+      if (!elements.length) {
+        fail(`${loc} BreadcrumbList has no items`);
+        continue;
+      }
+      for (const element of elements) {
+        const url = breadcrumbItemUrl(element);
+        if (!url) {
+          fail(`${loc} BreadcrumbList item ${element?.position ?? '?'} has no URL`);
+          continue;
+        }
+        if (!isLocalizedOrHome(url, locale)) {
+          fail(
+            `${loc} breadcrumb ${url} is missing the /${locale}/ prefix or is not a page in this locale`,
+          );
+        }
+        const pageUrl = normalizeSitePageUrl(url);
+        if (!sitemap.has(pageUrl)) {
+          fail(`${loc} breadcrumb ${url} is not a sitemap/canonical URL`);
+        }
+      }
+      const last = breadcrumbItemUrl(elements[elements.length - 1]);
+      if (last !== canonical) {
+        fail(`${loc} final breadcrumb ${last} does not match the canonical ${canonical}`);
+      }
+    }
+  }
 }
 
 function assertGuideArticles(pages) {
