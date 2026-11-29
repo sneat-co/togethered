@@ -25,7 +25,7 @@ jobs:
 
   landing-seo:
     name: landing SEO contract
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
     defaults:
       run:
         working-directory: landings
@@ -45,7 +45,7 @@ jobs:
   # that blocks production.
   landing-deploy-build:
     name: landing deploy build
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v7
       - uses: sneat-co/cicd/actions/setup-pnpm-node@main
