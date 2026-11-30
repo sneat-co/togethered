@@ -1,0 +1,399 @@
+---
+/**
+ * Free, ungated board-game night checklist.
+ *
+ * The list is static HTML, so it still prints with JavaScript off. Ticks are
+ * restored from localStorage in this browser only: nothing is sent, and the
+ * plain-text copy is built by the side-effect-free checklist module.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { localeHref, localeParams, type LangCode } from '../../../i18n/languages';
+import { checklistText, howToSteps, sectionsFor } from '../../../tools/game-night-checklist.mjs';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const sections = sectionsFor(locale);
+const plain = checklistText(locale);
+const boardGamesHref = localeHref(locale, '/activities/board-games/');
+const dndHref = localeHref(locale, '/activities/dungeons-and-dragons/');
+const howItWorksHref = localeHref(locale, '/how-it-works/');
+const spotsHref = localeHref(locale, '/spots/');
+const chatBotsHref = localeHref(locale, '/chat-bots/');
+const pickupHref = localeHref(locale, '/tools/pickup-game-message/');
+
+interface Faq {
+  q: string;
+  a: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  crumb: string;
+  title: string;
+  introHtml: string;
+  checklistHeading: string;
+  privacy: string;
+  plainHeading: string;
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  clear: string;
+  recurringHeading: string;
+  recurringHtml: string;
+  productHeading: string;
+  productHtml: string;
+  relatedHeading: string;
+  relatedHtml: string;
+  faqHeading: string;
+  faqs: Faq[];
+  ctaHeading: string;
+  ctaCopy: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Board game night checklist — free printable for a regular games night',
+    metaDescription:
+      'Free board game night checklist for a recurring games night: stable slot, backup game, who brings what, and the next date. Print or copy it — no signup.',
+    crumb: 'Game night checklist',
+    title: 'Board game night checklist',
+    introHtml: `A <a href="${boardGamesHref}"><strong>games night</strong></a> is a regular evening when the same people meet to play board games, not a one-off party. A <strong>table</strong> is one group playing one game. An <a href="${howItWorksHref}"><strong>intent</strong></a> is one person's plan to be there on a date, with how likely they are. A <a href="${spotsHref}"><strong>spot</strong></a> is a place the group comes back to. A <a href="${howItWorksHref}"><strong>spot-day</strong></a> is everyone's intents for one spot on one date, which shows whether a table is likely to form. A <strong>stable slot</strong> is that same night and that same place. <a href="${dndHref}"><strong>D&amp;D (Dungeons &amp; Dragons)</strong></a> is a tabletop role-playing game, and this list works when that group meets too. This free board game night checklist is a game night planning template for a recurring game night.`,
+    checklistHeading: 'Printable checklist',
+    privacy:
+      'Ticks are saved in this browser only (in local storage) and are not sent to a server. There is no signup.',
+    plainHeading: 'Plain text',
+    copy: 'Copy as text',
+    copied: 'Copied',
+    copyFailed: 'Copy failed — select the text instead',
+    clear: 'Clear ticks',
+    recurringHeading: 'For the night that happens again',
+    recurringHtml: `A one-off party list covers invitations, decorations and a playlist. This games night checklist does not. It covers a stable slot, a small turnout and a large one, a second table, a backup game, who brings the games and the snacks, house rules and teach time, and closing the night by agreeing the next date.`,
+    productHeading: 'How ToGethered fits',
+    productHtml: `ToGethered is a free <a href="${chatBotsHref}">Telegram bot</a> that helps a regular group keep meeting: each person posts an <strong>intent</strong> — a plan to be at the <a href="${spotsHref}">spot</a> that night, with how likely they are — and the <strong>spot-day</strong> shows whether a table is likely to form, without anyone hosting a weekly poll. ToGethered does not assign seats or choose the games. It shows how likely people are; it does not set a minimum. <a href="${howItWorksHref}">How it works</a> walks through that flow.`,
+    relatedHeading: 'Related pages',
+    relatedHtml: `<ul>
+      <li><a href="${boardGamesHref}">Board game night guide</a> — how to keep the night going.</li>
+      <li><a href="${dndHref}">D&amp;D group scheduling</a> — the same idea for a D&amp;D (Dungeons &amp; Dragons) campaign.</li>
+      <li><a href="${howItWorksHref}">How recurring meetups work</a> — spots, intents and the spot-day.</li>
+      <li><a href="${pickupHref}">Pickup game message template</a> — another free tool, for a group-chat call-out.</li>
+    </ul>`,
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'What is a board game night checklist?',
+        a: 'A board game night checklist is a list you reuse for a regular games night: the same night and place, a plan for a small or large turnout, a backup game, who brings the games and snacks, house rules and teach time, and the next date. This page is that list, free to print or copy.',
+      },
+      {
+        q: 'How is this different from a party checklist?',
+        a: 'A party checklist is for one occasion. A games night checklist is for the night that happens again. The last items are there so you leave with the next date already agreed.',
+      },
+      {
+        q: 'Does this save what I tick?',
+        a: 'Ticks stay in this browser only. They are not sent to a server, and there is no signup. Clearing the ticks, or using another browser, starts from an empty list.',
+      },
+      {
+        q: 'Do I need an account?',
+        a: 'No. There is no account and no signup. Print the list, or copy the plain text.',
+      },
+      {
+        q: 'How does ToGethered fit in?',
+        a: 'The checklist is the plan the group keeps. ToGethered is a free Telegram bot: each person posts an intent for the date, with how likely they are, and the spot-day shows whether a table is likely to form. It does not assign seats, set a minimum number of players, or choose the games.',
+      },
+    ],
+    ctaHeading: 'See whether a table is likely to form',
+    ctaCopy:
+      'Open the ToGethered Telegram bot, add the usual table as a spot, and let each person post an intent with how likely they are.',
+  },
+  ru: {
+    metaTitle: 'Чеклист вечера настолок — бесплатно, чтобы вечер повторялся',
+    metaDescription:
+      'Бесплатный чеклист для регулярного вечера настольных игр: постоянный день и место, запасная игра, кто что приносит и дата следующего раза. Можно распечатать или скопировать — без регистрации.',
+    crumb: 'Чеклист вечера настолок',
+    title: 'Чеклист для регулярного вечера настолок',
+    introHtml: `<a href="${boardGamesHref}"><strong>Вечер настолок</strong></a> — регулярный вечер, когда одна и та же компания играет в настольные игры, а не разовая вечеринка. <strong>Игровой стол</strong> — одна группа, которая играет в одну игру. <a href="${howItWorksHref}"><strong>План</strong></a> — намерение одного человека быть там в конкретный день и насколько это вероятно. <a href="${spotsHref}"><strong>Место</strong></a> — точка, куда компания возвращается. <a href="${howItWorksHref}"><strong>День на месте</strong></a> — все планы для одного места на одну дату: по ним видно, собирается ли стол. <strong>Постоянный слот</strong> — тот же вечер и то же место. <a href="${dndHref}"><strong>D&amp;D (Dungeons &amp; Dragons, часто пишут «ДнД»)</strong></a> — настольная ролевая игра; этот чеклист подходит и для вечера такой группы. Это бесплатный чеклист для регулярного вечера настолок.`,
+    checklistHeading: 'Чеклист, который можно распечатать',
+    privacy:
+      'Галочки сохраняются только в этом браузере (в локальном хранилище) и не уходят на сервер. Регистрация не нужна.',
+    plainHeading: 'Текст для копирования',
+    copy: 'Скопировать текст',
+    copied: 'Скопировано',
+    copyFailed: 'Не скопировалось — выдели текст вручную',
+    clear: 'Снять галочки',
+    recurringHeading: 'Для вечера, который случается снова',
+    recurringHtml:
+      'Список для разовой вечеринки — это приглашения, украшения и плейлист. Этот чеклист не про это. Он про постоянный слот, маленькую и большую явку, второй стол, запасную игру, кто приносит игры и угощение, правила стола и время на объяснение, и про то, чтобы закрыть вечер договорённостью о следующей дате.',
+    productHeading: 'Как ToGethered помогает сохранить вечер',
+    productHtml: `ToGethered — бесплатный <a href="${chatBotsHref}">бот в Telegram</a>, который помогает постоянной компании встречаться снова и снова: каждый публикует <strong>план</strong> — намерение быть в этот вечер на <a href="${spotsHref}">месте</a>, с тем, насколько это вероятно, — и <strong>день на месте</strong> показывает, собирается ли стол, без еженедельного опроса. ToGethered не рассаживает по местам и не выбирает игры. Он показывает, насколько люди вероятны, и не ставит минимум. Подробности — в разделе <a href="${howItWorksHref}">как это работает</a>.`,
+    relatedHeading: 'Рядом на сайте',
+    relatedHtml: `<ul>
+      <li><a href="${boardGamesHref}">Гид по вечеру настольных игр</a> — как не дать вечеру заглохнуть.</li>
+      <li><a href="${dndHref}">Расписание группы D&amp;D</a> — та же идея для кампании D&amp;D (Dungeons &amp; Dragons, «ДнД»).</li>
+      <li><a href="${howItWorksHref}">Как устроены регулярные встречи</a> — места, планы и день на месте.</li>
+      <li><a href="${pickupHref}">Шаблон сообщения для дворовой игры</a> — ещё один бесплатный инструмент, для сбора в групповом чате.</li>
+    </ul>`,
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Что такое чеклист вечера настолок?',
+        a: 'Это список, к которому возвращаются перед регулярным вечером: тот же день и то же место, план на маленькую и на большую явку, запасная игра, кто приносит игры и угощение, правила стола и время на объяснение, и следующая дата. Эта страница и есть такой список: его можно распечатать или скопировать, бесплатно.',
+      },
+      {
+        q: 'Чем это отличается от списка для вечеринки?',
+        a: 'Список для вечеринки — про один раз. Чеклист вечера настолок — про вечер, который случается снова. Последние пункты для того, чтобы уйти, уже назвав следующую дату.',
+      },
+      {
+        q: 'Сохраняются ли галочки?',
+        a: 'Галочки остаются только в этом браузере. На сервер они не уходят, регистрация не нужна. Если снять галочки или открыть страницу в другом браузере, список снова пустой.',
+      },
+      {
+        q: 'Нужен ли аккаунт?',
+        a: 'Нет. Нет ни аккаунта, ни регистрации. Распечатай список или скопируй текст.',
+      },
+      {
+        q: 'При чём здесь ToGethered?',
+        a: 'Чеклист — это план, который компания держит сама. ToGethered — бесплатный бот в Telegram: каждый публикует план на эту дату, с тем, насколько это вероятно, и день на месте показывает, собирается ли стол. Он не рассаживает по местам, не ставит минимум игроков и не выбирает игры.',
+      },
+    ],
+    ctaHeading: 'Посмотри, собирается ли стол',
+    ctaCopy:
+      'Открой Telegram-бота ToGethered, добавь привычный стол как место, и пусть каждый опубликует план — насколько вероятно, что придёт.',
+  },
+};
+const c = COPY[locale];
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
+const steps = howToSteps(locale);
+const jsonld = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: c.metaTitle,
+    description: c.metaDescription,
+    inLanguage: locale,
+    isPartOf: { '@id': 'https://togethered.app/#site' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ToGethered', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: c.crumb, item: pageUrl },
+    ],
+  },
+  {
+    '@type': 'HowTo',
+    name: c.metaTitle,
+    description: c.metaDescription,
+    inLanguage: locale,
+    step: steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} jsonld={jsonld}>
+  <PageHero title={c.title}>
+    <Fragment slot="eyebrow">
+      <a class="crumb" href={localeHref(locale, '/')}>ToGethered</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">{c.crumb}</span>
+    </Fragment>
+  </PageHero>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <p class="lede" style="color: var(--ink);" set:html={c.introHtml} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;" aria-labelledby="game-night-checklist-heading">
+    <div class="container-narrow">
+      <h2 id="game-night-checklist-heading" class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">
+        {c.checklistHeading}
+      </h2>
+      <p class="game-night-privacy">{c.privacy}</p>
+
+      <div
+        class="game-night-checklist"
+        data-game-night-checklist
+        data-locale={locale}
+        data-copy-label={c.copy}
+        data-copied-label={c.copied}
+        data-copy-failed-label={c.copyFailed}
+      >
+        {
+          sections.map((section) => (
+            <section class="game-night-section" aria-labelledby={`game-night-${section.id}`}>
+              <h3 id={`game-night-${section.id}`}>{section.heading}</h3>
+              <p>{section.text}</p>
+              <ul class="game-night-list">
+                {section.items.map((item) => (
+                  <li class="game-night-item">
+                    <label>
+                      <input type="checkbox" data-item={item.id} />
+                      <span>{item.label}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+
+        <div class="game-night-actions no-print">
+          <button type="button" class="btn btn-ink" data-copy>{c.copy}</button>
+          <button type="button" class="game-night-clear" data-clear>{c.clear}</button>
+        </div>
+
+        <details class="game-night-plain-wrap no-print">
+          <summary>{c.plainHeading}</summary>
+          <pre class="game-night-plain" data-plain>{plain}</pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint no-print">
+    <div class="container-narrow prose">
+      <h2>{c.recurringHeading}</h2>
+      <p set:html={c.recurringHtml} />
+
+      <h2>{c.productHeading}</h2>
+      <p set:html={c.productHtml} />
+
+      <h2>{c.relatedHeading}</h2>
+      <div set:html={c.relatedHtml} />
+    </div>
+  </section>
+
+  <section class="section no-print">
+    <div class="container-narrow">
+      <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">{c.faqHeading}</h2>
+      {
+        c.faqs.map((f, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="no-print">
+    <CtaBand locale={locale} heading={c.ctaHeading} copy={c.ctaCopy} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { checklistText } from '../../../tools/game-night-checklist.mjs';
+
+  const root = document.querySelector('[data-game-night-checklist]');
+  if (root instanceof HTMLElement) {
+    const locale = root.dataset.locale === 'ru' ? 'ru' : 'en';
+    const copyLabel = root.dataset.copyLabel ?? 'Copy';
+    const copiedLabel = root.dataset.copiedLabel ?? 'Copied';
+    const copyFailedLabel = root.dataset.copyFailedLabel ?? 'Copy failed';
+    const storageKey = 'togethered-game-night-checklist';
+
+    const boxes = () => [...root.querySelectorAll('[data-item]')].filter((el) => el instanceof HTMLInputElement);
+    const plain = () => root.querySelector('[data-plain]');
+
+    const readChecked = () =>
+      boxes()
+        .filter((box) => box.checked)
+        .map((box) => box.getAttribute('data-item') ?? '')
+        .filter(Boolean);
+
+    const render = () => {
+      const output = plain();
+      if (output) output.textContent = checklistText(locale, readChecked());
+    };
+
+    const persist = () => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(readChecked()));
+      } catch {
+        // Private mode can refuse storage. The ticks still work for this visit.
+      }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+      if (Array.isArray(saved)) {
+        const known = new Set(boxes().map((box) => box.getAttribute('data-item')));
+        for (const id of saved) {
+          if (typeof id !== 'string' || !known.has(id)) continue;
+          const box = boxes().find((item) => item.getAttribute('data-item') === id);
+          if (box) box.checked = true;
+        }
+      }
+    } catch {
+      // Ignore a missing or unreadable store.
+    }
+    render();
+
+    root.addEventListener('change', () => {
+      render();
+      persist();
+    });
+
+    const clearButton = root.querySelector('[data-clear]');
+    if (clearButton instanceof HTMLButtonElement) {
+      clearButton.addEventListener('click', () => {
+        for (const box of boxes()) box.checked = false;
+        render();
+        persist();
+      });
+    }
+
+    const copyText = async (text: string) => {
+      if (!navigator.clipboard?.writeText) return false;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const copyButton = root.querySelector('[data-copy]');
+    if (copyButton instanceof HTMLButtonElement) {
+      copyButton.addEventListener('click', async () => {
+        const text = plain()?.textContent ?? '';
+        const ok = text ? await copyText(text) : false;
+        copyButton.textContent = ok ? copiedLabel : copyFailedLabel;
+        if (!ok) {
+          const output = plain();
+          if (output instanceof HTMLElement) {
+            const range = document.createRange();
+            range.selectNodeContents(output);
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+          }
+        }
+        window.setTimeout(() => {
+          copyButton.textContent = copyLabel;
+        }, 2000);
+      });
+    }
+  }
+</script>

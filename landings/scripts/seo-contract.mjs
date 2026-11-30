@@ -1,7 +1,7 @@
 // Pre-deploy SEO contract for togethered.app.
 //
 // Builds the Astro landing, then asserts:
-//   - the sitemap lists 56 URLs and each has a title, meta description,
+//   - the sitemap lists 58 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
 //   - BreadcrumbList item URLs are localized canonical pages (no unprefixed
 //     /activities/… URLs that 301 to /en/), and the last item equals the
@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 56;
+const EXPECTED_URLS = 58;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -233,6 +233,7 @@ async function assertBuiltPages() {
 
   assertGuideArticles(pages);
   assertBreadcrumbUrls(pages);
+  assertGameNightChecklist(pages);
   console.log(`SEO files: ${pages.size} sitemap URLs checked.`);
 }
 
@@ -357,6 +358,35 @@ function assertBreadcrumbUrls(pages) {
         fail(`${loc} final breadcrumb ${last} does not match the canonical ${canonical}`);
       }
     }
+  }
+}
+
+function assertGameNightChecklist(pages) {
+  const en = `${SITE}/en/tools/game-night-checklist/`;
+  const ru = `${SITE}/ru/tools/game-night-checklist/`;
+  for (const loc of [en, ru]) {
+    const page = pages.get(loc);
+    if (!page) {
+      fail(`${loc} is missing from the sitemap`);
+      continue;
+    }
+    if (!page.html.includes('BreadcrumbList')) fail(`${loc} has no BreadcrumbList`);
+    if (!page.html.includes('"@type":"WebPage"') && !page.html.includes('"@type": "WebPage"')) {
+      fail(`${loc} has no WebPage JSON-LD`);
+    }
+    if (!page.html.includes('HowTo')) fail(`${loc} has no HowTo JSON-LD`);
+    if (canonicalOf(page.html) !== loc) fail(`${loc} canonical is ${canonicalOf(page.html) || '(missing)'}`);
+  }
+  const enPage = pages.get(en);
+  if (enPage && !enPage.title.includes('Board game night checklist')) {
+    fail(`game night checklist title is ${enPage.title}`);
+  }
+  if (enPage && !descriptionOf(enPage.html).toLowerCase().includes('board game night checklist')) {
+    fail('English game night checklist meta description is missing the target keyword');
+  }
+  const ruPage = pages.get(ru);
+  if (ruPage && !ruPage.html.includes('Чеклист для регулярного вечера настолок')) {
+    fail('Russian game night checklist is missing its heading');
   }
 }
 

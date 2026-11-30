@@ -2182,6 +2182,111 @@ a.card:hover {
   }
 }
 
+/* ---------- recurring game-night checklist -------------------------------- */
+
+.game-night-privacy {
+  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+  max-width: 62ch;
+}
+.game-night-section {
+  margin: 0 0 1.6rem;
+}
+.game-night-section h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'opsz' 40, 'wght' 600;
+  font-size: 1.35rem;
+}
+.game-night-section p {
+  margin: 0;
+  max-width: 62ch;
+}
+.game-night-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+.game-night-item + .game-night-item {
+  margin-top: 0.45rem;
+}
+.game-night-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+.game-night-item input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--pine);
+  flex: none;
+}
+.game-night-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 0.4rem 0 1.4rem;
+}
+.game-night-clear {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--pine);
+  font: inherit;
+  font-variation-settings: 'wght' 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.game-night-plain-wrap {
+  margin-top: 0.2rem;
+}
+.game-night-plain-wrap summary {
+  cursor: pointer;
+  font-variation-settings: 'wght' 650;
+  color: var(--pine);
+}
+.game-night-plain {
+  margin: 0.8rem 0 0;
+  white-space: pre-wrap;
+  background: var(--canvas-2);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--pine);
+  padding: 1rem 1.15rem;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-family: inherit;
+}
+@media print {
+  body:has(.game-night-checklist) .nav,
+  body:has(.game-night-checklist) .footer,
+  body:has(.game-night-checklist) .cta-band,
+  body:has(.game-night-checklist) .skip-link,
+  body:has(.game-night-checklist) .no-print {
+    display: none !important;
+  }
+  body:has(.game-night-checklist) {
+    background: #fff;
+  }
+  body:has(.game-night-checklist) .page-hero {
+    background: #fff;
+    border: 0;
+    padding-top: 0;
+  }
+  body:has(.game-night-checklist) .game-night-section,
+  body:has(.game-night-checklist) .game-night-item {
+    break-inside: avoid;
+  }
+  body:has(.game-night-checklist) a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
 /* ---------- placeholder (no screenshots yet) ----------------------------- */
 
 /* Deliberately schematic. It illustrates the shape of the experience and must

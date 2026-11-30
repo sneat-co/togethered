@@ -45,6 +45,7 @@ function dndGuideEn(locale: LangCode): ActivityGuide {
   const activities = localeHref(locale, '/activities/');
   const boardGames = localeHref(locale, '/activities/board-games/');
   const faq = localeHref(locale, '/faq/');
+  const checklist = localeHref(locale, '/tools/game-night-checklist/');
 
   return {
     followUp: [
@@ -67,6 +68,7 @@ function dndGuideEn(locale: LangCode): ActivityGuide {
             boardGames +
             '">board game night</a>; or cancel and keep the next standing session.',
           'These are group agreements, not rules the bot enforces. What ToGethered gives you is the <strong>spot-day</strong>: everyone’s intents for that night, with how likely each person is, so you can apply the rule you already agreed instead of rediscovering it in the group chat at half past six.',
+          `When the agreement is to switch the evening to a board game, the free <a href="${checklist}">board game night checklist</a> covers a backup game, teach time, and agreeing the next date.`,
         ],
       },
       {
@@ -137,6 +139,7 @@ function dndGuideRu(locale: LangCode): ActivityGuide {
   const activities = localeHref(locale, '/activities/');
   const boardGames = localeHref(locale, '/activities/board-games/');
   const faq = localeHref(locale, '/faq/');
+  const checklist = localeHref(locale, '/tools/game-night-checklist/');
 
   return {
     followUp: [
@@ -159,6 +162,7 @@ function dndGuideRu(locale: LangCode): ActivityGuide {
             boardGames +
             '">настолки</a>; или отменить и сохранить следующую постоянную сессию.',
           'Это договорённости группы, а не правила, которые бот за вас применяет. ToGethered даёт <strong>день на месте</strong>: все планы на этот вечер и насколько каждый вероятен. Тогда вы применяете уже согласованное правило, а не изобретаете его в чате в половине седьмого.',
+          `Если вечером решено переключиться на настолки, бесплатный <a href="${checklist}">чеклист вечера настолок</a> закрывает запасную игру, время на объяснение и следующую дату.`,
         ],
       },
       {
@@ -230,6 +234,7 @@ function boardGamesGuideEn(locale: LangCode): ActivityGuide {
   const dnd = localeHref(locale, '/activities/dungeons-and-dragons/');
   const chess = localeHref(locale, '/activities/chess/');
   const faq = localeHref(locale, '/faq/');
+  const checklist = localeHref(locale, '/tools/game-night-checklist/');
 
   return {
     followUp: [
@@ -243,6 +248,7 @@ function boardGamesGuideEn(locale: LangCode): ActivityGuide {
         paragraphs: [
           'Agree a regular night and a regular place before you worry about which game comes out of the cupboard. Weekly is the usual rhythm; fortnightly works if diaries are tight. The important part is the same night and the same place, so nobody has to re-negotiate the calendar every week.',
           `That place might be someone’s dining table, a café that does not mind a long game, or a club room. In ToGethered it is a <a href="${spots}">spot</a>: one of the group adds it once in the Telegram bot, and it stays there week after week. People who follow the spot — you can filter to the days you actually play — hear when someone posts a plan. Nobody has to create a new event each week.`,
+          `The free printable <a href="${checklist}">board game night checklist</a> puts that on one page: the slot, a small night and a large one, who brings what, and the next date.`,
         ],
       },
       {
@@ -321,6 +327,7 @@ function boardGamesGuideRu(locale: LangCode): ActivityGuide {
   const dnd = localeHref(locale, '/activities/dungeons-and-dragons/');
   const chess = localeHref(locale, '/activities/chess/');
   const faq = localeHref(locale, '/faq/');
+  const checklist = localeHref(locale, '/tools/game-night-checklist/');
 
   return {
     followUp: [
@@ -334,6 +341,7 @@ function boardGamesGuideRu(locale: LangCode): ActivityGuide {
         paragraphs: [
           'Сначала договоритесь о постоянном вечере и постоянном месте — какая игра выйдет из коробки, можно решить потом. Обычно играют каждую неделю; раз в две недели тоже работает, если расписания тугие. Главное — тот же вечер и то же место, чтобы календарь не пересобирать каждую неделю заново.',
           `Это может быть чей-то обеденный стол, кафе, которому не мешает длинная партия, или комната в клубе. В ToGethered это <a href="${spots}">место</a>: кто-то из компании добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался на место (можно ограничить дни, когда вы реально играете), узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно.`,
+          `Бесплатный <a href="${checklist}">чеклист вечера настолок</a>, который можно распечатать, собирает это в один список: постоянный вечер и место, тихий и многолюдный вечер, кто что приносит и следующая дата.`,
         ],
       },
       {
