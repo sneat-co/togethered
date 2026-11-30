@@ -65,6 +65,7 @@ const c = COPY[locale];
 
 const activitiesHref = localeHref(locale, '/activities/');
 const toolHref = localeHref(locale, '/tools/pickup-game-message/');
+const gameNightHref = localeHref(locale, '/tools/game-night-checklist/');
 const TOOL_NOTE: Partial<Record<string, Record<LangCode, string>>> = {
   football: {
     en: `If you still put the call out in a group chat, a free <a href="${toolHref}">pickup game message template</a> can help you write the first message, a reminder, or a we're-short note — it runs in the browser and doesn't store your message.`,
@@ -73,6 +74,14 @@ const TOOL_NOTE: Partial<Record<string, Record<LangCode, string>>> = {
   basketball: {
     en: `If you still organise the headcount in a group chat, use the free <a href="${toolHref}">pickup game message template</a> to draft a who's-in message for the court — your message isn't sent or stored.`,
     ru: `Если явку ты по-прежнему собираешь в групповом чате, бесплатный <a href="${toolHref}">шаблон сообщения для дворовой игры</a> поможет набросать текст «кто будет?» для площадки — само сообщение не отправляется и не сохраняется.`,
+  },
+  'board-games': {
+    en: `A free <a href="${gameNightHref}">board game night checklist</a> prints the standing slot, a backup game, who brings what, and the next date. No signup.`,
+    ru: `Бесплатный <a href="${gameNightHref}">чеклист вечера настолок</a> можно распечатать: постоянный вечер и место, запасная игра, кто что приносит и следующая дата. Без регистрации.`,
+  },
+  'dungeons-and-dragons': {
+    en: `On weeks the table switches to a board game, a free <a href="${gameNightHref}">board game night checklist</a> covers a backup game, teach time, and agreeing the next date.`,
+    ru: `Если в какой-то вечер стол переключается на настолку, бесплатный <a href="${gameNightHref}">чеклист вечера настолок</a> закрывает запасную игру, время на объяснение и следующую дату.`,
   },
 };
 const toolNote = TOOL_NOTE[slug]?.[locale];
