@@ -54,8 +54,8 @@ overrides:
   # proxy re-exports with NG3004).
   # Angular's linker currently supports Babel 7, not Babel 8. A bare >= range
   # selected Babel 8 and made the first root lockfile non-buildable.
-  '@babel/core': '>=7.29.6 <8'
-  '@babel/types': '>=7.29.6 <8'
+  '@babel/core': '>=7.29.6 <9'
+  '@babel/types': '>=7.29.6 <9'
   '@vitest/ui': '>=4.1.0'
   form-data: '>=4.0.6'
   vite: '>=7.3.5'
