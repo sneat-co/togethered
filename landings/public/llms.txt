@@ -13,6 +13,7 @@
 
 - https://togethered.app/en/how-it-works/ — spots, intents, following, spot-days
 - https://togethered.app/en/activities/ — pickup games, outdoor sessions, hobby meetups
+- https://togethered.app/en/tools/game-night-checklist/ — free printable board game night checklist
 - https://togethered.app/en/spots/ — courts, beaches, cafés, trailheads
 - https://togethered.app/en/chat-bots/ — which channels are live
 - https://togethered.app/en/moments/ — concept only; Moments is not shipping
@@ -26,6 +27,7 @@
 
 - https://togethered.app/ru/how-it-works/
 - https://togethered.app/ru/activities/
+- https://togethered.app/ru/tools/game-night-checklist/ — бесплатный чеклист вечера настолок
 - https://togethered.app/ru/spots/
 - https://togethered.app/ru/chat-bots/
 - https://togethered.app/ru/moments/

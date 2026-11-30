@@ -462,6 +462,7 @@ export const ruData: DataStrings = {
       '/how-it-works/': 'Как это работает',
       '/activities/': 'Занятия',
       '/tools/pickup-game-message/': 'Сообщение для дворовой игры',
+      '/tools/game-night-checklist/': 'Чеклист вечера настолок',
       '/spots/': 'Места',
       '/chat-bots/': 'Чат-боты',
       '/moments/': 'Моменты ToGethered',

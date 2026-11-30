@@ -34,6 +34,7 @@ export const footerGroups: FooterGroup[] = [
       { label: 'How it works', href: '/how-it-works/' },
       { label: 'Activities', href: '/activities/' },
       { label: 'Pickup game message', href: '/tools/pickup-game-message/' },
+      { label: 'Game night checklist', href: '/tools/game-night-checklist/' },
       { label: 'Spots', href: '/spots/' },
       { label: 'Chat bots', href: '/chat-bots/' },
       { label: 'ToGethered Moments', href: '/moments/' },

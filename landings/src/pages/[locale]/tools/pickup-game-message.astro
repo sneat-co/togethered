@@ -32,6 +32,7 @@ const basketballHref = localeHref(locale, '/activities/basketball/');
 const howItWorksHref = localeHref(locale, '/how-it-works/');
 const chatBotsHref = localeHref(locale, '/chat-bots/');
 const spotsHref = localeHref(locale, '/spots/');
+const checklistHref = localeHref(locale, '/tools/game-night-checklist/');
 
 interface Faq {
   q: string;
@@ -65,6 +66,8 @@ interface Copy {
   tips: string[];
   productHeading: string;
   productHtml: string;
+  relatedHeading: string;
+  relatedHtml: string;
   faqHeading: string;
   faqs: Faq[];
   ctaHeading: string;
@@ -114,6 +117,8 @@ const COPY: Record<LangCode, Copy> = {
     ],
     productHeading: 'How ToGethered helps with the same job',
     productHtml: `The template above is for a message you still post yourself in the group chat. If you want the same job without chasing the thread, the <a href="${chatBotsHref}">ToGethered Telegram bot</a> can do it. A <a href="${spotsHref}">spot</a> is a place the group comes back to. Anyone can post an <strong>intent</strong> — a plan to be there on a day, with how likely they are — and people who follow the spot see the likely headcount before they travel. Lift offers can sit on the same session. <a href="${howItWorksHref}">How it works</a> walks through that flow. WhatsApp is not a live ToGethered channel; paste the message into whichever chat the group already uses.`,
+    relatedHeading: 'Related free tool',
+    relatedHtml: `For a regular board game night, rather than a one-off pickup game, a free <a href="${checklistHref}">board game night checklist</a> covers a stable slot, a backup game, and agreeing the next date. Print it or copy it — no signup.`,
     faqHeading: 'Questions',
     faqs: [
       {
@@ -183,6 +188,8 @@ const COPY: Record<LangCode, Copy> = {
     ],
     productHeading: 'Как ToGethered помогает с той же задачей',
     productHtml: `Шаблон выше — для сообщения, которое ты по-прежнему сам отправляешь в групповой чат. Если ту же задачу хочется решить, не гоняясь за перепиской, это умеет <a href="${chatBotsHref}">Telegram-бот ToGethered</a>. <a href="${spotsHref}">Место</a> — точка, куда группа возвращается. Любой может опубликовать <strong>план</strong> (намерение быть там в определённый день и насколько это вероятно), а те, кто следит за местом, видят вероятное число игроков до того, как выехать. Предложение подвезти можно повесить на ту же сессию. Подробности — в разделе <a href="${howItWorksHref}">как это работает</a>. WhatsApp — не канал ToGethered; вставь сообщение в тот чат, которым группа уже пользуется.`,
+    relatedHeading: 'Ещё один бесплатный инструмент',
+    relatedHtml: `Для регулярного вечера настолок, а не разовой дворовой игры, есть бесплатный <a href="${checklistHref}">чеклист вечера настолок</a>: один и тот же вечер и место, запасная игра и следующая дата. Его можно распечатать или скопировать — без регистрации.`,
     faqHeading: 'Вопросы',
     faqs: [
       {
@@ -362,6 +369,9 @@ const jsonld = [
 
       <h2>{c.productHeading}</h2>
       <p set:html={c.productHtml} />
+
+      <h2>{c.relatedHeading}</h2>
+      <p set:html={c.relatedHtml} />
     </div>
   </section>
 
