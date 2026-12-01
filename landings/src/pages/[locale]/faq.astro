@@ -3,11 +3,12 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { localeParams, type LangCode } from '../../i18n/languages';
+import { localeHref, localeParams, type LangCode } from '../../i18n/languages';
 
 export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
 
 const locale = Astro.params.locale as LangCode;
+const chatBots = localeHref(locale, '/chat-bots/');
 
 interface Faq {
   q: string;
@@ -61,7 +62,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Do I have to use Telegram?',
-        a: 'No. The bot is where ToGethered works today, and it is genuinely the lowest-friction way in because your group is already there. The web app covers what chat cannot do well — maps, browsing, shareable links — and both use the same account.',
+        a: `No. The <a href="${chatBots}">Telegram group chat bot</a> is where ToGethered works today, and it is genuinely the lowest-friction way in because your group is already there. The web app covers what chat cannot do well — maps, browsing, shareable links — and both use the same account.`,
       },
       {
         q: 'What happens to my data?',
@@ -111,7 +112,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Обязательно ли пользоваться Telegram?',
-        a: 'Нет. Сегодня ToGethered работает в боте, и это правда самый простой вход — ведь твоя компания уже там. Веб-приложение берёт на себя то, что плохо даётся чату, — карты, просмотр, ссылки, которыми можно делиться, — и у обоих один аккаунт.',
+        a: `Нет. Сегодня ToGethered работает в <a href="${chatBots}">боте для группового чата в Telegram</a>, и это правда самый простой вход — ведь твоя компания уже там. Веб-приложение берёт на себя то, что плохо даётся чату, — карты, просмотр, ссылки, которыми можно делиться, — и у обоих один аккаунт.`,
       },
       {
         q: 'Что происходит с моими данными?',
@@ -132,7 +133,7 @@ const jsonld = [
     mainEntity: c.faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
     })),
   },
 ];
@@ -152,7 +153,7 @@ const jsonld = [
         c.faqs.map((f, i) => (
           <details class="faq-item" open={i === 0}>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p set:html={f.a} />
           </details>
         ))
       }
