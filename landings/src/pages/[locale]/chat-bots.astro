@@ -21,6 +21,10 @@ const locale = Astro.params.locale as LangCode;
 const site = getSite(locale);
 const pagePhotos = getPagePhotos(locale);
 const hiw = localeHref(locale, '/how-it-works/');
+const spots = localeHref(locale, '/spots/');
+const activities = localeHref(locale, '/activities/');
+const pickup = localeHref(locale, '/tools/pickup-game-message/');
+const checklist = localeHref(locale, '/tools/game-night-checklist/');
 
 type Status = 'live' | 'soon' | 'planned';
 interface Channel {
@@ -40,17 +44,24 @@ interface HeardCard {
   /** Contains <span class="tap">. */
   offered: string;
 }
+interface Faq {
+  q: string;
+  a: string;
+}
 interface Copy {
   metaTitle: string;
   metaDescription: string;
   heroEyebrow: string;
   heroTitle: string;
-  heroLede: string;
+  /** First paragraph: one plain sentence per key term. Trusted HTML. */
+  introHtml: string;
   statusLabel: Record<Status, string>;
   channels: Channel[];
   whyH: string;
   whyP1: string;
   whyP2: string;
+  /** Trusted HTML. Secondary: a chat bot for organising games. */
+  gamesHtml: string;
   openBot: string;
   botNote: string;
   botRows: [string, string, string];
@@ -73,17 +84,19 @@ interface Copy {
   skillP2: string;
   skillP3: string;
   skillRows: [string, string];
+  faqEyebrow: string;
+  faqTitle: string;
+  faqs: Faq[];
 }
 
 const COPY: Record<LangCode, Copy> = {
   en: {
-    metaTitle: 'Chat bots — Telegram, WhatsApp and the AI assistant',
+    metaTitle: 'Group chat bot for recurring Telegram meetups',
     metaDescription:
-      'ToGethered works today as a Telegram bot: post an intent, follow a spot, get notified — without installing anything new. WhatsApp is in plans; an AI assistant that reads the thread and proposes changes is coming soon.',
+      'A group chat bot for recurring meetups. The Telegram bot is live today: follow a spot and say you are going. WhatsApp is planned, with no date.',
     heroEyebrow: 'Chat bots',
-    heroTitle: 'It already works where your group already is.',
-    heroLede:
-      'Nobody wants another app for the Tuesday game. ToGethered runs as a bot in the chat you are already in — so the thing you use to argue about kick-off time is the thing you use to sort it.',
+    heroTitle: 'A group chat bot for recurring meetups.',
+    introHtml: `A group chat bot is a bot you add to a group chat that helps the people already in it organise recurring meetups — who is coming, and when — without a new app. A Telegram group bot is a group chat bot that lives in a Telegram group, and ToGethered's bot, @ToGetheredBot, does that today: follow a <a href="${spots}">spot</a>, post an intent, and hear when others do the same. A spot is a place the group keeps coming back to. An intent is one person's plan to be at a spot on a date, with how likely they are — the attendance the group can see, not a register at the door. A recurring meetup is the same people getting together again, without a new event each week: <a href="${hiw}">how recurring meetups work</a>. An <a href="${activities}">activity</a> is what you meet to do, from a pickup game to a board game night. Artificial intelligence (AI) that reads the thread and proposes a change is coming soon, and nothing moves until someone confirms. WhatsApp is in plans, with no date.`,
     statusLabel: { live: 'Live now', soon: 'Coming soon', planned: 'In plans' },
     channels: [
       {
@@ -116,8 +129,9 @@ const COPY: Record<LangCode, Copy> = {
       'The hardest part of a gathering tool is not the software — it is getting eight people to install something. A bot skips that entirely. It lives in the app they already have open, and the friction of saying "I\'m in" drops to a tap.',
     whyP2:
       'The web app does the things chat genuinely cannot: browsing spots on a map, reading a spot-day at a glance, and sharing a link with someone who does not use Telegram. The two are the same product, and neither replaces the other.',
+    gamesHtml: `When the meetup is a game, the same bot keeps the next session visible: the spot, and who is likely to turn up. It does not choose the game, pick the teams or assign seats. If you still write the message yourself, use a <a href="${pickup}">pickup game message</a> or a <a href="${checklist}">board game night checklist</a>.`,
     openBot: 'Open the bot',
-    botNote: 'The bot is in active development; commands shown here are indicative.',
+    botNote: 'The bot is in active development; commands shown here are indicative, not a documented command list.',
     botRows: [
       '/spots — what\'s near me',
       '/going — I\'ll be there Saturday',
@@ -194,15 +208,46 @@ const COPY: Record<LangCode, Copy> = {
       '"Find a court near the park Saturday, put me down as likely"',
       '3 courts · 6 people already going · added you as likely',
     ],
+    faqEyebrow: 'Questions',
+    faqTitle: 'About the group chat bot.',
+    faqs: [
+      {
+        q: 'What is a group chat bot?',
+        a: "A group chat bot is a bot you add to a group chat so the people already in it can organise something together. ToGethered's is the Telegram bot @ToGetheredBot, for recurring meetups: follow a spot, say how likely you are to be there, and see who else is coming.",
+      },
+      {
+        q: 'Does it work in WhatsApp?',
+        a: 'Not yet. WhatsApp is in plans, and there is no date. Today the bot runs in Telegram. The website covers maps, browsing and links for someone who is not in that chat.',
+      },
+      {
+        q: 'Is the Telegram group bot live?',
+        a: 'Yes. @ToGetheredBot works today. Telegram is the only channel on this page that does. WhatsApp is in plans, with no date.',
+      },
+      {
+        q: 'Can it show attendance for a recurring meetup?',
+        a: "It shows an intent: one person's plan to be at a spot on a date, and how likely they are — no, unlikely, maybe, likely or yes. People following the spot see that. It does not take a register at the door, send invitations, or keep a guest list.",
+      },
+      {
+        q: 'Can a chat bot organise games?',
+        a: 'It can keep the next session of a game the group already plays visible: the spot, and who is likely to turn up. It does not choose the game, pick teams or assign seats. The pickup game message and the board game night checklist on this site are separate pages, for text you still write yourself.',
+      },
+      {
+        q: 'Does the artificial intelligence assistant work yet?',
+        a: 'No. Artificial intelligence (AI) here means the bot reading the group thread and proposing a change that someone confirms. That assistant is coming soon. The other direction — your own agent, such as ChatGPT or Claude, driving ToGethered — is an AI skill in plans, with no date. Neither is live.',
+      },
+      {
+        q: 'How do I add it to my Telegram group?',
+        a: 'Open @ToGetheredBot in Telegram. That is the live bot. This page does not list commands for adding it to a group: the bot is in active development, and the command lines shown here are indicative, not a manual.',
+      },
+    ],
   },
   ru: {
-    metaTitle: 'Чат-боты — Telegram, WhatsApp и ИИ-помощник',
+    metaTitle: 'Бот для группового чата: встречи в Telegram',
     metaDescription:
-      'ToGethered уже сегодня работает как Telegram-бот: опубликуй план, подпишись на место, получай уведомления — ничего нового ставить не нужно. WhatsApp в планах; ИИ-помощник, который читает переписку и предлагает изменения, — скоро.',
+      'Бот для группового чата в Telegram работает уже сегодня: подпишись на место и скажи, насколько вероятно, что придёшь. WhatsApp в планах, без даты.',
     heroEyebrow: 'Чат-боты',
-    heroTitle: 'Он уже работает там, где уже есть твоя компания.',
-    heroLede:
-      'Никто не хочет ещё одно приложение ради игры во вторник. ToGethered работает ботом в том чате, где ты уже есть, — и там же, где вы спорите о времени начала, вы это и решаете.',
+    heroTitle: 'Бот для группового чата, чтобы собираться снова.',
+    introHtml: `Бот для группового чата — это бот, которого добавляют в групповой чат, чтобы люди, которые уже там, договаривались о регулярных встречах: кто придёт и когда, без нового приложения. Бот для группы в Telegram — это бот для группового чата внутри Telegram-группы, и бот ToGethered (@ToGetheredBot) делает это уже сегодня: подпишись на <a href="${spots}">место</a>, опубликуй план и узнай, когда то же самое делают другие. Место — точка, куда компания возвращается снова и снова. План — намерение одного человека быть на месте в определённый день и насколько это вероятно: так видно, кто скорее всего придёт, а не перекличка на входе. Регулярная встреча — это когда те же люди собираются снова, без нового события каждую неделю. Подробнее — <a href="${hiw}">как устроены регулярные встречи</a>. <a href="${activities}">Занятие</a> — то, ради чего компания встречается, от дворовой игры до вечера настолок. Искусственный интеллект (ИИ), который читает переписку и предлагает изменение, — скоро, и ничего не сдвинется, пока кто-то не подтвердит. WhatsApp в планах, без даты.`,
     statusLabel: { live: 'Уже работает', soon: 'Скоро', planned: 'В планах' },
     channels: [
       {
@@ -235,8 +280,9 @@ const COPY: Record<LangCode, Copy> = {
       'Самое сложное в инструменте для сборов — не софт, а заставить восьмерых что-то установить. Бот это полностью обходит. Он живёт в приложении, которое у них уже открыто, и сказать «я в деле» — это одно нажатие.',
     whyP2:
       'Веб-приложение делает то, что чату по-настоящему не под силу: смотреть места на карте, окинуть взглядом день на месте и отправить ссылку тому, у кого нет Telegram. Это один продукт — и одно не заменяет другое.',
+    gamesHtml: `Когда встреча — это игра, тот же бот держит на виду следующую сессию: место и кто скорее всего придёт. Игру, команды и рассадку он не выбирает. Если объявление ты по-прежнему пишешь сам, есть <a href="${pickup}">сообщение для дворовой игры</a> и <a href="${checklist}">чеклист вечера настолок</a>.`,
     openBot: 'Открыть бота',
-    botNote: 'Бот в активной разработке; показанные команды — примерные.',
+    botNote: 'Бот в активной разработке; показанные команды — примерные, а не зафиксированный список.',
     botRows: [
       '/spots — что рядом со мной',
       '/going — буду там в субботу',
@@ -313,22 +359,69 @@ const COPY: Record<LangCode, Copy> = {
       '«Найди корт у парка на субботу, отметь меня как „скорее всего“»',
       '3 корта · 6 человек уже идут · добавил тебя как «скорее всего»',
     ],
+    faqEyebrow: 'Вопросы',
+    faqTitle: 'Про бота для группового чата.',
+    faqs: [
+      {
+        q: 'Что такое бот для группового чата?',
+        a: 'Бот для группового чата — это бот, которого добавляют в групповой чат, чтобы люди, которые уже там, могли о чём-то договориться. Бот ToGethered — это Telegram-бот @ToGetheredBot для регулярных встреч: подпишись на место, скажи, насколько вероятно, что придёшь, и посмотри, кто ещё идёт.',
+      },
+      {
+        q: 'Он работает в WhatsApp?',
+        a: 'Пока нет. WhatsApp в планах, и даты за этим нет. Сегодня бот работает в Telegram. На сайте есть карты, просмотр и ссылки для того, кого нет в этом чате.',
+      },
+      {
+        q: 'Бот для группы в Telegram уже работает?',
+        a: 'Да. @ToGetheredBot работает уже сегодня. Telegram — единственный канал на этой странице, который и правда работает. WhatsApp в планах, без даты.',
+      },
+      {
+        q: 'Можно ли им показать, кто придёт на регулярную встречу?',
+        a: 'Он показывает план: намерение одного человека быть на месте в определённый день и насколько это вероятно — «Нет», «Вряд ли», «Может быть», «Скорее всего» или «Точно». Это видят те, кто подписан на место. Здесь нет переклички на входе, приглашений и списка гостей.',
+      },
+      {
+        q: 'Подойдёт ли бот, чтобы собирать людей на игру?',
+        a: 'Он может держать на виду следующую игру компании, которая и так уже играет: место и кто скорее всего придёт. Игру, команды и рассадку он не выбирает. Сообщение для дворовой игры и чеклист вечера настолок на этом сайте — отдельные страницы, для текста, который ты по-прежнему пишешь сам.',
+      },
+      {
+        q: 'Искусственный интеллект уже работает?',
+        a: 'Нет. Искусственный интеллект (ИИ) здесь — это бот, который читает переписку в группе и предлагает изменение, а кто-то его подтверждает. Такой помощник — скоро. Другая сторона — когда твой собственный агент, например ChatGPT или Claude, управляет ToGethered, — это ИИ-навык в планах, без даты. Ни то, ни другое пока не работает.',
+      },
+      {
+        q: 'Как добавить его в группу в Telegram?',
+        a: 'Открой @ToGetheredBot в Telegram — это рабочий бот. Как добавить его в группу, здесь не расписано: бот в активной разработке, а строки команд на странице — пример, а не инструкция.',
+      },
+    ],
   },
 };
 const c = COPY[locale];
+
+const jsonld = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
 
-<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} transparentNav>
-  <PhotoHero
-    eyebrow={c.heroEyebrow}
-    title={c.heroTitle}
-    lede={c.heroLede}
-    photo={pagePhotos.telegram}
-  />
+<BaseLayout
+  locale={locale}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  transparentNav
+  jsonld={jsonld}
+>
+  <PhotoHero eyebrow={c.heroEyebrow} title={c.heroTitle} photo={pagePhotos.telegram} />
 
-  <!-- Status first: four claims at three levels of truth, said plainly. -->
+  <!-- The first paragraph defines the terms. Status cards stay honest about what is live. -->
   <section class="section" style="padding-bottom: 0;">
     <div class="container">
+      <div class="prose" style="max-width: 68ch; margin-bottom: 40px;">
+        <p set:html={c.introHtml} />
+      </div>
       <div class="grid grid-2">
         {
           c.channels.map((ch) => (
@@ -355,6 +448,7 @@ const c = COPY[locale];
           <h2>{c.whyH}</h2>
           <p>{c.whyP1}</p>
           <p>{c.whyP2}</p>
+          <p set:html={c.gamesHtml} />
           <p>
             <a class="btn btn-ink" href={site.botUrl} data-track="bot-page-open">{c.openBot}</a>
           </p>
@@ -466,6 +560,23 @@ const c = COPY[locale];
           </div>
         </Sketch>
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="chat-bot-faq">
+    <div class="container-narrow">
+      <p class="eyebrow">{c.faqEyebrow}</p>
+      <h2 id="chat-bot-faq" class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">
+        {c.faqTitle}
+      </h2>
+      {
+        c.faqs.map((f, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
     </div>
   </section>
 
