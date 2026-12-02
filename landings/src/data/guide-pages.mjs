@@ -39,13 +39,20 @@
  *                    (board-games guide first landed; D&D follow-up link
  *                    text; How it works gained a board-games link).
  *
- *   Board games and D&D (both locales)
+ *   Board games (both locales) and English D&D
  *     dateModified   2026-11-30T10:48:39Z  9de46dc8c2f8786fdd74ba5b5e3765122fe719d0
  *                    (committer 2026-11-30T10:48:39Z). Those guides gained a
  *                    link to the free game-night checklist.
+ *
+ *   Russian D&D only (/ru/activities/dungeons-and-dragons/)
+ *     dateModified   2026-12-02T10:45:07Z
+ *                    Russian title, H1 and guide rewritten around «ДнД сессия».
+ *                    English D&D stays on MODIFIED_ACTIVITY_GUIDES.
+ *                    The value is that commit's committer timestamp (UTC).
  */
 const MODIFIED_HOW_IT_WORKS = '2026-11-24T10:44:43Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
+const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -60,7 +67,7 @@ export const GUIDE_PAGES = {
   },
   '/activities/dungeons-and-dragons/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_ACTIVITY_GUIDES),
-    ru: localeDates(PUBLISHED_RU, MODIFIED_ACTIVITY_GUIDES),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_DND_RU),
   },
   '/activities/board-games/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_ACTIVITY_GUIDES),
