@@ -144,7 +144,13 @@ if (guide?.faqs.length) {
       <div class="grid grid-2" style="align-items: start; gap: clamp(32px, 5vw, 72px);">
         <div class="prose">
           {guideDates && <GuideUpdated locale={locale} dateModified={guideDates.dateModified} />}
-          <p class="lede" style="color: var(--ink);">{activity.intro}</p>
+          {
+            guide?.openingHtml ? (
+              <p class="lede" style="color: var(--ink);" set:html={guide.openingHtml} />
+            ) : (
+              <p class="lede" style="color: var(--ink);">{activity.intro}</p>
+            )
+          }
           {toolNote && <p set:html={toolNote} />}
           {guide?.followUp.map((paragraph) => <p set:html={paragraph} />)}
 

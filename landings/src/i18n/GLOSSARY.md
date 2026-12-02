@@ -52,7 +52,7 @@ field games → командные игры · football → футбол · bask
 hockey → хоккей · watersports → водный спорт · kitesurfing → кайтсёрфинг ·
 windsurfing → виндсёрфинг · paddleboarding → сапбординг · open-water swimming →
 плавание на открытой воде · board games → настольные игры · chess → шахматы ·
-D&D / tabletop RPGs → настолки и ролевые игры (D&D) · hiking → походы ·
+D&D / tabletop RPGs → ДнД (D&D, Dungeons & Dragons); на странице занятия заголовок «ДнД сессия» · hiking → походы ·
 climbing → скалолазание · trail running → трейлраннинг · cycling → велоспорт ·
 road cycling → шоссейный велоспорт · gravel riding → гравел · mountain biking →
 маунтинбайк · outdoor → на природе.

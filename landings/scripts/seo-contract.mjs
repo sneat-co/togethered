@@ -115,6 +115,8 @@ async function assertBuiltPages() {
   if (unique.size !== locs.length) fail('sitemap contains duplicate URLs');
 
   const pages = new Map();
+  const titles = new Map();
+  const descriptions = new Map();
   for (const loc of locs) {
     if (!loc.startsWith(`${SITE}/`) && loc !== `${SITE}/` && loc !== SITE) {
       fail(`${loc} is not on ${SITE}`);
@@ -132,6 +134,10 @@ async function assertBuiltPages() {
     const hreflang = hreflangOf(html);
     if (!title) fail(`${loc} has an empty <title>`);
     if (!description) fail(`${loc} has an empty meta description`);
+    if (titles.has(title)) fail(`${loc} duplicates the title of ${titles.get(title)}`);
+    else titles.set(title, loc);
+    if (descriptions.has(description)) fail(`${loc} duplicates the meta description of ${descriptions.get(description)}`);
+    else descriptions.set(description, loc);
     if (canonical !== loc) fail(`${loc} canonical is ${canonical || '(missing)'}`);
     for (const lang of ['en', 'ru', 'x-default']) {
       if (!hreflang[lang]) fail(`${loc} is missing hreflang ${lang}`);
