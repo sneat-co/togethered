@@ -89,11 +89,11 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         name: 'Type /date in the group',
-        html: `<strong>Type <code>/date</code> in the group.</strong> That command posts the card, or refreshes it if it is already there. With no extra word, or with <code>today</code>, the day is today. <code>tomorrow</code> is the next day. An English weekday, such as <code>saturday</code> or <code>sat</code>, is the next time that weekday falls, including today. A date written <code>YYYY-MM-DD</code>, such as <code>2026-12-06</code>, is that calendar day. Any other word is treated as today. The same command in a private chat does nothing. Typing <code>/date</code> again refreshes the same card. It does not create a new event.`,
+        html: `<strong>Type <code>/date</code> in the group.</strong> That command posts the card, or refreshes it if it is already there. The day is resolved in UTC, not in local time. With no extra word, or with <code>today</code>, the day is today in UTC. <code>tomorrow</code> is the next UTC day. An English weekday, such as <code>saturday</code> or <code>sat</code>, is the next time that weekday falls in UTC, including today. A date written <code>YYYY-MM-DD</code>, such as <code>2026-12-06</code>, is that calendar day. Any other word is treated as today in UTC. The same command in a private chat does nothing. Typing <code>/date</code> again refreshes the same card. It does not create a new event.`,
       },
       {
         name: 'Confirm in a private chat',
-        html: `<strong>Say how likely you are, in private.</strong> The card’s buttons are I’m going, Maybe, Change, Details, Invite, and Mute. I’m going and Maybe do not save your answer in the group. They ask you to tap through and confirm in a private chat with the bot. Change, Details and Invite open that private chat too. Mute stops further card updates in this group, and the bot answers that the group card updates are muted. After that, Mute is no longer on the card.`,
+        html: `<strong>Say how likely you are, in private.</strong> The card’s buttons are I’m going, Maybe, Change, Details, Invite, and Mute. I’m going and Maybe do not save your answer. They open a private chat; there is no form that continues from the button. Change, Details and Invite open that private chat too. Mute marks the group as muted and the bot answers that the group card updates are muted. After that, Mute is no longer on the card. Later posts and edits of the card still run.`,
       },
       {
         name: 'Read the attendance card',
@@ -109,7 +109,7 @@ const COPY: Record<LangCode, Copy> = {
       '👤 (anonymous) ✅ arriving 10:00',
     ],
     privateTitle: 'Saying you are going, in a private chat.',
-    privateHtml: `Open <a href="${bot}">@ToGetheredBot</a> and send <code>/togethered</code>, or <code>/menu</code>. The menu starts the step the bot calls RSVP. You pick a spot — the bot calls it a venue — or add one if you have none. Then you pick a date (today, tomorrow, or one of the next few days), an arrival hour on the hour, the activity, and how likely you are. The five answers are no, unlikely, maybe, likely and yes, the same scale as <a href="${howItWorks}">how it works</a>. No and unlikely do not notify people who follow the spot. Maybe and above does. The <a href="${faq}">FAQ</a> is the short version of that rule. When a spot is added, the bot can also offer “Share today” and “Share tomorrow”. Those open a public page for that spot-day. Someone who is not signed in sees how many people are coming, not their names.`,
+    privateHtml: `Open <a href="${bot}">@ToGetheredBot</a> and send <code>/togethered</code>, or <code>/menu</code>. The menu starts the step the bot calls RSVP. You pick a spot — the bot calls it a venue — or add one if you have none. Then you pick a date (today, tomorrow, or one of the next few days), an arrival hour on the hour, the activity, and how likely you are. The five answers are no, unlikely, maybe, likely and yes, the same scale as <a href="${howItWorks}">how it works</a>. No and unlikely do not notify people who follow the spot. Maybe and above do. The <a href="${faq}">FAQ</a> is the short version of that rule. When a spot is added, the bot can also offer “Share today” and “Share tomorrow”. Those open a public page for that spot-day. Someone who is not signed in sees how many people are coming, not their names.`,
     pickupTitle: 'Organise a pickup game in a Telegram group.',
     pickupHtml: `Keep the usual pitch as the spot, and type <code>/date</code> for the day you play — <code>/date saturday</code> for a Saturday game. The card is the headcount the group can see without a fresh poll. It does not pick sides, set a minimum number of players, or chase replies. <a href="${football}">Casual football</a> and <a href="${basketball}">pickup basketball</a> are the same idea on the activities list, and the rest of the <a href="${activities}">activities</a> use the same spot and intent. If you still write the call-out yourself, a free <a href="${pickup}">pickup game message</a> stays in your browser and is not stored.`,
     limitsTitle: 'What this bot does not do.',
@@ -133,11 +133,11 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'What does /date do?',
-        a: 'In a bound Telegram group, /date posts or refreshes the attendance card. /date and /date today use today. /date tomorrow is the next day. An English weekday such as saturday or sat is the next time that day falls, including today. A YYYY-MM-DD date is that calendar day. Any other word is treated as today. In a private chat the command does nothing.',
+        a: 'In a bound Telegram group, /date posts or refreshes the attendance card. The day is resolved in UTC, not in local time. /date and /date today use today in UTC. /date tomorrow is the next UTC day. An English weekday such as saturday or sat is the next time that day falls in UTC, including today. A YYYY-MM-DD date is that calendar day. Any other word is treated as today in UTC. In a private chat the command does nothing.',
       },
       {
         q: 'Does tapping I’m going record my attendance in the group?',
-        a: 'No. I’m going and Maybe ask you to confirm in a private chat with the bot. The answer is saved there, as an intent with how likely you are, and the group card updates from that. The tap in the group is not the record.',
+        a: 'No. I’m going and Maybe only open a private chat with the bot. The tap does not save an answer, and there is no form that continues from the button. An answer is saved only if you then send /togethered or /menu and finish those RSVP steps yourself.',
       },
       {
         q: 'Is this a Telegram attendance bot for a guest list?',
@@ -149,7 +149,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Can the bot read the group chat and answer on its own?',
-        a: 'No. It does not read the thread and propose a change. That assistant is not live. In the group, the live command described here is /date, and the card buttons either open a private chat or mute card updates.',
+        a: 'No. It does not read the thread and propose a change. That assistant is not live. In the group, the live command described here is /date. The card buttons open a private chat, or Mute marks the group as muted. Mute does not stop later posts and edits of the card.',
       },
     ],
     ctaHeading: 'Open the bot',
@@ -177,11 +177,11 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         name: 'Напиши /date в группе',
-        html: `<strong>Напиши <code>/date</code> в группе.</strong> Команда публикует карточку или обновляет её, если она уже есть. Без дополнительного слова или со словом <code>today</code> это сегодня. <code>tomorrow</code> — завтра. День недели по-английски, например <code>saturday</code> или <code>sat</code>, — ближайший такой день, включая сегодня. Дата в виде <code>YYYY-MM-DD</code>, например <code>2026-12-06</code>, — именно этот день. Любое другое слово считается как сегодня. В личном чате та же команда ничего не делает. Повторный <code>/date</code> обновляет ту же карточку и не заводит новое событие.`,
+        html: `<strong>Напиши <code>/date</code> в группе.</strong> Команда публикует карточку или обновляет её, если она уже есть. День считается по UTC, а не по местному времени. Без дополнительного слова или со словом <code>today</code> это сегодня по UTC. <code>tomorrow</code> — следующий день по UTC. День недели по-английски, например <code>saturday</code> или <code>sat</code>, — ближайший такой день по UTC, включая сегодня. Дата в виде <code>YYYY-MM-DD</code>, например <code>2026-12-06</code>, — именно этот календарный день. Любое другое слово считается как сегодня по UTC. В личном чате та же команда ничего не делает. Повторный <code>/date</code> обновляет ту же карточку и не заводит новое событие.`,
       },
       {
         name: 'Подтверди в личном чате',
-        html: `<strong>Насколько вероятно, что придёшь, скажи в личном чате.</strong> На карточке кнопки: I’m going, Maybe, Change, Details, Invite и Mute. I’m going и Maybe не сохраняют ответ в группе. Они просят подтвердить его в личном чате с ботом. Change, Details и Invite тоже открывают этот личный чат. Mute останавливает дальнейшие обновления карточки в этой группе, и бот отвечает, что обновления заглушены. После этого кнопки Mute на карточке нет.`,
+        html: `<strong>Насколько вероятно, что придёшь, скажи в личном чате.</strong> На карточке кнопки: I’m going, Maybe, Change, Details, Invite и Mute. I’m going и Maybe ответ не сохраняют. Они открывают личный чат, и отдельной формы, которая продолжается с кнопки, нет. Change, Details и Invite тоже открывают этот личный чат. Mute помечает группу как заглушённую, и бот отвечает, что обновления карточки заглушены. После этого кнопки Mute на карточке нет. Позже карточка всё равно публикуется и правится.`,
       },
       {
         name: 'Прочитай карточку',
@@ -221,11 +221,11 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Что делает команда /date?',
-        a: 'В привязанной группе Telegram /date публикует или обновляет карточку явки. /date и /date today — это сегодня. /date tomorrow — завтра. День недели по-английски, например saturday или sat, — ближайший такой день, включая сегодня. Дата YYYY-MM-DD — именно этот день. Любое другое слово считается как сегодня. В личном чате команда ничего не делает.',
+        a: 'В привязанной группе Telegram /date публикует или обновляет карточку явки. День считается по UTC, а не по местному времени. /date и /date today — это сегодня по UTC. /date tomorrow — следующий день по UTC. День недели по-английски, например saturday или sat, — ближайший такой день по UTC, включая сегодня. Дата YYYY-MM-DD — именно этот календарный день. Любое другое слово считается как сегодня по UTC. В личном чате команда ничего не делает.',
       },
       {
         q: 'Кнопка I’m going записывает явку прямо в группе?',
-        a: 'Нет. I’m going и Maybe просят подтвердить ответ в личном чате с ботом. Ответ сохраняется там как план — насколько вероятно, что придёшь, — и карточка в группе обновляется из него. Нажатие в группе само по себе ничего не записывает.',
+        a: 'Нет. I’m going и Maybe только открывают личный чат с ботом. Нажатие ничего не сохраняет, и отдельной формы, которая продолжается с кнопки, нет. Ответ сохранится, только если ты сам отправишь /togethered или /menu и дойдёшь до конца шагов RSVP.',
       },
       {
         q: 'Это бот явки со списком гостей?',
@@ -237,7 +237,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Бот сам читает переписку и отвечает?',
-        a: 'Нет. Переписку он не читает и изменений не предлагает. Такой помощник пока не работает. В группе живая команда, которая здесь описана, — это /date, а кнопки карточки либо открывают личный чат, либо заглушают обновления.',
+        a: 'Нет. Переписку он не читает и изменений не предлагает. Такой помощник пока не работает. В группе живая команда, которая здесь описана, — это /date. Кнопки карточки открывают личный чат, а Mute помечает группу как заглушённую. Дальнейшие публикации и правки карточки Mute не останавливает.',
       },
     ],
     ctaHeading: 'Открыть бота',
