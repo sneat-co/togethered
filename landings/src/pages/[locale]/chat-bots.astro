@@ -25,6 +25,7 @@ const spots = localeHref(locale, '/spots/');
 const activities = localeHref(locale, '/activities/');
 const pickup = localeHref(locale, '/tools/pickup-game-message/');
 const checklist = localeHref(locale, '/tools/game-night-checklist/');
+const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
 
 type Status = 'live' | 'soon' | 'planned';
 interface Channel {
@@ -129,7 +130,7 @@ const COPY: Record<LangCode, Copy> = {
       'The hardest part of a gathering tool is not the software — it is getting eight people to install something. A bot skips that entirely. It lives in the app they already have open, and the friction of saying "I\'m in" drops to a tap.',
     whyP2:
       'The web app does the things chat genuinely cannot: browsing spots on a map, reading a spot-day at a glance, and sharing a link with someone who does not use Telegram. The two are the same product, and neither replaces the other.',
-    gamesHtml: `When the meetup is a game, the same bot keeps the next session visible: the spot, and who is likely to turn up. It does not choose the game, pick the teams or assign seats. If you still write the message yourself, use a <a href="${pickup}">pickup game message</a> or a <a href="${checklist}">board game night checklist</a>.`,
+    gamesHtml: `When the meetup is a game, the same bot keeps the next session visible: the spot, and who is likely to turn up. It does not choose the game, pick the teams or assign seats. The <a href="${groupGuide}">Telegram meetup bot guide</a> walks through the live group card. If you still write the message yourself, use a <a href="${pickup}">pickup game message</a> or a <a href="${checklist}">board game night checklist</a>.`,
     openBot: 'Open the bot',
     botNote: 'The bot is in active development; commands shown here are indicative, not a documented command list.',
     botRows: [
@@ -237,7 +238,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'How do I add it to my Telegram group?',
-        a: 'Open @ToGetheredBot in Telegram. That is the live bot. This page does not list commands for adding it to a group: the bot is in active development, and the command lines shown here are indicative, not a manual.',
+        a: `Open @ToGetheredBot and add it to the group. The <a href="${groupGuide}">Telegram meetup bot guide</a> describes the live group command, /date, and the attendance card. The three command lines higher up this page are still indicative, not a manual: the bot is in active development.`,
       },
     ],
   },
@@ -280,7 +281,7 @@ const COPY: Record<LangCode, Copy> = {
       'Самое сложное в инструменте для сборов — не софт, а заставить восьмерых что-то установить. Бот это полностью обходит. Он живёт в приложении, которое у них уже открыто, и сказать «я в деле» — это одно нажатие.',
     whyP2:
       'Веб-приложение делает то, что чату по-настоящему не под силу: смотреть места на карте, окинуть взглядом день на месте и отправить ссылку тому, у кого нет Telegram. Это один продукт — и одно не заменяет другое.',
-    gamesHtml: `Когда встреча — это игра, тот же бот держит на виду следующую сессию: место и кто скорее всего придёт. Игру, команды и рассадку он не выбирает. Если объявление ты по-прежнему пишешь сам, есть <a href="${pickup}">сообщение для дворовой игры</a> и <a href="${checklist}">чеклист вечера настолок</a>.`,
+    gamesHtml: `Когда встреча — это игра, тот же бот держит на виду следующую сессию: место и кто скорее всего придёт. Игру, команды и рассадку он не выбирает. <a href="${groupGuide}">Гид по боту в группе Telegram</a> разбирает живую карточку в группе. Если объявление ты по-прежнему пишешь сам, есть <a href="${pickup}">сообщение для дворовой игры</a> и <a href="${checklist}">чеклист вечера настолок</a>.`,
     openBot: 'Открыть бота',
     botNote: 'Бот в активной разработке; показанные команды — примерные, а не зафиксированный список.',
     botRows: [
@@ -388,7 +389,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Как добавить его в группу в Telegram?',
-        a: 'Открой @ToGetheredBot в Telegram — это рабочий бот. Как добавить его в группу, здесь не расписано: бот в активной разработке, а строки команд на странице — пример, а не инструкция.',
+        a: `Открой @ToGetheredBot и добавь его в группу. <a href="${groupGuide}">Гид по боту в группе Telegram</a> описывает живую команду /date и карточку явки. Три строки команд выше по странице по-прежнему пример, а не инструкция: бот в активной разработке.`,
       },
     ],
   },
@@ -573,7 +574,7 @@ const jsonld = [
         c.faqs.map((f, i) => (
           <details class="faq-item" open={i === 0}>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p set:html={f.a} />
           </details>
         ))
       }

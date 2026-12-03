@@ -1,7 +1,7 @@
 // Pre-deploy SEO contract for togethered.app.
 //
 // Builds the Astro landing, then asserts:
-//   - the sitemap lists 58 URLs and each has a title, meta description,
+//   - the sitemap lists 60 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
 //   - BreadcrumbList item URLs are localized canonical pages (no unprefixed
 //     /activities/… URLs that 301 to /en/), and the last item equals the
@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 58;
+const EXPECTED_URLS = 60;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -240,6 +240,7 @@ async function assertBuiltPages() {
   assertGuideArticles(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
+  assertTelegramMeetupGuide(pages);
   console.log(`SEO files: ${pages.size} sitemap URLs checked.`);
 }
 
@@ -393,6 +394,42 @@ function assertGameNightChecklist(pages) {
   const ruPage = pages.get(ru);
   if (ruPage && !ruPage.html.includes('Чеклист для регулярного вечера настолок')) {
     fail('Russian game night checklist is missing its heading');
+  }
+}
+
+function assertTelegramMeetupGuide(pages) {
+  const en = `${SITE}/en/guides/telegram-meetup-bot/`;
+  const ru = `${SITE}/ru/guides/telegram-meetup-bot/`;
+  for (const loc of [en, ru]) {
+    const page = pages.get(loc);
+    if (!page) {
+      fail(`${loc} is missing from the sitemap`);
+      continue;
+    }
+    if (!page.html.includes('BreadcrumbList')) fail(`${loc} has no BreadcrumbList`);
+    if (!page.html.includes('HowTo')) fail(`${loc} has no HowTo JSON-LD`);
+    if (!page.html.includes('FAQPage')) fail(`${loc} has no FAQPage JSON-LD`);
+    if (canonicalOf(page.html) !== loc) fail(`${loc} canonical is ${canonicalOf(page.html) || '(missing)'}`);
+  }
+  const enPage = pages.get(en);
+  if (enPage && !enPage.title.toLowerCase().includes('telegram meetup bot')) {
+    fail(`telegram meetup guide title is ${enPage.title}`);
+  }
+  if (enPage && !descriptionOf(enPage.html).toLowerCase().includes('telegram meetup bot')) {
+    fail('English telegram meetup guide meta description is missing the target keyword');
+  }
+  if (enPage && !enPage.html.includes('/date')) fail('English telegram meetup guide does not mention /date');
+  const ruPage = pages.get(ru);
+  if (ruPage && !ruPage.html.includes('Как пользоваться ToGethered в группе Telegram')) {
+    fail('Russian telegram meetup guide is missing its heading');
+  }
+  const chatBots = pages.get(`${SITE}/en/chat-bots/`);
+  if (chatBots && !chatBots.html.includes('/en/guides/telegram-meetup-bot/')) {
+    fail('English chat-bots page does not link to the telegram meetup guide');
+  }
+  const how = pages.get(`${SITE}/en/how-it-works/`);
+  if (how && !how.html.includes('/en/guides/telegram-meetup-bot/')) {
+    fail('English how-it-works page does not link to the telegram meetup guide');
   }
 }
 

@@ -1,0 +1,366 @@
+---
+/**
+ * How to use ToGethered in a Telegram group.
+ *
+ * Commands, button labels and card lines below are the ones the live bot
+ * posts today. The three sample commands on /chat-bots/ stay indicative.
+ * WhatsApp and the assistant that reads a thread are not described as live.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PhotoHero from '../../../components/PhotoHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Sketch from '../../../components/Sketch.astro';
+import { getCategory, getPagePhotos } from '../../../i18n/data';
+import { localeHref, localeParams, type LangCode } from '../../../i18n/languages';
+import { SITE } from '../../../config';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const pagePhotos = getPagePhotos(locale);
+const bot = SITE.botUrl;
+const chatBots = localeHref(locale, '/chat-bots/');
+const howItWorks = localeHref(locale, '/how-it-works/');
+const spots = localeHref(locale, '/spots/');
+const faq = localeHref(locale, '/faq/');
+const football = localeHref(locale, '/activities/football/');
+const basketball = localeHref(locale, '/activities/basketball/');
+const pickup = localeHref(locale, '/tools/pickup-game-message/');
+const activities = localeHref(locale, '/activities/');
+
+interface Step {
+  name: string;
+  html: string;
+}
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  crumbParent: string;
+  crumb: string;
+  title: string;
+  lede: string;
+  introHtml: string;
+  stepsEyebrow: string;
+  stepsTitle: string;
+  steps: Step[];
+  cardTitle: string;
+  cardHtml: string;
+  cardNote: string;
+  sketchRows: string[];
+  privateTitle: string;
+  privateHtml: string;
+  pickupTitle: string;
+  pickupHtml: string;
+  limitsTitle: string;
+  limitsHtml: string;
+  relatedTitle: string;
+  relatedHtml: string;
+  faqTitle: string;
+  faqs: FaqItem[];
+  ctaHeading: string;
+  ctaCopy: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Telegram meetup bot: use ToGethered in a group',
+    metaDescription:
+      'A Telegram meetup bot for the group you already have. ToGethered posts a live attendance card so you can organise a pickup game in a Telegram group.',
+    crumbParent: 'Chat bots',
+    crumb: 'Telegram meetup bot',
+    title: 'How to use ToGethered in a Telegram group',
+    lede: 'Add the live bot to the group you already use. Once that group is tied to one place, /date posts a card for who is coming.',
+    introHtml: `A <strong>Telegram bot</strong> is a program inside Telegram that can post in a chat you add it to. A <strong>Telegram meetup bot</strong> is a Telegram bot a group uses to see who is coming to a recurring meetup. <strong>ToGethered</strong> is a free Telegram meetup bot, <a href="${bot}">@ToGetheredBot</a>, for informal gatherings that happen again. A <strong>Telegram group</strong> is the group chat those people already share. A <a href="${spots}">spot</a> is a place the group keeps coming back to. An <strong>intent</strong> is one person's plan to be at a spot on a date, with how likely they are. A <strong>spot-day</strong> is everyone's intents for one spot on one date — <a href="${howItWorks}">how recurring meetups work</a>. <strong>Attendance</strong> here means that plan, not a register taken at the door. A <a href="${football}">pickup game</a> is an informal game among whoever turns up, with no fixed team. <strong>RSVP</strong> (répondez s'il vous plaît) is a reply about whether you are coming; the bot uses that word for the private step where you post an intent, and it does not send invitations. The <a href="${chatBots}">chat bots page</a> says which channels are live.`,
+    stepsEyebrow: 'In the group',
+    stepsTitle: 'The live path to a group attendance card.',
+    steps: [
+      {
+        name: 'Add @ToGetheredBot to the group',
+        html: `<strong>Add the bot.</strong> In Telegram, add <a href="${bot}">@ToGetheredBot</a> to the group. It posts one short message: it is there to track who is going to your spot, and an admin can bind the group to a spot to get a live attendance card. A button labelled “Bind to a spot” opens a private chat with the bot.`,
+      },
+      {
+        name: 'Bind the group to one spot',
+        html: `<strong>One group, one spot.</strong> The attendance card is posted only after the group is bound to a single <a href="${spots}">spot</a>. Binding the same group to a different spot replaces the previous place. The private taps that finish a new binding are still in active development, so they are not listed here. What is live, once the group is bound, is the <code>/date</code> card.`,
+      },
+      {
+        name: 'Type /date in the group',
+        html: `<strong>Type <code>/date</code> in the group.</strong> That command posts the card, or refreshes it if it is already there. With no extra word, or with <code>today</code>, the day is today. <code>tomorrow</code> is the next day. An English weekday, such as <code>saturday</code> or <code>sat</code>, is the next time that weekday falls, including today. A date written <code>YYYY-MM-DD</code>, such as <code>2026-12-06</code>, is that calendar day. Any other word is treated as today. The same command in a private chat does nothing. Typing <code>/date</code> again refreshes the same card. It does not create a new event.`,
+      },
+      {
+        name: 'Confirm in a private chat',
+        html: `<strong>Say how likely you are, in private.</strong> The card’s buttons are I’m going, Maybe, Change, Details, Invite, and Mute. I’m going and Maybe do not save your answer in the group. They ask you to tap through and confirm in a private chat with the bot. Change, Details and Invite open that private chat too. Mute stops further card updates in this group, and the bot answers that the group card updates are muted. After that, Mute is no longer on the card.`,
+      },
+      {
+        name: 'Read the attendance card',
+        html: `<strong>Read the card in the group.</strong> The first line is the spot and the day. The next line is a count, in the shape “4 going (1 likely) · 2 maybe”: going is yes and likely together, and the number in parentheses is how many of those are likely rather than a firm yes. People who are going can be named, with “arriving” and a time when they gave one. A check mark is a yes. Crossed fingers are likely. Someone with no display name is shown as anonymous. If activities were set, they are listed with a count. A lift — a ride, not an elevator — shows only as a number of offers and a number of needs. People who said no or unlikely can appear as “can’t make it”. Names on this card are visible to the Telegram group. They are not a guest list.`,
+      },
+    ],
+    cardTitle: 'What the card is made of.',
+    cardHtml: `The lines above are the live card’s shape: a heading, a count, then one line per person who is going. This drawing uses a made-up pitch and an anonymous name so it is not a real group, a real person, or a screenshot. The phrase <strong>Telegram group event attendance</strong> on this page means that card — who plans to be at one spot on one day — and not a ticketed event.`,
+    cardNote: 'Counts and the anonymous line match the live card. The pitch is not a real place.',
+    sketchRows: [
+      '⚽ The usual pitch — Saturday',
+      '4 going (1 likely) · 2 maybe',
+      '👤 (anonymous) ✅ arriving 10:00',
+    ],
+    privateTitle: 'Saying you are going, in a private chat.',
+    privateHtml: `Open <a href="${bot}">@ToGetheredBot</a> and send <code>/togethered</code>, or <code>/menu</code>. The menu starts the step the bot calls RSVP. You pick a spot — the bot calls it a venue — or add one if you have none. Then you pick a date (today, tomorrow, or one of the next few days), an arrival hour on the hour, the activity, and how likely you are. The five answers are no, unlikely, maybe, likely and yes, the same scale as <a href="${howItWorks}">how it works</a>. No and unlikely do not notify people who follow the spot. Maybe and above does. The <a href="${faq}">FAQ</a> is the short version of that rule. When a spot is added, the bot can also offer “Share today” and “Share tomorrow”. Those open a public page for that spot-day. Someone who is not signed in sees how many people are coming, not their names.`,
+    pickupTitle: 'Organise a pickup game in a Telegram group.',
+    pickupHtml: `Keep the usual pitch as the spot, and type <code>/date</code> for the day you play — <code>/date saturday</code> for a Saturday game. The card is the headcount the group can see without a fresh poll. It does not pick sides, set a minimum number of players, or chase replies. <a href="${football}">Casual football</a> and <a href="${basketball}">pickup basketball</a> are the same idea on the activities list, and the rest of the <a href="${activities}">activities</a> use the same spot and intent. If you still write the call-out yourself, a free <a href="${pickup}">pickup game message</a> stays in your browser and is not stored.`,
+    limitsTitle: 'What this bot does not do.',
+    limitsHtml: `WhatsApp is in plans, with no date. An assistant that reads the group thread and proposes a change is not live, and neither is letting another chat product drive ToGethered for you. The <a href="${chatBots}">chat bots page</a> keeps those states separate. The bot does not take payment, pair people for a lift, plan a route, or assign seats. ToGethered is not an event planner: nobody has to send invitations for the weekly game.`,
+    relatedTitle: 'Related pages',
+    relatedHtml: `<ul>
+      <li><a href="${chatBots}">Chat bots</a> — Telegram is live; WhatsApp is not.</li>
+      <li><a href="${howItWorks}">How recurring meetups work</a> — spot, intent, and spot-day.</li>
+      <li><a href="${football}">Casual football</a> — a kickabout without running a club.</li>
+      <li><a href="${pickup}">Pickup game message</a> — the text you still paste yourself.</li>
+    </ul>`,
+    faqTitle: 'Questions',
+    faqs: [
+      {
+        q: 'What is a Telegram meetup bot?',
+        a: 'A Telegram meetup bot is a bot you add to a Telegram group so the people already in it can see who is coming to a recurring meetup. ToGethered’s bot is @ToGetheredBot. In a group that is bound to one spot, /date posts an attendance card for a day.',
+      },
+      {
+        q: 'How do I organise a pickup game in a Telegram group?',
+        a: 'Add @ToGetheredBot to the group, bind that group to the usual pitch, and type /date with the day you play, such as /date saturday. Each person confirms how likely they are in a private chat with the bot. The card in the group shows the count. It does not pick teams or set a minimum.',
+      },
+      {
+        q: 'What does /date do?',
+        a: 'In a bound Telegram group, /date posts or refreshes the attendance card. /date and /date today use today. /date tomorrow is the next day. An English weekday such as saturday or sat is the next time that day falls, including today. A YYYY-MM-DD date is that calendar day. Any other word is treated as today. In a private chat the command does nothing.',
+      },
+      {
+        q: 'Does tapping I’m going record my attendance in the group?',
+        a: 'No. I’m going and Maybe ask you to confirm in a private chat with the bot. The answer is saved there, as an intent with how likely you are, and the group card updates from that. The tap in the group is not the record.',
+      },
+      {
+        q: 'Is this a Telegram attendance bot for a guest list?',
+        a: 'It shows Telegram group event attendance as intents: who plans to be at one spot on one day, and how likely they are. The group card can name people who are going. It does not send invitations, keep a guest list, or take a register at the door.',
+      },
+      {
+        q: 'Does the Telegram meetup bot work in WhatsApp?',
+        a: 'No. WhatsApp is in plans, and there is no date. Today the bot runs in Telegram. A public spot-day page on the web can be opened by someone who is not in the group, and a signed-out visitor sees a count, not names.',
+      },
+      {
+        q: 'Can the bot read the group chat and answer on its own?',
+        a: 'No. It does not read the thread and propose a change. That assistant is not live. In the group, the live command described here is /date, and the card buttons either open a private chat or mute card updates.',
+      },
+    ],
+    ctaHeading: 'Open the bot',
+    ctaCopy: 'Add @ToGetheredBot to the group you already use. The attendance card is /date, once the group is bound to one spot.',
+  },
+  ru: {
+    metaTitle: 'Как пользоваться ToGethered в группе Telegram',
+    metaDescription:
+      'Бот ToGethered в группе Telegram показывает, кто придёт: карточка явки на привычное место. Так можно собрать дворовую игру, не заводя новое событие каждую неделю. WhatsApp пока не работает.',
+    crumbParent: 'Чат-боты',
+    crumb: 'Бот в группе Telegram',
+    title: 'Как пользоваться ToGethered в группе Telegram',
+    lede: 'Добавь рабочего бота в группу, которая уже есть. Когда группа привязана к одному месту, команда /date публикует карточку: кто идёт.',
+    introHtml: `<strong>Бот в Telegram</strong> — это программа внутри Telegram, которая пишет в чат, куда её добавили. <strong>Бот для встреч в Telegram</strong> — такой бот, по которому группа видит, кто придёт на регулярную встречу. <strong>ToGethered</strong> — бесплатный бот для встреч в Telegram, <a href="${bot}">@ToGetheredBot</a>, для неформальных сборов, которые случаются снова. <strong>Группа в Telegram</strong> — это групповой чат, где эти люди уже общаются. <a href="${spots}">Место</a> — точка, куда компания возвращается снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день и насколько это вероятно. <strong>День на месте</strong> — все планы для одного места на одну дату. Подробнее — <a href="${howItWorks}">как устроены регулярные встречи</a>. <strong>Явка</strong> здесь — это такой план, а не перекличка на входе. <a href="${football}">Дворовая игра</a> — неформальная игра среди тех, кто пришёл, без постоянного состава. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — ответ, придёшь ты или нет. Бот так называет шаг в личном чате, где ты публикуешь план, и приглашений он не рассылает. Какие каналы уже работают, написано на странице <a href="${chatBots}">чат-ботов</a>.`,
+    stepsEyebrow: 'В группе',
+    stepsTitle: 'Как в группе появляется карточка явки.',
+    steps: [
+      {
+        name: 'Добавь @ToGetheredBot в группу',
+        html: `<strong>Добавь бота.</strong> В Telegram добавь <a href="${bot}">@ToGetheredBot</a> в группу. Он пишет одно короткое сообщение: он здесь, чтобы было видно, кто идёт на твоё место, и администратор может привязать группу к месту, чтобы получить живую карточку явки. Кнопка «Bind to a spot» открывает личный чат с ботом. Подписи кнопок на карточке в группе сейчас на английском — ниже они названы как в боте.`,
+      },
+      {
+        name: 'Привяжи группу к одному месту',
+        html: `<strong>Одна группа — одно место.</strong> Карточка явки появляется только после того, как группа привязана к одному <a href="${spots}">месту</a>. Если ту же группу привязать к другому месту, прежняя привязка заменяется. Нажатия в личном чате, которыми новая привязка доводится до конца, ещё в активной разработке, поэтому здесь их нет. Когда группа уже привязана, работает команда <code>/date</code>.`,
+      },
+      {
+        name: 'Напиши /date в группе',
+        html: `<strong>Напиши <code>/date</code> в группе.</strong> Команда публикует карточку или обновляет её, если она уже есть. Без дополнительного слова или со словом <code>today</code> это сегодня. <code>tomorrow</code> — завтра. День недели по-английски, например <code>saturday</code> или <code>sat</code>, — ближайший такой день, включая сегодня. Дата в виде <code>YYYY-MM-DD</code>, например <code>2026-12-06</code>, — именно этот день. Любое другое слово считается как сегодня. В личном чате та же команда ничего не делает. Повторный <code>/date</code> обновляет ту же карточку и не заводит новое событие.`,
+      },
+      {
+        name: 'Подтверди в личном чате',
+        html: `<strong>Насколько вероятно, что придёшь, скажи в личном чате.</strong> На карточке кнопки: I’m going, Maybe, Change, Details, Invite и Mute. I’m going и Maybe не сохраняют ответ в группе. Они просят подтвердить его в личном чате с ботом. Change, Details и Invite тоже открывают этот личный чат. Mute останавливает дальнейшие обновления карточки в этой группе, и бот отвечает, что обновления заглушены. После этого кнопки Mute на карточке нет.`,
+      },
+      {
+        name: 'Прочитай карточку',
+        html: `<strong>Прочитай карточку в группе.</strong> Первая строка — место и день. Следующая — счёт вроде «4 going (1 likely) · 2 maybe»: going складывает «точно» и «скорее всего», а число в скобках — сколько из них «скорее всего», а не твёрдое «да». Тех, кто идёт, карточка может назвать, и если есть время, дописать «arriving» и это время. Галочка — это «точно». Скрещённые пальцы — «скорее всего». Если имени нет, строка будет anonymous. Если занятия указаны, они перечислены со счётчиком. Подвоз — место в машине, не лифт в доме — виден только как число предложений и число запросов. Кто ответил «нет» или «вряд ли», может появиться как «can’t make it». Имена на этой карточке видны участникам группы в Telegram. Это не список гостей.`,
+      },
+    ],
+    cardTitle: 'Из чего состоит карточка.',
+    cardHtml: `Строки выше повторяют форму живой карточки: заголовок, счёт, затем строка на каждого, кто идёт. На рисунке выдуманная площадка и анонимное имя — это не настоящая группа, не настоящий человек и не скриншот. Явка в группе здесь — кто планирует быть на одном месте в один день, а не билет на мероприятие.`,
+    cardNote: 'Счёт и анонимная строка совпадают с живой карточкой. Площадка не настоящая.',
+    sketchRows: [
+      '⚽ Привычная площадка — суббота',
+      '4 going (1 likely) · 2 maybe',
+      '👤 (anonymous) ✅ arriving 10:00',
+    ],
+    privateTitle: 'Как сказать, что идёшь, в личном чате.',
+    privateHtml: `Открой <a href="${bot}">@ToGetheredBot</a> и отправь <code>/togethered</code> или <code>/menu</code>. Меню начинает шаг, который бот называет RSVP. Ты выбираешь место — бот говорит venue — или добавляешь его, если мест ещё нет. Затем дата (сегодня, завтра или один из ближайших дней), час прибытия ровно по часам, занятие и насколько вероятно, что придёшь. Пять ответов — «нет», «вряд ли», «может быть», «скорее всего» и «точно», та же шкала, что в разделе <a href="${howItWorks}">как это работает</a>. «Нет» и «вряд ли» не дёргают тех, кто подписан на место. «Может быть» и выше — дёргают. Короткая версия правила — в <a href="${faq}">вопросах</a>. Когда место добавлено, бот может предложить «Share today» и «Share tomorrow». Это ссылки на публичную страницу дня на месте. Без входа видно, сколько людей придёт, но не их имена.`,
+    pickupTitle: 'Как собрать дворовую игру в группе Telegram.',
+    pickupHtml: `Оставь привычную площадку местом и напиши <code>/date</code> на день игры — <code>/date saturday</code>, если играете в субботу. Карточка — это сколько нас будет, без нового опроса. Составы она не делит, минимум игроков не задаёт и ответы не выпрашивает. <a href="${football}">Любительский футбол</a> и <a href="${basketball}">дворовый баскетбол</a> — та же идея в списке занятий, и остальные <a href="${activities}">занятия</a> устроены через то же место и тот же план. Если объявление ты по-прежнему пишешь сам, бесплатное <a href="${pickup}">сообщение для дворовой игры</a> остаётся в браузере и никуда не сохраняется.`,
+    limitsTitle: 'Чего этот бот не делает.',
+    limitsHtml: `WhatsApp в планах, без даты. Помощник, который читает переписку в группе и предлагает изменение, не работает — и чужой чат-продукт ToGethered за тебя тоже не ведёт. На странице <a href="${chatBots}">чат-ботов</a> эти состояния разведены. Бот не принимает оплату, не сводит людей для подвоза, не строит маршрут и не назначает места. ToGethered — не планировщик событий: для еженедельной игры никому не нужно рассылать приглашения.`,
+    relatedTitle: 'Рядом по теме',
+    relatedHtml: `<ul>
+      <li><a href="${chatBots}">Чат-боты</a> — Telegram уже работает, WhatsApp нет.</li>
+      <li><a href="${howItWorks}">Как устроены регулярные встречи</a> — место, план и день на месте.</li>
+      <li><a href="${football}">Любительский футбол</a> — игра без клуба и админки.</li>
+      <li><a href="${pickup}">Сообщение для дворовой игры</a> — текст, который ты по-прежнему вставляешь сам.</li>
+    </ul>`,
+    faqTitle: 'Вопросы',
+    faqs: [
+      {
+        q: 'Что такое бот для встреч в Telegram?',
+        a: 'Бот для встреч в Telegram — это бот, которого добавляют в группу, чтобы люди, которые уже там, видели, кто придёт на регулярную встречу. Бот ToGethered — это @ToGetheredBot. В группе, привязанной к одному месту, команда /date публикует карточку явки на день.',
+      },
+      {
+        q: 'Как собрать дворовую игру в группе Telegram?',
+        a: 'Добавь @ToGetheredBot в группу, привяжи её к привычной площадке и напиши /date с днём игры, например /date saturday. Каждый подтверждает, насколько вероятно, что придёт, в личном чате с ботом. Карточка в группе показывает счёт. Составы она не делит и минимум игроков не задаёт.',
+      },
+      {
+        q: 'Что делает команда /date?',
+        a: 'В привязанной группе Telegram /date публикует или обновляет карточку явки. /date и /date today — это сегодня. /date tomorrow — завтра. День недели по-английски, например saturday или sat, — ближайший такой день, включая сегодня. Дата YYYY-MM-DD — именно этот день. Любое другое слово считается как сегодня. В личном чате команда ничего не делает.',
+      },
+      {
+        q: 'Кнопка I’m going записывает явку прямо в группе?',
+        a: 'Нет. I’m going и Maybe просят подтвердить ответ в личном чате с ботом. Ответ сохраняется там как план — насколько вероятно, что придёшь, — и карточка в группе обновляется из него. Нажатие в группе само по себе ничего не записывает.',
+      },
+      {
+        q: 'Это бот явки со списком гостей?',
+        a: 'Он показывает явку как планы: кто собирается быть на одном месте в один день и насколько это вероятно. На карточке в группе могут быть имена тех, кто идёт. Приглашений, списка гостей и переклички на входе здесь нет.',
+      },
+      {
+        q: 'Бот работает в WhatsApp?',
+        a: 'Нет. WhatsApp в планах, и даты за этим нет. Сегодня бот работает в Telegram. Публичную страницу дня на месте может открыть тот, кого нет в группе: без входа видно число, а не имена.',
+      },
+      {
+        q: 'Бот сам читает переписку и отвечает?',
+        a: 'Нет. Переписку он не читает и изменений не предлагает. Такой помощник пока не работает. В группе живая команда, которая здесь описана, — это /date, а кнопки карточки либо открывают личный чат, либо заглушают обновления.',
+      },
+    ],
+    ctaHeading: 'Открыть бота',
+    ctaCopy:
+      'Добавь @ToGetheredBot в группу, которая уже есть. Карточка явки — это /date, когда группа привязана к одному месту.',
+  },
+};
+const c = COPY[locale];
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
+const chatBotsUrl = new URL(chatBots, Astro.site).href;
+const jsonld = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: c.metaTitle,
+    description: c.metaDescription,
+    inLanguage: locale,
+    isPartOf: { '@id': 'https://togethered.app/#site' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ToGethered', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: c.crumbParent, item: chatBotsUrl },
+      { '@type': 'ListItem', position: 3, name: c.crumb, item: pageUrl },
+    ],
+  },
+  {
+    '@type': 'HowTo',
+    name: c.title,
+    description: c.metaDescription,
+    inLanguage: locale,
+    step: c.steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.name,
+      text: step.html.replace(/<[^>]+>/g, ''),
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  transparentNav
+  jsonld={jsonld}
+>
+  <PhotoHero title={c.title} lede={c.lede} photo={pagePhotos.telegram}>
+    <Fragment slot="eyebrow">
+      <a class="crumb" href={localeHref(locale, '/')}>ToGethered</a>
+      <span aria-hidden="true"> / </span>
+      <a class="crumb" href={chatBots}>{c.crumbParent}</a>
+      <span aria-hidden="true"> / </span>
+      {c.crumb}
+    </Fragment>
+  </PhotoHero>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <p set:html={c.introHtml} />
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="telegram-group-steps">
+    <div class="container">
+      <p class="eyebrow">{c.stepsEyebrow}</p>
+      <h2 id="telegram-group-steps" class="section-title" style="max-width: 22ch;">{c.stepsTitle}</h2>
+      <div class="grid grid-2" style="align-items: start; gap: clamp(32px, 5vw, 72px); margin-top: 28px;">
+        <ol class="prose">
+          {c.steps.map((step) => <li set:html={step.html} />)}
+        </ol>
+        <div>
+          <Sketch locale={locale} photo={getCategory(locale, 'field-games')!.photos[0]} note={c.cardNote}>
+            {c.sketchRows.map((row) => <div class="sketch-row">{row}</div>)}
+          </Sketch>
+          <h3 style="margin-top: 28px;">{c.cardTitle}</h3>
+          <p class="prose" set:html={c.cardHtml} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>{c.privateTitle}</h2>
+      <p set:html={c.privateHtml} />
+      <h2>{c.pickupTitle}</h2>
+      <p set:html={c.pickupHtml} />
+      <h2>{c.limitsTitle}</h2>
+      <p set:html={c.limitsHtml} />
+      <h2>{c.relatedTitle}</h2>
+      <div set:html={c.relatedHtml} />
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="telegram-group-faq">
+    <div class="container-narrow">
+      <h2 id="telegram-group-faq" class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">
+        {c.faqTitle}
+      </h2>
+      {
+        c.faqs.map((item, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand locale={locale} heading={c.ctaHeading} copy={c.ctaCopy} />
+</BaseLayout>

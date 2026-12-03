@@ -33,6 +33,7 @@ const howItWorksHref = localeHref(locale, '/how-it-works/');
 const chatBotsHref = localeHref(locale, '/chat-bots/');
 const spotsHref = localeHref(locale, '/spots/');
 const checklistHref = localeHref(locale, '/tools/game-night-checklist/');
+const groupGuideHref = localeHref(locale, '/guides/telegram-meetup-bot/');
 
 interface Faq {
   q: string;
@@ -116,7 +117,7 @@ const COPY: Record<LangCode, Copy> = {
       'Send a reminder the day before, and if you are short, say exactly how many more people you need.',
     ],
     productHeading: 'How ToGethered helps with the same job',
-    productHtml: `The template above is for a message you still post yourself in the group chat. If you want the same job without chasing the thread, the <a href="${chatBotsHref}">ToGethered Telegram bot</a> can do it. A <a href="${spotsHref}">spot</a> is a place the group comes back to. Anyone can post an <strong>intent</strong> — a plan to be there on a day, with how likely they are — and people who follow the spot see the likely headcount before they travel. Lift offers can sit on the same session. <a href="${howItWorksHref}">How it works</a> walks through that flow. WhatsApp is not a live ToGethered channel; paste the message into whichever chat the group already uses.`,
+    productHtml: `The template above is for a message you still post yourself in the group chat. If you want the same job without chasing the thread, the <a href="${chatBotsHref}">ToGethered Telegram bot</a> can do it. The <a href="${groupGuideHref}">Telegram meetup bot guide</a> is the live group card: <code>/date</code> once the group is bound to one spot. A <a href="${spotsHref}">spot</a> is a place the group comes back to. Anyone can post an <strong>intent</strong> — a plan to be there on a day, with how likely they are — and people who follow the spot see the likely headcount before they travel. Lift offers can sit on the same session. <a href="${howItWorksHref}">How it works</a> walks through that flow. WhatsApp is not a live ToGethered channel; paste the message into whichever chat the group already uses.`,
     relatedHeading: 'Related free tool',
     relatedHtml: `For a regular board game night, rather than a one-off pickup game, a free <a href="${checklistHref}">board game night checklist</a> covers a stable slot, a backup game, and agreeing the next date. Print it or copy it — no signup.`,
     faqHeading: 'Questions',
@@ -187,7 +188,7 @@ const COPY: Record<LangCode, Copy> = {
       'Напомни накануне, а если людей не хватает, скажи точно, сколько ещё нужно.',
     ],
     productHeading: 'Как ToGethered помогает с той же задачей',
-    productHtml: `Шаблон выше — для сообщения, которое ты по-прежнему сам отправляешь в групповой чат. Если ту же задачу хочется решить, не гоняясь за перепиской, это умеет <a href="${chatBotsHref}">Telegram-бот ToGethered</a>. <a href="${spotsHref}">Место</a> — точка, куда группа возвращается. Любой может опубликовать <strong>план</strong> (намерение быть там в определённый день и насколько это вероятно), а те, кто следит за местом, видят вероятное число игроков до того, как выехать. Предложение подвезти можно повесить на ту же сессию. Подробности — в разделе <a href="${howItWorksHref}">как это работает</a>. WhatsApp — не канал ToGethered; вставь сообщение в тот чат, которым группа уже пользуется.`,
+    productHtml: `Шаблон выше — для сообщения, которое ты по-прежнему сам отправляешь в групповой чат. Если ту же задачу хочется решить, не гоняясь за перепиской, это умеет <a href="${chatBotsHref}">Telegram-бот ToGethered</a>. <a href="${groupGuideHref}">Гид по боту в группе</a> — про живую карточку: команда <code>/date</code>, когда группа привязана к одному месту. <a href="${spotsHref}">Место</a> — точка, куда группа возвращается. Любой может опубликовать <strong>план</strong> (намерение быть там в определённый день и насколько это вероятно), а те, кто следит за местом, видят вероятное число игроков до того, как выехать. Предложение подвезти можно повесить на ту же сессию. Подробности — в разделе <a href="${howItWorksHref}">как это работает</a>. WhatsApp — не канал ToGethered; вставь сообщение в тот чат, которым группа уже пользуется.`,
     relatedHeading: 'Ещё один бесплатный инструмент',
     relatedHtml: `Для регулярного вечера настолок, а не разовой дворовой игры, есть бесплатный <a href="${checklistHref}">чеклист вечера настолок</a>: один и тот же вечер и место, запасная игра и следующая дата. Его можно распечатать или скопировать — без регистрации.`,
     faqHeading: 'Вопросы',
