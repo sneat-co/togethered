@@ -35,9 +35,11 @@
  *                    first-parent of main.
  *
  *   How it works (both locales)
- *     dateModified   2026-11-24T10:44:43Z  merge 2122e39, PR #127
- *                    (board-games guide first landed; D&D follow-up link
- *                    text; How it works gained a board-games link).
+ *     dateModified   2026-12-03T10:36:10Z  1c38e78e23ce88ae62589c2f9595f661f26b41fc
+ *                    (committer 2026-12-03T10:36:10Z). The intro gained a
+ *                    link to the Telegram meetup bot guide. Earlier
+ *                    dateModified was 2026-11-24T10:44:43Z, merge 2122e39,
+ *                    PR #127.
  *
  *   Board games (both locales) and English D&D
  *     dateModified   2026-11-30T10:48:39Z  9de46dc8c2f8786fdd74ba5b5e3765122fe719d0
@@ -50,7 +52,7 @@
  *                    English D&D stays on MODIFIED_ACTIVITY_GUIDES.
  *                    The value is that commit's committer timestamp (UTC).
  */
-const MODIFIED_HOW_IT_WORKS = '2026-11-24T10:44:43Z';
+const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
