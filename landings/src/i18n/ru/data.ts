@@ -465,6 +465,7 @@ export const ruData: DataStrings = {
       '/tools/game-night-checklist/': 'Чеклист вечера настолок',
       '/spots/': 'Места',
       '/chat-bots/': 'Чат-боты',
+      '/guides/telegram-meetup-bot/': 'Бот для встреч в Telegram',
       '/moments/': 'Моменты ToGethered',
       'https://gameboard.live': 'GameBoard.live',
       'https://rsvp.express': 'RSVP.express',
