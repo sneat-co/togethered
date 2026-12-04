@@ -499,7 +499,7 @@ function footballGuideEn(locale: LangCode): ActivityGuide {
         paragraphs: [
           'Split sides after people have actually arrived. A common approach is two captains picking in turn, or light shirts against dark shirts, or bibs if someone brought them. Agree in the chat who brings the ball, and whose bag the bibs live in. ToGethered does not pick sides, assign bibs, name a referee, or book the pitch.',
           'One person holds a hired pitch: the contact with the pitch operator, and the payment you settle between yourselves. Rotate that job so it does not become a permanent organiser. The bot does not take payment. A free park pitch needs a meeting point more than a booking — “the near goal”, not a street address.',
-          `If someone is hauling the ball and a bag of bibs across town, they can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. Everyone going can see it and sort it out themselves. ToGethered does not pair people, plan a route, or handle money. The <a href="${faq}">FAQ</a> has the short version.`,
+          `If someone is hauling the ball and a bag of bibs across town, they can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. By default only people following the spot can see that area and seat count. The group card shows lift counts only: how many offers and how many needs. ToGethered does not pair people, plan a route, or handle money. The <a href="${faq}">FAQ</a> has the short version.`,
         ],
       },
     ],
@@ -598,7 +598,7 @@ function footballGuideRu(locale: LangCode): ActivityGuide {
         paragraphs: [
           'Делите составы, когда люди уже пришли. Обычный способ — два капитана набирают по очереди, или светлые футболки против тёмных, или манишки, если их кто-то принёс. В чате договоритесь, кто несёт мяч и в чьей сумке лежат манишки. ToGethered составы не делит, манишки не раздаёт, судью не назначает и поле не бронирует.',
           'Арендованную площадку держит один человек: он на связи с площадкой, а оплату вы закрываете между собой. Эту роль лучше передавать по кругу, чтобы она не стала постоянной должностью. Бот деньги не принимает. Для свободного поля в парке важнее точка сбора, чем бронь: «ближние ворота», а не адрес дома.',
-          `Если кому-то тащить через город мяч и пакет с манишками, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. Все, кто идёт, это видят и договариваются сами. ToGethered никого не сводит, маршруты не строит и деньги не считает. Короткая версия — в <a href="${faq}">вопросах</a>.`,
+          `Если кому-то тащить через город мяч и пакет с манишками, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. По умолчанию район и число мест видят только те, кто подписан на место. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов. ToGethered никого не сводит, маршруты не строит и деньги не считает. Короткая версия — в <a href="${faq}">вопросах</a>.`,
         ],
       },
     ],
