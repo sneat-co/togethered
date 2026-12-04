@@ -19,7 +19,7 @@
  * first selection, or at idle after load on pointer devices — whichever first.
  */
 import { getImage } from 'astro:assets';
-import { getSite, getCategories } from '../i18n/data';
+import { getSite, getCategories, getActivity } from '../i18n/data';
 import { localeHref, type LangCode } from '../i18n/languages';
 
 interface Props {
@@ -28,6 +28,7 @@ interface Props {
 const { locale } = Astro.props;
 const site = getSite(locale);
 const categories = getCategories(locale);
+const football = getActivity(locale, 'football');
 
 interface Copy {
   /** Category and the live channel. The slogan stays the line under this. */
@@ -217,9 +218,18 @@ const heroes = await Promise.all(
                     <li>{ex}</li>
                   ))}
                 </ul>
-                <a class="link-arrow" href={`${localeHref(locale, '/activities/')}#${cat.slug}`}>
-                  {allActivitiesLabel(cat.name)}
-                </a>
+                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px;">
+                  <a class="link-arrow" href={`${localeHref(locale, '/activities/')}#${cat.slug}`}>
+                    {allActivitiesLabel(cat.name)}
+                  </a>
+                  {
+                    cat.slug === 'field-games' && football && (
+                      <a class="link-arrow" href={localeHref(locale, '/activities/football/')}>
+                        {football.name} →
+                      </a>
+                    )
+                  }
+                </div>
               </div>
 
               <div class="panel-handoffs">

@@ -68,10 +68,6 @@ const toolHref = localeHref(locale, '/tools/pickup-game-message/');
 const gameNightHref = localeHref(locale, '/tools/game-night-checklist/');
 const groupGuideHref = localeHref(locale, '/guides/telegram-meetup-bot/');
 const TOOL_NOTE: Partial<Record<string, Record<LangCode, string>>> = {
-  football: {
-    en: `If you still put the call out in a group chat, a free <a href="${toolHref}">pickup game message template</a> can help you write the first message, a reminder, or a we're-short note — it runs in the browser and doesn't store your message. To keep the headcount in the Telegram group itself, the <a href="${groupGuideHref}">Telegram meetup bot guide</a> covers the live attendance card.`,
-    ru: `Если набор в игру ты по-прежнему ведёшь в групповом чате, бесплатный <a href="${toolHref}">шаблон сообщения для дворовой игры</a> поможет написать первый сбор, напоминание или короткую просьбу, что людей не хватает, — он работает в браузере и не сохраняет твоё сообщение. Чтобы счёт был в самой группе Telegram, <a href="${groupGuideHref}">гид по боту в группе</a> разбирает живую карточку явки.`,
-  },
   basketball: {
     en: `If you still organise the headcount in a group chat, use the free <a href="${toolHref}">pickup game message template</a> to draft a who's-in message for the court — your message isn't sent or stored. The <a href="${groupGuideHref}">Telegram meetup bot guide</a> is the same job inside the live group card.`,
     ru: `Если явку ты по-прежнему собираешь в групповом чате, бесплатный <a href="${toolHref}">шаблон сообщения для дворовой игры</a> поможет набросать текст «кто будет?» для площадки — само сообщение не отправляется и не сохраняется. <a href="${groupGuideHref}">Гид по боту в группе</a> — та же задача на живой карточке в Telegram.`,

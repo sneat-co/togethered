@@ -38,6 +38,8 @@ export interface ActivityStrings {
   seoDescription: string;
   /** Descriptive hub/sibling link text; optional even in locales that have it in English. */
   linkAnchor?: string;
+  /** Short label for sentence-insertion tools. Optional; falls back to `name`. */
+  messageLabel?: string;
 }
 
 export interface MomentStrings {

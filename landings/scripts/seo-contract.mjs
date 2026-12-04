@@ -238,6 +238,7 @@ async function assertBuiltPages() {
   }
 
   assertGuideArticles(pages);
+  assertPickupFootball(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -430,6 +431,85 @@ function assertTelegramMeetupGuide(pages) {
   const how = pages.get(`${SITE}/en/how-it-works/`);
   if (how && !how.html.includes('/en/guides/telegram-meetup-bot/')) {
     fail('English how-it-works page does not link to the telegram meetup guide');
+  }
+}
+
+function assertPickupFootball(pages) {
+  const en = `${SITE}/en/activities/football/`;
+  const ru = `${SITE}/ru/activities/football/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Pickup football organiser for weekly 5-a-side · ToGethered') {
+    fail(`football title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['pickup football', '5-a-side', 'telegram']) {
+    if (!description.includes(needle)) fail(`English football meta description is missing “${needle}”`);
+  }
+  if (!enPage.html.includes('Pickup football is an informal game')) {
+    fail('English football page does not define pickup football in the opening');
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English football page does not expand RSVP');
+  }
+  if (!enPage.html.includes('FAQPage')) fail('English football page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('WhatsApp is in plans')) {
+    fail('English football page does not label WhatsApp as planned');
+  }
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/tools/pickup-game-message/',
+    '/en/activities/',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English football page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>pickup football</h3>') || !hub.html.includes('/en/activities/football/')) {
+    fail('English activities hub does not link to football with the anchor “pickup football”');
+  }
+  for (const slug of ['basketball', 'hockey']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>pickup football</h3>') || !sibling.html.includes('/en/activities/football/')) {
+      fail(`English ${slug} page does not link to pickup football from Also in Field Games`);
+    }
+  }
+  for (const home of [`${SITE}/`, `${SITE}/en/`]) {
+    const page = pages.get(home);
+    if (page && !page.html.includes('/en/activities/football/')) {
+      fail(`${home} does not link to the pickup football guide`);
+    }
+  }
+  const ruHome = pages.get(`${SITE}/ru/`);
+  if (ruHome && !ruHome.html.includes('/ru/activities/football/')) {
+    fail('Russian home does not link to the football guide');
+  }
+  const telegram = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (!telegram || !telegram.html.includes('>Pickup football</a>')) {
+    fail('English telegram meetup guide does not link to pickup football');
+  }
+  const tool = pages.get(`${SITE}/en/tools/pickup-game-message/`);
+  if (!tool || !tool.html.includes('>pickup football</a>')) {
+    fail('English pickup game message tool does not link to pickup football');
+  }
+  if (ruPage) {
+    if (!ruPage.html.includes('Дворовый футбол')) fail('Russian football page is missing «Дворовый футбол»');
+    if (!ruPage.html.includes('мини-футбол')) fail('Russian football page is missing «мини-футбол»');
+    if (!ruPage.html.includes('FAQPage')) fail('Russian football page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('>дворовый футбол</h3>') && !pages.get(`${SITE}/ru/activities/`)?.html.includes('>дворовый футбол</h3>')) {
+      fail('Russian activities hub does not use the anchor «дворовый футбол»');
+    }
+  }
+  const ruHub = pages.get(`${SITE}/ru/activities/`);
+  if (!ruHub || !ruHub.html.includes('>дворовый футбол</h3>')) {
+    fail('Russian activities hub does not link with the anchor «дворовый футбол»');
   }
 }
 
