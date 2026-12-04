@@ -16,7 +16,7 @@
  * first-parent of main):
  *
  *   English (/en/how-it-works/, /en/activities/dungeons-and-dragons/,
- *            /en/activities/board-games/)
+ *            /en/activities/board-games/, /en/activities/football/)
  *     datePublished  2026-07-16T08:59:19Z  2b8719e70aae7a91ca6952f0b1935de9f19284e1
  *                    (committer 2026-07-16T09:59:19+01:00). This commit is on
  *                    first-parent of main and first served the pages at the
@@ -25,7 +25,7 @@
  *                    renamed to /en/… when Russian routing landed.
  *
  *   Russian (/ru/how-it-works/, /ru/activities/dungeons-and-dragons/,
- *            /ru/activities/board-games/)
+ *            /ru/activities/board-games/, /ru/activities/football/)
  *     datePublished  2026-07-17T17:45:41Z  1997b286e73f48f5caac362e64e8eba5f90fcb2d
  *                    (committer 2026-07-17T18:45:41+01:00), "Merge branch
  *                    'feat/i18n-russian'". This is the first first-parent
@@ -51,10 +51,19 @@
  *                    Russian title, H1 and guide rewritten around «ДнД сессия».
  *                    English D&D stays on MODIFIED_ACTIVITY_GUIDES.
  *                    The value is that commit's committer timestamp (UTC).
+ *
+ *   Football (/en/activities/football/ and /ru/activities/football/)
+ *     datePublished  same July dates as the other activity pages. The slug
+ *                    has been on the activities list since 2b8719e (English)
+ *                    and the /ru/ routes since 1997b28.
+ *     dateModified   2026-12-04T10:43:37Z  bfa73f3f69b1a9805cd4c5f2435866a0e801e483
+ *                    (committer 2026-12-04T10:43:37Z). The short promo became
+ *                    the pickup-football guide in both locales.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
+const MODIFIED_FOOTBALL = '2026-12-04T10:43:37Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -74,6 +83,10 @@ export const GUIDE_PAGES = {
   '/activities/board-games/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_ACTIVITY_GUIDES),
     ru: localeDates(PUBLISHED_RU, MODIFIED_ACTIVITY_GUIDES),
+  },
+  '/activities/football/': {
+    en: localeDates(PUBLISHED_EN, MODIFIED_FOOTBALL),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_FOOTBALL),
   },
 };
 
