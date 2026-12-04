@@ -3,8 +3,8 @@
  * promo template (intro + four "why it fits" bullets).
  *
  * The activity URL and template family stay the same: [slug].astro renders a
- * guide when getActivityGuide(locale, slug) returns one. Football, basketball
- * and other activity-guide briefs can add entries here without a new route.
+ * guide when getActivityGuide(locale, slug) returns one. Basketball and other
+ * activity-guide briefs can add entries here without a new route.
  */
 import { SITE } from '../config';
 import { localeHref, type LangCode } from './languages';
@@ -40,6 +40,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   }
   if (slug === 'board-games') {
     return locale === 'ru' ? boardGamesGuideRu(locale) : boardGamesGuideEn(locale);
+  }
+  if (slug === 'football') {
+    return locale === 'ru' ? footballGuideRu(locale) : footballGuideEn(locale);
   }
   return undefined;
 }
@@ -422,6 +425,204 @@ function boardGamesGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'Где лучше играть — дома, в кафе или в клубе?',
         a: 'Подойдёт любое из этих мест, если это одно и то же место, куда компания может возвращаться. Добавьте его один раз как место в Telegram-боте и продолжайте им пользоваться.',
+      },
+    ],
+  };
+}
+
+function footballGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const tool = localeHref(locale, '/tools/pickup-game-message/');
+  const faq = localeHref(locale, '/faq/');
+  const basketball = localeHref(locale, '/activities/basketball/');
+  const hockey = localeHref(locale, '/activities/hockey/');
+
+  return {
+    openingHtml: `<strong>Pickup football</strong> is an informal game where whoever turns up plays, with no fixed team or league. ToGethered keeps that weekly kickabout — often a 5-a-side — going today in a free <a href="${chatBots}">Telegram bot</a>: the usual pitch is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the casual football group can see the likely headcount without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, a free <a href="${tool}">pickup game message</a> for the football group chat, and the other <a href="${activities}">activities</a>.`,
+    followUp: [
+      'The game usually fades in the chat, not on the pitch. Someone asks who is in, a few people say yes, a few say maybe, and by kick-off nobody knows whether to book the cage or stay home.',
+      `The same headcount question shows up for <a href="${basketball}">pickup basketball</a> and <a href="${hockey}">hockey</a>. What follows is the practical version for a casual football group: how many players, a standing pitch, a message you can copy, a cut-off, and who brings the ball. Those steps are useful on their own. The bot is there when you want the headcount to live outside the thread.`,
+    ],
+    sectionsHeading: 'How to keep a weekly pickup football game going',
+    sections: [
+      {
+        heading: 'How many players for 5-a-side and 7-a-side',
+        paragraphs: [
+          'These are common arrangements among casual groups, not a measured average and not a rule the bot enforces. For 5-a-side, five a side — usually including a goalkeeper — means ten players fill both teams. A common approach is to look for twelve, so the game still happens if two people drop, and to play four-a-side if the pitch is already booked and you are short. A park kickabout often just starts with whoever is there.',
+          'For 7-a-side, seven a side means fourteen to fill both teams. Groups that hire a larger pitch often drop to six- or five-a-side rather than cancel, when the booking allows it. Agree the number you will actually play with, including what you do when you are one or two short. ToGethered does not set that minimum, pick the sides, or call the game off for you. It shows how likely people are, so you can apply the number you already agreed.',
+        ],
+      },
+      {
+        heading: 'Pick a standing time and a pitch',
+        paragraphs: [
+          'Agree the same weekday and the same kick-off before you argue about who plays in goal. Weekly is the usual rhythm for a casual group; fortnightly works if diaries are tight. The pitch might be a hired cage — an enclosed small pitch — or a park pitch with no booking at all. Use a general name. “The usual pitch” is enough. Do not publish a private address or a real group’s home ground on a public page.',
+          `In ToGethered that pitch is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually play, and they hear when someone posts a plan. Nobody has to create a new event each week. You can look at a public spot-day without an account and see how many people are coming, not their names. Posting an intent, or following the pitch, needs an account — the <a href="${faq}">FAQ</a> explains why.`,
+          `Once a Telegram group is bound to that one pitch, <code>/date</code> posts or refreshes a live card for the day you play. The day is resolved in UTC, not in local time; the <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not set a minimum, pick sides, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s game to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+        ],
+      },
+      {
+        heading: 'A message for the football group chat',
+        paragraphs: [
+          'When you still want a line in the chat you already use, keep it short. This is an illustration, not a real group or a real pitch:',
+        ],
+        template: {
+          text: 'Who’s in for Thursday?\n19:00 at the usual pitch — 5-a-side.\nWe need 10 to fill both sides (a couple of extras helps).\nPlease reply by Wednesday 12:00: yes / maybe / no.\nLight shirt or dark shirt. One of us brings the ball.',
+        },
+      },
+      {
+        heading: 'Paste it, or let the bot hold the headcount',
+        paragraphs: [
+          `A free <a href="${tool}">pickup game message</a> fills in a first call, a reminder, a we’re-short note, or a game-on / game-off line from details you type. It runs in the browser and does not store or send the message. Paste it into the group chat the casual football group already uses. ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you.`,
+          'Post the message at a time people already expect, and say the cut-off in the first one. If you are short, say how many more you need. If the game is off, say so in the same chat, early enough that people can change their evening.',
+        ],
+      },
+      {
+        heading: 'Set a go/no-go cut-off',
+        paragraphs: [
+          'Pick a moment when you will look at the likely numbers and decide. For a Thursday evening game, Wednesday lunchtime is a common choice, because people can still change their plans. A park kickabout with nothing booked can wait until the morning of the game. If you hire a pitch, set the cut-off early enough that you can still release it under the terms you agreed with whoever runs the pitch. Those terms are theirs. This page cannot state them.',
+          `ToGethered does not cancel the game. Before the cut-off, open the <strong>spot-day</strong> — everyone’s intents for that pitch on that date — or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “4 going (1 likely) · 2 maybe”. Those figures describe the card, not a real group. Count yes and likely toward your minimum, and decide in advance whether maybes count. If you are short of the number you agreed, say the game is off, or say exactly how many more people you need.`,
+        ],
+      },
+      {
+        heading: 'What to do with “maybe”',
+        paragraphs: [
+          `A maybe is not a polite yes, and it is not a reserved place on a side. ToGethered uses five levels — no, unlikely, maybe, likely, yes — because “I can come if I leave work on time” is real information. Only maybe, likely and yes notify people following the pitch; no and unlikely stay quiet. Change your mind when you know more. That is expected, not rude. The <a href="${faq}">FAQ</a> covers the scale.`,
+          'Before the cut-off, send a short check to the people who said maybe. One line is enough. Do not hold the booking open for a maybe that was never going to become a yes, if your rule was to play only with full sides. If the game later becomes a fixture people must commit to, that is the RSVP.express handoff already on this page. A weekly kickabout does not need a firm guest list.',
+        ],
+      },
+      {
+        heading: 'Sides, bibs, the ball, and who books the pitch',
+        paragraphs: [
+          'Split sides after people have actually arrived. A common approach is two captains picking in turn, or light shirts against dark shirts, or bibs if someone brought them. Agree in the chat who brings the ball, and whose bag the bibs live in. ToGethered does not pick sides, assign bibs, name a referee, or book the pitch.',
+          'One person holds a hired pitch: the contact with the pitch operator, and the payment you settle between yourselves. Rotate that job so it does not become a permanent organiser. The bot does not take payment. A free park pitch needs a meeting point more than a booking — “the near goal”, not a street address.',
+          `If someone is hauling the ball and a bag of bibs across town, they can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. By default only people following the spot can see that area and seat count. The group card shows lift counts only: how many offers and how many needs. ToGethered does not pair people, plan a route, or handle money. The <a href="${faq}">FAQ</a> has the short version.`,
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How many players do you need for 5-a-side?',
+        a: 'Common practice is five a side, usually including a goalkeeper, so ten players fill both teams. A common approach is to look for twelve so two dropouts still leave a game, and to play four-a-side if the pitch is already booked and you are short. That is a group agreement, not a statistic, and ToGethered does not set the minimum.',
+      },
+      {
+        q: 'How do you organise a weekly pickup football game?',
+        a: 'Keep one weekday, one kick-off and one pitch. Each person posts an intent in ToGethered — how likely they are to be there — and you read the spot-day before a cut-off you agreed. The Telegram bot can show that headcount on a group card. It does not book the pitch or pick the sides.',
+      },
+      {
+        q: 'What should a football group-chat message say?',
+        a: 'Day, time, a general place name, how many players you need, and when you will decide. “Who’s in for Thursday?” plus a reply-by time is enough. Say whether people should bring a ball or a light and dark shirt.',
+      },
+      {
+        q: 'How should a casual football group treat a maybe?',
+        a: 'Treat it as uncertain, not as a yes. In ToGethered, maybe notifies people following the pitch, the same way likely and yes do, and the person can change it later. Decide before the cut-off whether maybes count toward your minimum.',
+      },
+      {
+        q: 'Does ToGethered pick the sides or book the pitch?',
+        a: 'No. The group splits sides after people arrive, and one person holds any pitch booking and the payment you settle yourselves. The bot shows who is likely to come, and a lift note if someone is carrying the ball and bibs. It does not take payment, assign bibs, or choose teams.',
+      },
+    ],
+  };
+}
+
+function footballGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const tool = localeHref(locale, '/tools/pickup-game-message/');
+  const faq = localeHref(locale, '/faq/');
+  const basketball = localeHref(locale, '/activities/basketball/');
+  const hockey = localeHref(locale, '/activities/hockey/');
+
+  return {
+    openingHtml: `<strong>Дворовый футбол</strong> — это неформальная игра, где играют те, кто пришёл: постоянного состава и лиги нет. Собрать команду на мини-футбол каждую неделю сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered: привычная площадка — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, сколько нас скорее всего будет, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой, бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a>, если текст ты по-прежнему пишешь сам, и остальные <a href="${activities}">занятия</a>.`,
+    followUp: [
+      'Обычно такой сбор затихает не на поле, а в чате. Кто-то пишет «кто будет в четверг?», несколько человек отвечают «да», несколько — «может быть», и к игре никто не знает, бронировать площадку или остаться дома.',
+      `Тот же вопрос с явкой есть у <a href="${basketball}">дворового баскетбола</a> и <a href="${hockey}">хоккея</a>. Ниже — практическая версия для дворового футбола: сколько игроков, постоянная площадка, сообщение, которое можно скопировать, точка решения и кто несёт мяч. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
+    ],
+    sectionsHeading: 'Как каждую неделю собирать команду на мини-футбол',
+    sections: [
+      {
+        heading: 'Сколько игроков нужно на 5 на 5 и на 7 на 7',
+        paragraphs: [
+          'Это обычная практика дворовых компаний, а не статистика и не правило, которое применяет бот. На мини-футбол 5 на 5 выходят по пять человек в команде, обычно вместе с вратарём: десять игроков заполняют обе стороны. Часто зовут двенадцать — тогда игра жива, если двое не придут, — а если площадка уже забронирована и людей меньше, играют 4 на 4. Во дворе или в парке нередко начинают тем составом, который есть.',
+          'На 7 на 7 по семь человек в команде, то есть четырнадцать, чтобы заполнить обе стороны. Если поле побольше и бронь это позволяет, часто играют 6 на 6 или 5 на 5, а не отменяют игру. Договоритесь, при каком числе вы всё-таки играете и что делаете, когда не хватает одного-двух. ToGethered этот минимум не задаёт, составы не делит и игру за вас не отменяет. Он показывает, насколько люди вероятны, чтобы вы применили уже согласованное число.',
+        ],
+      },
+      {
+        heading: 'Постоянный вечер и постоянная площадка',
+        paragraphs: [
+          'Сначала договоритесь об одном и том же дне недели и одном и том же времени — кто встанет в ворота, можно решить на месте. Обычно играют каждую неделю; раз в две недели тоже нормально, если недели плотные. Площадка может быть арендованной клеткой — небольшим закрытым полем — или парковым полем без брони. Хватит общего названия вроде «привычная площадка». Не публикуйте частный адрес и не привязывайте настоящую компанию к настоящей площадке на открытой странице.',
+          `В ToGethered эта площадка — <a href="${spots}">место</a>: кто-то добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался, могут ограничить подписку днями, когда реально играют, и узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно. Публичный день на месте можно открыть без аккаунта: видно, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться на площадку, аккаунт нужен — почему, написано в <a href="${faq}">вопросах</a>.`,
+          `Когда группа в Telegram привязана к этой одной площадке, команда <code>/date</code> публикует или обновляет живую карточку на день игры. День считается по UTC, а не по местному времени; точные слова команды — в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка минимум не задаёт, составы не делит и ответы не выпрашивает. Кнопки I’m going и Maybe ответ не сохраняют: они открывают личный чат, и план появится, только если ты сам дойдёшь до конца шага через <code>/togethered</code> или <code>/menu</code>. Когда место добавлено, бот может предложить ссылку на сегодняшнюю или завтрашнюю игру — её можно вставить в чат. Без входа видно число, а не имена.`,
+        ],
+      },
+      {
+        heading: 'Сообщение в футбольный чат',
+        paragraphs: [
+          'Если короткая реплика в чате, которым вы и так пользуетесь, всё ещё нужна — пусть она будет короткой. Это пример, а не настоящая компания и не настоящая площадка:',
+        ],
+        template: {
+          text: 'Кто будет в четверг?\n19:00 на привычной площадке — мини-футбол, 5 на 5.\nЧтобы заполнить обе стороны, нужно 10 (пара запасных не помешает).\nОтветьте, пожалуйста, до среды 12:00: точно / может быть / нет.\nСветлая или тёмная футболка. Мяч берёт кто-то один.',
+        },
+      },
+      {
+        heading: 'Вставь текст сам или отдай явку боту',
+        paragraphs: [
+          `Бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a> собирает первый сбор, напоминание, короткую просьбу, что людей не хватает, или строку «игра будет» / «игры не будет» по тем данным, которые ты вводишь. Он работает в браузере и не сохраняет и не отправляет сообщение. Вставь его в тот групповой чат, которым компания уже пользуется. Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит.`,
+          'Пиши в то время, когда в чат и так заглядывают, и крайний срок поставь уже в первом сообщении. Если людей не хватает, скажи, сколько ещё нужно. Если игры не будет, напиши об этом в том же чате, пока вечер ещё можно переиграть.',
+        ],
+      },
+      {
+        heading: 'Поставьте точку «играем / не играем»',
+        paragraphs: [
+          'Выберите момент, когда вы смотрите на вероятное число и решаете. Для игры в четверг вечером часто берут обед среды: у людей ещё есть время изменить планы. Парковая игра без брони может подождать до утра того же дня. Если площадку арендуете, поставьте точку достаточно рано, чтобы успеть её отменить на тех условиях, о которых вы договорились с площадкой. Эти условия — их, и эта страница их не формулирует.',
+          'ToGethered игру не отменяет. До этой точки открой <strong>день на месте</strong> — все планы на эту площадку в эту дату — или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «4 going (1 likely) · 2 maybe». Эти цифры описывают карточку, а не настоящую компанию. К вашему минимуму считайте «точно» и «скорее всего», а входит ли в него «может быть» — решите заранее. Если до согласованного числа не хватает, напишите, что игры не будет, или сколько ещё людей нужно.',
+        ],
+      },
+      {
+        heading: 'Что делать с «может быть»',
+        paragraphs: [
+          `«Может быть» — это не вежливое «да» и не забронированное место в составе. В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — потому что «приду, если вовремя уйду с работы» — настоящая информация. Только «может быть», «скорее всего» и «точно» уведомляют тех, кто подписан на площадку; «нет» и «вряд ли» остаются тихими. Передумать, когда узнаешь больше, — нормально, а не невежливо. Шкала разобрана в <a href="${faq}">вопросах</a>.`,
+          'До точки «играем / не играем» напиши коротко тем, кто ответил «может быть». Одной реплики достаточно. Не держи бронь в надежде, что «может быть» в последнюю минуту станет «точно», если вы договорились играть только полными составами. Если дворовый матч позже станет игрой, куда нужно твёрдо записаться, для этого уже есть переход к RSVP.express — он показан на этой странице. Еженедельному сбору твёрдый список гостей не нужен.',
+        ],
+      },
+      {
+        heading: 'Составы, манишки, мяч и кто бронирует поле',
+        paragraphs: [
+          'Делите составы, когда люди уже пришли. Обычный способ — два капитана набирают по очереди, или светлые футболки против тёмных, или манишки, если их кто-то принёс. В чате договоритесь, кто несёт мяч и в чьей сумке лежат манишки. ToGethered составы не делит, манишки не раздаёт, судью не назначает и поле не бронирует.',
+          'Арендованную площадку держит один человек: он на связи с площадкой, а оплату вы закрываете между собой. Эту роль лучше передавать по кругу, чтобы она не стала постоянной должностью. Бот деньги не принимает. Для свободного поля в парке важнее точка сбора, чем бронь: «ближние ворота», а не адрес дома.',
+          `Если кому-то тащить через город мяч и пакет с манишками, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. По умолчанию район и число мест видят только те, кто подписан на место. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов. ToGethered никого не сводит, маршруты не строит и деньги не считает. Короткая версия — в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Сколько игроков нужно на мини-футбол 5 на 5?',
+        a: 'По обычной практике — по пять человек в команде, обычно вместе с вратарём, то есть десять, чтобы заполнить обе стороны. Часто зовут двенадцать, чтобы игра состоялась, если двое не придут, и играют 4 на 4, если площадка уже забронирована, а людей меньше. Это договорённость группы, не статистика, и ToGethered минимум не задаёт.',
+      },
+      {
+        q: 'Как собрать команду на мини-футбол каждую неделю?',
+        a: 'Оставьте один день недели, одно время и одну площадку. Каждый публикует в ToGethered план — насколько вероятно, что придёт, — а до заранее выбранной точки «играем / не играем» вы смотрите день на месте. Карточка в Telegram-группе может показать это число. Поле бот не бронирует и составы не делит.',
+      },
+      {
+        q: 'Что писать в чат, когда зовёшь на игру?',
+        a: 'День, время, общее название места, сколько игроков нужно и когда вы решите. «Кто будет в четверг?» и срок ответа — этого достаточно. Напиши, нужно ли нести мяч и светлую или тёмную футболку.',
+      },
+      {
+        q: 'Как относиться к ответу «может быть»?',
+        a: 'Как к неуверенности, а не как к «да». В ToGethered «может быть» уведомляет тех, кто подписан на площадку, так же, как «скорее всего» и «точно», и ответ можно потом изменить. До точки «играем / не играем» решите, входит ли «может быть» в ваш минимум.',
+      },
+      {
+        q: 'ToGethered делит составы или бронирует поле?',
+        a: 'Нет. Составы компания делит, когда люди уже пришли, а бронь и оплату между собой держит кто-то один. Бот показывает, кто скорее всего придёт, и заметку о подвозе, если кто-то несёт мяч и манишки. Деньги он не принимает, манишки не раздаёт и команды не выбирает.',
       },
     ],
   };

@@ -41,7 +41,7 @@ hang out, and «вы» would make it stiff. Use typographic quotes «…» and e
 | host / guest list / invitations | организатор / список гостей / приглашения | «Без организатора, без списка гостей, без приглашений». |
 | headcount | сколько нас / число участников | Prefer the natural «сколько нас будет». |
 | Moments (the feature) | Моменты | Feature name — capitalised. |
-| pickup (basketball etc.) | дворовый / любительский | «дворовый баскетбол», «любительский футбол». |
+| pickup (basketball etc.) | дворовый / любительский | «дворовый баскетбол», «дворовый футбол». The football guide also says «мини-футбол» for 5-a-side. |
 | Chat bots | Чат-боты | |
 | Coming soon / In plans / Live now | Скоро / В планах / Уже работает | Status badges — keep the three distinct. |
 | Illustration · not a screenshot | Иллюстрация · не скриншот | The .sketch label. |

@@ -66,7 +66,17 @@ export function getActivities(locale: LangCode): Activity[] {
   const o = OVERLAY[locale].activities;
   return enActivities.map((a) => {
     const s = o[a.slug];
-    return { ...a, name: s.name, tagline: s.tagline, intro: s.intro, why: s.why, seoTitle: s.seoTitle, seoDescription: s.seoDescription, linkAnchor: s.linkAnchor };
+    return {
+      ...a,
+      name: s.name,
+      tagline: s.tagline,
+      intro: s.intro,
+      why: s.why,
+      seoTitle: s.seoTitle,
+      seoDescription: s.seoDescription,
+      linkAnchor: s.linkAnchor,
+      messageLabel: s.messageLabel ?? a.messageLabel,
+    };
   });
 }
 

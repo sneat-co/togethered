@@ -97,6 +97,12 @@ export interface Activity {
    * Falls back to `name` when omitted.
    */
   linkAnchor?: string;
+  /**
+   * Short label for a tool that inserts the activity into a sentence.
+   * Falls back to `name`. Keeps "Football" in the pickup-message generator
+   * when the page title is the longer "Pickup football".
+   */
+  messageLabel?: string;
 }
 
 export const categories: Category[] = [
@@ -211,21 +217,23 @@ export const activities: Activity[] = [
   },
   {
     slug: 'football',
-    name: 'Football',
+    name: 'Pickup football',
     category: 'field-games',
     emoji: '⚽',
-    tagline: 'Assemble a side without running a club.',
+    tagline: 'A weekly 5-a-side, without running a club.',
     intro:
-      'A casual kickabout needs enough bodies for two sides — but the moment you start managing it formally, you have accidentally created admin nobody volunteered for.',
+      'Pickup football is an informal game where whoever turns up plays, with no fixed team or league.',
     why: [
-      'Assemble a team quickly without turning a casual session into a managed event.',
-      'Numbers build in the open, so you know by lunchtime whether it is on.',
-      'Standing pitch, standing time — regulars just confirm.',
-      'Escalate to firm RSVPs only if it becomes a real fixture.',
+      'The usual pitch stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as a yes.',
+      'In a Telegram group tied to that pitch, the live card shows who is going.',
+      'Sides, the ball and the booking stay with the group. A firm guest list is only if it becomes a fixture.',
     ],
-    seoTitle: 'Casual football — assemble a side without the admin',
+    seoTitle: 'Pickup football organiser for weekly 5-a-side',
     seoDescription:
-      'Get enough players for a kickabout without running a club. Post the pitch and time, see who is likely in, and play. Less coordination. More together.',
+      'Organise weekly pickup football and 5-a-side in Telegram: how many players you need, a group-chat message, and when to call the game on or off.',
+    linkAnchor: 'pickup football',
+    messageLabel: 'Football',
   },
   {
     slug: 'hockey',
