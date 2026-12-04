@@ -451,7 +451,7 @@ function assertPickupFootball(pages) {
   for (const needle of ['pickup football', '5-a-side', 'telegram']) {
     if (!description.includes(needle)) fail(`English football meta description is missing “${needle}”`);
   }
-  if (!enPage.html.includes('Pickup football is an informal game')) {
+  if (!enPage.html.includes('<strong>Pickup football</strong> is an informal game')) {
     fail('English football page does not define pickup football in the opening');
   }
   if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
