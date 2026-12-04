@@ -56,14 +56,16 @@
  *     datePublished  same July dates as the other activity pages. The slug
  *                    has been on the activities list since 2b8719e (English)
  *                    and the /ru/ routes since 1997b28.
- *     dateModified   2026-12-04T10:43:37Z  bfa73f3f69b1a9805cd4c5f2435866a0e801e483
- *                    (committer 2026-12-04T10:43:37Z). The short promo became
- *                    the pickup-football guide in both locales.
+ *     dateModified   2026-12-04T10:51:40Z  b2ee1291c28cec44a3258706cc06bafc6421881d
+ *                    (committer 2026-12-04T10:51:40Z). The lift sentence now
+ *                    matches the bot: followers see the area and seat count,
+ *                    and the group card shows counts only. The guide itself
+ *                    landed in bfa73f3 (2026-12-04T10:43:37Z).
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
-const MODIFIED_FOOTBALL = '2026-12-04T10:43:37Z';
+const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
