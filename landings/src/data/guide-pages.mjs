@@ -66,15 +66,16 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   MODIFIED_HIKING below. Set to the committer timestamp
- *                    (UTC) of the commit that introduced this guide's copy.
- *                    Replace the placeholder once that commit exists.
+ *     dateModified   2026-12-07T10:41:40Z  ff9c91bc7275d4f57d04b69967b20fac7a9c6f24
+ *                    (committer 2026-12-07T10:41:40Z). The short promo became
+ *                    the group hike guide: meeting point, maybes, a weather
+ *                    go/no-go, lifts, and a copyable chat message.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
-const MODIFIED_HIKING = '2026-12-07T12:00:00Z';
+const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
