@@ -678,7 +678,7 @@ function hikingGuideEn(locale: LangCode): ActivityGuide {
       {
         heading: 'Share lifts to the trailhead',
         paragraphs: [
-          `Trailheads are often a drive from where people live. Sharing a lift — car-sharing to the trailhead for people who were already going, not a ride-share service — is a common way an informal group gets there. Someone who can offer seats, or who needs a ride, adds a <strong>lift</strong> on their intent: which area they are leaving from, and how many seats. By default only people following the spot can see that area and seat count. The group card shows lift counts only: how many offers and how many needs. ToGethered does not pair people, plan a route, or handle money. Chip in for fuel if that is your arrangement; it stays between you. The <a href="${faq}">questions</a> have the short version.`,
+          `Trailheads are often a drive from where people live. Sharing a lift — car-sharing to the trailhead for people who were already going, not a ride-share service — is a common way an informal group gets there. Someone who can offer seats, or who needs a ride, adds a <strong>lift</strong> on their intent: which area they are leaving from, and how many seats. The group card shows lift counts only: how many offers and how many needs. ToGethered does not pair people, plan a route, or handle money. Chip in for fuel if that is your arrangement; it stays between you. The <a href="${faq}">questions</a> have the short version.`,
         ],
       },
       {
@@ -725,7 +725,7 @@ function hikingGuideEn(locale: LangCode): ActivityGuide {
       },
       {
         q: 'How do you share a lift to the trailhead?',
-        a: 'On your intent, say you need a ride or can offer seats, from which area, and how many seats. By default only people following the spot see that area and seat count. The group card shows how many offers and how many needs, not the details. ToGethered does not pair people, plan the drive, or take money.',
+        a: 'On your intent, say you need a ride or can offer seats, from which area, and how many seats. The group card shows how many offers and how many needs, not the details. ToGethered does not pair people, plan the drive, or take money.',
       },
       {
         q: 'Does ToGethered check the weather or the route?',
@@ -782,7 +782,7 @@ function hikingGuideRu(locale: LangCode): ActivityGuide {
       {
         heading: 'Подвоз до начала тропы',
         paragraphs: [
-          `До начала тропы часто ещё ехать. Подвоз — это доехать одной машиной тем, кто и так туда собирался, а не сервис попуток. Кто может взять пассажиров или кому нужно место, добавляет к своему плану <strong>подвоз</strong>: из какого района выезжает и сколько мест. По умолчанию район и число мест видят только те, кто подписан на место. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов. ToGethered никого не сводит, маршруты не строит и деньги не считает. Скинуться на бензин — если так договорились; это между вами. Короткая версия — в <a href="${faq}">вопросах</a>.`,
+          `До начала тропы часто ещё ехать. Подвоз — это доехать одной машиной тем, кто и так туда собирался, а не сервис попуток. Кто может взять пассажиров или кому нужно место, добавляет к своему плану <strong>подвоз</strong>: из какого района выезжает и сколько мест. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов. ToGethered никого не сводит, маршруты не строит и деньги не считает. Скинуться на бензин — если так договорились; это между вами. Короткая версия — в <a href="${faq}">вопросах</a>.`,
         ],
       },
       {
@@ -829,7 +829,7 @@ function hikingGuideRu(locale: LangCode): ActivityGuide {
       },
       {
         q: 'Как договориться, кто подвезёт до начала тропы?',
-        a: 'В плане напиши, что тебе нужно место или что можешь подвезти, из какого района и сколько мест. По умолчанию район и число мест видят только те, кто подписан на место. На карточке в группе — сколько предложений и сколько запросов, без подробностей. ToGethered никого не сводит, дорогу не строит и деньги не берёт.',
+        a: 'В плане напиши, что тебе нужно место или что можешь подвезти, из какого района и сколько мест. На карточке в группе — сколько предложений и сколько запросов, без подробностей. ToGethered никого не сводит, дорогу не строит и деньги не берёт.',
       },
       {
         q: 'ToGethered смотрит прогноз или ведёт по маршруту?',

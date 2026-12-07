@@ -399,7 +399,7 @@ export const activities: Activity[] = [
       'The meeting point stays as a spot, so regulars follow it once instead of restarting the chat.',
       'Five levels — no, unlikely, maybe, likely, yes — so a maybe on the forecast is not counted as a yes.',
       'In a Telegram group tied to that meeting point, the live card shows who is going.',
-      'A lift to the trailhead is a note on the plan. People following the spot see the area and the seats; the group card shows counts only.',
+      'A lift to the trailhead is a note on the plan. The group card shows how many lifts are offered and how many people need one.',
     ],
     seoTitle: 'Organise a group hike: meeting point and lifts',
     seoDescription:
