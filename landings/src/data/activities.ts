@@ -389,21 +389,22 @@ export const activities: Activity[] = [
   // ---- Outdoor -----------------------------------------------------------
   {
     slug: 'hiking',
-    name: 'Hiking',
+    name: 'Group hike',
     category: 'outdoor',
     emoji: '🥾',
-    tagline: 'Flexible attendance, fixed trailhead.',
+    tagline: 'A regular day, a clear meeting point, and room for the forecast.',
     intro:
-      'Half the group commits early, half decides when they see the forecast. A hike should survive both.',
+      'A group hike is a walk that a loose group of friends takes together, usually on the same weekday, with no club and no fixed list of who must come.',
     why: [
-      'Attendance stays flexible while the meeting point and timing stay clear.',
-      'Lift needs are visible — trailheads are rarely near public transport.',
-      'Follow a trail or a group and hear only about the walks you would join.',
-      'No host means no one person carrying the whole thing.',
+      'The meeting point stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe on the forecast is not counted as a yes.',
+      'In a Telegram group tied to that meeting point, the live card shows who is going.',
+      'A lift to the trailhead is a note on the plan. The group card shows how many lifts are offered and how many people need one.',
     ],
-    seoTitle: 'Group hiking — flexible attendance, clear meeting point',
+    seoTitle: 'Organise a group hike: meeting point and lifts',
     seoDescription:
-      'Organise a hike without pinning everyone down. Clear trailhead and time, flexible attendance, lifts sorted. Less coordination. More together.',
+      'Organise a group hike in Telegram: a clear meeting point, who in the hiking group is still a maybe, a lift share to the trailhead, and a weather go/no-go.',
+    linkAnchor: 'group hike planning',
   },
   {
     slug: 'climbing',
