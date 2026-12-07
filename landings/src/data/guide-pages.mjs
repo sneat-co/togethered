@@ -61,11 +61,20 @@
  *                    matches the bot: followers see the area and seat count,
  *                    and the group card shows counts only. The guide itself
  *                    landed in bfa73f3 (2026-12-04T10:43:37Z).
+ *
+ *   Hiking (/en/activities/hiking/ and /ru/activities/hiking/)
+ *     datePublished  same July dates. The slug has been on the activities
+ *                    list since 2b8719e (English) and the /ru/ routes since
+ *                    1997b28.
+ *     dateModified   MODIFIED_HIKING below. Set to the committer timestamp
+ *                    (UTC) of the commit that introduced this guide's copy.
+ *                    Replace the placeholder once that commit exists.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
+const MODIFIED_HIKING = '2026-12-07T12:00:00Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -89,6 +98,10 @@ export const GUIDE_PAGES = {
   '/activities/football/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_FOOTBALL),
     ru: localeDates(PUBLISHED_RU, MODIFIED_FOOTBALL),
+  },
+  '/activities/hiking/': {
+    en: localeDates(PUBLISHED_EN, MODIFIED_HIKING),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_HIKING),
   },
 };
 

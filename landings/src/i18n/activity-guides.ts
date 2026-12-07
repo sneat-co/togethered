@@ -44,6 +44,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   if (slug === 'football') {
     return locale === 'ru' ? footballGuideRu(locale) : footballGuideEn(locale);
   }
+  if (slug === 'hiking') {
+    return locale === 'ru' ? hikingGuideRu(locale) : hikingGuideEn(locale);
+  }
   return undefined;
 }
 
@@ -623,6 +626,214 @@ function footballGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'ToGethered делит составы или бронирует поле?',
         a: 'Нет. Составы компания делит, когда люди уже пришли, а бронь и оплату между собой держит кто-то один. Бот показывает, кто скорее всего придёт, и заметку о подвозе, если кто-то несёт мяч и манишки. Деньги он не принимает, манишки не раздаёт и команды не выбирает.',
+      },
+    ],
+  };
+}
+
+function hikingGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const climbing = localeHref(locale, '/activities/climbing/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const metOffice = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
+  const bmc = 'https://www.thebmc.co.uk/en/hill-walking-safety';
+  const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
+  const hydromet = 'https://meteoinfo.ru/';
+
+  return {
+    openingHtml: `<strong>A group hike</strong> is a walk that a loose group of friends takes together, usually on the same weekday, with no club and no fixed list of who must come. ToGethered keeps that hike going today in a free <a href="${chatBots}">Telegram bot</a>: the meeting point is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the hiking group can see who is likely in without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>.`,
+    followUp: [
+      'The hike usually fades in the chat, not on the trail. Someone asks who is in, a few people say yes, a few say they will decide when they see the forecast, and by Friday night nobody knows whether to drive to the trailhead.',
+      `The same loose attendance shows up for <a href="${climbing}">climbing</a> and <a href="${trailRunning}">trail running</a>. What follows is hiking group planning you can use on its own: a standing day, a public meeting point, maybes, a weather cut-off, lifts, a message you can copy, and what each person brings. The bot is there when you want that headcount to live outside the thread.`,
+    ],
+    sectionsHeading: 'How to organise a regular group hike',
+    sections: [
+      {
+        heading: 'Pick a regular day and a clear meeting point',
+        paragraphs: [
+          'Agree the same weekday and the same start time before you argue about the route. A Saturday morning is a common choice for an informal group. A short local walk can sit on a weekday evening. Fortnightly works if diaries are tight. The group hike meeting point has to be obvious to someone who has not been before, and it has to be public. “The car park at the trailhead” or “the bus stop the route already names” is the shape of it. In any chat you might forward, a general name is enough. Do not publish a private address, a gate code, or a real group’s home trail on a public page.',
+          `In ToGethered that meeting point is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually walk, and they hear when someone posts a plan. Nobody has to create a new event each week. You can look at a public spot-day without an account and see how many people are coming, not their names. Posting an intent, or following the meeting point, needs an account — the <a href="${faq}">questions</a> explain why.`,
+          `Once a Telegram group is bound to that one spot, <code>/date</code> posts or refreshes a live card for the day you walk. The day is resolved in UTC (Coordinated Universal Time), not in local time. The <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not check the weather, set a minimum, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s hike to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+        ],
+      },
+      {
+        heading: 'Maybes, and people who wait for the forecast',
+        paragraphs: [
+          `A maybe is not a polite yes, and it is not a promise to be at the trailhead. People who decide when they see the forecast should say maybe, not yes. ToGethered uses five levels — no, unlikely, maybe, likely, yes — because “I’ll come if the morning is dry” is real information. Only maybe, likely and yes notify people following the meeting point; no and unlikely stay quiet. Change your mind when the forecast is in. That is expected, not rude. The <a href="${faq}">questions</a> cover the scale.`,
+          'Before the cut-off, one line to the people who said maybe is enough. Do not hold the hike open for a maybe that was never going to become a yes, if you had already agreed you needed a fuller group. If the walk later becomes a booked trip people must commit to, that is the RSVP.express handoff already on this page. A regular informal hike does not need a firm guest list.',
+        ],
+      },
+      {
+        heading: 'Set a go/no-go for the weather',
+        paragraphs: [
+          'Pick a time when you will look at the forecast and the likely numbers and decide. For a Saturday morning hike, Friday evening is a common choice: the overnight forecast is in, and people can still change the morning. A short local walk with nothing booked can wait until that morning. If you have paid for a minibus or a car park, set the cut-off early enough to cancel on the terms you agreed with whoever you paid. Those terms are theirs. This page cannot state them.',
+          'ToGethered does not read the forecast and does not cancel the hike. Before the cut-off, check the official weather for where you are walking, and open the <strong>spot-day</strong> — everyone’s intents for that meeting point on that date — or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “4 going (1 likely) · 2 maybe”. Those figures describe the card, not a real group. Agree in advance how many people make the hike worth doing, whether maybes count, and who will say so in the chat if it is off. The bot does not set that number.',
+        ],
+      },
+      {
+        heading: 'Share lifts to the trailhead',
+        paragraphs: [
+          `Trailheads are often a drive from where people live. Sharing a lift — car-sharing to the trailhead for people who were already going, not a ride-share service — is a common way an informal group gets there. Someone who can offer seats, or who needs a ride, adds a <strong>lift</strong> on their intent: which area they are leaving from, and how many seats. By default only people following the spot can see that area and seat count. The group card shows lift counts only: how many offers and how many needs. ToGethered does not pair people, plan a route, or handle money. Chip in for fuel if that is your arrangement; it stays between you. The <a href="${faq}">questions</a> have the short version.`,
+        ],
+      },
+      {
+        heading: 'A message for the weekend hiking group chat',
+        paragraphs: [
+          'The weekend hiking group chat still needs one short line when you want a nudge where people already look. This is an illustration, not a real group or a real trailhead:',
+        ],
+        template: {
+          text: 'Saturday hike — who’s in?\n08:30 at the car park at the trailhead.\nReply by Friday 18:00: yes / maybe / no.\nMaybe means you will decide on the forecast.\nSay if you can offer a lift or need one.',
+        },
+      },
+      {
+        heading: 'Paste it into the chat you already use',
+        paragraphs: [
+          'ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you. Paste the line into the chat the group already uses. Say the cut-off in the first message. If the hike is off, say so in that same chat, early enough that people can change the morning.',
+        ],
+      },
+      {
+        heading: 'What each person brings',
+        paragraphs: [
+          'Agree in the chat what each person brings for this route: water, a layer for wind or rain, and food for the time you expect to be out. If one person is carrying the map, or a small first-aid kit for the group, name that once so it is not left at home. ToGethered does not build a kit list and does not check what anyone packed. What a harder day needs on top of that depends on the route and the forecast. That sits with the official advice below, not in the bot.',
+        ],
+      },
+      {
+        heading: 'Check the official advice',
+        paragraphs: [
+          `Before you leave, check the official weather and the official trail advice for where you are walking. In the United Kingdom, the <a href="${metOffice}" rel="noopener">Met Office mountain forecast</a> covers hill weather, and the <a href="${bmc}" rel="noopener">British Mountaineering Council</a> publishes hill-walking safety notes. In a national park in the United States, the <a href="${nps}" rel="noopener">National Park Service Hike Smart</a> page is the public safety note. In Russia, the <a href="${hydromet}" rel="noopener">Hydrometeorological Center of Russia</a> publishes the forecast. Those pages are theirs. ToGethered does not check the weather, the route, or your kit, and it will not navigate you off a hill. It is not a safety or navigation tool.`,
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How do you organise a group hike?',
+        a: 'Agree one weekday, one start time and one public meeting point. Each person posts an intent in ToGethered — how likely they are to be there — and you read the spot-day before a weather cut-off you agreed. The Telegram bot can show that on a group card. It does not read the forecast or cancel the hike.',
+      },
+      {
+        q: 'Where should the hiking group meet?',
+        a: 'Somewhere public and obvious, such as the car park at the trailhead. Keep a general name. Do not put a private address or a real group’s home trail on a public page. In ToGethered that place is a spot you add once.',
+      },
+      {
+        q: 'How should a hiking group treat a maybe?',
+        a: 'Treat it as uncertain, not as a yes. People who are waiting on the forecast should say maybe, then update it. In ToGethered, maybe notifies people following the meeting point, the same way likely and yes do. Decide before the cut-off whether maybes count.',
+      },
+      {
+        q: 'How do you share a lift to the trailhead?',
+        a: 'On your intent, say you need a ride or can offer seats, from which area, and how many seats. By default only people following the spot see that area and seat count. The group card shows how many offers and how many needs, not the details. ToGethered does not pair people, plan the drive, or take money.',
+      },
+      {
+        q: 'Does ToGethered check the weather or the route?',
+        a: 'No. You check the official forecast and trail advice for where you are walking, and the group decides the go/no-go. ToGethered shows who is likely to come, and a lift note if someone is driving. It is not a safety or navigation tool.',
+      },
+    ],
+  };
+}
+
+function hikingGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const climbing = localeHref(locale, '/activities/climbing/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const metOffice = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
+  const bmc = 'https://www.thebmc.co.uk/en/hill-walking-safety';
+  const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
+  const hydromet = 'https://meteoinfo.ru/';
+
+  return {
+    openingHtml: `<strong>Поход с друзьями</strong> — это выход, куда собирается свободная компания, обычно в один и тот же день, без клуба и без твёрдого списка, кто обязан прийти. Собрать группу в поход сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a>: точка сбора — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто скорее всего идёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>.`,
+    followUp: [
+      'Обычно такой выход затихает не на тропе, а в чате. Кто-то пишет «кто идёт в субботу?», несколько человек отвечают «да», несколько — «посмотрю прогноз», и к вечеру пятницы никто не знает, ехать ли к началу маршрута.',
+      `Тот же вопрос с гибкой явкой есть у <a href="${climbing}">скалолазания</a> и <a href="${trailRunning}">трейлраннинга</a>. Ниже — как организовать поход с друзьями на практике: постоянный день, понятная точка сбора, «может быть», точка «идём / не идём» по погоде, подвоз, сообщение, которое можно скопировать, и кто что берёт. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
+    ],
+    sectionsHeading: 'Как собрать группу в поход',
+    sections: [
+      {
+        heading: 'Постоянный день и ясная точка сбора',
+        paragraphs: [
+          'Сначала договоритесь об одном и том же дне недели и одном и том же времени выхода — маршрут можно выбрать, когда уже ясно, кто идёт. Субботнее утро — обычный ритм для свободной компании. Короткий круг рядом с домом может стоять и в будний вечер. Раз в две недели тоже нормально, если недели плотные. Точка сбора должна быть понятна тому, кто там ещё не был, и стоять на виду, а не во дворе за калиткой. «Парковка у начала тропы» или «остановка, которую маршрут и так называет» — такого названия достаточно. В чате, который могут переслать, хватит этого общего названия. Не публикуйте частный адрес или код от калитки и не ставьте на открытую страницу настоящую компанию вместе с её маршрутом.',
+          `В ToGethered эта точка сбора — <a href="${spots}">место</a>: кто-то добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался, могут ограничить подписку днями, когда реально ходят, и узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно. Публичный день на месте можно открыть без аккаунта: видно, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться на точку сбора, аккаунт нужен — почему, написано в <a href="${faq}">вопросах</a>.`,
+          `Когда группа в Telegram привязана к этому одному месту, команда <code>/date</code> публикует или обновляет живую карточку на день выхода. День считается по UTC (всемирное координированное время), а не по местному. Точные слова команды — в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка погоду не смотрит, минимум не задаёт и ответы не выпрашивает. Кнопки I’m going и Maybe ответ не сохраняют: они открывают личный чат, и план появится, только если ты сам дойдёшь до конца шага через <code>/togethered</code> или <code>/menu</code>. Когда место добавлено, бот может предложить ссылку на сегодняшний или завтрашний выход — её можно вставить в чат. Без входа видно число, а не имена.`,
+        ],
+      },
+      {
+        heading: '«Может быть» и те, кто ждёт прогноз',
+        paragraphs: [
+          `«Может быть» — это не вежливое «да» и не обещание стоять у начала тропы. Кто решит, только увидев прогноз, так и пишет: «может быть», а не «точно». В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — потому что «приду, если утро будет сухое» — настоящая информация. Только «может быть», «скорее всего» и «точно» уведомляют тех, кто подписан на точку сбора; «нет» и «вряд ли» остаются тихими. Передумать, когда прогноз уже есть, — нормально, а не невежливо. Шкала разобрана в <a href="${faq}">вопросах</a>.`,
+          'До точки «идём / не идём» хватит одной реплики тем, кто ответил «может быть». Не откладывай решение в надежде, что «может быть» в последнюю минуту станет «точно», если вы уже договорились идти более полным составом. Если прогулка позже станет поездкой, куда нужно твёрдо записаться, для этого уже есть переход к RSVP.express — он показан на этой странице. Регулярному походу с друзьями твёрдый список гостей не нужен.',
+        ],
+      },
+      {
+        heading: 'Поставьте точку «идём / не идём»',
+        paragraphs: [
+          'Выберите момент, когда вы смотрите прогноз и вероятное число и решаете. Для субботнего утра часто берут вечер пятницы: ночной прогноз уже есть, и утро ещё можно переиграть. Короткий выход рядом с домом, без оплаты, может подождать до самого утра. Если вы уже заплатили за микроавтобус или парковку, поставьте точку достаточно рано, чтобы успеть отменить на тех условиях, о которых вы договорились с тем, кому платили. Эти условия — их, и эта страница их не формулирует.',
+          'ToGethered прогноз не читает и поход за вас не отменяет. До этой точки посмотри официальную погоду там, куда идёшь, и открой <strong>день на месте</strong> — все планы на эту точку сбора в эту дату — или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «4 going (1 likely) · 2 maybe». Эти цифры описывают карточку, а не настоящую компанию. Заранее решите, при каком числе выход ещё имеет смысл, входит ли в него «может быть» и кто напишет в чат, если похода не будет. Это число бот не задаёт.',
+        ],
+      },
+      {
+        heading: 'Подвоз до начала тропы',
+        paragraphs: [
+          `До начала тропы часто ещё ехать. Подвоз — это доехать одной машиной тем, кто и так туда собирался, а не сервис попуток. Кто может взять пассажиров или кому нужно место, добавляет к своему плану <strong>подвоз</strong>: из какого района выезжает и сколько мест. По умолчанию район и число мест видят только те, кто подписан на место. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов. ToGethered никого не сводит, маршруты не строит и деньги не считает. Скинуться на бензин — если так договорились; это между вами. Короткая версия — в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+      {
+        heading: 'Сообщение в чат на выходные',
+        paragraphs: [
+          'Если в чате, где вы и так собираете субботний поход, нужна короткая реплика — пусть она будет короткой. Это пример, а не настоящая компания и не настоящее начало тропы:',
+        ],
+        template: {
+          text: 'Субботний поход — кто идёт?\n08:30, парковка у начала тропы.\nОтветьте, пожалуйста, до пятницы 18:00: точно / может быть / нет.\n«Может быть» значит: решу по прогнозу.\nНапишите, если можете подвезти или вам нужно место в машине.',
+        },
+      },
+      {
+        heading: 'Вставь текст в чат, который уже есть',
+        paragraphs: [
+          'Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит. Вставь текст в тот чат, которым компания уже пользуется. Крайний срок поставь уже в первом сообщении. Если похода не будет, напиши об этом в том же чате, пока утро ещё можно переиграть.',
+        ],
+      },
+      {
+        heading: 'Кто что берёт с собой',
+        paragraphs: [
+          'В чате договоритесь, что каждый берёт на этот маршрут сам: воду, слой от ветра или дождя и еду на то время, которое собираетесь быть на ходу. Если карту или небольшую аптечку на компанию несёт один человек, напишите это один раз, чтобы это не осталось дома. ToGethered список вещей не составляет и не проверяет, что у кого в рюкзаке. Что нужно сверх этого на более серьёзный день, зависит от маршрута и прогноза. Это уже официальные советы ниже, а не функция бота.',
+        ],
+      },
+      {
+        heading: 'Официальный прогноз',
+        paragraphs: [
+          `Перед выходом смотри официальный прогноз и советы по тропе там, куда идёшь. По России прогноз публикует <a href="${hydromet}" rel="noopener">Гидрометцентр России</a>. Для холмов Великобритании горный прогноз есть у <a href="${metOffice}" rel="noopener">Met Office</a>, а заметки по безопасности на холмах — у <a href="${bmc}" rel="noopener">British Mountaineering Council</a>. Для национальных парков Соединённых Штатов National Park Service публикует <a href="${nps}" rel="noopener">Hike Smart</a>. Это их страницы. ToGethered погоду не читает, маршрут не ведёт и снаряжение не проверяет. С холма он тебя не выведет. Это не инструмент безопасности и не навигатор.`,
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Как собрать группу в поход?',
+        a: 'Оставьте один день недели, одно время выхода и одну публичную точку сбора. Каждый публикует в ToGethered план — насколько вероятно, что придёт, — а до заранее выбранной точки «идём / не идём» вы смотрите день на месте. Карточка в Telegram-группе может показать это число. Прогноз бот не читает и поход не отменяет.',
+      },
+      {
+        q: 'Где назначить точку сбора?',
+        a: 'Там, где публично и понятно без объяснений, например на парковке у начала тропы. Хватит общего названия. Не ставьте на открытую страницу частный адрес и не привязывайте настоящую компанию к настоящему маршруту. В ToGethered это место, которое добавляют один раз.',
+      },
+      {
+        q: 'Как относиться к «может быть», если человек ждёт прогноз?',
+        a: 'Как к неуверенности, а не как к «да». Кто ждёт прогноз, так и отмечает «может быть», а потом обновляет ответ. В ToGethered «может быть» уведомляет тех, кто подписан на точку сбора, так же, как «скорее всего» и «точно». До точки «идём / не идём» решите, входит ли «может быть» в ваше число.',
+      },
+      {
+        q: 'Как договориться, кто подвезёт до начала тропы?',
+        a: 'В плане напиши, что тебе нужно место или что можешь подвезти, из какого района и сколько мест. По умолчанию район и число мест видят только те, кто подписан на место. На карточке в группе — сколько предложений и сколько запросов, без подробностей. ToGethered никого не сводит, дорогу не строит и деньги не берёт.',
+      },
+      {
+        q: 'ToGethered смотрит прогноз или ведёт по маршруту?',
+        a: 'Нет. Официальный прогноз и советы по тропе смотришь сам, там, куда идёшь, а «идём / не идём» решает компания. Бот показывает, кто скорее всего придёт, и заметку о подвозе, если кто-то едет на машине. Это не инструмент безопасности и не навигатор.',
       },
     ],
   };

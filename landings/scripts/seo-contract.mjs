@@ -239,6 +239,7 @@ async function assertBuiltPages() {
 
   assertGuideArticles(pages);
   assertPickupFootball(pages);
+  assertGroupHike(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -510,6 +511,98 @@ function assertPickupFootball(pages) {
   const ruHub = pages.get(`${SITE}/ru/activities/`);
   if (!ruHub || !ruHub.html.includes('>дворовый футбол</h3>')) {
     fail('Russian activities hub does not link with the anchor «дворовый футбол»');
+  }
+}
+
+function assertGroupHike(pages) {
+  const en = `${SITE}/en/activities/hiking/`;
+  const ru = `${SITE}/ru/activities/hiking/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Organise a group hike: meeting point and lifts · ToGethered') {
+    fail(`hiking title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['group hike', 'hiking group', 'telegram']) {
+    if (!description.includes(needle)) fail(`English hiking meta description is missing “${needle}”`);
+  }
+  if (!enPage.html.includes('<strong>A group hike</strong> is a walk')) {
+    fail('English hiking page does not define a group hike in the opening');
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English hiking page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) {
+    fail('English hiking page does not expand UTC');
+  }
+  if (!enPage.html.includes('Saturday hike')) fail('English hiking page is missing the copyable message');
+  if (!enPage.html.includes('not a safety or navigation tool')) {
+    fail('English hiking page does not say ToGethered is not a safety or navigation tool');
+  }
+  if (!enPage.html.includes('FAQPage')) fail('English hiking page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('WhatsApp is in plans')) {
+    fail('English hiking page does not label WhatsApp as planned');
+  }
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/activities/',
+    'https://weather.metoffice.gov.uk/specialist-forecasts/mountain',
+    'https://www.thebmc.co.uk/en/hill-walking-safety',
+    'https://www.nps.gov/articles/hiking-safety.htm',
+    'https://meteoinfo.ru/',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English hiking page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>group hike planning</h3>') || !hub.html.includes('/en/activities/hiking/')) {
+    fail('English activities hub does not link to hiking with the anchor “group hike planning”');
+  }
+  for (const slug of ['trail-running', 'climbing']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>group hike planning</h3>') || !sibling.html.includes('/en/activities/hiking/')) {
+      fail(`English ${slug} page does not link to group hike planning from Also in Hiking / Outdoor`);
+    }
+  }
+  const telegram = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (!telegram || !telegram.html.includes('>Group hike planning</a>')) {
+    fail('English telegram meetup guide does not link to group hike planning');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`hiking canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian hiking canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Поход с друзьями')) fail('Russian hiking page is missing «Поход с друзьями»');
+    if (!ruPage.html.includes('организовать поход с друзьями')) {
+      fail('Russian hiking page is missing «организовать поход с друзьями»');
+    }
+    if (!ruPage.html.includes('собрать группу в поход') && !ruPage.html.includes('Собрать группу в поход')) {
+      fail('Russian hiking page is missing «собрать группу в поход»');
+    }
+    if (!ruPage.html.includes('FAQPage')) fail('Russian hiking page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('не инструмент безопасности и не навигатор')) {
+      fail('Russian hiking page does not say ToGethered is not a safety or navigation tool');
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>собрать группу в поход</h3>')) {
+      fail('Russian activities hub does not link with the anchor «собрать группу в поход»');
+    }
+    for (const slug of ['trail-running', 'climbing']) {
+      const sibling = pages.get(`${SITE}/ru/activities/${slug}/`);
+      if (!sibling || !sibling.html.includes('>собрать группу в поход</h3>')) {
+        fail(`Russian ${slug} page does not link with the anchor «собрать группу в поход»`);
+      }
+    }
+    const ruTelegram = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
+    if (!ruTelegram || !ruTelegram.html.includes('>Собрать группу в поход</a>')) {
+      fail('Russian telegram meetup guide does not link to the hike guide');
+    }
   }
 }
 
