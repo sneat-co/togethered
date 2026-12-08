@@ -47,6 +47,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   if (slug === 'hiking') {
     return locale === 'ru' ? hikingGuideRu(locale) : hikingGuideEn(locale);
   }
+  if (slug === 'gravel-cycling') {
+    return locale === 'ru' ? gravelGuideRu(locale) : gravelGuideEn(locale);
+  }
   return undefined;
 }
 
@@ -834,6 +837,248 @@ function hikingGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'ToGethered смотрит прогноз или ведёт по маршруту?',
         a: 'Нет. Официальный прогноз и советы по тропе смотришь сам, там, куда идёшь, а «идём / не идём» решает компания. Бот показывает, кто скорее всего придёт, и заметку о подвозе, если кто-то едет на машине. Это не инструмент безопасности и не навигатор.',
+      },
+    ],
+  };
+}
+
+function gravelGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const moments = localeHref(locale, '/moments/');
+  const faq = localeHref(locale, '/faq/');
+  const cycling = localeHref(locale, '/activities/cycling/');
+  const mtb = localeHref(locale, '/activities/mountain-biking/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const highway = 'https://www.gov.uk/guidance/the-highway-code/rules-for-cyclists-59-to-82';
+  const nhtsa = 'https://www.nhtsa.gov/road-safety/bicycle-safety';
+  const metOffice = 'https://www.metoffice.gov.uk/';
+  const hydromet = 'https://meteoinfo.ru/';
+
+  return {
+    openingHtml: `<strong>A group gravel ride</strong> is a ride a loose group of friends takes together — gravel riding, which means cycling on unpaved roads and tracks on a bike with drop handlebars or a gravel bike — usually on the same weekday, with no club and no fixed list of who must come. ToGethered keeps that ride going today in a free <a href="${chatBots}">Telegram bot</a>: the start is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the gravel riding group can see who is likely in without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, <a href="${moments}">Moments</a> (not built yet — that page says it comes with the app, after spots and intents), and the other <a href="${activities}">activities</a>.`,
+    followUp: [
+      'The ride usually fades in the chat, not on the gravel. Someone asks who is in, a few people say yes, a few say they will decide when they see the forecast, and by Saturday evening nobody knows whether to drive to the start.',
+      `The same loose attendance shows up for <a href="${cycling}">road cycling</a> and <a href="${mtb}">mountain biking</a>. What follows is how to organise a gravel ride on its own: a standing day, a public start, the route link the group already has, pace and surface, regroup points, maybes, a weather cut-off, lifts, a message you can copy, and what each rider brings. The bot is there when you want that headcount to live outside the thread.`,
+    ],
+    sectionsHeading: 'How to organise a regular group gravel ride',
+    sections: [
+      {
+        heading: 'Pick a regular day and a clear start',
+        paragraphs: [
+          'Agree the same weekday and the same roll-out time before you argue about the loop. A Sunday morning is a common choice for an informal group. A short local ride can sit on a weekday evening. Fortnightly works if diaries are tight. The gravel ride meeting point has to be obvious to someone who has not been before, and it has to be public. “The café car park at the edge of town” is the shape of it. In any chat you might forward, a general name is enough. Do not publish a private address, a gate code, or a real group’s home loop on a public page.',
+          `In ToGethered that start is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually ride, and they hear when someone posts a plan. Nobody has to create a new event each week. You can look at a public spot-day without an account and see how many people are coming, not their names. Posting an intent, or following the start, needs an account — the <a href="${faq}">questions</a> explain why.`,
+          `Once a Telegram group is bound to that one spot, <code>/date</code> posts or refreshes a live card for the day you ride. The day is resolved in UTC (Coordinated Universal Time), not in local time. The <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not check the weather, store a route, set a minimum, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s ride to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+        ],
+      },
+      {
+        heading: 'Share the route the group already has',
+        paragraphs: [
+          'A gravel riding group usually already has a route: a file, or a page on a service they use. Share that as a link in the chat. Say the surface in the same message, so someone can decide before they travel. “The loop we already ride”, plus the link, is enough. Do not paste a private track, a gate code, or a real group’s home loop onto a public page.',
+          'ToGethered does not plan the route, host the file, or show a map. You can also put the same link in the note on your plan — a short clarification stored with that plan. The live group card does not show the note. It shows who is going. Someone who is not signed in sees the count, not the link. The link people will open still belongs in the chat.',
+        ],
+      },
+      {
+        heading: 'Say the pace, the distance and the surface',
+        paragraphs: [
+          'State the pace, the distance and the surface before anyone leaves the house, so people can self-select. A social gravel ride is the easy end of that: a pace where people can still talk, on a distance the group already knows it can finish, on the surface you actually expect — gravel, a farm track, a quiet lane. Someone who wants a faster day can decide not to come. That is the point of saying it.',
+          'These are group agreements, not filters the bot applies. ToGethered does not match riders by pace and does not measure a ride. Write the three things in the chat message. If you also put them in the note on your plan, the group card still will not show that note.',
+        ],
+      },
+      {
+        heading: 'Regroup points, and no-drop or drop',
+        paragraphs: [
+          'Agree where you will stop and wait, and whether the ride waits for everyone. A no-drop gravel ride waits: nobody is left to find the way alone. A drop ride lets faster riders continue, and the group meets again at a point you named in advance. Name those regroup points in general terms — “the bridge the route already uses”, “the village the group already stops in” — not a street address, and not a real group’s real stop on a public page.',
+          'Write the choice in the chat. ToGethered does not wait for riders, split the group, or call anyone dropped. If the ride is no-drop, say who is keeping an eye on the back. If it is a drop ride, say the next regroup so a slower rider is not guessing.',
+        ],
+      },
+      {
+        heading: 'Maybes, and a weather go/no-go',
+        paragraphs: [
+          `A maybe is not a polite yes, and it is not a promise to be at the start. People who decide when they see the forecast should say maybe, not yes. ToGethered uses five levels — no, unlikely, maybe, likely, yes — because “I’ll come if the morning is dry” is real information. Only maybe, likely and yes notify people following the start; no and unlikely stay quiet. Change your mind when the forecast is in. That is expected, not rude. The <a href="${faq}">questions</a> cover the scale.`,
+          'Pick a time when you will look at the forecast and the likely numbers and decide. For a Sunday morning ride, Saturday evening is a common choice: the overnight forecast is in, and people can still change the morning. A short local ride with nothing booked can wait until that morning. If you have paid for a café booking or a car park, set the cut-off early enough to cancel on the terms you agreed with whoever you paid. Those terms are theirs. This page cannot state them.',
+          'ToGethered does not read the forecast and does not cancel the ride. Before the cut-off, check the official weather for where you are riding, and open the <strong>spot-day</strong> — everyone’s intents for that start on that date — or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “4 going (1 likely) · 2 maybe”. Those figures describe the card, not a real group. Agree in advance whether maybes count, and who will say so in the chat if the ride is off. The bot does not set that rule. One line to the people who said maybe is enough. Do not hold the ride open for a maybe that was never going to become a yes. If the ride later becomes a booked trip people must commit to, that is the RSVP.express handoff already on this page. A regular informal ride does not need a firm guest list.',
+        ],
+      },
+      {
+        heading: 'Lifts and bike-rack space to the start',
+        paragraphs: [
+          `The start is often a drive from where people live. A bike-rack lift to the ride start — a car for people who were already going, with room for the bikes, not a ride-share service — is a common way an informal group gets there. Someone who can offer seats, or who needs a ride, adds a <strong>lift</strong> on their intent: which area they are leaving from, how many seats, and a note. Bike-rack space is not its own counter. Write it in that note, for example that the car has room for two bikes. People following the start see the area and the seat count. The group card shows lift counts only: how many offers and how many needs, not the note. ToGethered does not pair people, plan the drive, or handle money. Chip in for fuel if that is your arrangement; it stays between you. The <a href="${faq}">questions</a> have the short version. A <a href="${hiking}">group hike</a> uses the same lift note when the trailhead is a drive away.`,
+        ],
+      },
+      {
+        heading: 'A message for the gravel riding group chat',
+        paragraphs: [
+          'The gravel riding group chat still needs one short line when you want a nudge where people already look. This is an illustration, not a real group or a real start:',
+        ],
+        template: {
+          text: 'Sunday gravel ride — who’s in?\n09:00 at the café car park at the edge of town.\nSocial pace, about the distance we usually ride, mixed gravel and quiet lanes. No-drop: we wait.\nRoute link in this chat.\nReply by Saturday 18:00: yes / maybe / no.\nMaybe means you will decide on the forecast.\nSay if you can offer a lift, need one, or have rack space.',
+        },
+      },
+      {
+        heading: 'Paste it into the chat you already use',
+        paragraphs: [
+          'ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you. Paste the line into the chat the group already uses. Say the cut-off in the first message. If the ride is off, say so in that same chat, early enough that people can change the morning.',
+        ],
+      },
+      {
+        heading: 'What each rider brings',
+        paragraphs: [
+          'Agree in the chat what each rider brings. For a gravel ride that usually means a spare inner tube, or plugs if the tyre has no inner tube, a way to inflate it, a multi-tool, water, and a layer if the forecast asks for one. If you might still be out when the light goes, bring lights. If one person is carrying a pump for the group, name that once so it is not left at home. ToGethered does not build a kit list and does not check what anyone packed.',
+        ],
+      },
+      {
+        heading: 'Check the official advice',
+        paragraphs: [
+          `Before you roll, check the official weather and the road rules for where you are riding. In England, Scotland and Wales, the <a href="${highway}" rel="noopener">Highway Code’s rules for cyclists</a> are the public guidance on lights, being seen, and riding in a group. In the United States, the <a href="${nhtsa}" rel="noopener">National Highway Traffic Safety Administration</a> publishes bicycle safety notes; state and local rules can differ, so check those too. For the forecast, the <a href="${metOffice}" rel="noopener">Met Office</a> covers the United Kingdom, and the <a href="${hydromet}" rel="noopener">Hydrometeorological Center of Russia</a> publishes the forecast in Russia. Those pages are theirs. This page does not restate the rules. ToGethered does not check the weather, the route, or your kit, and it will not navigate you. It is not a safety or navigation tool.`,
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How do you organise a gravel ride?',
+        a: 'Agree one weekday, one roll-out time and one public start. Share the route as a link the group already uses, and say the pace, distance and surface so people can decide. Each person posts an intent in ToGethered — how likely they are to be there — and you read the spot-day before a weather cut-off you agreed. The Telegram bot can show that on a group card. It does not store the route or cancel the ride.',
+      },
+      {
+        q: 'Where should the gravel ride meeting point be?',
+        a: 'Somewhere public and obvious, such as the café car park at the edge of town. Keep a general name. Do not put a private address or a real group’s home loop on a public page. In ToGethered that place is a spot you add once.',
+      },
+      {
+        q: 'How should a gravel riding group share the route?',
+        a: 'Paste a link to the route file or the route page the group already uses into the chat. ToGethered does not plan the route, host the file, or show a map. A note on your plan can hold the same link, and the group card does not display that note.',
+      },
+      {
+        q: 'What is a no-drop gravel ride?',
+        a: 'A no-drop gravel ride waits for everyone, so nobody is left to find the way alone. A drop ride lets faster riders continue and meet again at a regroup point you named in advance. That is a group agreement. ToGethered does not enforce it.',
+      },
+      {
+        q: 'Does ToGethered plan the route or check that the ride is safe?',
+        a: 'No. You share a route you already have, check the official forecast and the road rules where you are riding, and the group decides the go/no-go. ToGethered shows who is likely to come, and a lift note if someone is driving, including rack space if they wrote it there. It is not a safety or navigation tool.',
+      },
+    ],
+  };
+}
+
+function gravelGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const moments = localeHref(locale, '/moments/');
+  const faq = localeHref(locale, '/faq/');
+  const cycling = localeHref(locale, '/activities/cycling/');
+  const mtb = localeHref(locale, '/activities/mountain-biking/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const highway = 'https://www.gov.uk/guidance/the-highway-code/rules-for-cyclists-59-to-82';
+  const nhtsa = 'https://www.nhtsa.gov/road-safety/bicycle-safety';
+  const metOffice = 'https://www.metoffice.gov.uk/';
+  const hydromet = 'https://meteoinfo.ru/';
+
+  return {
+    openingHtml: `<strong>Групповой гравел-заезд</strong> — это когда свободная компания едет вместе по грунтовым дорогам и грунтовкам, обычно в один и тот же день, без клуба и без твёрдого списка, кто обязан приехать. Гравел — это езда на велосипеде с шоссейным рулём или на гравел-байке по таким дорогам, а не гонка. Собрать компанию на гравел сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a>: точка старта — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто скорее всего едет, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой, <a href="${moments}">Моменты</a> (их ещё нет: на той странице написано, что они появятся вместе с приложением, когда уже есть места и планы) и остальные <a href="${activities}">занятия</a>.`,
+    followUp: [
+      'Обычно такой заезд затихает не на дороге, а в чате. Кто-то пишет «кто едет в воскресенье?», несколько человек отвечают «да», несколько — «посмотрю прогноз», и к вечеру субботы никто не знает, ехать ли на старт.',
+      `Тот же вопрос с гибкой явкой есть у <a href="${cycling}">шоссейного велоспорта</a> и <a href="${mtb}">маунтинбайка</a>. Ниже — как организовать групповой гравел-заезд на практике: постоянный день, понятный старт, ссылка на маршрут, темп и покрытие, точки, где группа собирается снова, «может быть», точка «едем / не едем» по погоде, подвоз, сообщение, которое можно скопировать, и кто что берёт. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
+    ],
+    sectionsHeading: 'Как организовать групповой гравел-заезд',
+    sections: [
+      {
+        heading: 'Постоянный день и ясный старт',
+        paragraphs: [
+          'Сначала договоритесь об одном и том же дне недели и одном и том же времени выезда — петлю можно выбрать, когда уже ясно, кто едет. Воскресное утро — обычный ритм для свободной компании. Короткий круг рядом с домом может стоять и в будний вечер. Раз в две недели тоже нормально, если недели плотные. Старт должен быть понятен тому, кто там ещё не был, и стоять на виду. «Парковка у кафе на выезде из города» — такого названия достаточно. В чате, который могут переслать, хватит этого общего названия. Не публикуйте частный адрес или код от калитки и не ставьте на открытую страницу настоящую компанию вместе с её кругом.',
+          `В ToGethered этот старт — <a href="${spots}">место</a>: кто-то добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался, могут ограничить подписку днями, когда реально ездят, и узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно. Публичный день на месте можно открыть без аккаунта: видно, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться на старт, аккаунт нужен — почему, написано в <a href="${faq}">вопросах</a>.`,
+          `Когда группа в Telegram привязана к этому одному месту, команда <code>/date</code> публикует или обновляет живую карточку на день заезда. День считается по UTC (всемирное координированное время), а не по местному. Точные слова команды — в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка погоду не смотрит, маршрут не хранит, минимум не задаёт и ответы не выпрашивает. Кнопки I’m going и Maybe ответ не сохраняют: они открывают личный чат, и план появится, только если ты сам дойдёшь до конца шага через <code>/togethered</code> или <code>/menu</code>. Когда место добавлено, бот может предложить ссылку на сегодняшний или завтрашний заезд — её можно вставить в чат. Без входа видно число, а не имена.`,
+        ],
+      },
+      {
+        heading: 'Ссылка на маршрут, который уже есть',
+        paragraphs: [
+          'У компании на гравел маршрут обычно уже есть: файл или страница сервиса, которым вы и так пользуетесь. Поделитесь этой ссылкой в чате и там же напишите, какое покрытие. «Круг, который мы и так катаем», плюс ссылка — этого достаточно. Не выкладывайте на открытую страницу закрытую дорогу или код от калитки и не привязывайте настоящую компанию к её настоящему кругу.',
+          'ToGethered маршрут не строит, файл не хранит и карту не показывает. Ту же ссылку можно дописать в заметку к своему плану — короткое пояснение, которое лежит вместе с планом. Живая карточка в группе эту заметку не показывает. На ней видно, кто едет. Без входа видно число, а не ссылку. Ссылку, по которой откроют маршрут, всё равно оставьте в чате.',
+        ],
+      },
+      {
+        heading: 'Темп, дистанция и покрытие',
+        paragraphs: [
+          'Напишите темп, дистанцию и покрытие до того, как кто-то выедет из дома, — чтобы люди сами решили, их это заезд или нет. Спокойный групповой гравел — это лёгкий край: темп, на котором ещё можно разговаривать, дистанция, которую компания и так доезжает, и покрытие, которое вы реально ждёте, — грунт, полевая дорога, тихий асфальт. Кто хочет быстрее, может не ехать. Именно поэтому это пишут до выезда.',
+          'Это договорённости компании, а не фильтры, которые применяет бот. ToGethered людей по темпу не подбирает и заезд не измеряет. Три вещи пишите в сообщении в чат. Если продублировать их в заметке к плану, карточка в группе эту заметку всё равно не покажет.',
+        ],
+      },
+      {
+        heading: 'Где собираться по дороге, и едете ли вы без отрыва',
+        paragraphs: [
+          'Договоритесь, где останавливаетесь и ждёте, и ждёт ли заезд всех. Заезд без отрыва (no-drop) ждёт: никто не остаётся один искать дорогу. Заезд с отрывом (drop) отпускает тех, кто быстрее, а группа снова встречается в точке, которую назвали заранее. Эти точки называйте общо — «мост, который маршрут и так использует», «деревня, где вы и так останавливаетесь», — не адресом улицы и не настоящей остановкой настоящей компании на открытой странице.',
+          'Выбор напишите в чат. ToGethered никого не ждёт, группу не делит и никого «оторванным» не объявляет. Если едете без отрыва, напишите, кто смотрит за хвостом. Если с отрывом — где следующая встреча, чтобы тот, кто медленнее, не гадал.',
+        ],
+      },
+      {
+        heading: '«Может быть» и точка «едем / не едем»',
+        paragraphs: [
+          `«Может быть» — это не вежливое «да» и не обещание стоять на старте. Кто решит, только увидев прогноз, так и пишет: «может быть», а не «точно». В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — потому что «приеду, если утро будет сухое» — настоящая информация. Только «может быть», «скорее всего» и «точно» уведомляют тех, кто подписан на старт; «нет» и «вряд ли» остаются тихими. Передумать, когда прогноз уже есть, — нормально, а не невежливо. Шкала разобрана в <a href="${faq}">вопросах</a>.`,
+          'Выберите момент, когда вы смотрите прогноз и вероятное число и решаете. Для воскресного утра часто берут вечер субботы: ночной прогноз уже есть, и утро ещё можно переиграть. Короткий круг рядом с домом, без оплаты, может подождать до самого утра. Если вы уже заплатили за стол в кафе или за парковку, поставьте точку достаточно рано, чтобы успеть отменить на тех условиях, о которых вы договорились с тем, кому платили. Эти условия — их, и эта страница их не формулирует.',
+          'ToGethered прогноз не читает и заезд за вас не отменяет. До этой точки посмотри официальную погоду там, куда едешь, и открой <strong>день на месте</strong> — все планы на этот старт в эту дату — или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «4 going (1 likely) · 2 maybe». Эти цифры описывают карточку, а не настоящую компанию. Заранее решите, входит ли «может быть» в ваше число и кто напишет в чат, если заезда не будет. Это правило бот не задаёт. До точки «едем / не едем» хватит одной реплики тем, кто ответил «может быть». Не откладывай решение в надежде, что «может быть» в последнюю минуту станет «точно». Если заезд позже станет поездкой, куда нужно твёрдо записаться, для этого уже есть переход к RSVP.express — он показан на этой странице. Регулярному гравелу с компанией твёрдый список гостей не нужен.',
+        ],
+      },
+      {
+        heading: 'Подвоз и место на багажнике',
+        paragraphs: [
+          `До старта часто ещё ехать. Подвоз — это доехать одной машиной тем, кто и так туда собирался, а не сервис попуток, и велосипедам нужно место на багажнике. Кто может взять пассажиров или кому нужно место, добавляет к своему плану <strong>подвоз</strong>: из какого района выезжает, сколько мест и заметку. Место под велосипед — не отдельный счётчик. Напиши его в этой заметке, например что в машине есть багажник на два велосипеда. Те, кто подписан на старт, видят район и число мест. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов, без заметки. ToGethered никого не сводит, дорогу не строит и деньги не считает. Скинуться на бензин — если так договорились; это между вами. Короткая версия — в <a href="${faq}">вопросах</a>. <a href="${hiking}">Поход с друзьями</a> доезжает до начала тропы той же заметкой о подвозе.`,
+        ],
+      },
+      {
+        heading: 'Сообщение в чат',
+        paragraphs: [
+          'Если в чате, где вы и так собираете воскресный гравел, нужна короткая реплика — пусть она будет короткой. Это пример, а не настоящая компания и не настоящий старт:',
+        ],
+        template: {
+          text: 'Воскресный гравел — кто едет?\n09:00, парковка у кафе на выезде из города.\nСпокойный темп, примерно наша обычная дистанция, грунт и тихие дороги. Без отрыва: ждём всех.\nСсылка на маршрут — в этом чате.\nОтветьте, пожалуйста, до субботы 18:00: точно / может быть / нет.\n«Может быть» значит: решу по прогнозу.\nНапишите, если можете подвезти, вам нужно место или на багажнике есть место для велосипеда.',
+        },
+      },
+      {
+        heading: 'Вставь текст в чат, который уже есть',
+        paragraphs: [
+          'Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит. Вставь текст в тот чат, которым компания уже пользуется. Крайний срок поставь уже в первом сообщении. Если заезда не будет, напиши об этом в том же чате, пока утро ещё можно переиграть.',
+        ],
+      },
+      {
+        heading: 'Что берёт каждый',
+        paragraphs: [
+          'В чате договоритесь, что каждый берёт сам. На гравел это обычно запасная камера или ремонтные жгуты для бескамерной покрышки, чем её накачать, мультитул, вода и слой одежды, если прогноз этого просит. Если можете задержаться до темноты — берите фонари. Если насос на компанию везёт один человек, напишите это один раз, чтобы он не остался дома. ToGethered список вещей не составляет и не проверяет, что у кого в сумке.',
+        ],
+      },
+      {
+        heading: 'Официальные правила и прогноз',
+        paragraphs: [
+          `Перед выездом посмотри официальный прогноз и правила дороги там, где едешь. Для Англии, Шотландии и Уэльса публичные правила для велосипедистов — в <a href="${highway}" rel="noopener">Highway Code</a>: свет, как быть заметным и как ехать группой. В Соединённых Штатах заметки по безопасности публикует <a href="${nhtsa}" rel="noopener">National Highway Traffic Safety Administration</a>; правила штата и города могут отличаться, их тоже стоит проверить. Прогноз по Великобритании есть у <a href="${metOffice}" rel="noopener">Met Office</a>, по России — у <a href="${hydromet}" rel="noopener">Гидрометцентра России</a>. Это их страницы. Правила эта страница не пересказывает. ToGethered погоду не читает, маршрут не ведёт и снаряжение не проверяет. По дороге он тебя не проведёт. Это не инструмент безопасности и не навигатор.`,
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Как собрать компанию на гравел?',
+        a: 'Оставьте один день недели, одно время выезда и одну публичную точку старта. Маршрут отдайте ссылкой, которая у компании уже есть, и напишите темп, дистанцию и покрытие, чтобы люди сами решили. Каждый публикует в ToGethered план — насколько вероятно, что приедет, — а до заранее выбранной точки «едем / не едем» вы смотрите день на месте. Карточка в Telegram-группе может показать это число. Маршрут бот не хранит и заезд не отменяет.',
+      },
+      {
+        q: 'Где назначить старт группового гравел-заезда?',
+        a: 'Там, где публично и понятно без объяснений, например на парковке у кафе на выезде из города. Хватит общего названия. Не ставьте на открытую страницу частный адрес и не привязывайте настоящую компанию к настоящему кругу. В ToGethered это место, которое добавляют один раз.',
+      },
+      {
+        q: 'Как поделиться маршрутом?',
+        a: 'Вставь в чат ссылку на файл маршрута или на страницу, которой компания уже пользуется. ToGethered маршрут не строит, файл не хранит и карту не показывает. Ту же ссылку можно положить в заметку к плану, и карточка в группе эту заметку не показывает.',
+      },
+      {
+        q: 'Что такое заезд без отрыва?',
+        a: 'Заезд без отрыва (no-drop) ждёт каждого, чтобы никто не остался один искать дорогу. Заезд с отрывом (drop) отпускает тех, кто быстрее, и они встречаются снова в заранее названной точке. Это договорённость компании. ToGethered её не применяет.',
+      },
+      {
+        q: 'ToGethered строит маршрут или следит, безопасен ли заезд?',
+        a: 'Нет. Маршрут, который у вас уже есть, вы отдаёте сами, официальный прогноз и правила дороги смотрите там, где едете, а «едем / не едем» решает компания. Бот показывает, кто скорее всего приедет, и заметку о подвозе, если кто-то едет на машине, — в том числе место на багажнике, если его туда написали. Это не инструмент безопасности и не навигатор.',
       },
     ],
   };
