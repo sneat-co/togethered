@@ -75,18 +75,17 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-08T10:46:59Z  df73ca8833508078de81f29db95af24860fda292
- *                    (committer 2026-12-08T10:46:59Z). The short promo became
- *                    the group gravel ride guide: a public start, a route
- *                    link the group already has, pace and surface, a no-drop
- *                    agreement, weather maybes, and lifts with rack space.
+ *     dateModified   2026-12-08T10:53:24Z  6fe6009ecea4c08b4acc69cae1c6739dec9ce5dd
+ *                    (committer 2026-12-08T10:53:24Z). The guide no longer
+ *                    says followers see a lift’s area and seat count. The
+ *                    guide itself landed in df73ca8 (2026-12-08T10:46:59Z).
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
-const MODIFIED_GRAVEL = '2026-12-08T10:46:59Z';
+const MODIFIED_GRAVEL = '2026-12-08T10:53:24Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
