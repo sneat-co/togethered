@@ -464,21 +464,22 @@ export const activities: Activity[] = [
   },
   {
     slug: 'gravel-cycling',
-    name: 'Gravel riding',
+    name: 'Group gravel ride',
     category: 'cycling',
     emoji: '🚲',
-    tagline: 'The route is half the conversation.',
+    tagline: 'A regular day, a public start, and room for the weather.',
     intro:
-      'Gravel rides start somewhere awkward, go somewhere better, and depend entirely on who else is up for it.',
+      'A group gravel ride is a ride a loose group of friends takes together — gravel riding, which means cycling on unpaved roads and tracks on a bike with drop handlebars or a gravel bike — usually on the same weekday, with no club and no fixed list of who must come.',
     why: [
-      'A standing start point, with the route in the note.',
-      'Numbers build without anyone taking charge.',
-      'Rack space and lifts to the start are visible on the ride.',
-      'Share the route back as a Moment afterwards.',
+      'The start stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe on the forecast is not counted as a yes.',
+      'In a Telegram group tied to that start, the live card shows who is going. The route link stays in the chat; the card does not show it.',
+      'A lift to the start is a note on the plan, and bike-rack space goes in that same note. The group card shows how many lifts are offered and how many people need one.',
     ],
-    seoTitle: 'Gravel rides — find the group and the route',
+    seoTitle: 'Organise a group gravel ride: start point, route and lifts',
     seoDescription:
-      'Find people for a gravel ride. Post the start, share the route, sort rack space. Less coordination. More together.',
+      'Organise a group gravel ride in Telegram: a public start, who is still a maybe, a route link the group already uses, and a lift with bike-rack space.',
+    linkAnchor: 'group gravel ride planning',
   },
   {
     slug: 'mountain-biking',

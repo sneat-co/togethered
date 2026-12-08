@@ -240,6 +240,7 @@ async function assertBuiltPages() {
   assertGuideArticles(pages);
   assertPickupFootball(pages);
   assertGroupHike(pages);
+  assertGroupGravel(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -602,6 +603,105 @@ function assertGroupHike(pages) {
     const ruTelegram = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
     if (!ruTelegram || !ruTelegram.html.includes('>Собрать группу в поход</a>')) {
       fail('Russian telegram meetup guide does not link to the hike guide');
+    }
+  }
+}
+
+function assertGroupGravel(pages) {
+  const en = `${SITE}/en/activities/gravel-cycling/`;
+  const ru = `${SITE}/ru/activities/gravel-cycling/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Organise a group gravel ride: start point, route and lifts · ToGethered') {
+    fail(`gravel title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['group gravel ride', 'telegram']) {
+    if (!description.includes(needle)) fail(`English gravel meta description is missing “${needle}”`);
+  }
+  if (!enPage.html.includes('<strong>A group gravel ride</strong> is a ride')) {
+    fail('English gravel page does not define a group gravel ride in the opening');
+  }
+  if (!enPage.html.includes('unpaved roads and tracks')) {
+    fail('English gravel page does not define gravel riding');
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English gravel page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) {
+    fail('English gravel page does not expand UTC');
+  }
+  if (!enPage.html.includes('Sunday gravel ride')) fail('English gravel page is missing the copyable message');
+  if (!enPage.html.includes('not a safety or navigation tool')) {
+    fail('English gravel page does not say ToGethered is not a safety or navigation tool');
+  }
+  if (enPage.html.includes('not built yet') || enPage.html.includes('planned, not live yet') || enPage.html.includes('People following the start see the area')) {
+    fail('English gravel page mentions an unbuilt feature or claims followers see a lift area');
+  }
+  if (!enPage.html.includes('FAQPage')) fail('English gravel page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('WhatsApp is in plans')) {
+    fail('English gravel page does not label WhatsApp as planned');
+  }
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/activities/',
+    '/en/activities/hiking/',
+    'https://www.gov.uk/guidance/the-highway-code/rules-for-cyclists-59-to-82',
+    'https://www.nhtsa.gov/road-safety/bicycle-safety',
+    'https://www.metoffice.gov.uk/',
+    'https://meteoinfo.ru/',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English gravel page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>group gravel ride planning</h3>') || !hub.html.includes('/en/activities/gravel-cycling/')) {
+    fail('English activities hub does not link to gravel with the anchor “group gravel ride planning”');
+  }
+  for (const slug of ['cycling', 'mountain-biking']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>group gravel ride planning</h3>') || !sibling.html.includes('/en/activities/gravel-cycling/')) {
+      fail(`English ${slug} page does not link to group gravel ride planning from Also in Cycling`);
+    }
+  }
+  const telegram = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (!telegram || !telegram.html.includes('>Group gravel ride planning</a>')) {
+    fail('English telegram meetup guide does not link to group gravel ride planning');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`gravel canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian gravel canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Групповой гравел-заезд')) fail('Russian gravel page is missing «Групповой гравел-заезд»');
+    if (ruPage.html.includes('их ещё нет') || ruPage.html.includes('в планах, ещё не работают') || ruPage.html.includes('видят район и число мест') || ruPage.html.includes('доезжает до начала тропы')) {
+      fail('Russian gravel page mentions an unbuilt feature, claims followers see a lift area, or uses the awkward hike line');
+    }
+    if (!ruPage.html.includes('собрать компанию на гравел') && !ruPage.html.includes('Собрать компанию на гравел')) {
+      fail('Russian gravel page is missing «собрать компанию на гравел»');
+    }
+    if (!ruPage.html.includes('FAQPage')) fail('Russian gravel page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('не инструмент безопасности и не навигатор')) {
+      fail('Russian gravel page does not say ToGethered is not a safety or navigation tool');
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>собрать компанию на гравел</h3>')) {
+      fail('Russian activities hub does not link with the anchor «собрать компанию на гравел»');
+    }
+    for (const slug of ['cycling', 'mountain-biking']) {
+      const sibling = pages.get(`${SITE}/ru/activities/${slug}/`);
+      if (!sibling || !sibling.html.includes('>собрать компанию на гравел</h3>')) {
+        fail(`Russian ${slug} page does not link with the anchor «собрать компанию на гравел»`);
+      }
+    }
+    const ruTelegram = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
+    if (!ruTelegram || !ruTelegram.html.includes('>Собрать компанию на гравел</a>')) {
+      fail('Russian telegram meetup guide does not link to the gravel guide');
     }
   }
 }
