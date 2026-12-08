@@ -640,8 +640,11 @@ function assertGroupGravel(pages) {
   if (!enPage.html.includes('not a safety or navigation tool')) {
     fail('English gravel page does not say ToGethered is not a safety or navigation tool');
   }
-  if (!enPage.html.includes('not built yet')) {
-    fail('English gravel page does not label Moments as not built yet');
+  if (!enPage.html.includes('planned, not live yet')) {
+    fail('English gravel page does not label Moments as planned and not live');
+  }
+  if (enPage.html.includes('People following the start see the area')) {
+    fail('English gravel page claims followers see a lift area and seat count');
   }
   if (!enPage.html.includes('FAQPage')) fail('English gravel page has no FAQPage JSON-LD');
   if (!enPage.html.includes('WhatsApp is in plans')) {
@@ -680,6 +683,12 @@ function assertGroupGravel(pages) {
   if (ruPage) {
     if (canonicalOf(ruPage.html) !== ru) fail(`Russian gravel canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
     if (!ruPage.html.includes('Групповой гравел-заезд')) fail('Russian gravel page is missing «Групповой гравел-заезд»');
+    if (!ruPage.html.includes('в планах, ещё не работают')) {
+      fail('Russian gravel page does not label Moments as planned and not live');
+    }
+    if (ruPage.html.includes('видят район и число мест')) {
+      fail('Russian gravel page claims followers see a lift area and seat count');
+    }
     if (!ruPage.html.includes('собрать компанию на гравел') && !ruPage.html.includes('Собрать компанию на гравел')) {
       fail('Russian gravel page is missing «собрать компанию на гравел»');
     }
