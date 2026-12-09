@@ -100,12 +100,12 @@ interface Copy {
 
 const COPY: Record<LangCode, Copy> = {
   en: {
-    metaTitle: 'Telegram bots for groups: what they do and how to add one',
+    metaTitle: 'Telegram bots for groups: kinds and how to add',
     metaDescription:
       'Telegram bots for groups: what a group bot is, the common kinds, and how to add one. Privacy mode, admin rights, and when a meetup needs more than a poll.',
     crumbParent: 'Chat bots',
     crumb: 'Telegram bots for groups',
-    title: 'Telegram bots for groups: what they do and how to add one',
+    title: 'Telegram bots for groups: kinds and how to add',
     lede: 'What people mean by a group bot, what Telegram lets it see, and the one job ToGethered’s live bot actually does.',
     introHtml: `A <strong>Telegram group bot</strong> is a bot account added to a Telegram group that reacts to messages and commands. A <strong>group bot</strong> is that same account: the short name for a Telegram group bot. <strong>Bot privacy mode</strong> is Telegram's default for that bot in a group: it receives messages meant for it, not the whole chat. <strong>Admin rights</strong> are the detailed permissions a group administrator can grant, including to a bot. An <strong>inline</strong> request is a query you start by typing the bot's @username in the message field of any chat, then choosing a result to send. A <strong>command</strong> is a message that starts with a slash (/) and a keyword, which tells the bot what to do. A <a href="${spots}">spot</a> is a place the group keeps coming back to. An <strong>intent</strong> is one person's plan to be at a spot on a date, with how likely they are. A <strong>recurring meetup</strong> is the same people getting together again, without a new event each week — <a href="${howItWorks}">how recurring meetups work</a>. The Bot API (application programming interface) is the interface a developer's server uses to run the bot. Artificial intelligence (AI) that reads a group thread and proposes a change is not live. The <a href="${chatBots}">chat bots page</a> says which channels are.`,
     kindsEyebrow: 'The jobs',
@@ -216,12 +216,12 @@ const COPY: Record<LangCode, Copy> = {
     howToName: 'How to add a bot to a Telegram group',
   },
   ru: {
-    metaTitle: 'Боты для групп в Telegram: что они делают и как добавить',
+    metaTitle: 'Боты для групп в Telegram: виды и как добавить',
     metaDescription:
       'Боты для групп в Telegram: какие бывают, как добавить бота и что значат режим приватности и права администратора. Для регулярной встречи — бот ToGethered.',
     crumbParent: 'Чат-боты',
     crumb: 'Боты для групп в Telegram',
-    title: 'Боты для групп в Telegram: что они делают и как добавить',
+    title: 'Боты для групп в Telegram: виды и как добавить',
     lede: 'Что умеет бот, которого добавляют в группу, что он видит в переписке и где среди этого живой бот для регулярных встреч.',
     introHtml: `<strong>Бот для группы в Telegram</strong> — это учётная запись бота, которую добавили в группу Telegram и которая реагирует на сообщения и команды. <strong>Бот для группы</strong> — короткое имя того же самого. <strong>Режим приватности бота</strong> — правило Telegram по умолчанию: в группе бот получает сообщения, которые адресованы ему, а не всю переписку. <strong>Права администратора</strong> — подробные разрешения, которые администратор группы может выдать, в том числе боту. <strong>Инлайн-запрос</strong> — это когда в поле сообщения любого чата набирают @имя бота и выбирают, что отправить. <strong>Команда</strong> — сообщение со знаком / и ключевым словом: так боту говорят, что сделать. <a href="${spots}">Место</a> — точка, куда компания возвращается снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день и насколько это вероятно. <strong>Регулярная встреча</strong> — это когда те же люди собираются снова, без нового события каждую неделю. Как это устроено — на странице <a href="${howItWorks}">как устроены регулярные встречи</a>. Bot API (программный интерфейс приложения) — интерфейс, через который сервер разработчика управляет ботом. Искусственный интеллект (ИИ), который читает переписку в группе и предлагает изменение, пока не работает. Какие каналы уже живые — на странице <a href="${chatBots}">чат-ботов</a>.`,
     kindsEyebrow: 'Задачи',
@@ -271,7 +271,7 @@ const COPY: Record<LangCode, Copy> = {
       },
     ],
     guestHtml: `Некоторых ботов в группу не добавляют. Telegram называет их гостевыми: упомяни @имя в группе — бот ответит там, хотя его нет среди участников. Он видит только сообщение, в котором его отметили, и ответы на него. Остальную переписку и список участников — нет. ToGethered так не описан. <a href="${meetup}">Гид по боту для встреч</a> начинается с того, что @ToGetheredBot добавляют в группу. <a href="${faqWhat}">Что такое боты</a>.`,
-    trustHtml: `Ботов делают сторонние разработчики. Telegram пишет, что своих у него несколько, например @gif, а остальные — не Telegram. Относись к боту как к незнакомцу: не отправляй пароль, код входа в Telegram и номер карты. Если в группе есть то, что нельзя показывать, не добавляй бота, которому не доверяешь. <a href="${faqMade}">Кто делает ботов</a> · <a href="${faqSafe}">Безопасны ли боты?</a> · <a href="${faqRead}">Чувствительные группы</a>.`,
+    trustHtml: `Ботов делают сторонние разработчики. Telegram пишет, что своих у него несколько, например @gif, а остальные — не Telegram. Относись к боту как к незнакомцу: не отправляй пароль, код входа в Telegram и номер банковского счёта. Если в группе есть то, что нельзя показывать, не добавляй бота, которому не доверяешь. <a href="${faqMade}">Кто делает ботов</a> · <a href="${faqSafe}">Безопасны ли боты?</a> · <a href="${faqRead}">Чувствительные группы</a>.`,
     privacyTitle: 'Режим приватности и права администратора',
     privacyHtml: `<p>Режим приватности включён по умолчанию у бота, которого добавили в группу, если только его не добавили сразу администратором. По странице возможностей ботов при включённом режиме бот получает:</p>
       <ul>
