@@ -1,7 +1,7 @@
 // Pre-deploy SEO contract for togethered.app.
 //
 // Builds the Astro landing, then asserts:
-//   - the sitemap lists 60 URLs and each has a title, meta description,
+//   - the sitemap lists 62 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
 //   - BreadcrumbList item URLs are localized canonical pages (no unprefixed
 //     /activities/… URLs that 301 to /en/), and the last item equals the
@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 60;
+const EXPECTED_URLS = 62;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -243,6 +243,7 @@ async function assertBuiltPages() {
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
+  assertTelegramGroupBots(pages);
   console.log(`SEO files: ${pages.size} sitemap URLs checked.`);
 }
 
@@ -432,6 +433,77 @@ function assertTelegramMeetupGuide(pages) {
   const how = pages.get(`${SITE}/en/how-it-works/`);
   if (how && !how.html.includes('/en/guides/telegram-meetup-bot/')) {
     fail('English how-it-works page does not link to the telegram meetup guide');
+  }
+}
+
+function assertTelegramGroupBots(pages) {
+  const en = `${SITE}/en/guides/telegram-group-bots/`;
+  const ru = `${SITE}/ru/guides/telegram-group-bots/`;
+  for (const loc of [en, ru]) {
+    const page = pages.get(loc);
+    if (!page) {
+      fail(`${loc} is missing from the sitemap`);
+      continue;
+    }
+    if (!page.html.includes('BreadcrumbList')) fail(`${loc} has no BreadcrumbList`);
+    if (!page.html.includes('FAQPage')) fail(`${loc} has no FAQPage JSON-LD`);
+    if (!page.html.includes('HowTo')) fail(`${loc} has no HowTo JSON-LD`);
+    if (!page.html.includes('"@type":"Article"') && !page.html.includes('"@type": "Article"')) {
+      fail(`${loc} has no Article JSON-LD`);
+    }
+    if (canonicalOf(page.html) !== loc) fail(`${loc} canonical is ${canonicalOf(page.html) || '(missing)'}`);
+  }
+  const enPage = pages.get(en);
+  if (enPage && !enPage.title.toLowerCase().includes('telegram bots for groups')) {
+    fail(`telegram group bots title is ${enPage.title}`);
+  }
+  if (enPage && !descriptionOf(enPage.html).toLowerCase().includes('telegram bots for groups')) {
+    fail('English telegram group bots meta description is missing the target keyword');
+  }
+  if (enPage) {
+    for (const needle of [
+      'A <strong>Telegram group bot</strong> is a bot account added to a Telegram group',
+      'application programming interface',
+      'Artificial intelligence (AI)',
+      '/en/how-it-works/',
+      '/en/spots/',
+      '/en/chat-bots/',
+      '/en/guides/telegram-meetup-bot/',
+      'https://core.telegram.org/bots/features#privacy-mode',
+      'https://core.telegram.org/bots/faq#what-messages-will-my-bot-get',
+      'https://telegram.org/faq#q-if-i-add-a-bot-to-my-group-can-it-read-my-messages',
+      'https://telegram.org/faq#q-can-i-assign-administrators',
+      'https://telegram.org/faq#q-can-i-create-polls-and-quizzes',
+      'WhatsApp is in plans',
+    ]) {
+      if (!enPage.html.includes(needle)) fail(`English telegram group bots page is missing ${needle}`);
+    }
+  }
+  const ruPage = pages.get(ru);
+  if (ruPage && !ruPage.html.includes('Боты для групп в Telegram')) {
+    fail('Russian telegram group bots guide is missing its heading');
+  }
+  if (ruPage && !ruPage.html.includes('программный интерфейс приложения')) {
+    fail('Russian telegram group bots page does not expand API');
+  }
+  if (ruPage && !ruPage.html.includes('искусственный интеллект')) {
+    fail('Russian telegram group bots page does not expand AI');
+  }
+  const chatBots = pages.get(`${SITE}/en/chat-bots/`);
+  if (chatBots && !chatBots.html.includes('>Telegram bots for groups explained</a>')) {
+    fail('English chat-bots page does not link to the group bots guide with the expected anchor');
+  }
+  const meetup = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (meetup && !meetup.html.includes('/en/guides/telegram-group-bots/')) {
+    fail('English telegram meetup guide does not link to the group bots guide');
+  }
+  const faq = pages.get(`${SITE}/en/faq/`);
+  if (faq && !faq.html.includes('/en/guides/telegram-group-bots/')) {
+    fail('English FAQ does not link to the group bots guide');
+  }
+  const ruMeetup = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
+  if (ruMeetup && !ruMeetup.html.includes('/ru/guides/telegram-group-bots/')) {
+    fail('Russian telegram meetup guide does not link to the group bots guide');
   }
 }
 

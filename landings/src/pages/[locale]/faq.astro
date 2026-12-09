@@ -9,6 +9,7 @@ export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
 
 const locale = Astro.params.locale as LangCode;
 const chatBots = localeHref(locale, '/chat-bots/');
+const groupBots = localeHref(locale, '/guides/telegram-group-bots/');
 
 interface Faq {
   q: string;
@@ -62,7 +63,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Do I have to use Telegram?',
-        a: `No. The <a href="${chatBots}">Telegram group chat bot</a> is where ToGethered works today, and it is genuinely the lowest-friction way in because your group is already there. The web app covers what chat cannot do well — maps, browsing, shareable links — and both use the same account.`,
+        a: `No. The <a href="${chatBots}">Telegram group chat bot</a> is where ToGethered works today, and it is genuinely the lowest-friction way in because your group is already there. The web app covers what chat cannot do well — maps, browsing, shareable links — and both use the same account. <a href="${groupBots}">Telegram bots for groups explained</a> is the general guide to what a group bot is and how to add one.`,
       },
       {
         q: 'What happens to my data?',
@@ -112,7 +113,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Обязательно ли пользоваться Telegram?',
-        a: `Нет. Сегодня ToGethered работает в <a href="${chatBots}">боте для группового чата в Telegram</a>, и это правда самый простой вход — ведь твоя компания уже там. Веб-приложение берёт на себя то, что плохо даётся чату, — карты, просмотр, ссылки, которыми можно делиться, — и у обоих один аккаунт.`,
+        a: `Нет. Сегодня ToGethered работает в <a href="${chatBots}">боте для группового чата в Telegram</a>, и это правда самый простой вход — ведь твоя компания уже там. Веб-приложение берёт на себя то, что плохо даётся чату, — карты, просмотр, ссылки, которыми можно делиться, — и у обоих один аккаунт. <a href="${groupBots}">Боты для групп в Telegram</a> — отдельный разбор: что это такое и как добавить бота.`,
       },
       {
         q: 'Что происходит с моими данными?',

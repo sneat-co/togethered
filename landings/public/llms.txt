@@ -17,6 +17,7 @@
 - https://togethered.app/en/spots/ — courts, beaches, cafés, trailheads
 - https://togethered.app/en/chat-bots/ — which channels are live
 - https://togethered.app/en/guides/telegram-meetup-bot/ — how to use the live Telegram group card (/date)
+- https://togethered.app/en/guides/telegram-group-bots/ — what a Telegram group bot is, and how to add one
 - https://togethered.app/en/moments/ — concept only; Moments is not shipping
 - https://togethered.app/en/faq/
 - https://togethered.app/en/about/
@@ -32,6 +33,7 @@
 - https://togethered.app/ru/spots/
 - https://togethered.app/ru/chat-bots/
 - https://togethered.app/ru/guides/telegram-meetup-bot/ — как пользоваться ботом в группе Telegram
+- https://togethered.app/ru/guides/telegram-group-bots/ — боты для групп в Telegram: что они делают и как добавить
 - https://togethered.app/ru/moments/
 - https://togethered.app/ru/faq/
 - https://togethered.app/ru/about/
