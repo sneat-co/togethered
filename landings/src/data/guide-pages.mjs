@@ -73,16 +73,16 @@
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
- *     datePublished and dateModified are the same instant: both locales
- *     first shipped together. The value is that commit's committer
- *     timestamp (UTC). The SHA is filled in once the commit exists.
+ *     datePublished  2026-12-09T10:43:48Z  73a395903188e09c4f08c52ab1b42c73088ed5b2
+ *     dateModified   same instant. Both locales first shipped together in
+ *                    that commit (committer 2026-12-09T10:43:48Z).
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
-const PUBLISHED_GROUP_BOTS = '2026-12-09T12:00:00Z';
+const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
