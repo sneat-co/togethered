@@ -558,8 +558,9 @@ function assertPickupBasketball(pages) {
     'stop watching the group chat',
     "who's-in message for the court",
     'without a group chat',
-    'Follow your regular court',
+    'follow your regular court',
     'sort lifts',
+    'See the likely headcount before you travel',
     'Less coordination. More together.',
   ]) {
     if (!enPage.html.includes(needle)) fail(`English basketball page dropped “${needle}”`);
@@ -613,8 +614,9 @@ function assertPickupBasketball(pages) {
       'насколько вероятно, что люди придут',
       'кто будет?',
       'без общего чата',
-      'Следите за своей площадкой',
+      'следите за своей площадкой',
       'решайте, кого подвезти',
+      'Смотрите вероятное число до выезда',
       'Меньше суеты. Больше вместе.',
     ]) {
       if (!ruPage.html.includes(needle)) fail(`Russian basketball page dropped “${needle}”`);

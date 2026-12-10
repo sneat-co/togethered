@@ -75,13 +75,13 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-10T11:06:50Z  3b95f74b3088736ef44d72191b9fb137d89223f8
- *                    (committer 2026-12-10T11:06:50Z). Meta lines for the
- *                    group chat, the regular court, and lifts are back, and
- *                    the who's-in note is the activity tool note again. The
- *                    lift sentence matches the football guide. 26475a1
- *                    (2026-12-10T11:05:00Z) had already dropped the follower
- *                    area and seat-count claim.
+ *     dateModified   2026-12-10T11:12:00Z. The meta descriptions again
+ *                    say to see the likely headcount before you travel, and
+ *                    the Russian page shows «Меньше суеты. Больше вместе.»
+ *                    in the guide. 3b95f74 (2026-12-10T11:06:50Z) restored
+ *                    the group-chat, court, and lift lines. 26475a1
+ *                    (2026-12-10T11:05:00Z) dropped the follower area and
+ *                    seat-count claim.
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
@@ -94,7 +94,7 @@ const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
-const MODIFIED_BASKETBALL = '2026-12-10T11:06:50Z';
+const MODIFIED_BASKETBALL = '2026-12-10T11:12:00Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
