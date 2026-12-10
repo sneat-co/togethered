@@ -213,7 +213,7 @@ export const activities: Activity[] = [
     ],
     seoTitle: 'Pickup basketball organiser for your weekly run',
     seoDescription:
-      'Organise a pickup basketball group in Telegram: a weekly pickup run, how many players for 5v5 or 3v3, a group-chat message, and when to call it on or off.',
+      'Organise pickup basketball in Telegram without a group chat: a weekly pickup run for 5v5 or 3v3. Follow your regular court and sort lifts.',
     linkAnchor: 'pickup basketball',
   },
   {

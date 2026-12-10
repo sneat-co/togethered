@@ -64,8 +64,14 @@ const COPY: Record<LangCode, Copy> = {
 const c = COPY[locale];
 
 const activitiesHref = localeHref(locale, '/activities/');
+const toolHref = localeHref(locale, '/tools/pickup-game-message/');
 const gameNightHref = localeHref(locale, '/tools/game-night-checklist/');
+const groupGuideHref = localeHref(locale, '/guides/telegram-meetup-bot/');
 const TOOL_NOTE: Partial<Record<string, Record<LangCode, string>>> = {
+  basketball: {
+    en: `If you still organise the headcount in a group chat, use the free <a href="${toolHref}">pickup game message template</a> to draft a who's-in message for the court — your message isn't sent or stored. The <a href="${groupGuideHref}">Telegram meetup bot guide</a> is the same job inside the live group card.`,
+    ru: `Если явку ты по-прежнему собираешь в групповом чате, бесплатный <a href="${toolHref}">шаблон сообщения для дворовой игры</a> поможет набросать текст «кто будет?» для площадки — само сообщение не отправляется и не сохраняется. <a href="${groupGuideHref}">Гид по боту в группе</a> — та же задача на живой карточке в Telegram.`,
+  },
   'board-games': {
     en: `A free <a href="${gameNightHref}">board game night checklist</a> prints the standing slot, a backup game, who brings what, and the next date. No signup.`,
     ru: `Бесплатный <a href="${gameNightHref}">чеклист вечера настолок</a> можно распечатать: постоянный вечер и место, запасная игра, кто что приносит и следующая дата. Без регистрации.`,
