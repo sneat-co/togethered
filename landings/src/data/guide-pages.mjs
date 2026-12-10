@@ -75,10 +75,10 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-10T10:50:00Z  14a75d792f51dd1c81d75c4a65df306e79c36065
- *                    (committer 2026-12-10T10:50:00Z). The short promo became
- *                    the weekly pickup-run guide: 5v5 and 3v3, a court, a
- *                    copyable chat message, a travel cut-off, and lifts.
+ *     dateModified   2026-12-10T11:05:00Z. The guide no longer says
+ *                    followers see a lift’s area or seat count. The group
+ *                    card shows lift counts only. The earlier headcount
+ *                    lines stay on the page.
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
@@ -91,7 +91,7 @@ const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
-const MODIFIED_BASKETBALL = '2026-12-10T10:50:00Z';
+const MODIFIED_BASKETBALL = '2026-12-10T11:05:00Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';

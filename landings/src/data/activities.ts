@@ -202,14 +202,14 @@ export const activities: Activity[] = [
     name: 'Pickup basketball',
     category: 'field-games',
     emoji: '🏀',
-    tagline: 'Same evening, same court, and a number before you travel.',
+    tagline: 'Get to ten. Then play.',
     intro:
-      'Pickup basketball is an informal game where whoever turns up at the court splits into teams, with no club and no fixed roster.',
+      'Pickup basketball lives or dies on headcount. Four people at the court is a shootaround; ten is a game. The problem is nobody knows which one they are driving across town for.',
     why: [
-      'The usual court stays as a spot, so regulars follow it once instead of restarting the chat.',
-      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as someone who will turn up.',
-      'In a Telegram group tied to that court, the live card shows who is going.',
-      'Whoever carries the ball can note a lift. The group card shows how many offers and how many needs, and it does not take payment for a hall.',
+      'The likely headcount is visible before anyone leaves the house.',
+      'No organiser required — anyone can say they are going and the rest follow.',
+      'Regulars subscribe to the court once and stop watching the group chat.',
+      'Someone with a car can offer the two spare seats without a separate thread. The group card shows lift counts only, not those seats.',
     ],
     seoTitle: 'Pickup basketball organiser for your weekly run',
     seoDescription:

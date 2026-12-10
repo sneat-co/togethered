@@ -547,6 +547,19 @@ function assertPickupBasketball(pages) {
   if (!enPage.html.includes('lift counts only')) {
     fail('English basketball page does not use the lift-counts wording');
   }
+  if (/Followers of the court see that area|see that area and seat count/i.test(enPage.html)) {
+    fail('English basketball page says followers see the lift area or seat count');
+  }
+  for (const needle of [
+    'Get to ten. Then play.',
+    'Four people at the court is a shootaround',
+    'The likely headcount is visible before anyone leaves the house.',
+    'No organiser required',
+    'stop watching the group chat',
+    'who’s-in message for the court',
+  ]) {
+    if (!enPage.html.includes(needle)) fail(`English basketball page dropped “${needle}”`);
+  }
   for (const href of [
     '/en/how-it-works/',
     '/en/spots/',
@@ -582,6 +595,21 @@ function assertPickupBasketball(pages) {
     if (!ruPage.html.includes('FAQPage')) fail('Russian basketball page has no FAQPage JSON-LD');
     if (!ruPage.html.includes('всемирное координированное время')) {
       fail('Russian basketball page does not expand UTC');
+    }
+    if (ruPage.html.includes('Подписанные на площадку видят')) {
+      fail('Russian basketball page says followers see the lift area or seat count');
+    }
+    if (ruPage.html.includes('Пешая площадка')) fail('Russian basketball page still says «Пешая площадка»');
+    for (const needle of [
+      'Наберитесь до десяти',
+      'Четверо на площадке',
+      'ещё до того, как кто-то вышел из дома',
+      'Организатор не нужен',
+      'перестают следить за чатом',
+      'насколько вероятно, что люди придут',
+      'кто будет?',
+    ]) {
+      if (!ruPage.html.includes(needle)) fail(`Russian basketball page dropped “${needle}”`);
     }
     const ruHub = pages.get(`${SITE}/ru/activities/`);
     if (!ruHub || !ruHub.html.includes('>собрать игру в баскетбол</h3>')) {

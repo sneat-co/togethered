@@ -648,6 +648,7 @@ function basketballGuideEn(locale: LangCode): ActivityGuide {
   return {
     openingHtml: `<strong>Pickup basketball</strong> is an informal game where whoever turns up at the court splits into teams, with no club and no fixed roster. ToGethered keeps that weekly pickup run going today in a free <a href="${chatBots}">Telegram bot</a>: the usual court is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the pickup basketball group can see the likely number without a new poll. <strong>5v5</strong> means five players per side, <strong>3v3</strong> means three players per side, and <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, a free <a href="${tool}">pickup game message</a> for the basketball group chat, and the other <a href="${activities}">activities</a>.`,
     followUp: [
+      'Pickup basketball lives or dies on headcount. Four people at the court is a shootaround; ten is a game. The problem is nobody knows which one they are driving across town for.',
       'A weekly run fades in the thread, not at the hoop. By late afternoon the yeses, the maybes and the people who never answered are in one pile, and someone still has to decide whether to leave the house.',
       `The same missing number shows up for <a href="${football}">pickup football</a> and <a href="${hockey}">hockey</a>. What follows is how to organise pickup basketball for a weekly pickup run: how many players, a standing court, a line for the basketball group chat, a cut-off before anyone travels, winners staying on, and who brings the ball. You can use those steps with no account. The bot is how that number sits on a card instead of in the thread.`,
     ],
@@ -681,7 +682,7 @@ function basketballGuideEn(locale: LangCode): ActivityGuide {
       {
         heading: 'Paste it, or keep the number on the card',
         paragraphs: [
-          `A free <a href="${tool}">pickup game message</a> fills in a first call, a reminder, a we’re-short note, or a run-on / run-off line from details you type. It runs in the browser and does not store or send the message. Paste it into the basketball group chat. ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you.`,
+          `If you still organise the headcount in a group chat, use the free <a href="${tool}">pickup game message</a> to draft a who’s-in message for the court — your message isn’t sent or stored. It fills in a first call, a reminder, a we’re-short note, or a run-on / run-off line from details you type. Paste it into the basketball group chat. The <a href="${groupGuide}">Telegram meetup bot guide</a> is the same job inside the live group card. ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you.`,
           'Post it when people already look at the chat, and put the cut-off in the first message. If you are short, say how many more you need and which smaller game you will play. If the run is off, say so in that same chat before anyone has left home.',
         ],
       },
@@ -711,7 +712,7 @@ function basketballGuideEn(locale: LangCode): ActivityGuide {
         heading: 'Who brings the ball, and who pays for the hall',
         paragraphs: [
           'Name, in the chat, who brings a ball that is pumped, and rotate that job so it does not settle on one person forever. An indoor hall adds a second job: one person is the contact with the hall and pays the invoice, and everyone else pays them back in whatever way the group already uses. The bot does not take payment, hold a booking, or chase the people who owe a share. A public outdoor court needs a meeting point more than a booking. “The near hoop” is enough. A street address is not.',
-          `If the ball has to come across town, that person can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. Followers of the court see that area and seat count. The group card shows lift counts only: how many offers and how many needs, not the details. ToGethered does not pair people, plan a route, or handle money. The <a href="${faq}">FAQ</a> has the short version.`,
+          `If the ball has to come across town, that person can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. The group card shows lift counts only: how many offers and how many needs, not the area and not the seats. ToGethered does not pair people, plan a route, or handle money. The <a href="${faq}">FAQ</a> has the short version.`,
         ],
       },
     ],
@@ -755,6 +756,7 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
   return {
     openingHtml: `<strong>Дворовый баскетбол</strong> — это неформальная игра, где на площадку приходят кто смог и делятся на команды: клуба и постоянного состава нет. Собрать игру в баскетбол каждую неделю сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered: привычная площадка — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, сколько нас скорее всего будет, без нового опроса. <strong>5 на 5</strong> — по пять игроков в команде, <strong>3 на 3</strong> — по три; уличный 3 на 3 чаще называют <strong>стритболом</strong>. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой, бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a>, если текст ты по-прежнему пишешь сам, и остальные <a href="${activities}">занятия</a>.`,
     followUp: [
+      'Дворовый баскетбол держится на явке. Четверо на площадке — это разминка; десять — уже игра. Беда в том, что никто не знает, ради чего именно едет через весь город.',
       'Обычно такой сбор рассыпается не на площадке, а в переписке. К вечеру «точно», «может быть» и молчание уже в одной куче, и кто-то всё равно должен решить, выходить ли из дома.',
       `Тот же вопрос с числом есть у <a href="${football}">дворового футбола</a> и <a href="${hockey}">хоккея</a>. Ниже — как собрать игру в баскетбол, если компания хочет выходить каждую неделю: сколько игроков на всю площадку и на стритбол, постоянный вечер, сообщение в чат, точка «едем / не едем», кто остаётся на кольце и кто несёт мяч. Эти шаги работают и без бота. Бот нужен тогда, когда число хочется открыть на карточке, а не собирать по репликам.`,
     ],
@@ -765,7 +767,7 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
         paragraphs: [
           'Числа ниже — обычная практика дворовых компаний, а не результат опроса и не правило, которое применяет бот. На всю площадку выходят 5 на 5, по пять человек в команде: десять игроков заполняют обе стороны. Часто зовут двенадцать — двое могут передохнуть, и сбор жив, если двое не придут. Если вас восемь или девять, нередко играют по четверо на всю площадку или уходят на одно кольцо.',
           'Стритбол — это 3 на 3 на половине площадки, по три человека в команде: шестерых хватает, чтобы заполнить обе стороны. Так обычно играют на одном кольце. Если вас четверо или пятеро, часто играют два на два или ждут пару минут ещё одного. Если двое или трое, не делайте вид, что есть составы. Обычный выход — игра «21», броски до двадцати одного очка, как правило одним мячом и без постоянных команд, или просто броски, где нечего выигрывать. Договоритесь, какой из этих вариантов ваш, до того как кто-то поедет через город.',
-          'ToGethered этот минимум не выбирает, составы не делит и сбор за вас не отменяет. Он показывает, насколько люди вероятны, чтобы компания применила уже согласованное число.',
+          'ToGethered этот минимум не выбирает, составы не делит и сбор за вас не отменяет. Он показывает, насколько вероятно, что люди придут, чтобы компания применила уже согласованное число.',
         ],
       },
       {
@@ -788,7 +790,7 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
       {
         heading: 'Вставь текст или оставь число на карточке',
         paragraphs: [
-          `Бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a> собирает первый сбор, напоминание, короткую просьбу, что людей не хватает, или строку «сбор будет» / «сбора не будет» по тем данным, которые ты вводишь. Он работает в браузере и не сохраняет и не отправляет сообщение. Вставь его в баскетбольный чат. Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит.`,
+          `Если явку ты по-прежнему собираешь в групповом чате, бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a> поможет набросать текст «кто будет?» для площадки — само сообщение не отправляется и не сохраняется. Он собирает первый сбор, напоминание, короткую просьбу, что людей не хватает, или строку «сбор будет» / «сбора не будет» по тем данным, которые ты вводишь. Вставь его в баскетбольный чат. <a href="${groupGuide}">Гид по боту в группе</a> — та же задача на живой карточке в Telegram. Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит.`,
           'Пиши тогда, когда в чат и так заглядывают, и крайний срок поставь уже в первом сообщении. Если людей не хватает, скажи, сколько ещё нужно и во что тогда играете. Если сбора не будет, напиши об этом в том же чате, пока никто не вышел из дома.',
         ],
       },
@@ -796,7 +798,7 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
         heading: 'Поставьте точку «едем / не едем»',
         paragraphs: [
           'Выберите момент, когда вы смотрите на вероятное число и решаете, стоит ли ехать. Для сбора во вторник в 19:00 часто берут вечер понедельника: следующий день ещё можно переиграть. До площадки, до которой можно дойти пешком, решение может подождать до дня сбора. Если зал уже оплачен, поставьте точку достаточно рано, чтобы успеть отменить бронь на тех условиях, о которых вы договорились с залом. Эти условия — их, и эта страница их не формулирует.',
-          'Заранее зафиксируйте наименьшее число, ради которого вы вообще едете, и не меняйте его каждую неделю. Обычный ориентир: десять, чтобы назвать это 5 на 5 на всю площадку; шесть — для стритбола 3 на 3; меньше — только если вы уже согласились, что игра «21» или просто броски стоят поездки. Пешая площадка может жить с меньшим порогом, чем дорога через город. ToGethered сбор не отменяет и ваш минимум не знает.',
+          'Заранее зафиксируйте наименьшее число, ради которого вы вообще едете, и не меняйте его каждую неделю. Обычный ориентир: десять, чтобы назвать это 5 на 5 на всю площадку; шесть — для стритбола 3 на 3; меньше — только если вы уже согласились, что игра «21» или просто броски стоят поездки. Площадка, до которой можно дойти пешком, может жить с меньшим порогом, чем дорога через город. ToGethered сбор не отменяет и ваш минимум не знает.',
           'До этой точки открой <strong>день на месте</strong> — все планы на эту площадку в эту дату — или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «4 going (1 likely) · 2 maybe». Эти цифры описывают карточку, а не настоящую компанию. К вашему минимуму считайте «точно» и «скорее всего», а входит ли в него «может быть» — решите заранее. Если до числа не хватает, напишите, что сбора не будет, или назовите игру поменьше и сколько людей ещё нужно.',
         ],
       },
@@ -818,7 +820,7 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
         heading: 'Кто несёт мяч и кто платит за зал',
         paragraphs: [
           'В чате назовите, кто несёт накачанный мяч, и передавайте эту роль по кругу, чтобы она не прилипла к одному человеку. У зала есть вторая роль: один человек на связи с залом и оплачивает счёт, а остальные возвращают ему долю так, как компания уже привыкла. Бот деньги не принимает, бронь не держит и должников не ищет. Уличной площадке важнее точка сбора, чем бронь: «ближнее кольцо», а не адрес дома.',
-          `Если мяч нужно везти через город, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. Подписанные на площадку видят этот район и число мест. На карточке в группе — только счёт подвоза: сколько предложений и сколько запросов, без подробностей. ToGethered никого не сводит, маршруты не строит и деньги не считает. Короткая версия — в <a href="${faq}">вопросах</a>.`,
+          `Если мяч нужно везти через город, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. На карточке в группе — только счёт подвоза: сколько предложений и сколько запросов, без района и без числа мест. ToGethered никого не сводит, маршруты не строит и деньги не считает. Короткая версия — в <a href="${faq}">вопросах</a>.`,
         ],
       },
     ],
