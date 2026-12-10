@@ -239,6 +239,7 @@ async function assertBuiltPages() {
 
   assertGuideArticles(pages);
   assertPickupFootball(pages);
+  assertPickupBasketball(pages);
   assertGroupHike(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
@@ -504,6 +505,132 @@ function assertTelegramGroupBots(pages) {
   const ruMeetup = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
   if (ruMeetup && !ruMeetup.html.includes('/ru/guides/telegram-group-bots/')) {
     fail('Russian telegram meetup guide does not link to the group bots guide');
+  }
+}
+
+function assertPickupBasketball(pages) {
+  const en = `${SITE}/en/activities/basketball/`;
+  const ru = `${SITE}/ru/activities/basketball/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Pickup basketball organiser for your weekly run · ToGethered') {
+    fail(`basketball title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['pickup basketball', 'telegram', 'weekly pickup run', '5v5', '3v3']) {
+    if (!description.includes(needle)) fail(`English basketball meta description is missing “${needle}”`);
+  }
+  if (!enPage.html.includes('<strong>Pickup basketball</strong> is an informal game where whoever turns up at the court')) {
+    fail('English basketball page does not define pickup basketball in the opening');
+  }
+  if (!enPage.html.includes('five players per side') || !enPage.html.includes('three players per side')) {
+    fail('English basketball page does not expand 5v5 and 3v3');
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English basketball page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) {
+    fail('English basketball page does not expand UTC');
+  }
+  if (!enPage.html.includes('Run on Tuesday 19:00')) {
+    fail('English basketball page is missing the copyable message');
+  }
+  if (!enPage.html.includes('FAQPage')) fail('English basketball page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('WhatsApp is in plans')) {
+    fail('English basketball page does not label WhatsApp as planned');
+  }
+  if (!enPage.html.includes('lift counts only')) {
+    fail('English basketball page does not use the lift-counts wording');
+  }
+  if (/Followers of the court see that area|see that area and seat count/i.test(enPage.html)) {
+    fail('English basketball page says followers see the lift area or seat count');
+  }
+  for (const needle of [
+    'Get to ten. Then play.',
+    'Four people at the court is a shootaround',
+    'The likely headcount is visible before anyone leaves the house.',
+    'No organiser required',
+    'stop watching the group chat',
+    "who's-in message for the court",
+    'without a group chat',
+    'follow your regular court',
+    'sort lifts',
+    'See the likely headcount before you travel',
+    'Less coordination. More together.',
+  ]) {
+    if (!enPage.html.includes(needle)) fail(`English basketball page dropped “${needle}”`);
+  }
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/tools/pickup-game-message/',
+    '/en/activities/',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English basketball page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>pickup basketball</h3>') || !hub.html.includes('/en/activities/basketball/')) {
+    fail('English activities hub does not link to basketball with the anchor “pickup basketball”');
+  }
+  for (const slug of ['football', 'hockey']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>pickup basketball</h3>') || !sibling.html.includes('/en/activities/basketball/')) {
+      fail(`English ${slug} page does not link to pickup basketball from Also in Field Games`);
+    }
+  }
+  const tool = pages.get(`${SITE}/en/tools/pickup-game-message/`);
+  if (!tool || !tool.html.includes('>pickup basketball</a>')) {
+    fail('English pickup game message tool does not link to pickup basketball');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`basketball canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian basketball canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Дворовый баскетбол')) fail('Russian basketball page is missing «Дворовый баскетбол»');
+    if (!ruPage.html.includes('собрать игру в баскетбол') && !ruPage.html.includes('Собрать игру в баскетбол')) {
+      fail('Russian basketball page is missing «собрать игру в баскетбол»');
+    }
+    if (!ruPage.html.includes('стритбол')) fail('Russian basketball page is missing «стритбол»');
+    if (!ruPage.html.includes('FAQPage')) fail('Russian basketball page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('всемирное координированное время')) {
+      fail('Russian basketball page does not expand UTC');
+    }
+    if (ruPage.html.includes('Подписанные на площадку видят')) {
+      fail('Russian basketball page says followers see the lift area or seat count');
+    }
+    if (ruPage.html.includes('Пешая площадка')) fail('Russian basketball page still says «Пешая площадка»');
+    for (const needle of [
+      'Наберитесь до десяти',
+      'Четверо на площадке',
+      'ещё до того, как кто-то вышел из дома',
+      'Организатор не нужен',
+      'перестают следить за чатом',
+      'насколько вероятно, что люди придут',
+      'кто будет?',
+      'без общего чата',
+      'следите за своей площадкой',
+      'решайте, кого подвезти',
+      'Смотрите вероятное число до выезда',
+      'Меньше суеты. Больше вместе.',
+    ]) {
+      if (!ruPage.html.includes(needle)) fail(`Russian basketball page dropped “${needle}”`);
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>собрать игру в баскетбол</h3>')) {
+      fail('Russian activities hub does not link with the anchor «собрать игру в баскетбол»');
+    }
+    for (const slug of ['football', 'hockey']) {
+      const sibling = pages.get(`${SITE}/ru/activities/${slug}/`);
+      if (!sibling || !sibling.html.includes('>собрать игру в баскетбол</h3>')) {
+        fail(`Russian ${slug} page does not link with the anchor «собрать игру в баскетбол»`);
+      }
+    }
   }
 }
 

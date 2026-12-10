@@ -209,11 +209,12 @@ export const activities: Activity[] = [
       'The likely headcount is visible before anyone leaves the house.',
       'No organiser required — anyone can say they are going and the rest follow.',
       'Regulars subscribe to the court once and stop watching the group chat.',
-      'Someone with a car can offer the two spare seats without a separate thread.',
+      'Someone with a car can offer the two spare seats without a separate thread. The group card shows lift counts only, not those seats.',
     ],
-    seoTitle: 'Pickup basketball — get enough players to the court',
+    seoTitle: 'Pickup basketball organiser for your weekly run',
     seoDescription:
-      'Organise pickup basketball without a group chat. See the likely headcount before you travel, follow your regular court, and sort lifts. Less coordination. More together.',
+      'Telegram pickup basketball: weekly pickup run, 5v5/3v3, without a group chat. See the likely headcount before you travel, follow your regular court, sort lifts.',
+    linkAnchor: 'pickup basketball',
   },
   {
     slug: 'football',
