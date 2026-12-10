@@ -75,10 +75,11 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-10T11:05:00Z. The guide no longer says
- *                    followers see a lift’s area or seat count. The group
- *                    card shows lift counts only. The earlier headcount
- *                    lines stay on the page.
+ *     dateModified   2026-12-10T11:05:00Z  26475a140aef0af0f3f2215fe06d456a1dc2f954
+ *                    (committer 2026-12-10T11:05:00Z). The guide no longer
+ *                    says followers see a lift’s area or seat count. The
+ *                    group card shows lift counts only. The earlier
+ *                    headcount lines stay on the page.
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
