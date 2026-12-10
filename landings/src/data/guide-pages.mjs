@@ -75,14 +75,14 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-10T11:12:00Z  4021651b53e17f0e772397fc8d5228e42d4bbfd9
- *                    (committer 2026-12-10T11:12:00Z). The meta descriptions again
- *                    say to see the likely headcount before you travel, and
- *                    the Russian page shows «Меньше суеты. Больше вместе.»
- *                    in the guide. 3b95f74 (2026-12-10T11:06:50Z) restored
- *                    the group-chat, court, and lift lines. 26475a1
- *                    (2026-12-10T11:05:00Z) dropped the follower area and
- *                    seat-count claim.
+ *     dateModified   2026-12-10T11:17:45Z  f3cb352f3ecdb4cd99644fde042cea0405b5dbe5
+ *                    (committer 2026-12-10T11:17:45Z). The Russian meta is the
+ *                    166-character line. The English meta stays at 160
+ *                    characters and still names the likely headcount. Both
+ *                    intros carry the old title phrases. 4021651
+ *                    (2026-12-10T11:12:00Z) had put the headcount line in both
+ *                    metas. 3b95f74 (2026-12-10T11:06:50Z) restored the
+ *                    group-chat, court, and lift lines.
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
@@ -95,7 +95,7 @@ const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
-const MODIFIED_BASKETBALL = '2026-12-10T11:12:00Z';
+const MODIFIED_BASKETBALL = '2026-12-10T11:17:45Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
