@@ -75,10 +75,10 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-10T10:50:00Z. The short promo became the
- *                    weekly pickup-run guide: 5v5 and 3v3, a court, a
+ *     dateModified   2026-12-10T10:50:00Z  14a75d792f51dd1c81d75c4a65df306e79c36065
+ *                    (committer 2026-12-10T10:50:00Z). The short promo became
+ *                    the weekly pickup-run guide: 5v5 and 3v3, a court, a
  *                    copyable chat message, a travel cut-off, and lifts.
- *                    The value is that commit's committer timestamp (UTC).
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
