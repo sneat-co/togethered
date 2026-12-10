@@ -75,7 +75,8 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-10T11:12:00Z. The meta descriptions again
+ *     dateModified   2026-12-10T11:12:00Z  4021651b53e17f0e772397fc8d5228e42d4bbfd9
+ *                    (committer 2026-12-10T11:12:00Z). The meta descriptions again
  *                    say to see the likely headcount before you travel, and
  *                    the Russian page shows «Меньше суеты. Больше вместе.»
  *                    in the guide. 3b95f74 (2026-12-10T11:06:50Z) restored
