@@ -471,6 +471,7 @@ export const ruData: DataStrings = {
       '/chat-bots/': 'Чат-боты',
       '/guides/telegram-meetup-bot/': 'Бот для встреч в Telegram',
       '/guides/telegram-group-bots/': 'Боты для групп в Telegram',
+      '/guides/telegram-poll-vs-attendance/': 'Опрос в Telegram и список участников',
       '/moments/': 'Моменты ToGethered',
       'https://gameboard.live': 'GameBoard.live',
       'https://rsvp.express': 'RSVP.express',

@@ -30,6 +30,7 @@ const hiking = localeHref(locale, '/activities/hiking/');
 const pickup = localeHref(locale, '/tools/pickup-game-message/');
 const activities = localeHref(locale, '/activities/');
 const groupBots = localeHref(locale, '/guides/telegram-group-bots/');
+const pollVs = localeHref(locale, '/guides/telegram-poll-vs-attendance/');
 
 interface Step {
   name: string;
@@ -119,6 +120,7 @@ const COPY: Record<LangCode, Copy> = {
     relatedTitle: 'Related pages',
     relatedHtml: `<ul>
       <li><a href="${groupBots}">Telegram bots for groups</a> — what a group bot is, the common kinds, and how to add one.</li>
+      <li><a href="${pollVs}">Telegram poll vs attendance</a> — when the weekly poll is enough, and when the group card helps.</li>
       <li><a href="${chatBots}">Chat bots</a> — Telegram is live; WhatsApp is not.</li>
       <li><a href="${howItWorks}">How recurring meetups work</a> — spot, intent, and spot-day.</li>
       <li><a href="${football}">Pickup football</a> — organise a weekly 5-a-side without running a club.</li>
@@ -210,6 +212,7 @@ const COPY: Record<LangCode, Copy> = {
     relatedTitle: 'Рядом по теме',
     relatedHtml: `<ul>
       <li><a href="${groupBots}">Боты для групп в Telegram</a> — что это такое, какие бывают и как добавить бота.</li>
+      <li><a href="${pollVs}">Опрос в Telegram и список участников</a> — когда хватает еженедельного опроса и когда помогает карточка в группе.</li>
       <li><a href="${chatBots}">Чат-боты</a> — Telegram уже работает, WhatsApp нет.</li>
       <li><a href="${howItWorks}">Как устроены регулярные встречи</a> — место, план и день на месте.</li>
       <li><a href="${football}">Дворовый футбол</a> — собрать команду на мини-футбол, не заводя клуб.</li>
