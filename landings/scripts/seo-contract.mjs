@@ -1,7 +1,7 @@
 // Pre-deploy SEO contract for togethered.app.
 //
 // Builds the Astro landing, then asserts:
-//   - the sitemap lists 62 URLs and each has a title, meta description,
+//   - the sitemap lists 64 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
 //   - BreadcrumbList item URLs are localized canonical pages (no unprefixed
 //     /activities/… URLs that 301 to /en/), and the last item equals the
@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 62;
+const EXPECTED_URLS = 64;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -245,6 +245,7 @@ async function assertBuiltPages() {
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
   assertTelegramGroupBots(pages);
+  assertTelegramPollAttendance(pages);
   console.log(`SEO files: ${pages.size} sitemap URLs checked.`);
 }
 
@@ -505,6 +506,107 @@ function assertTelegramGroupBots(pages) {
   const ruMeetup = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
   if (ruMeetup && !ruMeetup.html.includes('/ru/guides/telegram-group-bots/')) {
     fail('Russian telegram meetup guide does not link to the group bots guide');
+  }
+}
+
+function assertTelegramPollAttendance(pages) {
+  const en = `${SITE}/en/guides/telegram-poll-vs-attendance/`;
+  const ru = `${SITE}/ru/guides/telegram-poll-vs-attendance/`;
+  for (const loc of [en, ru]) {
+    const page = pages.get(loc);
+    if (!page) {
+      fail(`${loc} is missing from the sitemap`);
+      continue;
+    }
+    if (!page.html.includes('BreadcrumbList')) fail(`${loc} has no BreadcrumbList`);
+    if (!page.html.includes('FAQPage')) fail(`${loc} has no FAQPage JSON-LD`);
+    if (!page.html.includes('"@type":"Article"') && !page.html.includes('"@type": "Article"')) {
+      fail(`${loc} has no Article JSON-LD`);
+    }
+    if (canonicalOf(page.html) !== loc) fail(`${loc} canonical is ${canonicalOf(page.html) || '(missing)'}`);
+    if (/open[\s-]?source/i.test(page.html)) fail(`${loc} claims the product is open source`);
+  }
+  const enPage = pages.get(en);
+  if (enPage && !enPage.title.toLowerCase().includes('telegram poll')) {
+    fail(`telegram poll attendance title is ${enPage.title}`);
+  }
+  if (enPage && !enPage.title.toLowerCase().includes('attendance')) {
+    fail(`telegram poll attendance title is missing “attendance”: ${enPage.title}`);
+  }
+  const description = enPage ? descriptionOf(enPage.html).toLowerCase() : '';
+  for (const needle of ['telegram poll', 'attendance']) {
+    if (enPage && !description.includes(needle)) {
+      fail(`English telegram poll attendance meta description is missing “${needle}”`);
+    }
+  }
+  if (enPage) {
+    for (const needle of [
+      'A <strong>Telegram poll</strong> is Telegram',
+      'built-in voting message in a chat',
+      'An <strong>intent</strong> is',
+      'An <strong>attendance view</strong> is',
+      'application programming interface',
+      'Coordinated Universal Time',
+      '/en/how-it-works/',
+      '/en/spots/',
+      '/en/chat-bots/',
+      '/en/guides/telegram-meetup-bot/',
+      '/en/guides/telegram-group-bots/',
+      '/en/tools/pickup-game-message/',
+      'https://telegram.org/faq#q-can-i-create-polls-and-quizzes',
+      'https://telegram.org/blog/polls',
+      'https://telegram.org/blog/polls-2-0-vmq',
+      'https://core.telegram.org/bots/api#sendpoll',
+      'https://core.telegram.org/bots/api#stoppoll',
+      'WhatsApp is in plans',
+    ]) {
+      if (!enPage.html.includes(needle)) fail(`English telegram poll attendance page is missing ${needle}`);
+    }
+  }
+  const ruPage = pages.get(ru);
+  if (ruPage && !ruPage.html.includes('Опрос в Telegram или список участников на неделю')) {
+    fail('Russian telegram poll attendance guide is missing its heading');
+  }
+  if (ruPage && !ruPage.html.includes('встроенное сообщение для голосования в чате')) {
+    fail('Russian telegram poll attendance page does not define a Telegram poll');
+  }
+  if (ruPage && !ruPage.html.includes('программный интерфейс приложения')) {
+    fail('Russian telegram poll attendance page does not expand API');
+  }
+  if (ruPage && !ruPage.html.includes('всемирное координированное время')) {
+    fail('Russian telegram poll attendance page does not expand UTC');
+  }
+  const chatBots = pages.get(`${SITE}/en/chat-bots/`);
+  if (chatBots && !chatBots.html.includes('>Telegram poll vs attendance</a>')) {
+    fail('English chat-bots page does not link to the poll attendance guide');
+  }
+  const ruChatBots = pages.get(`${SITE}/ru/chat-bots/`);
+  if (ruChatBots && !ruChatBots.html.includes('>Опрос в Telegram и список участников</a>')) {
+    fail('Russian chat-bots page does not link to the poll attendance guide');
+  }
+  const groupBots = pages.get(`${SITE}/en/guides/telegram-group-bots/`);
+  if (groupBots && !groupBots.html.includes('/en/guides/telegram-poll-vs-attendance/')) {
+    fail('English telegram group bots guide does not link to the poll attendance guide');
+  }
+  const meetup = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (meetup && !meetup.html.includes('/en/guides/telegram-poll-vs-attendance/')) {
+    fail('English telegram meetup guide does not link to the poll attendance guide');
+  }
+  const tool = pages.get(`${SITE}/en/tools/pickup-game-message/`);
+  if (tool && !tool.html.includes('>Telegram poll vs attendance</a>')) {
+    fail('English pickup game message tool does not link to the poll attendance guide');
+  }
+  const ruGroupBots = pages.get(`${SITE}/ru/guides/telegram-group-bots/`);
+  if (ruGroupBots && !ruGroupBots.html.includes('/ru/guides/telegram-poll-vs-attendance/')) {
+    fail('Russian telegram group bots guide does not link to the poll attendance guide');
+  }
+  const ruMeetup = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
+  if (ruMeetup && !ruMeetup.html.includes('/ru/guides/telegram-poll-vs-attendance/')) {
+    fail('Russian telegram meetup guide does not link to the poll attendance guide');
+  }
+  const ruTool = pages.get(`${SITE}/ru/tools/pickup-game-message/`);
+  if (ruTool && !ruTool.html.includes('>опрос в Telegram и список участников</a>')) {
+    fail('Russian pickup game message tool does not link to the poll attendance guide');
   }
 }
 

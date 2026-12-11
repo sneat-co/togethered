@@ -2039,6 +2039,37 @@ a.card:hover {
   text-decoration-color: var(--gold);
   text-underline-offset: 3px;
 }
+.compare-wrap {
+  overflow-x: auto;
+  margin: 0.4rem 0 0.2rem;
+}
+.prose table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+.prose caption {
+  caption-side: bottom;
+  text-align: left;
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+  padding-top: 0.7rem;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--canvas-3);
+  color: var(--ink-soft);
+}
+.prose th {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 40, 'opsz' 24, 'wght' 600;
+  color: var(--ink);
+  font-weight: 600;
+}
 
 /* ---------- faq ---------------------------------------------------------- */
 
