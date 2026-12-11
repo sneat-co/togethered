@@ -92,11 +92,11 @@
  *
  *   Telegram poll vs attendance (/en/guides/telegram-poll-vs-attendance/ and
  *                                /ru/guides/telegram-poll-vs-attendance/)
- *     datePublished  2026-12-11T10:48:00Z
- *     dateModified   same instant. Both locales first ship together. The
- *                    value is that commit's committer timestamp (UTC), set
- *                    when the guide is added. Replace it if a later commit
- *                    on main is the one that first serves the URL.
+ *     datePublished  2026-12-11T10:48:00Z  7cc1addf0fff282eb991dbb000ab173d5d0b6330
+ *     dateModified   same instant. Both locales first ship together in
+ *                    that commit (committer 2026-12-11T10:48:00Z). If a
+ *                    squash onto main changes the committer timestamp,
+ *                    move both dates to that instant.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
