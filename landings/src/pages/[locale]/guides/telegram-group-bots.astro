@@ -31,6 +31,7 @@ const howItWorks = localeHref(locale, '/how-it-works/');
 const spots = localeHref(locale, '/spots/');
 const faq = localeHref(locale, '/faq/');
 const meetup = localeHref(locale, '/guides/telegram-meetup-bot/');
+const pollVs = localeHref(locale, '/guides/telegram-poll-vs-attendance/');
 
 const botsDifferent = 'https://core.telegram.org/bots#how-are-bots-different-from-users';
 const botsWork = 'https://core.telegram.org/bots#how-do-bots-work';
@@ -169,11 +170,12 @@ const COPY: Record<LangCode, Copy> = {
       <p>A command itself is the <code>/keyword</code> from the first paragraph. Telegram highlights it, can suggest commands when someone types <code>/</code>, and can show them in a menu button. An inline request is separate: the person types the bot's @username in any chat's message field. Inline mode has to be switched on by the developer, or the bot receives nothing from it. <a href="${commandsDoc}">Commands</a> · <a href="${inlineDoc}">Inline requests</a>.</p>
       <p>Sources for this section: <a href="${privacyMode}">Privacy mode</a>, <a href="${messagesDoc}">what messages a bot gets</a>, <a href="${otherBotsDoc}">messages from other bots</a>, <a href="${editSettings}">/setprivacy</a>, <a href="${faqRead}">the member-list labels</a>.</p>`,
     pollTitle: 'When a poll is not enough for a recurring meetup',
-    pollHtml: `<p>A poll answers one question. Twelve options at most, a public or anonymous vote, several answers if you allow them, or a quiz. Next week, someone posts another poll. The place is not kept, and “likely, if I finish on time” has nowhere to sit except a new option.</p>
+    pollHtml: `<p>A poll answers one question. Twelve options at most, a public or anonymous vote, several answers if you allow them, or a quiz. Next week, someone posts another poll. A location can sit on that poll, <a href="${faqPolls}">as Telegram describes</a>, but it is not a place the group keeps, and “likely, if I finish on time” has nowhere to sit except a new option. The comparison is <a href="${pollVs}">Telegram poll vs attendance</a>.</p>
       <p>A recurring meetup is the same people, the same kind of plan, again. ToGethered is a free Telegram bot for that, and only that. <a href="${bot}">@ToGetheredBot</a> is live. A <a href="${spots}">spot</a> stays. Each person posts an intent — how likely they are to be there on a date — and the group can see who is likely to come. It does not send invitations, keep a guest list, or take a register at the door. It is not a moderation bot, a game, or a replacement for Telegram's poll, and it does not take payment.</p>
       <p>The live steps in the group are a different page, on purpose. The <a href="${meetup}">Telegram meetup bot guide</a> is the step-by-step for @ToGetheredBot, including <code>/date</code>, the command that posts the card. Which words that command accepts are written there, not here. The <a href="${chatBots}">chat bots page</a> is the status: Telegram works today. WhatsApp is in plans, with no date. An assistant that reads the thread and proposes a change is artificial intelligence (AI), marked coming soon, and it is not live. The <a href="${howItWorks}">how it works</a> page is the spot and the intent without the bot manual. The <a href="${faq}">FAQ</a> is the short version of the product rules.</p>`,
     nextTitle: 'Where to go next',
     nextHtml: `<ul>
+      <li><a href="${pollVs}">Telegram poll vs attendance</a> — when a native poll is enough, and when a shared view helps.</li>
       <li><a href="${meetup}">Telegram meetup bot</a> — the live steps for @ToGetheredBot in a group.</li>
       <li><a href="${chatBots}">Chat bots</a> — Telegram is live; WhatsApp is in plans, with no date.</li>
     </ul>`,
@@ -285,11 +287,12 @@ const COPY: Record<LangCode, Copy> = {
       <p>Сама команда — это <code>/ключевое слово</code> из первого абзаца. Telegram подсвечивает её, может подсказывать команды, когда человек набирает <code>/</code>, и показывать их кнопкой меню. Инлайн-запрос — другое: человек набирает @имя бота в поле сообщения любого чата. Инлайн-режим должен включить разработчик, иначе бот такие запросы не получит. <a href="${commandsDoc}">Команды</a> · <a href="${inlineDoc}">Инлайн-запросы</a>.</p>
       <p>Источники этого раздела: <a href="${privacyMode}">режим приватности</a>, <a href="${messagesDoc}">какие сообщения получает бот</a>, <a href="${otherBotsDoc}">сообщения других ботов</a>, <a href="${editSettings}">/setprivacy</a>, <a href="${faqRead}">подписи в списке участников</a>.</p>`,
     pollTitle: 'Когда опроса мало для регулярной встречи',
-    pollHtml: `<p>Опрос отвечает на один вопрос. Не больше двенадцати вариантов, открытый или анонимный голос, несколько ответов, если разрешить, или викторина. На следующей неделе кто-то публикует новый опрос. Место нигде не хранится, а «скорее всего, если освобожусь» некуда положить, кроме ещё одного варианта.</p>
+    pollHtml: `<p>Опрос отвечает на один вопрос. Не больше двенадцати вариантов, открытый или анонимный голос, несколько ответов, если разрешить, или викторина. На следующей неделе кто-то публикует новый опрос. Геопозицию в опрос вписать можно, <a href="${faqPolls}">как сказано в справке Telegram</a>, но место, куда компания возвращается, он не хранит, а «скорее всего, если освобожусь» некуда положить, кроме ещё одного варианта. Сравнение — на странице <a href="${pollVs}">опрос в Telegram и список участников</a>.</p>
       <p>Регулярная встреча — те же люди и тот же тип плана, снова. ToGethered — бесплатный бот в Telegram ровно для этого. <a href="${bot}">@ToGetheredBot</a> уже работает. <a href="${spots}">Место</a> остаётся. Каждый публикует план — насколько вероятно, что он будет там в этот день, — и группа видит, кто скорее всего придёт. Приглашений, списка гостей и переклички на входе здесь нет. Это не бот модерации, не игра и не замена опросу Telegram, и оплаты он не берёт.</p>
       <p>Живые шаги в группе сознательно лежат на другой странице. <a href="${meetup}">Гид по боту для встреч в Telegram</a> — это пошагово про @ToGetheredBot, включая команду <code>/date</code>, которая публикует карточку. Какие слова она принимает, написано там, не здесь. Страница <a href="${chatBots}">чат-ботов</a> — про статус: сегодня работает Telegram. WhatsApp в планах, без даты. Помощник, который читает переписку и предлагает изменение, — это искусственный интеллект (ИИ). Он помечен как «скоро» и пока не работает. Страница <a href="${howItWorks}">как это работает</a> — про место и план без инструкции к боту. Короткие правила продукта — в <a href="${faq}">вопросах</a>.</p>`,
     nextTitle: 'Куда дальше',
     nextHtml: `<ul>
+      <li><a href="${pollVs}">Опрос в Telegram и список участников</a> — когда хватает встроенного опроса и когда помогает общий вид явки.</li>
       <li><a href="${meetup}">Бот для встреч в Telegram</a> — живые шаги @ToGetheredBot в группе.</li>
       <li><a href="${chatBots}">Чат-боты</a> — Telegram уже работает; WhatsApp в планах, без даты.</li>
     </ul>`,

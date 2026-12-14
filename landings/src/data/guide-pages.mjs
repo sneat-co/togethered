@@ -89,6 +89,14 @@
  *     datePublished  2026-12-09T10:43:48Z  73a395903188e09c4f08c52ab1b42c73088ed5b2
  *     dateModified   same instant. Both locales first shipped together in
  *                    that commit (committer 2026-12-09T10:43:48Z).
+ *
+ *   Telegram poll vs attendance (/en/guides/telegram-poll-vs-attendance/ and
+ *                                /ru/guides/telegram-poll-vs-attendance/)
+ *     datePublished  2026-12-11T10:48:00Z  7cc1addf0fff282eb991dbb000ab173d5d0b6330
+ *     dateModified   same instant. Both locales first ship together in
+ *                    that commit (committer 2026-12-11T10:48:00Z). If a
+ *                    squash onto main changes the committer timestamp,
+ *                    move both dates to that instant.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
@@ -97,6 +105,7 @@ const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
 const MODIFIED_BASKETBALL = '2026-12-10T11:17:45Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
+const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -132,6 +141,10 @@ export const GUIDE_PAGES = {
   '/guides/telegram-group-bots/': {
     en: localeDates(PUBLISHED_GROUP_BOTS, PUBLISHED_GROUP_BOTS),
     ru: localeDates(PUBLISHED_GROUP_BOTS, PUBLISHED_GROUP_BOTS),
+  },
+  '/guides/telegram-poll-vs-attendance/': {
+    en: localeDates(PUBLISHED_POLL_ATTENDANCE, PUBLISHED_POLL_ATTENDANCE),
+    ru: localeDates(PUBLISHED_POLL_ATTENDANCE, PUBLISHED_POLL_ATTENDANCE),
   },
 };
 

@@ -1,0 +1,484 @@
+---
+/**
+ * Evergreen guide: a native Telegram poll versus a shared attendance view
+ * for a recurring meetup.
+ *
+ * Telegram facts are only those on the official pages linked in the copy
+ * (telegram.org/blog/polls, telegram.org/blog/polls-2-0-vmq,
+ * telegram.org/faq, core.telegram.org/bots/api). Nothing here ranks other
+ * products, and no product besides ToGethered and Telegram is named.
+ *
+ * ToGethered’s own steps — binding a group and /date — stay on
+ * /guides/telegram-meetup-bot/. What a group bot is stays on
+ * /guides/telegram-group-bots/. The chat bots page is the channel status.
+ * WhatsApp and the assistant that reads a thread are not described as live.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PhotoHero from '../../../components/PhotoHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import GuideUpdated from '../../../components/GuideUpdated.astro';
+import { getPagePhotos } from '../../../i18n/data';
+import { localeHref, localeParams, type LangCode } from '../../../i18n/languages';
+import { getGuideDates } from '../../../data/guide-pages.mjs';
+import { SITE } from '../../../config';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const pagePhotos = getPagePhotos(locale);
+const bot = SITE.botUrl;
+const chatBots = localeHref(locale, '/chat-bots/');
+const howItWorks = localeHref(locale, '/how-it-works/');
+const spots = localeHref(locale, '/spots/');
+const faq = localeHref(locale, '/faq/');
+const meetup = localeHref(locale, '/guides/telegram-meetup-bot/');
+const groupBots = localeHref(locale, '/guides/telegram-group-bots/');
+const pickup = localeHref(locale, '/tools/pickup-game-message/');
+
+const faqPolls = 'https://telegram.org/faq#q-can-i-create-polls-and-quizzes';
+const blogPolls = 'https://telegram.org/blog/polls';
+const blogPolls2 = 'https://telegram.org/blog/polls-2-0-vmq';
+const sendPoll = 'https://core.telegram.org/bots/api#sendpoll';
+const stopPoll = 'https://core.telegram.org/bots/api#stoppoll';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  crumbParent: string;
+  crumb: string;
+  title: string;
+  lede: string;
+  introHtml: string;
+  pollsTitle: string;
+  pollsHtml: string;
+  enoughTitle: string;
+  enoughHtml: string;
+  breaksTitle: string;
+  breaksHtml: string;
+  compareTitle: string;
+  compareHtml: string;
+  handlesTitle: string;
+  handlesHtml: string;
+  limitsTitle: string;
+  limitsHtml: string;
+  nextTitle: string;
+  nextHtml: string;
+  relatedTitle: string;
+  relatedHtml: string;
+  faqTitle: string;
+  faqs: FaqItem[];
+  ctaHeading: string;
+  ctaCopy: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'Telegram poll vs attendance for a weekly meetup',
+    metaDescription:
+      'When a Telegram poll is enough for attendance at a weekly game, where a new poll each week breaks down, and when a shared view of who’s coming helps.',
+    crumbParent: 'Chat bots',
+    crumb: 'Telegram poll vs attendance',
+    title: 'Telegram poll vs attendance for a weekly meetup',
+    lede: 'For a weekly game, a native poll and a shared view of who’s coming are different tools.',
+    introHtml: `A <strong>Telegram poll</strong> is Telegram’s built-in voting message in a chat. A <strong>recurring meetup</strong> is the same people getting together again — a weekly pickup game, a games night, a group ride — without a new event each week: <a href="${howItWorks}">how recurring meetups work</a>. A <a href="${spots}">spot</a> is a place the group keeps coming back to. An <strong>intent</strong> is one person’s plan to be at a spot on a date, with how likely they are. An <strong>attendance view</strong> is that plan for one spot on one date — who is likely to come — rather than a register taken at the door. The <a href="${chatBots}">chat bots page</a> says which channels are live.`,
+    pollsTitle: 'What a native Telegram poll can do',
+    pollsHtml: `<p>You can post a poll with no bot. Telegram’s frequently asked questions (FAQ) say to tap the attachment icon and select Poll. A poll can have up to 12 options. Votes can be public or anonymous. You can allow several answers, or turn the poll into a quiz with correct answers. The same answer says a poll can also include a description, a time limit, photos, videos or locations in the question and the options, links in the options, hidden results until the end, and a way for voters to suggest new options. Past and active polls of a group or channel are collected in a Polls tab on its profile. A later sentence on that answer is about channels: admins there can restrict voting to subscribers or to specific countries, and see a graph of votes over time once a poll has 100 votes. <a href="${faqPolls}">Polls in the Telegram FAQ</a>.</p>
+      <p>The December 2018 post that introduced built-in polls says they can be forwarded, and pinned, and that pinning notifies all members. At that time every poll was anonymous. The post said a non-anonymous poll, if it came later, would be explicitly marked as non-anonymous. <a href="${blogPolls}">Polls, December 2018</a>.</p>
+      <p>The January 2020 post added visible votes, multiple answers and quiz mode. A visible poll lets everyone in the group see who voted for what. Anonymous polls stayed. Multiple answers are for a question where one choice is not enough — the post’s examples are scheduling an event, and choosing more than one song. Quiz mode in that post has one correct answer, and a correct answer can show confetti. The current FAQ, quoted above, says “correct answers”. Polls are created from the attachment menu; that post says they are created in groups or channels. It also says the Bot API (application programming interface) supports those poll types. <a href="${blogPolls2}">Polls 2.0, January 2020</a>.</p>
+      <p>Closing is documented as a time limit in the FAQ, and as bot methods in the Bot API. <a href="${sendPoll}">sendPoll</a> sends a native poll. It can set <code>open_period</code>, the number of seconds the poll stays active after it is created, from 5 to 2628000, or <code>close_date</code>, the moment it will be closed automatically. <code>close_date</code> is a Unix timestamp — seconds since 1 January 1970, Coordinated Universal Time (UTC) — at least 5 seconds ahead and at most 2628000 seconds ahead. The two cannot be used together. <a href="${stopPoll}">stopPoll</a> stops a poll which was sent by the bot. The FAQ and the two blog posts do not name a close button in the Telegram app, so this page does not describe one.</p>`,
+    enoughTitle: 'When a poll is enough',
+    enoughHtml: `<p>A poll is enough when the question is asked once and the answer can live on that message.</p>
+      <ul>
+        <li>Yes or no for a single date, and you are happy to ask again next time rather than keep the answer.</li>
+        <li>You want the vote anonymous, or you want a public vote where seeing who chose which option, on that poll, is the whole job.</li>
+        <li>You are choosing among a few times, or a few places, for one meetup. Several answers, if you turn them on, let one person select more than one option. The 2020 post names scheduling as a reason for that.</li>
+        <li>You are running a quiz. That is a correct answer, not attendance.</li>
+      </ul>
+      <p>A small group that already looks at one pinned poll, or opens the Polls tab, can stay with that. Pinning is the 2018 behaviour above, including the notification to all members.</p>`,
+    breaksTitle: 'Where a poll breaks down for a recurring meetup',
+    breaksHtml: `<p>A weekly pickup game, a games night or a group ride asks the same kind of question again. The poll does not become next week’s list.</p>
+      <h3>A new poll every week</h3>
+      <p>Each poll is one message. It does not keep a spot. Next week someone posts another poll, and the place is whatever that new poll’s description or location says. The old poll is not deleted: the FAQ says past and active polls sit in the Polls tab on the group profile. That tab is an archive of questions. It is not the coming week’s attendance.</p>
+      <h3>The message scrolls away</h3>
+      <p>Unpinned, the poll moves up the chat as people talk. You can pin a poll. The pin holds that poll, and the 2018 post says pinning notifies all members. It does not turn last week’s votes into this week’s list. A “+1” under the poll is an ordinary chat message, not a vote. It sticks to whatever was above it, including last week’s thread if someone replies there by mistake.</p>
+      <h3>“Maybe” is an option you add</h3>
+      <p>You can put Maybe next to Yes and No. People can vote for it. If the poll is anonymous, the group does not see who that was. If several answers are allowed, one person can select Yes and Maybe. The FAQ does not describe that vote as a likelihood, and it does not carry onto next week’s poll. “Likely, if I finish on time” has to be another option, or a sentence in the chat.</p>
+      <h3>Details get written out again</h3>
+      <p>A poll is allowed to hold a description and a location, so the place is not forbidden. The repetition is that each week is a new poll. The time, which pitch, and who is bringing the ball are typed into that poll or into the messages around it. A <a href="${pickup}">pickup game message</a> is the same job done as text you paste yourself.</p>`,
+    compareTitle: 'A poll and a shared attendance view',
+    compareHtml: `<p>The right-hand column is ToGethered’s live spot-day and group card, not a claim about any other product. No other attendance product is named on this page.</p>
+      <div class="compare-wrap">
+        <table>
+          <caption>What a Telegram poll holds, and what the shared attendance view holds.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Compared</span></th>
+              <th scope="col">Telegram poll</th>
+              <th scope="col">Shared attendance view</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">What it answers</th>
+              <td>One question, with up to 12 options.</td>
+              <td>Who is likely to be at one spot on one date.</td>
+            </tr>
+            <tr>
+              <th scope="row">Who</th>
+              <td>Anonymous, or public so the group sees who voted for which option. Hidden results, if you use them, wait until the poll ends.</td>
+              <td>People who are going can be named on the group card. Maybe is a count, not a list of names. Someone who is not signed in sees a count, not names.</td>
+            </tr>
+            <tr>
+              <th scope="row">Maybe</th>
+              <td>An option you write. A vote for that option. It does not update a record next week.</td>
+              <td>One of five levels on an intent: no, unlikely, maybe, likely, yes. Maybe is counted on its own.</td>
+            </tr>
+            <tr>
+              <th scope="row">Next week</th>
+              <td>A new poll. Older polls stay in the Polls tab.</td>
+              <td>The spot stays. The card for a day is refreshed. It is not a new event.</td>
+            </tr>
+            <tr>
+              <th scope="row">Place and details</th>
+              <td>A description and a location can sit on that poll. You put them in each new poll.</td>
+              <td>The spot is kept. Arrival time and the activity sit on the intent.</td>
+            </tr>
+            <tr>
+              <th scope="row">People who stay quiet</th>
+              <td>The result is the votes cast. The FAQ does not describe a list of people who have not voted.</td>
+              <td>The card shows intents that were posted. It does not chase anyone who has not replied.</td>
+            </tr>
+            <tr>
+              <th scope="row">A one-off question</th>
+              <td>A good fit, including a quiz.</td>
+              <td>A poor fit. This is not a poll and not a quiz.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`,
+    handlesTitle: 'How ToGethered handles who’s coming',
+    handlesHtml: `<p><a href="${bot}">@ToGetheredBot</a> is the live Telegram bot. A <a href="${spots}">spot</a> is saved once and stays. Each person posts an intent for a date: no, unlikely, maybe, likely or yes. Only maybe, likely and yes notify people who follow the spot. The <a href="${faq}">questions page</a> is the short version of that rule, and <a href="${howItWorks}">how it works</a> is the spot and the intent without the bot manual.</p>
+      <p>The attendance view in the group is a card. It is posted only after the group is bound to one spot. <code>/date</code> posts that card or refreshes the same card. Repeating it does not create a new event. The words the command accepts are the <a href="${meetup}">Telegram meetup bot guide</a>, not this page.</p>
+      <p>On the card, going is yes and likely together, and the likely count sits inside that total rather than on top of it. Maybe is a separate count, and those names are not listed. People who are going can be named. Someone with no display name is shown as anonymous. No and unlikely can appear as “can’t make it”. The buttons are I’m going, Maybe, Change, Details, Invite and Mute. I’m going and Maybe do not save an answer. They open a private chat, and the intent is posted only if you then finish that step yourself with <code>/togethered</code> or <code>/menu</code>. A person who is not signed in can open the public page for that spot-day and see how many people are coming, not their names.</p>`,
+    limitsTitle: 'What ToGethered does not do',
+    limitsHtml: `<ul>
+        <li>It does not post a Telegram poll, and it does not turn a “+1” in the chat into an intent. An assistant that reads the group thread and proposes a change is not live.</li>
+        <li>It does not decide that the game is on, set a minimum number of players, pick sides, or message people who have not replied.</li>
+        <li>It does not send invitations, keep a guest list, or take a register at the door.</li>
+        <li>It does not take payment, pair people for a lift, or plan a route.</li>
+        <li>WhatsApp is in plans, with no date. The <a href="${chatBots}">chat bots page</a> is where that state is kept.</li>
+      </ul>
+      <p>Keep the native poll when the question is a one-off. Use the card when the same people return to the same spot and “maybe” is an honest answer.</p>`,
+    nextTitle: 'Where to go next',
+    nextHtml: `<ul>
+        <li><a href="${groupBots}">Telegram bots for groups</a> — what a group bot is, the common kinds, and how to add one. Not the steps for this bot.</li>
+        <li><a href="${meetup}">Telegram meetup bot</a> — the live steps for @ToGetheredBot, including <code>/date</code>.</li>
+        <li><a href="${chatBots}">Chat bots</a> — Telegram is live; WhatsApp is in plans, with no date.</li>
+      </ul>`,
+    relatedTitle: 'Related pages',
+    relatedHtml: `<ul>
+        <li><a href="${howItWorks}">How recurring meetups work</a> — spot, intent, and the day at that spot.</li>
+        <li><a href="${spots}">Spots</a> — the place the group keeps coming back to.</li>
+        <li><a href="${pickup}">Pickup game message</a> — the text you still paste yourself.</li>
+        <li><a href="${faq}">Questions</a> — accounts, privacy, and why this is not an event planner.</li>
+      </ul>`,
+    faqTitle: 'Questions',
+    faqs: [
+      {
+        q: 'When is a Telegram poll enough for attendance?',
+        a: 'When the question is asked once: yes or no for one date, or a choice among a few times or places. A poll has up to 12 options, and the vote can be anonymous or public. It is a poor fit when the same people meet every week and you want “maybe” kept as a likelihood on a place that stays.',
+      },
+      {
+        q: 'Can a Telegram poll run a weekly game?',
+        a: 'You can post a new poll each week that asks who is coming. Telegram keeps past polls in a Polls tab on the group profile, and a poll can be pinned. The pin and the tab do not become next week’s list. The place, the time and the maybes are written into the new poll, or into the chat around it.',
+      },
+      {
+        q: 'What is a shared attendance view?',
+        a: 'On this site it is the spot-day — everyone’s intents for one spot on one date — and the card @ToGetheredBot posts in a Telegram group bound to that spot. It shows who is likely to come. It is not a guest list and not a register at the door.',
+      },
+      {
+        q: 'Does ToGethered replace a who’s coming poll in Telegram?',
+        a: 'No. Keep the poll for a one-off question. Use the bot when the meetup happens again and the group wants one view of the spot. The setup steps are the Telegram meetup bot guide. Telegram bots for groups is the general account of group bots. The chat bots page says Telegram is live and WhatsApp is in plans, with no date.',
+      },
+      {
+        q: 'Does ToGethered read +1 messages?',
+        a: 'No. It does not turn chat messages into attendance. In a group that is bound to one spot, the live command for the card is /date. An assistant that reads the thread and proposes a change is not live.',
+      },
+      {
+        q: 'Is this Telegram group event planning?',
+        a: 'It is a view of who is likely to come back to the same spot. It does not create an event, send invitations, or keep a guest list. A gathering that needs those is a different kind of plan.',
+      },
+    ],
+    ctaHeading: 'For the weekly meetup, open the live bot',
+    ctaCopy:
+      'Add @ToGetheredBot when the group wants one attendance view of a spot it already uses. The group steps are the Telegram meetup bot guide. A one-off question can stay a Telegram poll.',
+  },
+  ru: {
+    metaTitle: 'Опрос в Telegram или список участников на неделю',
+    metaDescription:
+      'Когда опроса в Telegram хватает для явки на еженедельную игру, где новый опрос каждую неделю мешает, и когда нужен общий список участников.',
+    crumbParent: 'Чат-боты',
+    crumb: 'Опрос или список участников',
+    title: 'Опрос в Telegram или список участников на неделю',
+    lede: 'Для еженедельной игры встроенный опрос и общий вид «кто придёт» — разные инструменты.',
+    introHtml: `<strong>Опрос в Telegram</strong> — это встроенное сообщение для голосования в чате. <strong>Регулярная встреча</strong> — это когда те же люди собираются снова, будь то еженедельный дворовый футбол, вечер игр или совместный выезд, и каждую неделю не заводят новое событие: <a href="${howItWorks}">как устроены регулярные встречи</a>. <a href="${spots}">Место</a> — точка, куда компания возвращается снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день и насколько это вероятно. <strong>Список участников</strong> здесь — общий вид явки: кто планирует быть на одном месте в один день, а не перекличка на входе и не список гостей. Какие каналы уже работают — на странице <a href="${chatBots}">чат-ботов</a>.`,
+    pollsTitle: 'Что умеет встроенный опрос Telegram',
+    pollsHtml: `<p>Опрос можно опубликовать без бота. В справке Telegram сказано: нажми значок вложения и выбери пункт, который в английской справке называется Poll. Вариантов может быть до двенадцати. Голоса бывают открытыми или анонимными. Можно разрешить несколько ответов или сделать викторину с правильными ответами. Там же написано, что у опроса могут быть описание, ограничение по времени, фото, видео или геопозиция в вопросе и в вариантах, ссылки в вариантах, скрытые до конца результаты и возможность предложить свой вариант. Прошлые и текущие опросы группы или канала собраны во вкладке Polls в профиле — так она названа в английской справке. Следующее предложение той же справки — про каналы: администраторы канала могут ограничить голосование подписчиками или отдельными странами и, когда наберётся 100 голосов, посмотреть график. <a href="${faqPolls}">Опросы в справке Telegram</a>.</p>
+      <p>В записи блога за декабрь 2018 года, где встроенные опросы появились, сказано, что опрос можно переслать и закрепить, и что закрепление уведомляет всех участников. Тогда все опросы были анонимными. В той записи сказано, что неанонимный опрос, если он появится позже, будет явно помечен как неанонимный. <a href="${blogPolls}">Опросы, декабрь 2018</a>.</p>
+      <p>Запись за январь 2020 года добавила открытые голоса, несколько ответов и режим викторины. В открытом опросе все в группе видят, кто что выбрал. Анонимные опросы остались. Несколько ответов — для вопроса, где одного варианта мало: в примерах той записи — назначить время и выбрать больше одной песни. Режим викторины в той записи — один правильный ответ, и за верный ответ может посыпаться конфетти. В текущей справке, цитата выше, сказано «правильные ответы». Опрос создают из меню вложений; в записи 2020 года сказано, что его создают в группах или каналах. Там же сказано, что Bot API (программный интерфейс приложения) эти виды опросов поддерживает. <a href="${blogPolls2}">Опросы 2.0, январь 2020</a>.</p>
+      <p>Закрытие опроса в справке — это ограничение по времени, а в Bot API — методы бота. <a href="${sendPoll}">sendPoll</a> отправляет встроенный опрос. Можно задать <code>open_period</code> — сколько секунд опрос активен после создания, от 5 до 2628000, — или <code>close_date</code>, момент, когда он закроется сам. <code>close_date</code> — это метка времени Unix, секунды с 1 января 1970 года, всемирное координированное время (UTC). Она должна быть хотя бы на 5 секунд впереди и не дальше чем на 2628000 секунд. Вместе эти два поля не задают. <a href="${stopPoll}">stopPoll</a> останавливает опрос, который отправил сам бот. Справка и две записи блога не называют кнопку закрытия в приложении Telegram, поэтому здесь её нет.</p>`,
+    enoughTitle: 'Когда опроса достаточно',
+    enoughHtml: `<p>Опроса достаточно, когда вопрос задают один раз и ответ может остаться на этом сообщении.</p>
+      <ul>
+        <li>Да или нет на одну дату, и в следующий раз ты готов спросить снова, а не хранить ответ.</li>
+        <li>Нужен анонимный голос — или открытый, где вся задача в том, чтобы на этом опросе увидеть, кто какой вариант выбрал.</li>
+        <li>Нужно выбрать из нескольких времён или нескольких мест на одну встречу. Если разрешить несколько ответов, один человек может отметить больше одного варианта. В записи 2020 года назначение времени названо причиной для этого.</li>
+        <li>Нужна викторина. Это правильный ответ, а не явка.</li>
+      </ul>
+      <p>Небольшой компании, которая и так смотрит один закреплённый опрос или открывает вкладку Polls, можно на этом и остаться. Закрепление — то поведение 2018 года, вместе с уведомлением всех участников.</p>`,
+    breaksTitle: 'Где опроса уже не хватает для регулярной встречи',
+    breaksHtml: `<p>Еженедельный дворовый футбол, вечер игр или совместный выезд задают вопрос того же рода снова. Опрос не становится списком на следующую неделю.</p>
+      <h3>Каждую неделю новый опрос</h3>
+      <p>Каждый опрос — одно сообщение. Место он не хранит. На следующей неделе кто-то публикует новый опрос, и место — это описание или геопозиция уже того опроса. Старый опрос не пропадает: в справке сказано, что прошлые и текущие опросы лежат во вкладке Polls в профиле группы. Это архив вопросов, а не явка на будущую неделю.</p>
+      <h3>Сообщение уезжает вверх</h3>
+      <p>Без закрепления опрос уходит вверх, пока люди пишут. Опрос можно закрепить. Закреп держит этот опрос, и в записи 2018 года сказано, что закрепление уведомляет всех. Голоса прошлой недели он в список этой недели не превращает. «+1» под опросом — обычное сообщение в чате, не голос. Оно цепляется к тому, что выше, в том числе к прошлой неделе, если ответить не в ту ветку.</p>
+      <h3>«Может быть» — это вариант, который ты сам дописал</h3>
+      <p>Рядом с «да» и «нет» можно поставить «может быть». За него голосуют. Если опрос анонимный, кто это был, группа не видит. Если разрешены несколько ответов, один человек может выбрать и «да», и «может быть». Справка не называет такой голос степенью вероятности, и на опрос следующей недели он не переносится. «Скорее всего, если освобожусь» — это ещё один вариант или фраза в чате.</p>
+      <h3>Подробности пишут заново</h3>
+      <p>Опросу можно дать описание и геопозицию, так что место не запрещено. Повтор в том, что каждую неделю опрос новый. Время, какая площадка и кто несёт мяч набирают в этот опрос или в сообщения вокруг. <a href="${pickup}">Сообщение для дворовой игры</a> — та же задача текстом, который ты вставляешь сам.</p>`,
+    compareTitle: 'Опрос и общий список участников',
+    compareHtml: `<p>Правый столбец — это живые день на месте и карточка ToGethered, а не утверждение про чужой продукт. Других продуктов явки на этой странице нет.</p>
+      <div class="compare-wrap">
+        <table>
+          <caption>Что держит опрос в Telegram и что держит общий список участников.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Что сравниваем</span></th>
+              <th scope="col">Опрос в Telegram</th>
+              <th scope="col">Общий список участников</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">На какой вопрос</th>
+              <td>Один вопрос, не больше двенадцати вариантов.</td>
+              <td>Кто скорее всего будет на одном месте в один день.</td>
+            </tr>
+            <tr>
+              <th scope="row">Кто</th>
+              <td>Анонимно или открыто, так что группа видит, кто какой вариант выбрал. Скрытые результаты, если их включить, ждут конца опроса.</td>
+              <td>Тех, кто идёт, карточка в группе может назвать. «Может быть» — это число, не список имён. Без входа видно число, а не имена.</td>
+            </tr>
+            <tr>
+              <th scope="row">«Может быть»</th>
+              <td>Вариант, который ты написал. Голос за этот вариант. На следующей неделе запись сама не обновится.</td>
+              <td>Один из пяти уровней плана: нет, вряд ли, может быть, скорее всего, точно. «Может быть» считается отдельно.</td>
+            </tr>
+            <tr>
+              <th scope="row">Следующая неделя</th>
+              <td>Новый опрос. Старые остаются во вкладке Polls.</td>
+              <td>Место остаётся. Карточка на день обновляется. Новое событие это не создаёт.</td>
+            </tr>
+            <tr>
+              <th scope="row">Место и подробности</th>
+              <td>Описание и геопозиция могут быть на этом опросе. В каждый новый опрос их вносят снова.</td>
+              <td>Место хранится. Время прибытия и занятие сидят на плане.</td>
+            </tr>
+            <tr>
+              <th scope="row">Кто промолчал</th>
+              <td>В результате — поданные голоса. Списка тех, кто не голосовал, справка не описывает.</td>
+              <td>На карточке — опубликованные планы. Тех, кто не ответил, она не тормошит.</td>
+            </tr>
+            <tr>
+              <th scope="row">Разовый вопрос</th>
+              <td>Подходит, в том числе викторина.</td>
+              <td>Плохо подходит. Это не опрос и не викторина.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`,
+    handlesTitle: 'Как ToGethered показывает, кто придёт',
+    handlesHtml: `<p><a href="${bot}">@ToGetheredBot</a> — живой бот в Telegram. <a href="${spots}">Место</a> сохраняют один раз, и оно остаётся. Каждый публикует план на дату: нет, вряд ли, может быть, скорее всего или точно. Тех, кто следит за местом, оповещают только «может быть», «скорее всего» и «точно». Короткая версия правила — на странице <a href="${faq}">вопросов</a>, а место и план без инструкции к боту — в разделе <a href="${howItWorks}">как это работает</a>.</p>
+      <p>Вид явки в группе — это карточка. Она появляется только после того, как группа привязана к одному месту. Команда <code>/date</code> публикует карточку или обновляет ту же самую. Повтор не создаёт новое событие. Какие слова принимает команда, написано в <a href="${meetup}">гиде по боту для встреч</a>, не здесь. Подписи кнопок на карточке сейчас на английском — ниже они названы как в боте.</p>
+      <p>На карточке going складывает «точно» и «скорее всего», а число «скорее всего» сидит внутри этого счёта, а не сверху. «Может быть» — отдельное число, и эти имена не перечислены. Тех, кто идёт, карточка может назвать. Если отображаемого имени нет, строка будет anonymous. «Нет» и «вряд ли» могут появиться как «can’t make it». Кнопки: I’m going, Maybe, Change, Details, Invite и Mute. I’m going и Maybe ответ не сохраняют. Они открывают личный чат, и план появится, только если ты сам дойдёшь до конца этого шага командой <code>/togethered</code> или <code>/menu</code>. Без входа можно открыть публичную страницу этого дня на месте и увидеть, сколько людей придёт, но не их имена.</p>`,
+    limitsTitle: 'Чего ToGethered не делает',
+    limitsHtml: `<ul>
+        <li>Он не публикует опрос в Telegram и не превращает «+1» в чате в план. Помощник, который читает переписку в группе и предлагает изменение, не работает.</li>
+        <li>Он не решает, что игра состоится, не задаёт минимум игроков, не делит составы и не пишет тем, кто не ответил.</li>
+        <li>Приглашений, списка гостей и переклички на входе здесь нет.</li>
+        <li>Оплаты он не берёт, людей для подвоза не сводит и маршрут не строит.</li>
+        <li>WhatsApp в планах, без даты. Это состояние держит страница <a href="${chatBots}">чат-ботов</a>.</li>
+      </ul>
+      <p>Оставь встроенный опрос, если вопрос разовый. Карточка нужна, когда те же люди возвращаются на то же место и честный ответ — «может быть».</p>`,
+    nextTitle: 'Куда дальше',
+    nextHtml: `<ul>
+        <li><a href="${groupBots}">Боты для групп в Telegram</a> — что такое бот для группы, какие бывают и как добавить. Это не шаги этого бота.</li>
+        <li><a href="${meetup}">Бот для встреч в Telegram</a> — живые шаги @ToGetheredBot, включая <code>/date</code>.</li>
+        <li><a href="${chatBots}">Чат-боты</a> — Telegram уже работает; WhatsApp в планах, без даты.</li>
+      </ul>`,
+    relatedTitle: 'Рядом по теме',
+    relatedHtml: `<ul>
+        <li><a href="${howItWorks}">Как устроены регулярные встречи</a> — место, план и день на этом месте.</li>
+        <li><a href="${spots}">Места</a> — точка, куда компания возвращается.</li>
+        <li><a href="${pickup}">Сообщение для дворовой игры</a> — текст, который ты по-прежнему вставляешь сам.</li>
+        <li><a href="${faq}">Вопросы</a> — аккаунты, приватность и почему это не планировщик событий.</li>
+      </ul>`,
+    faqTitle: 'Вопросы',
+    faqs: [
+      {
+        q: 'Когда опроса в Telegram хватает для явки?',
+        a: 'Когда вопрос задают один раз: да или нет на одну дату, или выбор из нескольких времён или мест. У опроса не больше двенадцати вариантов, голос может быть анонимным или открытым. Он плохо подходит, если те же люди встречаются каждую неделю и «может быть» нужно сохранить как вероятность на месте, которое остаётся.',
+      },
+      {
+        q: 'Можно ли опрос в Telegram вести на еженедельную игру?',
+        a: 'Каждую неделю можно публиковать новый опрос «кто придёт». Прошлые опросы Telegram хранит во вкладке Polls в профиле группы, и опрос можно закрепить. Закреп и вкладка не становятся списком на следующую неделю. Место, время и «может быть» пишут в новый опрос или в чат вокруг него.',
+      },
+      {
+        q: 'Что такое общий список участников?',
+        a: 'На этом сайте это день на месте — все планы для одного места на одну дату — и карточка, которую @ToGetheredBot публикует в группе Telegram, привязанной к этому месту. По ней видно, кто скорее всего придёт. Это не список гостей и не перекличка на входе.',
+      },
+      {
+        q: 'ToGethered заменяет опрос «кто придёт» в Telegram?',
+        a: 'Нет. Опрос оставь для разового вопроса. Бота используй, когда встреча повторяется и группе нужен один вид места. Шаги настройки — в гиде по боту для встреч. Боты для групп в Telegram — общий рассказ про ботов для групп. На странице чат-ботов сказано, что Telegram уже работает, а WhatsApp в планах, без даты.',
+      },
+      {
+        q: 'ToGethered читает сообщения «+1»?',
+        a: 'Нет. Сообщения чата он в явку не превращает. В группе, привязанной к одному месту, живая команда карточки — /date. Помощник, который читает переписку и предлагает изменение, не работает.',
+      },
+      {
+        q: 'Это планирование события в группе Telegram?',
+        a: 'Это вид того, кто скорее всего вернётся на то же место. Событие он не создаёт, приглашения не рассылает и список гостей не ведёт. Сбору, которому это нужно, нужен другой тип плана.',
+      },
+    ],
+    ctaHeading: 'Для еженедельной встречи открой живого бота',
+    ctaCopy:
+      'Добавь @ToGetheredBot, если группе нужен один вид явки на место, которое уже есть. Шаги в группе — в гиде по боту для встреч. Разовый вопрос может остаться опросом в Telegram.',
+  },
+};
+const c = COPY[locale];
+const guideDates = getGuideDates('/guides/telegram-poll-vs-attendance/', locale);
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
+const chatBotsUrl = new URL(chatBots, Astro.site).href;
+const jsonld = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: c.metaTitle,
+    description: c.metaDescription,
+    inLanguage: locale,
+    isPartOf: { '@id': 'https://togethered.app/#site' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ToGethered', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: c.crumbParent, item: chatBotsUrl },
+      { '@type': 'ListItem', position: 3, name: c.crumb, item: pageUrl },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  transparentNav
+  jsonld={jsonld}
+  article={
+    guideDates
+      ? {
+          datePublished: guideDates.datePublished,
+          dateModified: guideDates.dateModified,
+          headline: c.title,
+        }
+      : undefined
+  }
+>
+  <PhotoHero title={c.title} lede={c.lede} photo={pagePhotos.telegram}>
+    <Fragment slot="eyebrow">
+      <a class="crumb" href={localeHref(locale, '/')}>ToGethered</a>
+      <span aria-hidden="true"> / </span>
+      <a class="crumb" href={chatBots}>{c.crumbParent}</a>
+      <span aria-hidden="true"> / </span>
+      {c.crumb}
+    </Fragment>
+  </PhotoHero>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <p set:html={c.introHtml} />
+      {guideDates && <GuideUpdated locale={locale} dateModified={guideDates.dateModified} />}
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="native-telegram-poll">
+    <div class="container-narrow prose">
+      <h2 id="native-telegram-poll">{c.pollsTitle}</h2>
+      <div set:html={c.pollsHtml} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2 id="when-a-poll-is-enough">{c.enoughTitle}</h2>
+      <div set:html={c.enoughHtml} />
+      <h2 id="where-a-poll-breaks-down">{c.breaksTitle}</h2>
+      <div set:html={c.breaksHtml} />
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="poll-vs-attendance">
+    <div class="container-narrow prose">
+      <h2 id="poll-vs-attendance">{c.compareTitle}</h2>
+      <div set:html={c.compareHtml} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2 id="how-togethered-handles-attendance">{c.handlesTitle}</h2>
+      <div set:html={c.handlesHtml} />
+      <h2 id="what-togethered-does-not-do">{c.limitsTitle}</h2>
+      <div set:html={c.limitsHtml} />
+      <h2>{c.nextTitle}</h2>
+      <div set:html={c.nextHtml} />
+      <h2>{c.relatedTitle}</h2>
+      <div set:html={c.relatedHtml} />
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="poll-attendance-faq">
+    <div class="container-narrow">
+      <h2 id="poll-attendance-faq" class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">
+        {c.faqTitle}
+      </h2>
+      {
+        c.faqs.map((item, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand locale={locale} heading={c.ctaHeading} copy={c.ctaCopy} />
+</BaseLayout>
