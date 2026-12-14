@@ -470,7 +470,7 @@ export const activities: Activity[] = [
     emoji: '🚲',
     tagline: 'A regular day, a public start, and room for the weather.',
     intro:
-      'A group gravel ride is a ride a loose group of friends takes together — gravel riding, which means cycling on unpaved roads and tracks on a bike with drop handlebars or a gravel bike — usually on the same weekday, with no club and no fixed list of who must come.',
+      'A group gravel ride is a ride a loose group of friends takes together — gravel riding, which means cycling on unpaved roads and tracks — usually on the same weekday, with no club and no fixed list of who must come.',
     why: [
       'The start stays as a spot, so regulars follow it once instead of restarting the chat.',
       'Five levels — no, unlikely, maybe, likely, yes — so a maybe on the forecast is not counted as a yes.',
