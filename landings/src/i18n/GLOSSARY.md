@@ -54,7 +54,7 @@ windsurfing → виндсёрфинг · paddleboarding → сапбордин�
 плавание на открытой воде · board games → настольные игры · chess → шахматы ·
 D&D / tabletop RPGs → ДнД (D&D, Dungeons & Dragons); на странице занятия заголовок «ДнД сессия» · hiking → походы ·
 climbing → скалолазание · trail running → трейлраннинг · cycling → велоспорт ·
-road cycling → шоссейный велоспорт · gravel riding → гравел · mountain biking →
+road cycling → шоссейный велоспорт · gravel riding → гравел; на странице занятия заголовок «Групповой гравел-заезд» · mountain biking →
 маунтинбайк · outdoor → на природе.
 
 ## Tone reminders

@@ -97,6 +97,16 @@
  *                    that commit (committer 2026-12-11T10:48:00Z). If a
  *                    squash onto main changes the committer timestamp,
  *                    move both dates to that instant.
+ *
+ *   Gravel (/en/activities/gravel-cycling/ and /ru/activities/gravel-cycling/)
+ *     datePublished  same July dates. The slug has been on the activities
+ *                    list since 2b8719e (English) and the /ru/ routes since
+ *                    1997b28.
+ *     dateModified   2026-12-08T10:58:09Z  555da94af1cd766394f123dec4b62c23dbbb901b
+ *                    (committer 2026-12-08T10:58:09Z). The guide no longer
+ *                    says followers see a lift’s area and seat count, and
+ *                    the new Moments line is gone. The guide itself landed
+ *                    in df73ca8 (2026-12-08T10:46:59Z).
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
@@ -106,6 +116,7 @@ const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
 const MODIFIED_BASKETBALL = '2026-12-10T11:17:45Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
+const MODIFIED_GRAVEL = '2026-12-08T10:58:09Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -145,6 +156,10 @@ export const GUIDE_PAGES = {
   '/guides/telegram-poll-vs-attendance/': {
     en: localeDates(PUBLISHED_POLL_ATTENDANCE, PUBLISHED_POLL_ATTENDANCE),
     ru: localeDates(PUBLISHED_POLL_ATTENDANCE, PUBLISHED_POLL_ATTENDANCE),
+  },
+  '/activities/gravel-cycling/': {
+    en: localeDates(PUBLISHED_EN, MODIFIED_GRAVEL),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_GRAVEL),
   },
 };
 
