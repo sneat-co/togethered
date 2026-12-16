@@ -21,7 +21,7 @@ type Applied struct {
 	ObligationID string
 }
 
-var ErrUnconfirmed = errors.New("Debtus did not confirm the requested operation")
+var ErrUnconfirmed = errors.New("the requested operation was not confirmed by Debtus")
 
 func (c Charge) source() debt.SourceRef {
 	return debt.SourceRef{Namespace: "togethered", SpaceID: c.Space, RecordID: c.Key}

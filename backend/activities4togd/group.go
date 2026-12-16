@@ -247,13 +247,13 @@ func PaymentURL(raw string) (string, error) {
 	}
 	u, err := url.Parse(raw)
 	if err != nil || len(raw) > 512 || u.Scheme != "https" || u.User != nil || u.Host != "revolut.me" && u.Host != "revolut.com" && u.Host != "www.revolut.com" || len(u.Path) < 2 || strings.ContainsAny(u.Path, " \\") {
-		return "", errors.New("Enter a Revtag or a full HTTPS Revolut link")
+		return "", errors.New("enter a Revtag or a full HTTPS Revolut link")
 	}
 	if u.Host == "revolut.me" && !revtag.MatchString(strings.TrimSuffix(strings.TrimPrefix(u.Path, "/"), "/")) {
-		return "", errors.New("Check the Revolut.me link")
+		return "", errors.New("check the Revolut.me link")
 	}
 	if u.Host != "revolut.me" && !strings.HasPrefix(u.Path, "/payment-link/") && !strings.HasPrefix(u.Path, "/pay/") {
-		return "", errors.New("Use a Revolut payment link")
+		return "", errors.New("use a Revolut payment link")
 	}
 	return u.String(), nil
 }
