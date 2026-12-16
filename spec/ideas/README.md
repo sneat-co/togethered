@@ -10,6 +10,7 @@ Pre-spec one-pagers. Each Idea is a lint-clean problem-direction-MVP one-pager t
 
 | Idea | Status | Date | Owner | Promotes To |
 |------|--------|------|-------|-------------|
+| [Group activity costs](paid-group-activities.md) | Draft | 2026-12-16 | alex | — |
 
 ## Open Questions
 

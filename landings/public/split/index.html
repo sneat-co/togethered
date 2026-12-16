@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:image" content="https://togethered.app/og/default.jpg">
+<meta property="og:title" content="Split the cost · ToGethered">
+<title>Split the cost · ToGethered</title>
+<link rel="stylesheet" href="/split/style.css">
+<script src="/split/quote-v1.js"></script>
+<script type="module" src="/split/app.mjs"></script>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><circle cx="14" cy="19" r="11"/><circle cx="28" cy="19" r="11"/></svg>ToGethered</div><span>Group costs</span></header>
+<main>
+<a id="back" href="https://noticeboard.cc/caherconlish/social-basketball" hidden>← Back to NoticeBoard</a>
+<h1 id="heading">Split the cost</h1>
+<p id="when"></p>
+<div class="columns">
+<div>
+<section class="result">
+<div class="tag">Per person · estimate</div>
+<output id="each" aria-live="polite">—</output>
+<div id="rule"></div>
+<div class="totals">
+<div>Group total<strong id="total">—</strong></div>
+<div>Session cost<strong id="costOut">—</strong></div>
+<div>To group balance<strong id="extra">—</strong></div>
+</div>
+</section>
+<section>
+<label for="count">How many can make it?</label>
+<div class="step"><button id="minus" aria-label="Remove one person">−</button><input id="count" type="number" step="1" min="0" max="10000" inputmode="numeric" value="8"><button id="plus" aria-label="Add one person">+</button></div>
+<p>Enter the Yes votes from your poll. Leave out maybes, spectators and anyone who can’t make it.</p>
+<p id="alert" role="status"></p>
+<div class="actions"><a class="button" id="whatsapp" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><button id="copy">Copy link</button></div>
+<p id="copied" role="status">Shared links show this estimate only. They don’t update when your poll changes.</p>
+</section>
+</div>
+<div>
+<section>
+<details id="setup"><summary>Session settings</summary>
+<label>Group name<input id="group" maxlength="64" required></label>
+<div class="pair"><label>Date<input id="date" type="date"></label><label>Start time<input id="start" type="time"></label></div>
+<label>Session cost (€)<input id="cost" type="text" inputmode="decimal" value="30"></label>
+<label>Pricing<select id="mode"><option value="split">Share the cost</option><option value="fixed">Fixed contribution</option></select></label>
+<label><span id="feeLabel">Minimum per person (€)</span><input id="fee" type="text" inputmode="decimal" value="4"></label>
+<div class="pair"><label>Min. turnout<input id="quorum" type="number" min="1" max="10000" value="1"></label><label>Max. places<input id="capacity" type="number" min="1" max="10000" placeholder="Optional"></label></div>
+<p>Amounts round up to whole euros. Use a unique group name, date and time for each session.</p>
+</details>
+<button id="next">Next week →</button>
+</section>
+<section>
+<div class="tag">Group balance · this browser</div>
+<h2 id="balance">€0</h2>
+<p id="projection"></p>
+<button id="close" class="primary">Close session</button>
+<p>Confirm what you collected and paid after the session. This is a record of offline cash. No money changes hands here.</p>
+<details><summary id="historyTitle">Session history</summary><div id="history"></div><button id="export">Download CSV</button></details>
+<a id="shareBalance" hidden target="_blank" rel="noopener noreferrer">Share cash summary on WhatsApp</a>
+<p id="storage">History stays in this browser. Download a copy before clearing your data.</p>
+</section>
+</div></div>
+<footer>ToGethered · Cost sharing pilot · Polls and bookings stay separate.</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+<form id="confirm">
+<h2 id="dialogTitle">Close session</h2><p id="identity"></p>
+<label>Final participant count<input id="people" type="number" min="0" max="10000" required></label>
+<label>Actually collected (€)<input id="cash" inputmode="decimal" required></label>
+<label>Actual session cost (€)<input id="paid" inputmode="decimal" required></label>
+<p id="change" role="status"></p>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Confirm figures</button></div>
+</form>
+</dialog>
+</body>
+</html>

@@ -48,3 +48,11 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+
+# Unlisted cost-sharing pilot. The calculator contains no group records.
+/split
+  X-Robots-Tag: noindex, nofollow
+/split/*
+  X-Robots-Tag: noindex, nofollow
+/split/quote-v1.js
+  Access-Control-Allow-Origin: https://noticeboard.cc
