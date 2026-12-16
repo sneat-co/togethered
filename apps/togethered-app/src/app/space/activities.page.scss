@@ -1,0 +1,121 @@
+ion-content {
+  --background: #f2f6f4;
+  color: #123b36;
+}
+main {
+  max-width: 680px;
+  margin: auto;
+  padding: 16px 12px 70px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+header,
+section,
+details,
+.card {
+  display: block;
+  background: white;
+  padding: 18px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  border: 1px solid #dfe9e5;
+}
+header {
+  background: #063c35;
+  color: white;
+}
+header a,
+header small {
+  color: #d2f98e;
+}
+h1,
+h2,
+p {
+  margin: 8px 0 14px;
+  line-height: 1.35;
+}
+h2 {
+  font-size: 20px;
+}
+summary,
+strong {
+  font-weight: 650;
+}
+small,
+label {
+  display: block;
+  margin: 6px 0;
+  color: #466960;
+}
+summary,
+button {
+  cursor: pointer;
+}
+a {
+  color: #02664e;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.row {
+  border-top: 1px solid #edf2ef;
+  padding: 10px 0;
+}
+.row > :first-child {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+button,
+select,
+input {
+  font: inherit;
+  background: #edf5f2;
+  color: #123b36;
+  border: 1px solid #d9e7e1;
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 4px 0;
+}
+input:not([type='checkbox']),
+label select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+input[type='checkbox'] {
+  vertical-align: middle;
+}
+button {
+  font-weight: 600;
+  font-size: 14px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+.primary {
+  background: #00644f;
+  color: white;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+img {
+  display: block;
+  width: 240px;
+  margin: auto;
+}

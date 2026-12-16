@@ -1,3 +1,4 @@
+import { sneatAuthGuard } from '@sneat/auth-core';
 import { Route } from '@angular/router';
 import {
   togetheredRoutes,
@@ -27,6 +28,12 @@ export const togetheredSpaceRoutes: Route[] = [
         path: '',
         pathMatch: 'full',
         redirectTo: 'lists',
+      },
+      {
+        path: 'activities',
+        canActivate: [sneatAuthGuard],
+        loadComponent: () =>
+          import('./activities.page').then((m) => m.ActivitiesPage),
       },
       ...togetheredRoutes,
     ],
