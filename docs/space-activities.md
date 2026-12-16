@@ -55,3 +55,11 @@ Space's own calendar visibility.
 - Before enabling for a real group, verify signed-in access and denial,
   calendar visibility, storage rules, payment recipient and reconciliation
   using a test Space. No live data is needed for the automated tests.
+
+## Rollout
+
+The [Sneat-Go host change](https://github.com/sneat-co/sneat-go/pull/1599)
+registers `POST /v0/api4togd/activities`. Keep the backend commit reachable
+until the host references its released module version. Verify that a signed-out
+request returns 401 and an unauthorised Space member cannot read private
+participation details. The front end requires the host endpoint for all writes.
