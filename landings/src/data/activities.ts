@@ -427,21 +427,22 @@ export const activities: Activity[] = [
   },
   {
     slug: 'trail-running',
-    name: 'Trail running',
+    name: 'Trail running group',
     category: 'outdoor',
     emoji: '🏃',
-    tagline: 'Company at 6am is the only motivation that works.',
+    tagline: 'A regular loop, a public trailhead, and room for a maybe.',
     intro:
-      'The run you skip is the one nobody knew you had planned. The run you do is the one someone is waiting at the gate for.',
+      'A trail running group is a loose group of friends who run the same trail loop on a regular day, with no club and no fixed list of who must come.',
     why: [
       'Recurring outdoor communities gather without a host-and-guest hierarchy.',
       'Turning up is easier when the likely group is visible the night before.',
       'Follow a loop or a park and get pinged only on your days.',
       'Pace and distance sit in the note, so nobody is surprised.',
     ],
-    seoTitle: 'Trail running groups — find your regular loop',
+    seoTitle: 'Organise a trail running group: loop, pace and lifts',
     seoDescription:
-      'Find people to run trails with. Follow a loop, see who is going, and turn up. Less coordination. More together.',
+      'Organise a trail running group in Telegram: a weekly loop and public trailhead, who is still a maybe, a no-drop regroup, and lifts without home addresses.',
+    linkAnchor: 'trail running group planning',
   },
 
   // ---- Cycling -----------------------------------------------------------
