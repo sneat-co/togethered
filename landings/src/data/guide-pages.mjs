@@ -102,21 +102,20 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-18T10:47:30Z
- *                    The lift sentence now links to the trail running guide.
- *                    Earlier dateModified was 2026-12-08T10:58:09Z,
- *                    555da94af1cd766394f123dec4b62c23dbbb901b. The value below
- *                    is the committer timestamp of the commit that made this
- *                    change.
+ *     dateModified   2026-12-18T10:47:30Z  add18664c827c697c4c4e6e3800a81414a372241
+ *                    (committer 2026-12-18T10:47:30Z). The lift sentence now
+ *                    links to the trail running guide. Earlier dateModified
+ *                    was 2026-12-08T10:58:09Z,
+ *                    555da94af1cd766394f123dec4b62c23dbbb901b.
  *
  *   Trail running (/en/activities/trail-running/ and
  *                  /ru/activities/trail-running/)
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-18T10:47:30Z
- *                    The short promo became the trail running group guide.
- *                    The value is that same commit's committer timestamp.
+ *     dateModified   2026-12-18T10:47:30Z  add18664c827c697c4c4e6e3800a81414a372241
+ *                    (committer 2026-12-18T10:47:30Z). The short promo became
+ *                    the trail running group guide.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
