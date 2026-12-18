@@ -434,10 +434,10 @@ export const activities: Activity[] = [
     intro:
       'A trail running group is a loose group of friends who run the same trail loop on a regular day, with no club and no fixed list of who must come.',
     why: [
-      'The trailhead stays as a spot, so regulars follow it once instead of restarting the chat each week.',
-      'Five levels — no, unlikely, maybe, likely, yes — so a maybe on sleep or the forecast is not counted as a definite yes.',
-      'In a Telegram group tied to that trailhead, the live card shows who is coming. The loop link stays in the chat; the card does not show it.',
-      'A lift to the trailhead is a note on the plan: an area and how many seats, not a home address. The group card shows how many lifts are offered and how many people need one.',
+      'Recurring outdoor communities gather without a host-and-guest hierarchy.',
+      'Turning up is easier when the likely group is visible the night before.',
+      'Follow a loop or a park and get pinged only on your days.',
+      'Pace and distance sit in the note, so nobody is surprised.',
     ],
     seoTitle: 'Organise a trail running group: loop, pace and lifts',
     seoDescription:
