@@ -242,6 +242,7 @@ async function assertBuiltPages() {
   assertPickupBasketball(pages);
   assertGroupHike(pages);
   assertGroupGravel(pages);
+  assertTrailRunning(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -1003,6 +1004,126 @@ function assertGroupGravel(pages) {
     const ruTelegram = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
     if (!ruTelegram || !ruTelegram.html.includes('>Собрать компанию на гравел</a>')) {
       fail('Russian telegram meetup guide does not link to the gravel guide');
+    }
+  }
+}
+
+function assertTrailRunning(pages) {
+  const en = `${SITE}/en/activities/trail-running/`;
+  const ru = `${SITE}/ru/activities/trail-running/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Organise a trail running group: loop, pace and lifts · ToGethered') {
+    fail(`trail running title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['trail running group', 'telegram', 'no-drop']) {
+    if (!description.includes(needle)) fail(`English trail running meta description is missing “${needle}”`);
+  }
+  if (!enPage.html.includes('<strong>A trail running group</strong> is a loose group')) {
+    fail('English trail running page does not define a trail running group in the opening');
+  }
+  if (!enPage.html.includes('<strong>no-drop loop</strong>')) {
+    fail('English trail running page does not define a no-drop loop in the opening');
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English trail running page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) {
+    fail('English trail running page does not expand UTC');
+  }
+  if (!enPage.html.includes('GPS Exchange Format') || !enPage.html.includes('Global Positioning System')) {
+    fail('English trail running page does not expand GPX and GPS');
+  }
+  if (!enPage.html.includes('Thursday trail run')) fail('English trail running page is missing the copyable message');
+  if (!enPage.html.includes('not a safety or navigation tool')) {
+    fail('English trail running page does not say ToGethered is not a safety or navigation tool');
+  }
+  if (!enPage.html.includes('does not run a scheduled reminder')) {
+    fail('English trail running page claims a scheduled reminder or omits the limit');
+  }
+  if (enPage.html.includes('not built yet') || enPage.html.includes('planned, not live yet') || enPage.html.includes('People following the trailhead see the area')) {
+    fail('English trail running page mentions an unbuilt feature or claims followers see a lift area');
+  }
+  if (!enPage.html.includes('FAQPage')) fail('English trail running page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('WhatsApp is in plans')) {
+    fail('English trail running page does not label WhatsApp as planned');
+  }
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/activities/',
+    '/en/activities/hiking/',
+    '/en/activities/gravel-cycling/',
+    'https://t.me/ToGetheredBot',
+    'https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors',
+    'https://www.metoffice.gov.uk/',
+    'https://weather.metoffice.gov.uk/specialist-forecasts/mountain',
+    'https://www.nps.gov/articles/hiking-safety.htm',
+    'https://meteoinfo.ru/',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English trail running page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>trail running group planning</h3>') || !hub.html.includes('/en/activities/trail-running/')) {
+    fail('English activities hub does not link to trail running with the anchor “trail running group planning”');
+  }
+  for (const slug of ['hiking', 'climbing']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>trail running group planning</h3>') || !sibling.html.includes('/en/activities/trail-running/')) {
+      fail(`English ${slug} page does not link to trail running group planning from Also in Hiking / Outdoor`);
+    }
+  }
+  const gravel = pages.get(`${SITE}/en/activities/gravel-cycling/`);
+  if (!gravel || !gravel.html.includes('/en/activities/trail-running/') || !gravel.html.includes('>trail running group</a>')) {
+    fail('English gravel page does not link to the trail running group guide');
+  }
+  const telegram = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (!telegram || !telegram.html.includes('>Trail running group planning</a>')) {
+    fail('English telegram meetup guide does not link to trail running group planning');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`trail running canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian trail running canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Трейлраннинг с компанией')) fail('Russian trail running page is missing «Трейлраннинг с компанией»');
+    if (!ruPage.html.includes('собрать группу на трейлраннинг') && !ruPage.html.includes('Собрать группу на трейлраннинг')) {
+      fail('Russian trail running page is missing «собрать группу на трейлраннинг»');
+    }
+    if (!ruPage.html.includes('Круг без отрыва')) fail('Russian trail running page does not define a no-drop loop');
+    if (ruPage.html.includes('их ещё нет') || ruPage.html.includes('в планах, ещё не работают') || ruPage.html.includes('видят район и число мест')) {
+      fail('Russian trail running page mentions an unbuilt feature or claims followers see a lift area');
+    }
+    if (!ruPage.html.includes('FAQPage')) fail('Russian trail running page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('не инструмент безопасности и не навигатор')) {
+      fail('Russian trail running page does not say ToGethered is not a safety or navigation tool');
+    }
+    if (!ruPage.html.includes('по расписанию никого не будит')) {
+      fail('Russian trail running page claims a scheduled reminder or omits the limit');
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>собрать группу на трейлраннинг</h3>')) {
+      fail('Russian activities hub does not link with the anchor «собрать группу на трейлраннинг»');
+    }
+    for (const slug of ['hiking', 'climbing']) {
+      const sibling = pages.get(`${SITE}/ru/activities/${slug}/`);
+      if (!sibling || !sibling.html.includes('>собрать группу на трейлраннинг</h3>')) {
+        fail(`Russian ${slug} page does not link with the anchor «собрать группу на трейлраннинг»`);
+      }
+    }
+    const ruGravel = pages.get(`${SITE}/ru/activities/gravel-cycling/`);
+    if (!ruGravel || !ruGravel.html.includes('/ru/activities/trail-running/') || !ruGravel.html.includes('>трейлраннинг с компанией</a>')) {
+      fail('Russian gravel page does not link to the trail running guide');
+    }
+    const ruTelegram = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
+    if (!ruTelegram || !ruTelegram.html.includes('>Собрать группу на трейлраннинг</a>')) {
+      fail('Russian telegram meetup guide does not link to the trail running guide');
     }
   }
 }

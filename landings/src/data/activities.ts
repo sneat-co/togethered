@@ -427,21 +427,22 @@ export const activities: Activity[] = [
   },
   {
     slug: 'trail-running',
-    name: 'Trail running',
+    name: 'Trail running group',
     category: 'outdoor',
     emoji: '🏃',
-    tagline: 'Company at 6am is the only motivation that works.',
+    tagline: 'A regular loop, a public trailhead, and room for a maybe.',
     intro:
-      'The run you skip is the one nobody knew you had planned. The run you do is the one someone is waiting at the gate for.',
+      'A trail running group is a loose group of friends who run the same trail loop on a regular day, with no club and no fixed list of who must come.',
     why: [
-      'Recurring outdoor communities gather without a host-and-guest hierarchy.',
-      'Turning up is easier when the likely group is visible the night before.',
-      'Follow a loop or a park and get pinged only on your days.',
-      'Pace and distance sit in the note, so nobody is surprised.',
+      'The trailhead stays as a spot, so regulars follow it once instead of restarting the chat each week.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe on sleep or the forecast is not counted as a definite yes.',
+      'In a Telegram group tied to that trailhead, the live card shows who is coming. The loop link stays in the chat; the card does not show it.',
+      'A lift to the trailhead is a note on the plan: an area and how many seats, not a home address. The group card shows how many lifts are offered and how many people need one.',
     ],
-    seoTitle: 'Trail running groups — find your regular loop',
+    seoTitle: 'Organise a trail running group: loop, pace and lifts',
     seoDescription:
-      'Find people to run trails with. Follow a loop, see who is going, and turn up. Less coordination. More together.',
+      'Organise a trail running group in Telegram: a weekly loop and public trailhead, who is still a maybe, a no-drop regroup, and lifts without home addresses.',
+    linkAnchor: 'trail running group planning',
   },
 
   // ---- Cycling -----------------------------------------------------------

@@ -53,6 +53,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   if (slug === 'gravel-cycling') {
     return locale === 'ru' ? gravelGuideRu(locale) : gravelGuideEn(locale);
   }
+  if (slug === 'trail-running') {
+    return locale === 'ru' ? trailGuideRu(locale) : trailGuideEn(locale);
+  }
   return undefined;
 }
 
@@ -1071,6 +1074,7 @@ function gravelGuideEn(locale: LangCode): ActivityGuide {
   const cycling = localeHref(locale, '/activities/cycling/');
   const mtb = localeHref(locale, '/activities/mountain-biking/');
   const hiking = localeHref(locale, '/activities/hiking/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
   const highway = 'https://www.gov.uk/guidance/the-highway-code/rules-for-cyclists-59-to-82';
   const nhtsa = 'https://www.nhtsa.gov/road-safety/bicycle-safety';
   const metOffice = 'https://www.metoffice.gov.uk/';
@@ -1124,7 +1128,7 @@ function gravelGuideEn(locale: LangCode): ActivityGuide {
       {
         heading: 'Lifts and bike-rack space to the start',
         paragraphs: [
-          `The start is often a drive from where people live. A bike-rack lift to the ride start — a car for people who were already going, with room for the bikes, not a ride-share service — is a common way an informal group gets there. Someone who can offer seats, or who needs a ride, adds a <strong>lift</strong> on their intent: which area they are leaving from, how many seats, and a note. Bike-rack space is not its own counter. Write it in that note, for example that the car has room for two bikes. The group card shows lift counts only: how many offers and how many needs, not the note. ToGethered does not pair people, plan the drive, or handle money. Chip in for fuel if that is your arrangement; it stays between you. The <a href="${faq}">questions</a> have the short version. A <a href="${hiking}">group hike</a> uses the same lift note when the trailhead is a drive away.`,
+          `The start is often a drive from where people live. A bike-rack lift to the ride start — a car for people who were already going, with room for the bikes, not a ride-share service — is a common way an informal group gets there. Someone who can offer seats, or who needs a ride, adds a <strong>lift</strong> on their intent: which area they are leaving from, how many seats, and a note. Bike-rack space is not its own counter. Write it in that note, for example that the car has room for two bikes. The group card shows lift counts only: how many offers and how many needs, not the note. ToGethered does not pair people, plan the drive, or handle money. Chip in for fuel if that is your arrangement; it stays between you. The <a href="${faq}">questions</a> have the short version. A <a href="${hiking}">group hike</a> uses the same lift note when the trailhead is a drive away, and so does a <a href="${trailRunning}">trail running group</a>.`,
         ],
       },
       {
@@ -1191,6 +1195,7 @@ function gravelGuideRu(locale: LangCode): ActivityGuide {
   const cycling = localeHref(locale, '/activities/cycling/');
   const mtb = localeHref(locale, '/activities/mountain-biking/');
   const hiking = localeHref(locale, '/activities/hiking/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
   const highway = 'https://www.gov.uk/guidance/the-highway-code/rules-for-cyclists-59-to-82';
   const nhtsa = 'https://www.nhtsa.gov/road-safety/bicycle-safety';
   const metOffice = 'https://www.metoffice.gov.uk/';
@@ -1244,7 +1249,7 @@ function gravelGuideRu(locale: LangCode): ActivityGuide {
       {
         heading: 'Подвоз и место на багажнике',
         paragraphs: [
-          `До старта часто ещё ехать. Подвоз — это доехать одной машиной тем, кто и так туда собирался, а не сервис попуток, и велосипедам нужно место на багажнике. Кто может взять пассажиров или кому нужно место, добавляет к своему плану <strong>подвоз</strong>: из какого района выезжает, сколько мест и заметку. Место под велосипед — не отдельный счётчик. Напиши его в этой заметке, например что в машине есть багажник на два велосипеда. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов, без заметки. ToGethered никого не сводит, дорогу не строит и деньги не считает. Скинуться на бензин — если так договорились; это между вами. Короткая версия — в <a href="${faq}">вопросах</a>. <a href="${hiking}">Поход с друзьями</a> пользуется той же заметкой о подвозе, когда до начала тропы ещё ехать.`,
+          `До старта часто ещё ехать. Подвоз — это доехать одной машиной тем, кто и так туда собирался, а не сервис попуток, и велосипедам нужно место на багажнике. Кто может взять пассажиров или кому нужно место, добавляет к своему плану <strong>подвоз</strong>: из какого района выезжает, сколько мест и заметку. Место под велосипед — не отдельный счётчик. Напиши его в этой заметке, например что в машине есть багажник на два велосипеда. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов, без заметки. ToGethered никого не сводит, дорогу не строит и деньги не считает. Скинуться на бензин — если так договорились; это между вами. Короткая версия — в <a href="${faq}">вопросах</a>. <a href="${hiking}">Поход с друзьями</a> пользуется той же заметкой о подвозе, когда до начала тропы ещё ехать, и <a href="${trailRunning}">трейлраннинг с компанией</a> — тоже.`,
         ],
       },
       {
@@ -1296,6 +1301,258 @@ function gravelGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'ToGethered строит маршрут или следит, безопасен ли заезд?',
         a: 'Нет. Маршрут, который у вас уже есть, вы отдаёте сами, официальный прогноз и правила дороги смотрите там, где едете, а «едем / не едем» решает компания. Бот показывает, кто скорее всего приедет. Подвоз, в том числе место на багажнике, — заметка в плане. На карточке в группе — сколько предложений подвезти и сколько запросов, без этой заметки. Это не инструмент безопасности и не навигатор.',
+      },
+    ],
+  };
+}
+
+function trailGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const gravel = localeHref(locale, '/activities/gravel-cycling/');
+  const bot = SITE.botUrl;
+  const countryside =
+    'https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors';
+  const metOffice = 'https://www.metoffice.gov.uk/';
+  const mountain = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
+  const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
+  const hydromet = 'https://meteoinfo.ru/';
+
+  return {
+    openingHtml: `<strong>A trail running group</strong> is a loose group of friends who run the same trail loop on a regular day — a weekly trail run group, with no club and no fixed list of who must come. A <strong>no-drop loop</strong> is that run when the group waits at agreed points, so a slower runner is not left to find the way alone. ToGethered keeps the loop going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the trailhead is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see the running group attendance without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a> and a <a href="${gravel}">group gravel ride</a> are the neighbouring guides.`,
+    followUp: [
+      'The run usually fades in the chat, not on the trail. Someone asks who is in, a few people say yes, a few say they will see how they slept, and by the evening before nobody knows whether to set the alarm or drive to the trailhead.',
+      'What follows is how to organise a trail running group on its own: finding runners without spam, a standing trailhead, distance and climb, a minimum, pace and no-drop points, a definite yes against a maybe, lifts that keep home addresses out of the chat, and a short reminder you can paste. The bot is there when you want that attendance on a card instead of in the thread.',
+    ],
+    sectionsHeading: 'How to organise a trail running group',
+    sections: [
+      {
+        heading: 'Finding runners, without the spam',
+        paragraphs: [
+          'How to start a running group, when the running is on trails, is one chat you already have and a slot that stays put. Begin with people who already run with you, or who would actually set an alarm. Say the weekday, the start time and the kind of loop, and ask who wants that as a standing thing. One message in that chat is enough.',
+          'Keeping the group open is not the same as posting the call into every other chat you can find. Unrelated groups mute that, and a stranger’s chat is not a noticeboard. A new runner joins because the trailhead and the time stay the same, or because someone already in the group brings a friend. Do not publish a real group’s member list, a private chat link, or a home address on a public page.',
+          `ToGethered does not send invitations, and it does not message people who have not chosen to follow the trailhead. There is no guest list to maintain. Someone who follows the trailhead can post their own intent. A public <strong>spot-day</strong> — everyone’s intents for that trailhead on that date — shows how many people are coming, not their names, to a visitor who is not signed in. Posting an intent, or following the trailhead, needs an account. The <a href="${faq}">questions</a> explain why.`,
+        ],
+      },
+      {
+        heading: 'A regular trailhead, distance, elevation and start time',
+        paragraphs: [
+          'Agree the same weekday and the same start time before you argue about a new loop. A weekday dawn suits a short loop the group already knows. A Saturday morning suits a longer one. Fortnightly works if diaries are tight. The trailhead has to be obvious to someone who has not been before, and it has to be public. “The car park the loop already starts from” is the shape of it. In any chat you might forward, that general name is enough. Do not publish a private address, a gate code, or a real group’s home loop on a public page.',
+          'State the distance and the elevation — the climb, in metres — in the same breath as the time, so people can self-select before they set an alarm. “About the distance we usually run, with the usual climb” is enough when the loop is one you already share. A faster or hillier day can wait for another week. Saying it is how the right people turn up.',
+          `In ToGethered that trailhead is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually run, and they hear when someone posts a plan. Nobody has to create a new event each week.`,
+          `Once a Telegram running group is bound to that one trailhead, <code>/date</code> posts or refreshes a live card for the day you run. The day is resolved in UTC (Coordinated Universal Time), not in local time. The <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not check the weather, store a loop, set a minimum, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s run to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+          'If the group already has a route file, share it as a link in the chat. GPX (GPS Exchange Format) is a common file for a route recorded with GPS (the Global Positioning System). A page on a service you already use is the other usual shape. “The loop we already run”, plus the link, is enough. Do not paste a private track, a gate code, or a real group’s home loop onto a public page. ToGethered does not plan the loop, host the file, or show a map. You can put the same link in the note on your plan — a short clarification stored with that plan. The live group card does not show the note. The link people will open still belongs in the chat.',
+        ],
+      },
+      {
+        heading: 'A minimum, pace groups, and where a no-drop loop waits',
+        paragraphs: [
+          'Agree the smallest number that makes the run worth doing, before anyone sets an alarm. For a social dawn loop, two is a common floor, so nobody is out alone on a trail they do not know. A longer loop with more climb can wait for three. That number is the group’s. ToGethered does not set it, and the card will not cancel the run when you are short. Count a yes toward the minimum. Likely is a leaning yes, not a definite one. A maybe is still deciding.',
+          'Say the pace in plain language, in the same message as the distance and the climb. A conversational pace is one where people can still talk. A steadier effort is a different run, and someone who wants that can sit this one out. If you run as more than one pace group, say so: the groups can split after the start and meet again at the next point you named.',
+          'A no-drop trail run waits. Name the regroup points in advance, in general terms — “the junction the loop already uses”, “the gate the group already stops at” — not a street address, and not a real group’s real stop on a public page. A slower runner should not be left to navigate an unfamiliar trail alone. Write the choice in the chat, and say who is keeping an eye on the back. ToGethered does not wait for runners, split the group, or call anyone dropped.',
+        ],
+      },
+      {
+        heading: 'Definite, likely and maybe',
+        paragraphs: [
+          `A yes is definite: you are coming. A maybe is not a polite yes, and it is not a promise to be at the trailhead. People who decide when they see how they slept, or when they see the forecast, should say maybe, not yes. Likely sits between them. ToGethered uses five levels — no, unlikely, maybe, likely, yes — because “I’ll come if the morning is dry” is real information. Only maybe, likely and yes notify people following the trailhead; no and unlikely stay quiet. Change your mind when you know more. That is expected, not rude. The <a href="${faq}">questions</a> cover the scale.`,
+          'Pick a time when you will look at the forecast and the likely numbers and decide. For a Thursday dawn run, Wednesday evening is a common choice: people can still change the morning. A short local loop with nothing booked can wait until that morning. If you have paid for a minibus or a car park, set the cut-off early enough to cancel on the terms you agreed with whoever you paid. Those terms are theirs. This page cannot state them.',
+          'ToGethered does not read the forecast and does not cancel the run. Before the cut-off, check the official weather for where you are running, and open the spot-day or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “4 going (1 likely) · 2 maybe”. Those figures describe the card, not a real group. Agree in advance whether maybes count toward your minimum, and who will say so in the chat if the run is off. The bot does not set that rule. One line to the people who said maybe is enough. Do not hold the run open for a maybe that was never going to become a yes. If the run later becomes a booked trip people must commit to, that is the RSVP.express handoff already on this page. A regular informal loop does not need a firm guest list.',
+        ],
+      },
+      {
+        heading: 'Lifts to the trailhead, without a home address',
+        paragraphs: [
+          `Trailheads are often a drive from where people live, and the early bus has not started. A lift — a car for people who were already going, not a ride-share service — is a common way an informal group gets there. Someone who can offer seats, or who needs a ride, adds a <strong>lift</strong> on their intent: which area they are leaving from, how many seats, and a note. An area is the side of town, not a house. Do not put a home address, a house postcode, or a gate code in the group chat or on a public page. The group card shows lift counts only: how many offers and how many needs, not the note and not an address. ToGethered does not pair people, plan the drive, or handle money. Chip in for fuel if that is your arrangement; it stays between you. The <a href="${faq}">questions</a> have the short version. A <a href="${hiking}">group hike</a> and a <a href="${gravel}">group gravel ride</a> use the same lift note when the start is a drive away.`,
+        ],
+      },
+      {
+        heading: 'A reminder the evening before',
+        paragraphs: [
+          `The organiser’s chase is the part that burns out. A simple reminder is one short line in the chat the group already uses, the evening before, with the trailhead, the start time, the distance and the cut-off. ToGethered does not send that line, and it does not run a scheduled reminder. It also does not read the thread and decide who still needs a nudge. What is live is the follow: people who follow the trailhead hear when someone posts maybe, likely or yes, and they can limit that to the weekdays they actually run. No and unlikely stay quiet. The card does not chase replies.`,
+          `If the person who usually writes the line is away, anyone who follows the trailhead can still post an intent and open the spot-day. That is the point of a <a href="${howItWorks}">recurring meetup without an organiser</a>. The headcount is already outside the thread, on the card, for anyone in the group to read.`,
+        ],
+      },
+      {
+        heading: 'A message for the trail running group chat',
+        paragraphs: [
+          'The trail running group chat still needs one short line when you want a nudge where people already look. This is an illustration, not a real group or a real trailhead:',
+        ],
+        template: {
+          text: 'Thursday trail run — who’s in?\n06:30 at the car park the loop already starts from.\nAbout our usual distance and climb. Conversational pace. No-drop: we wait at the regroups.\nRoute link in this chat.\nReply by Wednesday 18:00: yes / maybe / no.\nYes means you are coming. Maybe means you will decide on sleep or the forecast.\nSay if you can offer a lift or need one, and which area you leave from — not a home address.',
+        },
+      },
+      {
+        heading: 'Paste it into the chat you already use',
+        paragraphs: [
+          'ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you. Paste the line into the chat the group already uses. Say the cut-off in the first message. If the run is off, say so in that same chat, early enough that people can change the morning.',
+        ],
+      },
+      {
+        heading: 'What each runner brings',
+        paragraphs: [
+          'Agree in the chat what each person brings for this loop: water, a layer for wind or rain, and shoes you already trust on mud. If it will still be dark at the start, bring a torch. If one person is carrying a small first-aid kit for the group, or has the route on a watch, name that once so it is not left at home. ToGethered does not build a kit list and does not check what anyone packed. What a harder day needs on top of that depends on the loop and the forecast. That sits with the official advice below, not in the bot.',
+        ],
+      },
+      {
+        heading: 'Check the official advice',
+        paragraphs: [
+          `Before you leave, check the official weather and the access rules for where you are running. In England and Wales, the <a href="${countryside}" rel="noopener">Countryside Code</a> is the public note on sharing paths, leaving gates as you find them, and not blocking a gateway when you park. In the United Kingdom, the <a href="${metOffice}" rel="noopener">Met Office</a> publishes the forecast, and its <a href="${mountain}" rel="noopener">mountain forecast</a> is the specialist one when the loop is on a hill. In a national park in the United States, the <a href="${nps}" rel="noopener">National Park Service Hike Smart</a> page is the public note on trail hazards; a park can also publish its own rule about running, so check that park. In Russia, the <a href="${hydromet}" rel="noopener">Hydrometeorological Center of Russia</a> publishes the forecast. Those pages are theirs. ToGethered does not check the weather, the loop, or your kit, and it will not navigate you. It is not a safety or navigation tool.`,
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How do you organise a trail running group?',
+        a: 'Agree one weekday, one start time and one public trailhead. Say the distance, the climb and the pace so people can decide, and whether the run is no-drop. Each person posts an intent in ToGethered — how likely they are to be there — and you read the spot-day before a cut-off you agreed. The Telegram bot can show that on a group card. It does not set the minimum or send a reminder.',
+      },
+      {
+        q: 'How do you find runners for a weekly trail run group without spamming chats?',
+        a: 'Start with people who already run, in one chat you already have. A new person joins because the trailhead and the time stay put, or because someone brings a friend. ToGethered does not send invitations and does not message people who have not followed the trailhead. Do not paste the same call into unrelated groups.',
+      },
+      {
+        q: 'What is a no-drop trail run?',
+        a: 'A no-drop trail run waits at regroup points you named in advance, so a slower runner is not left to find the way alone. Pace groups can split and meet at the next point. That is a group agreement. ToGethered does not enforce it.',
+      },
+      {
+        q: 'How should running group attendance treat a maybe?',
+        a: 'Treat a yes as definite and a maybe as uncertain. Likely sits between them and is not the same as a yes. People waiting on sleep or the forecast should say maybe, then update it. On the group card, going is yes and likely together, and maybe is counted on its own. Decide before the cut-off whether maybes count toward your minimum.',
+      },
+      {
+        q: 'Does ToGethered remind people, share addresses, or navigate the loop?',
+        a: 'No. You paste a short reminder into the chat you already use. People who follow the trailhead hear when someone posts maybe, likely or yes. A lift is an area and a seat count on your plan. The group card shows how many lifts are offered and how many people need one, not a home address. ToGethered does not check the weather or the route. It is not a safety or navigation tool.',
+      },
+    ],
+  };
+}
+
+function trailGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const gravel = localeHref(locale, '/activities/gravel-cycling/');
+  const bot = SITE.botUrl;
+  const countryside =
+    'https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors';
+  const metOffice = 'https://www.metoffice.gov.uk/';
+  const mountain = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
+  const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
+  const hydromet = 'https://meteoinfo.ru/';
+
+  return {
+    openingHtml: `<strong>Трейлраннинг с компанией</strong> — это когда свободная компания бегает один и тот же круг по тропе в постоянный день: еженедельная группа, без клуба и без твёрдого списка, кто обязан прийти. <strong>Круг без отрыва</strong> (no-drop) — это такая пробежка, где группа ждёт на заранее названных точках, и тот, кто медленнее, не остаётся один искать тропу. Собрать группу на трейлраннинг сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> <a href="${bot}">@ToGetheredBot</a>: старт — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и явку группы видно без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a> и <a href="${gravel}">групповой гравел-заезд</a>.`,
+    followUp: [
+      'Обычно такой выход затихает не на тропе, а в чате. Кто-то пишет «кто бежит в четверг?», несколько человек отвечают «да», несколько — «посмотрю, как посплю», и к вечеру накануне никто не знает, ставить ли будильник и ехать ли к началу тропы.',
+      'Ниже — как собрать группу на трейлраннинг на практике: где найти людей и не спамить, постоянный старт, дистанция и набор высоты, минимум, темп и точки, где ждёте, «точно» и «может быть», подвоз без домашнего адреса и короткое напоминание, которое можно скопировать. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.',
+    ],
+    sectionsHeading: 'Как собрать группу на трейлраннинг',
+    sections: [
+      {
+        heading: 'Где найти людей и не спамить чаты',
+        paragraphs: [
+          'Собрать беговую компанию на тропе — это один чат, который уже есть, и слот, который не прыгает. Начни с тех, кто и так бегает с тобой или реально поставит будильник. Напиши день, время старта и какой это круг, и спроси, кому это нужно каждую неделю. Одного сообщения в этом чате достаточно.',
+          'Открытая компания — это не объявление в каждом чужом чате, до которого дотягивается рука. Такие сообщения глушат, а чужой чат — не доска объявлений. Новый человек приходит, потому что старт и время стоят на месте, или потому что кто-то из своих привёл друга. Не публикуй на открытой странице список участников настоящей компании, ссылку на закрытый чат или домашний адрес.',
+          `ToGethered приглашений не рассылает и не пишет тем, кто сам не подписался на старт. Списка гостей тут нет. Кто подписан на старт, может опубликовать свой план. Публичный <strong>день на месте</strong> — все планы на этот старт в эту дату — без входа показывает, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться, аккаунт нужен. Почему — в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+      {
+        heading: 'Постоянный старт, дистанция, набор высоты и время',
+        paragraphs: [
+          'Сначала договоритесь об одном и том же дне недели и одном и том же времени старта — новый круг можно выбрать, когда уже ясно, кто бежит. Рассвет в будний день подходит короткому кругу, который компания и так знает. Субботнее утро — более длинному. Раз в две недели тоже нормально, если недели плотные. Старт должен быть понятен тому, кто там ещё не был, и стоять на виду. «Парковка, с которой наш круг и так начинается» — такого названия достаточно. В чате, который могут переслать, хватит этого общего названия. Не публикуйте частный адрес или код от калитки и не ставьте на открытую страницу настоящую компанию вместе с её кругом.',
+          'Дистанцию и набор высоты — подъём, в метрах — напишите вместе со временем, чтобы люди сами решили, их это утро или нет, до будильника. «Примерно наша обычная дистанция и обычный набор» — этого достаточно, если круг уже общий. День побыстрее или покруче может подождать до другой недели. Именно поэтому это пишут заранее.',
+          `В ToGethered этот старт — <a href="${spots}">место</a>: кто-то добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался, могут ограничить подписку днями, когда реально бегают, и узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно.`,
+          `Когда беговая группа в Telegram привязана к этому одному старту, команда <code>/date</code> публикует или обновляет живую карточку на день пробежки. День считается по UTC (всемирное координированное время), а не по местному. Точные слова команды — в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка погоду не смотрит, круг не хранит, минимум не задаёт и ответы не выпрашивает. Кнопки I’m going и Maybe ответ не сохраняют: они открывают личный чат, и план появится, только если ты сам дойдёшь до конца шага через <code>/togethered</code> или <code>/menu</code>. Когда место добавлено, бот может предложить ссылку на сегодняшнюю или завтрашнюю пробежку — её можно вставить в чат. Без входа видно число, а не имена.`,
+          'Если у компании уже есть файл маршрута, поделитесь ссылкой в чате. GPX (GPS Exchange Format, формат обмена GPS) — обычный файл маршрута, записанного с GPS (глобальная система позиционирования). Другой привычный вид — страница сервиса, которым вы и так пользуетесь. «Круг, который мы и так бегаем», плюс ссылка — этого достаточно. Не выкладывайте на открытую страницу закрытую тропу или код от калитки и не привязывайте настоящую компанию к её настоящему кругу. ToGethered круг не строит, файл не хранит и карту не показывает. Ту же ссылку можно дописать в заметку к своему плану — короткое пояснение, которое лежит вместе с планом. Живая карточка в группе эту заметку не показывает. Ссылку, по которой откроют круг, всё равно оставьте в чате.',
+        ],
+      },
+      {
+        heading: 'Минимум, темп и где ждёт круг без отрыва',
+        paragraphs: [
+          'Договоритесь о наименьшем числе, ради которого ещё стоит выходить, — до того, как кто-то поставит будильник. Для спокойного круга на рассвете часто хватает двоих: так никто не остаётся один на тропе, которую не знает. Более длинный круг с большим набором может подождать троих. Это число задаёт компания. ToGethered его не задаёт, и карточка не отменит пробежку, если людей меньше. В минимум входит «точно». «Скорее всего» — это склонность прийти, а не твёрдое «да». «Может быть» — человек ещё решает.',
+          'Темп напишите обычными словами, в том же сообщении, что дистанцию и набор. Разговорный темп — тот, на котором ещё можно говорить. Более быстрый темп — другая пробежка, и кто хочет именно его, может в этот раз не выходить. Если бежите несколькими темповыми группами, так и напишите: после старта можно разделиться и снова встретиться в следующей точке, которую назвали заранее.',
+          'Пробежка без отрыва (no-drop) ждёт. Точки, где собираетесь снова, назовите заранее и общо — «развилка, которую круг и так использует», «калитка, у которой вы и так останавливаетесь», — не адресом улицы и не настоящей остановкой настоящей компании на открытой странице. Тот, кто медленнее, не должен остаться один разбираться с незнакомой тропой. Выбор напишите в чат и напишите, кто смотрит за хвостом. ToGethered никого не ждёт, группу не делит и никого «оторванным» не объявляет.',
+        ],
+      },
+      {
+        heading: '«Точно», «скорее всего» и «может быть»',
+        paragraphs: [
+          `«Точно» — это твёрдое «да»: ты бежишь. «Может быть» — не вежливое «да» и не обещание стоять у начала тропы. Кто решит, только поняв, как поспал, или только увидев прогноз, так и пишет: «может быть», а не «точно». «Скорее всего» — между ними. В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — потому что «приду, если утро будет сухое» — настоящая информация. Только «может быть», «скорее всего» и «точно» уведомляют тех, кто подписан на старт; «нет» и «вряд ли» остаются тихими. Передумать, когда уже ясно, — нормально, а не невежливо. Шкала разобрана в <a href="${faq}">вопросах</a>.`,
+          'Выберите момент, когда вы смотрите прогноз и вероятное число и решаете. Для четвергового рассвета часто берут вечер среды: утро ещё можно переиграть. Короткий круг рядом с домом, без оплаты, может подождать до самого утра. Если вы уже заплатили за микроавтобус или парковку, поставьте точку достаточно рано, чтобы успеть отменить на тех условиях, о которых вы договорились с тем, кому платили. Эти условия — их, и эта страница их не формулирует.',
+          'ToGethered прогноз не читает и пробежку за вас не отменяет. До этой точки посмотри официальную погоду там, куда бежишь, и открой день на месте или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «4 going (1 likely) · 2 maybe». Эти цифры описывают карточку, а не настоящую компанию. Заранее решите, входит ли «может быть» в ваше число и кто напишет в чат, если пробежки не будет. Это правило бот не задаёт. До решения хватит одной реплики тем, кто ответил «может быть». Не откладывай выход в надежде, что «может быть» в последнюю минуту станет «точно». Если пробежка позже станет поездкой, куда нужно твёрдо записаться, для этого уже есть переход к RSVP.express — он показан на этой странице. Регулярному кругу с компанией твёрдый список гостей не нужен.',
+        ],
+      },
+      {
+        heading: 'Подвоз до начала тропы — без домашнего адреса',
+        paragraphs: [
+          `До начала тропы часто ещё ехать, а ранний автобус ещё не ходит. Подвоз — это доехать одной машиной тем, кто и так туда собирался, а не сервис попуток. Кто может взять пассажиров или кому нужно место, добавляет к своему плану <strong>подвоз</strong>: из какого района выезжает, сколько мест и заметку. Район — это сторона города, не дом. Не пишите в групповой чат и не ставьте на открытую страницу домашний адрес, почтовый индекс дома или код от калитки. На карточке в группе — только счёт: сколько предложений подвезти и сколько запросов, без заметки и без адреса. ToGethered никого не сводит, дорогу не строит и деньги не считает. Скинуться на бензин — если так договорились; это между вами. Короткая версия — в <a href="${faq}">вопросах</a>. Той же заметкой пользуются <a href="${hiking}">поход с друзьями</a> и <a href="${gravel}">групповой гравел-заезд</a>, когда до старта ещё ехать.`,
+        ],
+      },
+      {
+        heading: 'Напоминание накануне',
+        paragraphs: [
+          'Выгорает обычно тот, кто всех догоняет сообщениями. Простое напоминание — одна короткая реплика в чате, которым компания уже пользуется, вечером накануне: старт, время, дистанция и крайний срок. ToGethered эту реплику не отправляет и по расписанию никого не будит. Переписку он не читает и сам не решает, кого ещё надо толкнуть. Что уже работает — подписка: те, кто подписан на старт, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно», и могут ограничить это днями, когда реально бегают. «Нет» и «вряд ли» остаются тихими. Карточка ответы не выпрашивает.',
+          `Если тот, кто обычно пишет эту реплику, в отъезде, план может опубликовать любой, кто подписан на старт, и открыть день на месте. В этом смысл <a href="${howItWorks}">регулярной встречи без организатора</a>. Сколько вас будет, уже лежит не в переписке, а на карточке — её может прочитать любой в группе.`,
+        ],
+      },
+      {
+        heading: 'Сообщение в чат',
+        paragraphs: [
+          'Если в чате, где вы и так собираете четверговый трейл, нужна короткая реплика — пусть она будет короткой. Это пример, а не настоящая компания и не настоящее начало тропы:',
+        ],
+        template: {
+          text: 'Четверговый трейл — кто бежит?\n06:30, парковка, с которой наш круг и так начинается.\nПримерно наша обычная дистанция и набор. Темп, на котором ещё можно разговаривать. Без отрыва: ждём на точках сбора.\nСсылка на маршрут — в этом чате.\nОтветьте, пожалуйста, до среды 18:00: точно / может быть / нет.\n«Точно» значит: я бегу. «Может быть» значит: решу по сну или по прогнозу.\nНапишите, если можете подвезти или вам нужно место, и из какого района выезжаете — не домашний адрес.',
+        },
+      },
+      {
+        heading: 'Вставь текст в чат, который уже есть',
+        paragraphs: [
+          'Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит. Вставь текст в тот чат, которым компания уже пользуется. Крайний срок поставь уже в первом сообщении. Если пробежки не будет, напиши об этом в том же чате, пока утро ещё можно переиграть.',
+        ],
+      },
+      {
+        heading: 'Что берёт каждый',
+        paragraphs: [
+          'В чате договоритесь, что каждый берёт на этот круг сам: воду, слой от ветра или дождя и обувь, которой уже доверяешь на грязи. Если на старте ещё темно — бери фонарь. Если небольшую аптечку на компанию или маршрут на часах везёт один человек, напишите это один раз, чтобы это не осталось дома. ToGethered список вещей не составляет и не проверяет, что у кого в рюкзаке. Что нужно сверх этого на более серьёзный день, зависит от круга и прогноза. Это уже официальные советы ниже, а не функция бота.',
+        ],
+      },
+      {
+        heading: 'Официальный прогноз и правила',
+        paragraphs: [
+          `Перед выходом смотри официальный прогноз и правила доступа там, куда бежишь. Для Англии и Уэльса публичная заметка о том, как делить тропы, оставлять калитки как нашёл и не перекрывать въезд парковкой, — это <a href="${countryside}" rel="noopener">Countryside Code</a>. Прогноз по Великобритании есть у <a href="${metOffice}" rel="noopener">Met Office</a>, а если круг идёт по холмам — горный прогноз на <a href="${mountain}" rel="noopener">отдельной странице</a>. Для национальных парков Соединённых Штатов National Park Service публикует <a href="${nps}" rel="noopener">Hike Smart</a> — заметку об опасностях на тропе; у парка может быть и своё правило про бег, его тоже стоит открыть. По России прогноз публикует <a href="${hydromet}" rel="noopener">Гидрометцентр России</a>. Это их страницы. ToGethered погоду не читает, круг не ведёт и снаряжение не проверяет. По тропе он тебя не проведёт. Это не инструмент безопасности и не навигатор.`,
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Как собрать группу на трейлраннинг?',
+        a: 'Оставьте один день недели, одно время старта и одну публичную точку старта. Напишите дистанцию, набор высоты и темп, чтобы люди сами решили, и бежите ли вы без отрыва. Каждый публикует в ToGethered план — насколько вероятно, что придёт, — а до заранее выбранного срока вы смотрите день на месте. Карточка в Telegram-группе может показать это число. Минимум бот не задаёт и напоминание не рассылает.',
+      },
+      {
+        q: 'Как найти людей на еженедельный трейл и не спамить чужие чаты?',
+        a: 'Начни с тех, кто уже бегает, в одном чате, который уже есть. Новый человек приходит, потому что старт и время стоят на месте, или потому что кто-то привёл друга. ToGethered приглашений не шлёт и не пишет тем, кто не подписан на старт. Одно и то же объявление в чужие чаты вставлять не нужно.',
+      },
+      {
+        q: 'Что такое трейл без отрыва?',
+        a: 'Трейл без отрыва (no-drop) ждёт на точках, которые назвали заранее, чтобы тот, кто медленнее, не остался один искать тропу. Темповые группы могут разделиться и встретиться на следующей точке. Это договорённость компании. ToGethered её не применяет.',
+      },
+      {
+        q: 'Как на явке отличить «точно» от «может быть»?',
+        a: '«Точно» — твёрдое «да», «может быть» — неуверенность. «Скорее всего» между ними и это не то же самое, что «точно». Кто ждёт сон или прогноз, отмечает «может быть», а потом обновляет ответ. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно. До выбранного срока решите, входит ли «может быть» в ваше число.',
+      },
+      {
+        q: 'ToGethered напоминает, показывает адреса или ведёт по кругу?',
+        a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на старт, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Подвоз — это район и число мест в плане. На карточке в группе — сколько предложений подвезти и сколько запросов, без домашнего адреса. Погоду и маршрут бот не проверяет. Это не инструмент безопасности и не навигатор.',
       },
     ],
   };
