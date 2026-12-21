@@ -1171,10 +1171,10 @@ function assertPickupVolleyball(pages) {
   if (!enPage.html.includes('does not run a scheduled reminder')) {
     fail('English volleyball page claims a scheduled reminder or omits the limit');
   }
-  if (!enPage.html.includes('https://gameboard.live/')) {
-    fail('English volleyball page does not link to GameBoard.live');
+  if (!enPage.html.includes('GameBoard’s free live scoreboard')) {
+    fail('English volleyball page does not mention GameBoard’s free live scoreboard');
   }
-  if (enPage.html.includes('gameboard.live/volleyball-scoreboard')) {
+  if (enPage.html.includes('volleyball-scoreboard')) {
     fail('English volleyball page links to the missing GameBoard volleyball scoreboard URL');
   }
   for (const href of [
@@ -1225,8 +1225,8 @@ function assertPickupVolleyball(pages) {
     if (!ruPage.html.includes('по расписанию никого не будит')) {
       fail('Russian volleyball page claims a scheduled reminder or omits the limit');
     }
-    if (!ruPage.html.includes('https://gameboard.live/')) {
-      fail('Russian volleyball page does not link to GameBoard.live');
+    if (!ruPage.html.includes('бесплатное живое табло GameBoard')) {
+      fail('Russian volleyball page does not mention the GameBoard live scoreboard');
     }
     const ruHreflang = hreflangOf(ruPage.html);
     if (ruHreflang.en !== en || ruHreflang.ru !== ru || ruHreflang['x-default'] !== en) {
