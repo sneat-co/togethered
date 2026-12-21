@@ -116,6 +116,13 @@
  *     dateModified   2026-12-18T10:47:30Z  add18664c827c697c4c4e6e3800a81414a372241
  *                    (committer 2026-12-18T10:47:30Z). The short promo became
  *                    the trail running group guide.
+ *
+ *   Volleyball (/en/activities/volleyball/ and /ru/activities/volleyball/)
+ *     datePublished  2026-12-21T10:37:50Z  66e42cbafabbd3664036db4f551e4cf54d079a7b
+ *                    (committer 2026-12-21T10:37:50Z). First ship of this URL.
+ *                    Both locales land together. If a squash onto main changes
+ *                    the committer timestamp, move both dates to that instant.
+ *     dateModified   same instant as datePublished.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
@@ -127,6 +134,7 @@ const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
 const MODIFIED_TRAIL = '2026-12-18T10:47:30Z';
+const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -174,6 +182,10 @@ export const GUIDE_PAGES = {
   '/activities/trail-running/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_TRAIL),
     ru: localeDates(PUBLISHED_RU, MODIFIED_TRAIL),
+  },
+  '/activities/volleyball/': {
+    en: localeDates(PUBLISHED_VOLLEYBALL, PUBLISHED_VOLLEYBALL),
+    ru: localeDates(PUBLISHED_VOLLEYBALL, PUBLISHED_VOLLEYBALL),
   },
 };
 
