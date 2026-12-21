@@ -118,9 +118,10 @@
  *                    the trail running group guide.
  *
  *   Volleyball (/en/activities/volleyball/ and /ru/activities/volleyball/)
- *     datePublished  first ship of this URL. Both locales land together.
- *                    If a squash onto main changes the committer timestamp,
- *                    move both dates to that instant.
+ *     datePublished  2026-12-21T10:37:50Z  66e42cbafabbd3664036db4f551e4cf54d079a7b
+ *                    (committer 2026-12-21T10:37:50Z). First ship of this URL.
+ *                    Both locales land together. If a squash onto main changes
+ *                    the committer timestamp, move both dates to that instant.
  *     dateModified   same instant as datePublished.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
@@ -133,7 +134,7 @@ const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
 const MODIFIED_TRAIL = '2026-12-18T10:47:30Z';
-const PUBLISHED_VOLLEYBALL = '2026-12-21T12:00:00Z';
+const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
