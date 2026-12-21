@@ -56,6 +56,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   if (slug === 'trail-running') {
     return locale === 'ru' ? trailGuideRu(locale) : trailGuideEn(locale);
   }
+  if (slug === 'volleyball') {
+    return locale === 'ru' ? volleyballGuideRu(locale) : volleyballGuideEn(locale);
+  }
   return undefined;
 }
 
@@ -457,7 +460,7 @@ function footballGuideEn(locale: LangCode): ActivityGuide {
     openingHtml: `<strong>Pickup football</strong> is an informal game where whoever turns up plays, with no fixed team or league. ToGethered keeps that weekly kickabout — often a 5-a-side — going today in a free <a href="${chatBots}">Telegram bot</a>: the usual pitch is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the casual football group can see the likely headcount without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, a free <a href="${tool}">pickup game message</a> for the football group chat, and the other <a href="${activities}">activities</a>.`,
     followUp: [
       'The game usually fades in the chat, not on the pitch. Someone asks who is in, a few people say yes, a few say maybe, and by kick-off nobody knows whether to book the cage or stay home.',
-      `The same headcount question shows up for <a href="${basketball}">pickup basketball</a> and <a href="${hockey}">hockey</a>. What follows is the practical version for a casual football group: how many players, a standing pitch, a message you can copy, a cut-off, and who brings the ball. Those steps are useful on their own. The bot is there when you want the headcount to live outside the thread.`,
+      `The same headcount question shows up for <a href="${basketball}">pickup basketball</a>, <a href="${localeHref(locale, '/activities/volleyball/')}">pickup volleyball</a> and <a href="${hockey}">hockey</a>. What follows is the practical version for a casual football group: how many players, a standing pitch, a message you can copy, a cut-off, and who brings the ball. Those steps are useful on their own. The bot is there when you want the headcount to live outside the thread.`,
     ],
     sectionsHeading: 'How to keep a weekly pickup football game going',
     sections: [
@@ -556,7 +559,7 @@ function footballGuideRu(locale: LangCode): ActivityGuide {
     openingHtml: `<strong>Дворовый футбол</strong> — это неформальная игра, где играют те, кто пришёл: постоянного состава и лиги нет. Собрать команду на мини-футбол каждую неделю сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered: привычная площадка — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, сколько нас скорее всего будет, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой, бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a>, если текст ты по-прежнему пишешь сам, и остальные <a href="${activities}">занятия</a>.`,
     followUp: [
       'Обычно такой сбор затихает не на поле, а в чате. Кто-то пишет «кто будет в четверг?», несколько человек отвечают «да», несколько — «может быть», и к игре никто не знает, бронировать площадку или остаться дома.',
-      `Тот же вопрос с явкой есть у <a href="${basketball}">дворового баскетбола</a> и <a href="${hockey}">хоккея</a>. Ниже — практическая версия для дворового футбола: сколько игроков, постоянная площадка, сообщение, которое можно скопировать, точка решения и кто несёт мяч. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
+      `Тот же вопрос с явкой есть у <a href="${basketball}">дворового баскетбола</a>, <a href="${localeHref(locale, '/activities/volleyball/')}">дворового волейбола</a> и <a href="${hockey}">хоккея</a>. Ниже — практическая версия для дворового футбола: сколько игроков, постоянная площадка, сообщение, которое можно скопировать, точка решения и кто несёт мяч. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
     ],
     sectionsHeading: 'Как каждую неделю собирать команду на мини-футбол',
     sections: [
@@ -656,7 +659,7 @@ function basketballGuideEn(locale: LangCode): ActivityGuide {
     followUp: [
       'Pickup basketball lives or dies on headcount. Four people at the court is a shootaround; ten is a game. The problem is nobody knows which one they are driving across town for. The weekly aim is to get enough players to the court. Less coordination. More together.',
       'A weekly run fades in the thread, not at the hoop. By late afternoon the yeses, the maybes and the people who never answered are in one pile, and someone still has to decide whether to leave the house.',
-      `The same missing number shows up for <a href="${football}">pickup football</a> and <a href="${hockey}">hockey</a>. What follows is how to organise pickup basketball for a weekly pickup run: how many players, a standing court, a line for the basketball group chat, a cut-off before anyone travels, winners staying on, and who brings the ball. You can use those steps with no account. The bot is how that number sits on a card instead of in the thread.`,
+      `The same missing number shows up for <a href="${football}">pickup football</a>, <a href="${localeHref(locale, '/activities/volleyball/')}">pickup volleyball</a> and <a href="${hockey}">hockey</a>. What follows is how to organise pickup basketball for a weekly pickup run: how many players, a standing court, a line for the basketball group chat, a cut-off before anyone travels, winners staying on, and who brings the ball. You can use those steps with no account. The bot is how that number sits on a card instead of in the thread.`,
     ],
     sectionsHeading: 'How to keep a weekly pickup basketball run going',
     sections: [
@@ -764,7 +767,7 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
     followUp: [
       'Дворовый баскетбол держится на явке. Четверо на площадке — это разминка; десять — уже игра. Беда в том, что никто не знает, ради чего именно едет через весь город. Каждую неделю нужно собрать достаточно игроков на площадку — следите за своей площадкой и решайте, кого подвезти. Смотрите вероятное число до выезда. Меньше суеты. Больше вместе.',
       'Обычно такой сбор рассыпается не на площадке, а в переписке. К вечеру «точно», «может быть» и молчание уже в одной куче, и кто-то всё равно должен решить, выходить ли из дома.',
-      `Тот же вопрос с числом есть у <a href="${football}">дворового футбола</a> и <a href="${hockey}">хоккея</a>. Ниже — как собрать игру в баскетбол, если компания хочет выходить каждую неделю: сколько игроков на всю площадку и на стритбол, постоянный вечер, сообщение в чат, точка «едем / не едем», кто остаётся на кольце и кто несёт мяч. Эти шаги работают и без бота. Бот нужен тогда, когда число хочется открыть на карточке, а не собирать по репликам.`,
+      `Тот же вопрос с числом есть у <a href="${football}">дворового футбола</a>, <a href="${localeHref(locale, '/activities/volleyball/')}">дворового волейбола</a> и <a href="${hockey}">хоккея</a>. Ниже — как собрать игру в баскетбол, если компания хочет выходить каждую неделю: сколько игроков на всю площадку и на стритбол, постоянный вечер, сообщение в чат, точка «едем / не едем», кто остаётся на кольце и кто несёт мяч. Эти шаги работают и без бота. Бот нужен тогда, когда число хочется открыть на карточке, а не собирать по репликам.`,
     ],
     sectionsHeading: 'Как каждую неделю собирать игру в баскетбол',
     sections: [
@@ -1553,6 +1556,244 @@ function trailGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'ToGethered напоминает, показывает адреса или ведёт по кругу?',
         a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на старт, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Подвоз — это район и число мест в плане. На карточке в группе — сколько предложений подвезти и сколько запросов, без домашнего адреса. Погоду и маршрут бот не проверяет. Это не инструмент безопасности и не навигатор.',
+      },
+    ],
+  };
+}
+
+function volleyballGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const tool = localeHref(locale, '/tools/pickup-game-message/');
+  const faq = localeHref(locale, '/faq/');
+  const basketball = localeHref(locale, '/activities/basketball/');
+  const football = localeHref(locale, '/activities/football/');
+  const gameboard = 'https://gameboard.live/';
+
+  return {
+    openingHtml: `<strong>A recurring pickup volleyball group</strong> is a loose group that plays volleyball on a repeating slot, with no club and no fixed roster. <strong>Pickup volleyball</strong> is an informal game where whoever turns up at the net plays, with no league. A <strong>weekly volleyball group</strong> is that same group when the slot is once a week. A <strong>minimum-player threshold</strong>, also called a <strong>quorum</strong>, is the smallest number of players the group will play with, so nobody turns up to an empty court. ToGethered keeps that group going today in a free <a href="${chatBots}">Telegram bot</a>: the usual court is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see the likely headcount without a new poll. <strong>4v4</strong> means four players per side, <strong>6v6</strong> means six players per side, and <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, a free <a href="${tool}">pickup game message</a> for the volleyball group chat, and the other <a href="${activities}">activities</a>.`,
+    followUp: [
+      'The game usually fades in the chat, not at the net. Someone asks who is in, a few people say yes, a few say maybe, and by the evening nobody knows whether to book the gym or stay home.',
+      `The same missing number shows up for <a href="${basketball}">pickup basketball</a> and <a href="${football}">pickup football</a>. What follows is how to organise a regular pickup volleyball group: finding enough players, a repeatable slot and court, a minimum so nobody arrives at an empty net, who is coming, a reminder, and what to do when someone drops at the last minute. Those steps are useful on their own. The bot is there when you want the headcount to live outside the thread.`,
+    ],
+    sectionsHeading: 'How to organise a regular pickup volleyball group',
+    sections: [
+      {
+        heading: 'Finding enough players for 4v4 and 6v6',
+        paragraphs: [
+          'Treat the numbers below as common arrangements among casual groups. They are not a measured average, and the bot does not enforce them. Indoor 6v6 (six players per side) needs twelve people to fill both teams. A common approach is to look for twelve to fourteen, so the game still happens if one or two people drop. Recreational 4v4 (four players per side) needs eight people to fill both sides, and a common approach is to look for eight to ten. Beach or park volleyball is often 4v4, or two a side if that is what the group already plays. Agree the number you will actually play with, including what you do when you are one or two short. Eight to twelve players is the usual range a weekly group aims for: eight fills 4v4, twelve fills 6v6.',
+          'Start with people who already play with you, or who would actually travel to the court. Say the weekday, the time and whether you are aiming for 4v4 or 6v6, and ask who wants that as a standing thing. One message in a chat you already have is enough. Do not publish a real group’s member list, a private chat link, or a home address on a public page. ToGethered does not send invitations, and it does not set that minimum or pick the sides. It shows how likely people are, so you can apply the number you already agreed.',
+        ],
+      },
+      {
+        heading: 'Pick a repeatable slot and a court',
+        paragraphs: [
+          'Agree the same weekday and the same start time before you argue about who brings the ball. Weekly is the usual rhythm for a regular volleyball group; fortnightly works if diaries are tight. There are two kinds of court, and they need different decisions. An indoor gym is booked and paid for: one person holds the slot, and the group settles the cost among themselves. A beach or park net often has no booking: you turn up and share the net with whoever else is there, and weather can still call it off. In any chat you might forward, a general name is enough. “The usual indoor gym” or “the park net” will do. Do not publish a private address, a door code, or a real group’s home gym on a public page.',
+          `In ToGethered that court is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually play, and they hear when someone posts a plan. Nobody has to create a new event each week. You can look at a public spot-day without an account and see how many people are coming, not their names. Posting an intent, or following the court, needs an account — the <a href="${faq}">FAQ</a> explains why.`,
+          `Once a Telegram group is bound to that one court, <code>/date</code> posts or refreshes a live card for the day you play. The day is resolved in UTC (Coordinated Universal Time), not in local time; the <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not set a minimum, pick sides, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s game to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+        ],
+      },
+      {
+        heading: 'Set a minimum-player threshold',
+        paragraphs: [
+          'Agree the smallest number you will play with, and keep that number stable. A common approach: eight before you call it 4v4, twelve before you call it 6v6, and below that only if you have already agreed a smaller game is worth the trip. A walkable park net can use a lower bar than a booked gym across town. The threshold is the group’s. ToGethered does not set it, and the card will not cancel the game when you are short.',
+          'Pick a moment when you will look at the likely numbers and decide. For a Thursday evening game, Wednesday lunchtime is a common choice, because people can still change their plans. A park net with nothing booked can wait until the morning of the game. If you hire a gym, set the cut-off early enough that you can still release it under the terms you agreed with whoever runs the hall. Those terms are theirs. This page cannot state them.',
+          'ToGethered does not cancel the game. Before the cut-off, open the <strong>spot-day</strong> — everyone’s intents for that court on that date — or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “4 going (1 likely) · 2 maybe”. Those figures describe the card, not a real group. Count yes and likely toward your minimum, and decide in advance whether maybes count. If you are short of the number you agreed, say the game is off, or say exactly how many more people you need, or name the smaller game you will play instead.',
+        ],
+      },
+      {
+        heading: 'Track who is coming',
+        paragraphs: [
+          `In the chat you already use, people often reply yes, likely, maybe, or can’t make it. ToGethered uses five levels — no, unlikely, maybe, likely, yes — because “I can come if I leave work on time” is real information. A yes is definite. Likely sits between yes and maybe. A maybe is not a polite yes, and it is not a reserved place on a side. Can’t make it is no or unlikely. Only maybe, likely and yes notify people following the court; no and unlikely stay quiet. Change your mind when you know more. That is expected, not rude. The <a href="${faq}">FAQ</a> covers the scale.`,
+          'Before the cut-off, send a short check to the people who said maybe. One line is enough. Do not hold a gym booking open for a maybe that was never going to become a yes, if your rule was to play only with full sides. If the game later becomes a fixture people must commit to, that is the RSVP.express handoff already on this page. A weekly volleyball group does not need a firm guest list.',
+        ],
+      },
+      {
+        heading: 'Reminders, without a scheduled ping',
+        paragraphs: [
+          `A simple reminder is one short line in the chat the group already uses, the day before, with the court, the start time, the format and the cut-off. ToGethered does not send that line, and it does not run a scheduled reminder. It also does not read the thread and decide who still needs a nudge. What is live is the follow: people who follow the court hear when someone posts maybe, likely or yes, and they can limit that to the weekdays they actually play. No and unlikely stay quiet. The card does not chase replies.`,
+          `If the person who usually writes the line is away, anyone who follows the court can still post an intent and open the spot-day. That is the point of a <a href="${howItWorks}">recurring meetup without an organiser</a>. The headcount is already outside the thread, on the card, for anyone in the group to read.`,
+        ],
+      },
+      {
+        heading: 'When someone drops at the last minute',
+        paragraphs: [
+          'Ask people to change their intent as soon as they know they cannot come, rather than going quiet. A last-minute no is more useful than a yes that never arrives. If you drop below the number you agreed, the common options are: play 4v4 instead of 6v6; play with whoever is there if the group already agreed a smaller game; or call it off in the same chat, early enough that people can change their evening. ToGethered does not pick a substitute, message a reserve list, or call the game off for you. It shows the updated intents, so the group can apply the rule it already wrote down.',
+        ],
+      },
+      {
+        heading: 'A message for the volleyball group chat',
+        paragraphs: [
+          'When you still want a line in the chat you already use, keep it short. This is an illustration, not a real group or a real court:',
+        ],
+        template: {
+          text: 'Who’s in for Thursday?\n19:00 at the usual indoor gym — 6v6 if we have 12; 4v4 if we have 8.\nPlease reply by Wednesday 12:00: yes / likely / maybe / can’t make it.\nUnder 8, we call it off unless we already agreed a smaller game.\nOne of us brings the ball.',
+        },
+      },
+      {
+        heading: 'Paste it, or let the bot hold the headcount',
+        paragraphs: [
+          `A free <a href="${tool}">pickup game message</a> fills in a first call, a reminder, a we’re-short note, or a game-on / game-off line from details you type. It runs in the browser and does not store or send the message. Paste it into the group chat the volleyball group already uses. ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you.`,
+          'Post the message at a time people already expect, and say the cut-off in the first one. If you are short, say how many more you need and which smaller game you will play. If the game is off, say so in the same chat, early enough that people can change their evening.',
+        ],
+      },
+      {
+        heading: 'Sides, the ball, and who books the gym',
+        paragraphs: [
+          'Split sides after people have actually arrived. A common approach is two captains picking in turn, or mixing regulars so the sides stay even. Agree in the chat who brings a ball that is pumped, and who holds any gym booking. ToGethered does not pick sides, book the court, or take payment. A park or beach net needs a meeting point more than a booking — “the net nearest the path”, not a street address.',
+          `If someone is hauling the ball and a bag of kit across town, they can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. The group card shows how many lifts are offered and how many people need one, not the details. ToGethered does not pair people, plan a route, or handle money. The <a href="${faq}">FAQ</a> has the short version.`,
+        ],
+      },
+      {
+        heading: 'Keeping score, once the game is on',
+        paragraphs: [
+          `ToGethered organises the game: the players, the session, and who is coming. If the group wants to keep score on a phone or a court display, they can use <a href="${gameboard}" rel="noopener">GameBoard’s free live scoreboard</a>. GameBoard.live lists a free plan for casual games, with a live scoreboard you run from a phone and a big-screen view for a television or projector. ToGethered does not keep the score.`,
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How many players do you need for pickup volleyball?',
+        a: 'Common practice for 6v6 is six players per side, so twelve people fill both teams. 4v4 is four players per side, so eight fill both sides. A weekly group often looks for eight to twelve, depending on the format. That is a group agreement, not a statistic, and ToGethered does not set the minimum.',
+      },
+      {
+        q: 'How do you organise a regular pickup volleyball group?',
+        a: 'Keep one weekday, one start time and one court — an indoor gym, or a beach or park net. Agree a minimum-player threshold so nobody turns up to an empty court. Each person posts an intent in ToGethered — how likely they are to be there — and you read the spot-day before a cut-off you agreed. The Telegram bot can show that headcount on a group card. It does not book the gym or pick the sides.',
+      },
+      {
+        q: 'What should a volleyball group-chat message say?',
+        a: 'Day, time, a general court name, whether you are aiming for 4v4 or 6v6, how many players you need, and when you will decide. “Who’s in for Thursday?” plus a reply-by time is enough. Say who is bringing the ball.',
+      },
+      {
+        q: 'How should a weekly volleyball group treat a maybe?',
+        a: 'Treat it as uncertain, not as a yes. In ToGethered, maybe notifies people following the court, the same way likely and yes do, and the person can change it later. Can’t make it is no or unlikely. Decide before the cut-off whether maybes count toward your minimum.',
+      },
+      {
+        q: 'Does ToGethered remind people, pick sides, or keep the score?',
+        a: 'No. You paste a short reminder into the chat you already use. People who follow the court hear when someone posts maybe, likely or yes. The group splits sides after people arrive, and one person holds any gym booking. If you want a live score on a phone or a court display, GameBoard.live is the sister product for that. ToGethered organises who is coming.',
+      },
+    ],
+  };
+}
+
+function volleyballGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const tool = localeHref(locale, '/tools/pickup-game-message/');
+  const faq = localeHref(locale, '/faq/');
+  const basketball = localeHref(locale, '/activities/basketball/');
+  const football = localeHref(locale, '/activities/football/');
+  const gameboard = 'https://gameboard.live/';
+
+  return {
+    openingHtml: `<strong>Регулярная дворовая группа по волейболу</strong> — это свободная компания, которая играет в волейбол в повторяющийся слот: клуба и постоянного состава нет. <strong>Дворовый волейбол</strong> — неформальная игра, где играют те, кто пришёл к сетке, без лиги. <strong>Еженедельная группа по волейболу</strong> — та же компания, если слот раз в неделю. <strong>Минимум игроков</strong>, или <strong>кворум</strong>, — наименьшее число людей, при котором компания всё-таки играет, чтобы никто не пришёл к пустой площадке. Собрать такую группу сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered: привычная площадка — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, сколько нас скорее всего будет, без нового опроса. <strong>4 на 4</strong> — по четыре игрока в команде, <strong>6 на 6</strong> — по шесть. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой, бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a>, если текст ты по-прежнему пишешь сам, и остальные <a href="${activities}">занятия</a>.`,
+    followUp: [
+      'Обычно такой сбор затихает не у сетки, а в чате. Кто-то пишет «кто будет в четверг?», несколько человек отвечают «да», несколько — «может быть», и к вечеру никто не знает, бронировать зал или остаться дома.',
+      `Тот же вопрос с числом есть у <a href="${basketball}">дворового баскетбола</a> и <a href="${football}">дворового футбола</a>. Ниже — как собрать регулярную дворовую группу по волейболу: где взять игроков, постоянный слот и площадка, минимум, чтобы никто не пришёл к пустой сетке, кто идёт, напоминание и что делать, если кто-то сорвался в последний момент. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
+    ],
+    sectionsHeading: 'Как собрать регулярную дворовую группу по волейболу',
+    sections: [
+      {
+        heading: 'Сколько игроков нужно на 4 на 4 и на 6 на 6',
+        paragraphs: [
+          'Числа ниже — обычная практика дворовых компаний, а не статистика и не правило, которое применяет бот. В зале 6 на 6 — по шесть человек в команде: двенадцать игроков заполняют обе стороны. Часто зовут двенадцать–четырнадцать, чтобы игра жила, если один-двое не придут. На 4 на 4 — по четыре человека в команде: восьмерых хватает, чтобы заполнить обе стороны, и часто зовут восемь–десять. На пляже или в парке нередко играют 4 на 4 или двое на двое, если компания уже так играет. Договоритесь, при каком числе вы всё-таки играете и что делаете, когда не хватает одного-двух. Восемь–двенадцать игроков — обычный ориентир еженедельной группы: восемь закрывают 4 на 4, двенадцать — 6 на 6.',
+          'Начни с тех, кто уже играет с вами или кто реально поедет на площадку. Напиши день недели, время и целитесь ли вы в 4 на 4 или в 6 на 6, и спроси, кому это подходит как постоянный сбор. Одной реплики в чате, который уже есть, достаточно. Не публикуйте список участников настоящей компании, ссылку на закрытый чат и домашний адрес на открытой странице. ToGethered приглашений не шлёт, этот минимум не задаёт и составы не делит. Он показывает, насколько люди вероятны, чтобы вы применили уже согласованное число.',
+        ],
+      },
+      {
+        heading: 'Постоянный слот и постоянная площадка',
+        paragraphs: [
+          'Сначала договоритесь об одном и том же дне недели и одном и том же времени — кто несёт мяч, можно решить следом. Обычно играют каждую неделю; раз в две недели тоже нормально, если недели плотные. Площадки бывают двух видов, и решения у них разные. Зал бронируют и оплачивают: слот держит один человек, а деньги компания закрывает между собой. Сетка на пляже или в парке часто без брони: пришли и делите её с теми, кто уже там, а погода ещё может всё отменить. В чате, который могут переслать, хватит общего названия: «привычный зал» или «сетка в парке». Не публикуйте частный адрес, код от двери и не ставьте на открытую страницу настоящую компанию вместе с её залом.',
+          `В ToGethered эта площадка — <a href="${spots}">место</a>: кто-то добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался, могут ограничить подписку днями, когда реально играют, и узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно. Публичный день на месте можно открыть без аккаунта: видно, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться на площадку, аккаунт нужен — почему, написано в <a href="${faq}">вопросах</a>.`,
+          `Когда группа в Telegram привязана к этой одной площадке, команда <code>/date</code> публикует или обновляет живую карточку на день игры. День считается по UTC (всемирное координированное время), а не по местному времени; точные слова команды — в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка минимум не задаёт, составы не делит и ответы не выпрашивает. Кнопки I’m going и Maybe ответ не сохраняют: они открывают личный чат, и план появится, только если ты сам дойдёшь до конца шага через <code>/togethered</code> или <code>/menu</code>. Когда место добавлено, бот может предложить ссылку на сегодняшнюю или завтрашнюю игру — её можно вставить в чат. Без входа видно число, а не имена.`,
+        ],
+      },
+      {
+        heading: 'Поставьте минимум игроков',
+        paragraphs: [
+          'Заранее зафиксируйте наименьшее число, при котором вы вообще играете, и не меняйте его каждую неделю. Обычный ориентир: восемь, чтобы назвать это 4 на 4; двенадцать — для 6 на 6; меньше — только если вы уже согласились, что игра поменьше стоит поездки. Сетка в парке, до которой можно дойти пешком, может жить с меньшим порогом, чем арендованный зал через город. Этот порог — ваш. ToGethered его не задаёт, и карточка игру не отменит, если людей не хватает.',
+          'Выберите момент, когда вы смотрите на вероятное число и решаете. Для игры в четверг вечером часто берут обед среды: у людей ещё есть время изменить планы. Сетка в парке без брони может подождать до утра того же дня. Если зал арендуете, поставьте точку достаточно рано, чтобы успеть её отменить на тех условиях, о которых вы договорились с залом. Эти условия — их, и эта страница их не формулирует.',
+          'ToGethered игру не отменяет. До этой точки открой <strong>день на месте</strong> — все планы на эту площадку в эту дату — или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «4 going (1 likely) · 2 maybe». Эти цифры описывают карточку, а не настоящую компанию. К вашему минимуму считайте «точно» и «скорее всего», а входит ли в него «может быть» — решите заранее. Если до согласованного числа не хватает, напишите, что игры не будет, сколько ещё людей нужно, или назовите игру поменьше.',
+        ],
+      },
+      {
+        heading: 'Кто идёт: точно, скорее всего, может быть, не смогу',
+        paragraphs: [
+          `В чате люди часто отвечают «точно», «скорее всего», «может быть» или «не смогу». В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — потому что «приду, если вовремя уйду с работы» — настоящая информация. «Точно» — твёрдое «да». «Скорее всего» между «точно» и «может быть». «Может быть» — это не вежливое «да» и не забронированное место в составе. «Не смогу» — это «нет» или «вряд ли». Только «может быть», «скорее всего» и «точно» уведомляют тех, кто подписан на площадку; «нет» и «вряд ли» остаются тихими. Передумать, когда узнаешь больше, — нормально, а не невежливо. Шкала разобрана в <a href="${faq}">вопросах</a>.`,
+          'До точки «играем / не играем» напиши коротко тем, кто ответил «может быть». Одной реплики достаточно. Не держи бронь зала в надежде, что «может быть» в последнюю минуту станет «точно», если вы договорились играть только полными составами. Если дворовый сбор позже станет игрой, куда нужно твёрдо записаться, для этого уже есть переход к RSVP.express — он показан на этой странице. Еженедельной группе твёрдый список гостей не нужен.',
+        ],
+      },
+      {
+        heading: 'Напоминание, без пинга по расписанию',
+        paragraphs: [
+          'Короткое напоминание — одна реплика в чате, которым компания уже пользуется, накануне: площадка, время, формат и крайний срок. ToGethered эту реплику не отправляет и по расписанию никого не будит. Он также не читает переписку и не решает, кого ещё нужно поторопить. Живое здесь — подписка: те, кто следит за площадкой, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно», и могут ограничить это днями, когда реально играют. «Нет» и «вряд ли» остаются тихими. Карточка ответы не выпрашивает.',
+          `Если тот, кто обычно пишет эту реплику, в отъезде, любой, кто подписан на площадку, всё равно может опубликовать план и открыть день на месте. В этом и смысл <a href="${howItWorks}">регулярных встреч без организатора</a>. Число уже не в переписке, а на карточке — его может открыть любой в группе.`,
+        ],
+      },
+      {
+        heading: 'Если кто-то сорвался в последний момент',
+        paragraphs: [
+          'Попросите менять план, как только ясно, что прийти не получится, а не пропадать. «Нет» в последний момент полезнее, чем «точно», которое так и не пришло. Если вас стало меньше согласованного числа, обычные выходы такие: играть 4 на 4 вместо 6 на 6; играть тем составом, который есть, если компания уже договорилась об игре поменьше; или объявить в том же чате, что игры не будет, пока вечер ещё можно переиграть. ToGethered запасного не ищет, резервный список не ведёт и игру за вас не отменяет. Он показывает обновлённые планы, чтобы компания применила правило, которое уже записала.',
+        ],
+      },
+      {
+        heading: 'Сообщение в волейбольный чат',
+        paragraphs: [
+          'Если короткая реплика в чате, которым вы и так пользуетесь, всё ещё нужна — пусть она будет короткой. Это пример, а не настоящая компания и не настоящая площадка:',
+        ],
+        template: {
+          text: 'Кто будет в четверг?\n19:00 в привычном зале — 6 на 6, если нас 12; 4 на 4, если нас 8.\nОтветьте, пожалуйста, до среды 12:00: точно / скорее всего / может быть / не смогу.\nЕсли меньше восьми — игры не будет, если мы заранее не договорились об игре поменьше.\nМяч берёт кто-то один.',
+        },
+      },
+      {
+        heading: 'Вставь текст сам или отдай явку боту',
+        paragraphs: [
+          `Бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a> собирает первый сбор, напоминание, короткую просьбу, что людей не хватает, или строку «игра будет» / «игры не будет» по тем данным, которые ты вводишь. Он работает в браузере и не сохраняет и не отправляет сообщение. Вставь его в тот групповой чат, которым компания уже пользуется. Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит.`,
+          'Пиши в то время, когда в чат и так заглядывают, и крайний срок поставь уже в первом сообщении. Если людей не хватает, скажи, сколько ещё нужно и во что тогда играете. Если игры не будет, напиши об этом в том же чате, пока вечер ещё можно переиграть.',
+        ],
+      },
+      {
+        heading: 'Составы, мяч и кто бронирует зал',
+        paragraphs: [
+          'Делите составы, когда люди уже пришли. Обычный способ — два капитана набирают по очереди или перемешать завсегдатаев, чтобы стороны были ровнее. В чате договоритесь, кто несёт накачанный мяч и кто держит бронь зала. ToGethered составы не делит, площадку не бронирует и деньги не принимает. Сетке в парке или на пляже важнее точка сбора, чем бронь: «сетка ближе к дорожке», а не адрес дома.',
+          `Если кому-то тащить через город мяч и сумку, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. На карточке в группе видно, сколько предложений подвезти и сколько запросов, без подробностей. ToGethered никого не сводит, маршруты не строит и деньги не считает. Короткая версия — в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+      {
+        heading: 'Счёт, когда игра уже началась',
+        paragraphs: [
+          `ToGethered собирает игру: игроков, сессию и кто придёт. Если компании нужен счёт на телефоне или на экране у площадки, можно взять <a href="${gameboard}" rel="noopener">бесплатное живое табло GameBoard</a>. На GameBoard.live есть бесплатный план для любительских игр: живое табло с телефона и режим большого экрана для телевизора или проектора. Счёт ToGethered не ведёт.`,
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Сколько игроков нужно на дворовый волейбол?',
+        a: 'По обычной практике на 6 на 6 выходят по шесть человек в команде, то есть двенадцать, чтобы заполнить обе стороны. На 4 на 4 — по четыре, то есть восемь. Еженедельная группа часто зовёт от восьми до двенадцати, смотря какой формат. Это договорённость группы, не статистика, и ToGethered минимум не задаёт.',
+      },
+      {
+        q: 'Как собрать регулярную дворовую группу по волейболу?',
+        a: 'Оставьте один день недели, одно время и одну площадку — зал или сетку на пляже либо в парке. Договоритесь о минимуме игроков, чтобы никто не пришёл к пустой сетке. Каждый публикует в ToGethered план — насколько вероятно, что придёт, — а до заранее выбранной точки «играем / не играем» вы смотрите день на месте. Карточка в Telegram-группе может показать это число. Зал бот не бронирует и составы не делит.',
+      },
+      {
+        q: 'Что писать в волейбольный чат?',
+        a: 'День, время, общее название площадки, 4 на 4 или 6 на 6, сколько игроков нужно и когда вы решите. «Кто будет в четверг?» и срок ответа — этого достаточно. Напиши, кто несёт мяч.',
+      },
+      {
+        q: 'Как относиться к ответу «может быть»?',
+        a: 'Как к неуверенности, а не как к «да». В ToGethered «может быть» уведомляет тех, кто подписан на площадку, так же, как «скорее всего» и «точно», и ответ можно потом изменить. «Не смогу» — это «нет» или «вряд ли». До точки «играем / не играем» решите, входит ли «может быть» в ваш минимум.',
+      },
+      {
+        q: 'ToGethered напоминает, делит составы или ведёт счёт?',
+        a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на площадку, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Составы компания делит, когда люди уже пришли, а бронь зала держит кто-то один. Если нужен живой счёт на телефоне или на экране у площадки, для этого есть GameBoard.live. ToGethered собирает, кто придёт.',
       },
     ],
   };

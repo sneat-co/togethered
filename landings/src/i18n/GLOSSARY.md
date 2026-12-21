@@ -49,6 +49,7 @@ hang out, and «вы» would make it stiff. Use typographic quotes «…» and e
 ## Activity names (SEO — use the natural Russian term)
 
 field games → командные игры · football → футбол · basketball → баскетбол ·
+volleyball → волейбол; на странице занятия заголовок «Дворовый волейбол» ·
 hockey → хоккей · watersports → водный спорт · kitesurfing → кайтсёрфинг ·
 windsurfing → виндсёрфинг · paddleboarding → сапбординг · open-water swimming →
 плавание на открытой воде · board games → настольные игры · chess → шахматы ·

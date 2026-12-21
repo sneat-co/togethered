@@ -113,7 +113,7 @@ export const categories: Category[] = [
     lead: 'A game only happens when enough people turn up.',
     copy:
       'Nobody wants to be the one nagging the group chat again. Say you are in, watch the number build, and when there are enough of you — play.',
-    examples: ['Tuesday 5-a-side', 'Sunday pickup basketball', 'Winter hockey', 'Park kickabout'],
+    examples: ['Tuesday 5-a-side', 'Sunday pickup basketball', 'Weekly volleyball', 'Winter hockey'],
     overlay: { count: '8 likely', activity: 'Basketball · 18:00', lift: '2 seats from Northside' },
     // The full ladder, and the clearest example of it: a kickabout becomes a
     // match (GameBoard.live), a match becomes a fixture people must commit to
@@ -253,6 +253,26 @@ export const activities: Activity[] = [
     seoTitle: 'Pickup hockey — fill the roster before the ice time',
     seoDescription:
       'Fill a pickup hockey session without chasing people. See the likely roster early, sort lifts for the gear, and skate. Less coordination. More together.',
+  },
+  {
+    slug: 'volleyball',
+    name: 'Pickup volleyball',
+    category: 'field-games',
+    emoji: '🏐',
+    tagline: 'Get to eight. Then play.',
+    intro:
+      'A recurring pickup volleyball group is a loose group that plays volleyball on a repeating slot, with no club and no fixed roster.',
+    why: [
+      'The usual court or net stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as a yes.',
+      'In a Telegram group tied to that court, the live card shows who is going.',
+      'Sides, the ball and any gym booking stay with the group. A firm guest list is only if it becomes a fixture.',
+    ],
+    seoTitle: 'Organise a regular pickup volleyball group',
+    seoDescription:
+      'How to organise a regular pickup volleyball group: 4v4 or 6v6, 8–12 players, a standing court, and a minimum so nobody finds an empty net.',
+    linkAnchor: 'pickup volleyball group',
+    messageLabel: 'Volleyball',
   },
 
   // ---- Watersports -------------------------------------------------------

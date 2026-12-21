@@ -1,7 +1,7 @@
 // Pre-deploy SEO contract for togethered.app.
 //
 // Builds the Astro landing, then asserts:
-//   - the sitemap lists 64 URLs and each has a title, meta description,
+//   - the sitemap lists 66 URLs and each has a title, meta description,
 //     a self canonical, and an en/ru/x-default hreflang cluster
 //   - BreadcrumbList item URLs are localized canonical pages (no unprefixed
 //     /activities/… URLs that 301 to /en/), and the last item equals the
@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 64;
+const EXPECTED_URLS = 66;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -243,6 +243,7 @@ async function assertBuiltPages() {
   assertGroupHike(pages);
   assertGroupGravel(pages);
   assertTrailRunning(pages);
+  assertPickupVolleyball(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -1124,6 +1125,122 @@ function assertTrailRunning(pages) {
     const ruTelegram = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
     if (!ruTelegram || !ruTelegram.html.includes('>Собрать группу на трейлраннинг</a>')) {
       fail('Russian telegram meetup guide does not link to the trail running guide');
+    }
+  }
+}
+
+function assertPickupVolleyball(pages) {
+  const en = `${SITE}/en/activities/volleyball/`;
+  const ru = `${SITE}/ru/activities/volleyball/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Organise a regular pickup volleyball group · ToGethered') {
+    fail(`volleyball title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['pickup volleyball group', 'organise a regular pickup volleyball group', '4v4', '6v6']) {
+    if (!description.includes(needle)) fail(`English volleyball meta description is missing “${needle}”`);
+  }
+  if (!enPage.html.includes('<strong>A recurring pickup volleyball group</strong> is a loose group')) {
+    fail('English volleyball page does not define a recurring pickup volleyball group in the opening');
+  }
+  if (!enPage.html.includes('<strong>minimum-player threshold</strong>') || !enPage.html.includes('<strong>quorum</strong>')) {
+    fail('English volleyball page does not define a minimum-player threshold / quorum in the opening');
+  }
+  if (!enPage.html.includes('four players per side') || !enPage.html.includes('six players per side')) {
+    fail('English volleyball page does not expand 4v4 and 6v6');
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English volleyball page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) {
+    fail('English volleyball page does not expand UTC');
+  }
+  if (!enPage.html.includes('Who’s in for Thursday?')) {
+    fail('English volleyball page is missing the copyable message');
+  }
+  if (!enPage.html.includes('FAQPage')) fail('English volleyball page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('WhatsApp is in plans')) {
+    fail('English volleyball page does not label WhatsApp as planned');
+  }
+  if (!enPage.html.includes('does not run a scheduled reminder')) {
+    fail('English volleyball page claims a scheduled reminder or omits the limit');
+  }
+  if (!enPage.html.includes('https://gameboard.live/')) {
+    fail('English volleyball page does not link to GameBoard.live');
+  }
+  if (enPage.html.includes('gameboard.live/volleyball-scoreboard')) {
+    fail('English volleyball page links to the missing GameBoard volleyball scoreboard URL');
+  }
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/tools/pickup-game-message/',
+    '/en/activities/',
+    '/en/activities/basketball/',
+    '/en/activities/football/',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English volleyball page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>pickup volleyball group</h3>') || !hub.html.includes('/en/activities/volleyball/')) {
+    fail('English activities hub does not link to volleyball with the anchor “pickup volleyball group”');
+  }
+  for (const slug of ['basketball', 'football', 'hockey']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>pickup volleyball group</h3>') || !sibling.html.includes('/en/activities/volleyball/')) {
+      fail(`English ${slug} page does not link to pickup volleyball group from Also in Field Games`);
+    }
+  }
+  for (const slug of ['basketball', 'football']) {
+    const related = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!related || !related.html.includes('/en/activities/volleyball/')) {
+      fail(`English ${slug} page does not link to the volleyball guide in the body`);
+    }
+  }
+  const tool = pages.get(`${SITE}/en/tools/pickup-game-message/`);
+  if (!tool || !tool.html.includes('>pickup volleyball</a>')) {
+    fail('English pickup game message tool does not link to pickup volleyball');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`volleyball canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  const hreflang = hreflangOf(enPage.html);
+  if (hreflang.en !== en || hreflang.ru !== ru || hreflang['x-default'] !== en) {
+    fail(`English volleyball hreflang is ${JSON.stringify(hreflang)}`);
+  }
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian volleyball canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Дворовый волейбол')) fail('Russian volleyball page is missing «Дворовый волейбол»');
+    if (!ruPage.html.includes('кворум')) fail('Russian volleyball page does not define кворум');
+    if (!ruPage.html.includes('FAQPage')) fail('Russian volleyball page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('всемирное координированное время')) {
+      fail('Russian volleyball page does not expand UTC');
+    }
+    if (!ruPage.html.includes('по расписанию никого не будит')) {
+      fail('Russian volleyball page claims a scheduled reminder or omits the limit');
+    }
+    if (!ruPage.html.includes('https://gameboard.live/')) {
+      fail('Russian volleyball page does not link to GameBoard.live');
+    }
+    const ruHreflang = hreflangOf(ruPage.html);
+    if (ruHreflang.en !== en || ruHreflang.ru !== ru || ruHreflang['x-default'] !== en) {
+      fail(`Russian volleyball hreflang is ${JSON.stringify(ruHreflang)}`);
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>дворовый волейбол</h3>')) {
+      fail('Russian activities hub does not link with the anchor «дворовый волейбол»');
+    }
+    for (const slug of ['basketball', 'football', 'hockey']) {
+      const sibling = pages.get(`${SITE}/ru/activities/${slug}/`);
+      if (!sibling || !sibling.html.includes('>дворовый волейбол</h3>')) {
+        fail(`Russian ${slug} page does not link with the anchor «дворовый волейбол»`);
+      }
     }
   }
 }
