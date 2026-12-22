@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 66;
+const EXPECTED_URLS = 68;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -244,6 +244,7 @@ async function assertBuiltPages() {
   assertGroupGravel(pages);
   assertTrailRunning(pages);
   assertPickupVolleyball(pages);
+  assertYogaGroup(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -1240,6 +1241,134 @@ function assertPickupVolleyball(pages) {
       const sibling = pages.get(`${SITE}/ru/activities/${slug}/`);
       if (!sibling || !sibling.html.includes('>дворовый волейбол</h3>')) {
         fail(`Russian ${slug} page does not link with the anchor «дворовый волейбол»`);
+      }
+    }
+  }
+}
+
+function assertYogaGroup(pages) {
+  const en = `${SITE}/en/activities/yoga/`;
+  const ru = `${SITE}/ru/activities/yoga/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Organise a regular self-organised yoga group · ToGethered') {
+    fail(`yoga title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of [
+    'how to organise a yoga group',
+    'community yoga group',
+    'regular yoga group',
+  ]) {
+    if (!description.includes(needle)) fail(`English yoga meta description is missing “${needle}”`);
+  }
+  if (!enPage.html.includes('<strong>A self-organised yoga group</strong> is a loose group')) {
+    fail('English yoga page does not define a self-organised yoga group in the opening');
+  }
+  if (!enPage.html.includes('<strong>How to organise a yoga group</strong>')) {
+    fail('English yoga page does not define how to organise a yoga group in the opening');
+  }
+  if (!enPage.html.includes('<strong>community yoga group</strong>')) {
+    fail('English yoga page does not define a community yoga group in the opening');
+  }
+  if (!enPage.html.includes('<strong>regular yoga group</strong>')) {
+    fail('English yoga page does not define a regular yoga group in the opening');
+  }
+  if (!enPage.html.includes('<strong>quorum</strong>')) {
+    fail('English yoga page does not define a quorum in the opening');
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English yoga page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) {
+    fail('English yoga page does not expand UTC');
+  }
+  if (!enPage.html.includes('Thursday yoga')) {
+    fail('English yoga page is missing the copyable message');
+  }
+  if (!enPage.html.includes('FAQPage')) fail('English yoga page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('does not run a scheduled reminder')) {
+    fail('English yoga page claims a scheduled reminder or omits the limit');
+  }
+  if (!enPage.html.includes('does not take payment')) {
+    fail('English yoga page does not say the bot does not take payment');
+  }
+  if (/WhatsApp/i.test(enPage.html) || /\bAI\b/.test(enPage.html) || /coming soon/i.test(enPage.html)) {
+    fail('English yoga page mentions WhatsApp, AI, or coming-soon wording');
+  }
+  if (!enPage.html.includes('Sneat Co.')) {
+    fail('English yoga page is missing the Sneat Co. organisation name');
+  }
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/activities/',
+    '/en/activities/hiking/',
+    '/en/activities/trail-running/',
+    'https://t.me/ToGetheredBot',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English yoga page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>self-organised yoga group</h3>') || !hub.html.includes('/en/activities/yoga/')) {
+    fail('English activities hub does not link to yoga with the anchor “self-organised yoga group”');
+  }
+  for (const slug of ['hiking', 'climbing', 'trail-running']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>self-organised yoga group</h3>') || !sibling.html.includes('/en/activities/yoga/')) {
+      fail(`English ${slug} page does not link to self-organised yoga group from Also in Hiking / Outdoor`);
+    }
+  }
+  const hiking = pages.get(`${SITE}/en/activities/hiking/`);
+  if (!hiking || !hiking.html.includes('/en/activities/yoga/') || !hiking.html.includes('>self-organised yoga group</a>')) {
+    fail('English hiking page does not link to the yoga guide in the body');
+  }
+  const trail = pages.get(`${SITE}/en/activities/trail-running/`);
+  if (!trail || !trail.html.includes('/en/activities/yoga/') || !trail.html.includes('>self-organised yoga group</a>')) {
+    fail('English trail running page does not link to the yoga guide in the body');
+  }
+  const telegram = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (!telegram || !telegram.html.includes('>Self-organised yoga group</a>')) {
+    fail('English telegram meetup guide does not link to the yoga guide');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`yoga canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  const hreflang = hreflangOf(enPage.html);
+  if (hreflang.en !== en || hreflang.ru !== ru || hreflang['x-default'] !== en) {
+    fail(`English yoga hreflang is ${JSON.stringify(hreflang)}`);
+  }
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian yoga canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Йога с компанией')) fail('Russian yoga page is missing «Йога с компанией»');
+    if (!ruPage.html.includes('кворум')) fail('Russian yoga page does not define кворум');
+    if (!ruPage.html.includes('FAQPage')) fail('Russian yoga page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('всемирное координированное время')) {
+      fail('Russian yoga page does not expand UTC');
+    }
+    if (!ruPage.html.includes('по расписанию никого не будит')) {
+      fail('Russian yoga page claims a scheduled reminder or omits the limit');
+    }
+    if (/WhatsApp/i.test(ruPage.html) || /coming soon/i.test(ruPage.html) || ruPage.html.includes('в планах')) {
+      fail('Russian yoga page mentions WhatsApp, coming-soon, or planned-feature wording');
+    }
+    const ruHreflang = hreflangOf(ruPage.html);
+    if (ruHreflang.en !== en || ruHreflang.ru !== ru || ruHreflang['x-default'] !== en) {
+      fail(`Russian yoga hreflang is ${JSON.stringify(ruHreflang)}`);
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>собрать группу на йогу</h3>')) {
+      fail('Russian activities hub does not link with the anchor «собрать группу на йогу»');
+    }
+    for (const slug of ['hiking', 'climbing', 'trail-running']) {
+      const sibling = pages.get(`${SITE}/ru/activities/${slug}/`);
+      if (!sibling || !sibling.html.includes('>собрать группу на йогу</h3>')) {
+        fail(`Russian ${slug} page does not link with the anchor «собрать группу на йогу»`);
       }
     }
   }

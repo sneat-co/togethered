@@ -123,18 +123,34 @@
  *                    Both locales land together. If a squash onto main changes
  *                    the committer timestamp, move both dates to that instant.
  *     dateModified   same instant as datePublished.
+ *
+ *   Hiking (/en/activities/hiking/ and /ru/activities/hiking/)
+ *     dateModified   moved when the follow-up gained a link to the yoga guide.
+ *                    The value is that commit's committer timestamp (UTC).
+ *
+ *   Trail running (/en/activities/trail-running/ and
+ *                  /ru/activities/trail-running/)
+ *     dateModified   moved when the opening gained a link to the yoga guide.
+ *                    The value is that commit's committer timestamp (UTC).
+ *
+ *   Yoga (/en/activities/yoga/ and /ru/activities/yoga/)
+ *     datePublished  first ship of this URL. Both locales land together.
+ *                    If a squash onto main changes the committer timestamp,
+ *                    move both dates to that instant.
+ *     dateModified   same instant as datePublished.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
-const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
+const MODIFIED_HIKING = '2026-12-22T10:30:00Z';
 const MODIFIED_BASKETBALL = '2026-12-10T11:17:45Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
-const MODIFIED_TRAIL = '2026-12-18T10:47:30Z';
+const MODIFIED_TRAIL = '2026-12-22T10:30:00Z';
 const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
+const PUBLISHED_YOGA = '2026-12-22T10:30:00Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -186,6 +202,10 @@ export const GUIDE_PAGES = {
   '/activities/volleyball/': {
     en: localeDates(PUBLISHED_VOLLEYBALL, PUBLISHED_VOLLEYBALL),
     ru: localeDates(PUBLISHED_VOLLEYBALL, PUBLISHED_VOLLEYBALL),
+  },
+  '/activities/yoga/': {
+    en: localeDates(PUBLISHED_YOGA, PUBLISHED_YOGA),
+    ru: localeDates(PUBLISHED_YOGA, PUBLISHED_YOGA),
   },
 };
 
