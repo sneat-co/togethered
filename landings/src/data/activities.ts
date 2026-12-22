@@ -168,7 +168,7 @@ export const categories: Category[] = [
     lead: 'One meeting point. Everyone else can be flexible.',
     copy:
       'Some will commit weeks ahead, some decide on Friday night, and both are fine. Attendance stays loose while the trailhead, the timing and who needs a lift stay clear.',
-    examples: ['Saturday ridge walk', 'Evening climbing session', 'Trail run loop', 'Sunrise summit'],
+    examples: ['Saturday ridge walk', 'Evening climbing session', 'Trail run loop', 'Park yoga'],
     overlay: { count: '7 likely', activity: 'Hiking · 08:00', lift: '3 seats from the station' },
     handoffs: [ecosystem.rsvp],
     photos: [
@@ -463,6 +463,25 @@ export const activities: Activity[] = [
     seoDescription:
       'Organise a trail running group in Telegram: a weekly loop and public trailhead, who is still a maybe, a no-drop regroup, and lifts without home addresses.',
     linkAnchor: 'trail running group planning',
+  },
+  {
+    slug: 'yoga',
+    name: 'Yoga group',
+    category: 'outdoor',
+    emoji: '🧘',
+    tagline: 'Same day, same mats, and a clear yes or maybe.',
+    intro:
+      'A self-organised yoga group is a loose group that practises yoga together on a repeating slot, with no studio membership and no fixed roster.',
+    why: [
+      'The usual park, hall or shared room stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as a yes.',
+      'In a Telegram group tied to that place, the live card shows who is coming.',
+      'Mats, the session itself and any hall booking stay with the group. A firm guest list is only if it becomes a booked class.',
+    ],
+    seoTitle: 'Organise a regular self-organised yoga group',
+    seoDescription:
+      'How to organise a yoga group: a self-organised yoga group, a community yoga group and a regular yoga group, with a standing park or hall and who is coming.',
+    linkAnchor: 'self-organised yoga group',
   },
 
   // ---- Cycling -----------------------------------------------------------

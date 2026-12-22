@@ -59,6 +59,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   if (slug === 'volleyball') {
     return locale === 'ru' ? volleyballGuideRu(locale) : volleyballGuideEn(locale);
   }
+  if (slug === 'yoga') {
+    return locale === 'ru' ? yogaGuideRu(locale) : yogaGuideEn(locale);
+  }
   return undefined;
 }
 
@@ -868,6 +871,7 @@ function hikingGuideEn(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const climbing = localeHref(locale, '/activities/climbing/');
   const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const yoga = localeHref(locale, '/activities/yoga/');
   const metOffice = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
   const bmc = 'https://www.thebmc.co.uk/en/hill-walking-safety';
   const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
@@ -877,7 +881,7 @@ function hikingGuideEn(locale: LangCode): ActivityGuide {
     openingHtml: `<strong>A group hike</strong> is a walk that a loose group of friends takes together, usually on the same weekday, with no club and no fixed list of who must come. ToGethered keeps that hike going today in a free <a href="${chatBots}">Telegram bot</a>: the meeting point is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the hiking group can see who is likely in without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>.`,
     followUp: [
       'The hike usually fades in the chat, not on the trail. Someone asks who is in, a few people say yes, a few say they will decide when they see the forecast, and by Friday night nobody knows whether to drive to the trailhead.',
-      `The same loose attendance shows up for <a href="${climbing}">climbing</a> and <a href="${trailRunning}">trail running</a>. What follows is hiking group planning you can use on its own: a standing day, a public meeting point, maybes, a weather cut-off, lifts, a message you can copy, and what each person brings. The bot is there when you want that headcount to live outside the thread.`,
+      `The same loose attendance shows up for <a href="${climbing}">climbing</a>, <a href="${trailRunning}">trail running</a> and a <a href="${yoga}">self-organised yoga group</a>. What follows is hiking group planning you can use on its own: a standing day, a public meeting point, maybes, a weather cut-off, lifts, a message you can copy, and what each person brings. The bot is there when you want that headcount to live outside the thread.`,
     ],
     sectionsHeading: 'How to organise a regular group hike',
     sections: [
@@ -972,6 +976,7 @@ function hikingGuideRu(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const climbing = localeHref(locale, '/activities/climbing/');
   const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const yoga = localeHref(locale, '/activities/yoga/');
   const metOffice = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
   const bmc = 'https://www.thebmc.co.uk/en/hill-walking-safety';
   const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
@@ -981,7 +986,7 @@ function hikingGuideRu(locale: LangCode): ActivityGuide {
     openingHtml: `<strong>Поход с друзьями</strong> — это выход, куда собирается свободная компания, обычно в один и тот же день, без клуба и без твёрдого списка, кто обязан прийти. Собрать группу в поход сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a>: точка сбора — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто скорее всего идёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>.`,
     followUp: [
       'Обычно такой выход затихает не на тропе, а в чате. Кто-то пишет «кто идёт в субботу?», несколько человек отвечают «да», несколько — «посмотрю прогноз», и к вечеру пятницы никто не знает, ехать ли к началу маршрута.',
-      `Тот же вопрос с гибкой явкой есть у <a href="${climbing}">скалолазания</a> и <a href="${trailRunning}">трейлраннинга</a>. Ниже — как организовать поход с друзьями на практике: постоянный день, понятная точка сбора, «может быть», точка «идём / не идём» по погоде, подвоз, сообщение, которое можно скопировать, и кто что берёт. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
+      `Тот же вопрос с гибкой явкой есть у <a href="${climbing}">скалолазания</a>, <a href="${trailRunning}">трейлраннинга</a> и <a href="${yoga}">йоги с компанией</a>. Ниже — как организовать поход с друзьями на практике: постоянный день, понятная точка сбора, «может быть», точка «идём / не идём» по погоде, подвоз, сообщение, которое можно скопировать, и кто что берёт. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
     ],
     sectionsHeading: 'Как собрать группу в поход',
     sections: [
@@ -1318,6 +1323,7 @@ function trailGuideEn(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const hiking = localeHref(locale, '/activities/hiking/');
   const gravel = localeHref(locale, '/activities/gravel-cycling/');
+  const yoga = localeHref(locale, '/activities/yoga/');
   const bot = SITE.botUrl;
   const countryside =
     'https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors';
@@ -1327,7 +1333,7 @@ function trailGuideEn(locale: LangCode): ActivityGuide {
   const hydromet = 'https://meteoinfo.ru/';
 
   return {
-    openingHtml: `<strong>A trail running group</strong> is a loose group of friends who run the same trail loop on a regular day — a weekly trail run group, with no club and no fixed list of who must come. A <strong>no-drop loop</strong> is that run when the group waits at agreed points, so a slower runner is not left to find the way alone. ToGethered keeps the loop going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the trailhead is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see the running group attendance without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a> and a <a href="${gravel}">group gravel ride</a> are the neighbouring guides.`,
+    openingHtml: `<strong>A trail running group</strong> is a loose group of friends who run the same trail loop on a regular day — a weekly trail run group, with no club and no fixed list of who must come. A <strong>no-drop loop</strong> is that run when the group waits at agreed points, so a slower runner is not left to find the way alone. ToGethered keeps the loop going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the trailhead is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see the running group attendance without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a>, a <a href="${gravel}">group gravel ride</a> and a <a href="${yoga}">self-organised yoga group</a> are the neighbouring guides.`,
     followUp: [
       'The run usually fades in the chat, not on the trail. Someone asks who is in, a few people say yes, a few say they will see how they slept, and by the evening before nobody knows whether to set the alarm or drive to the trailhead.',
       'What follows is how to organise a trail running group on its own: finding runners without spam, a standing trailhead, distance and climb, a minimum, pace and no-drop points, a definite yes against a maybe, lifts that keep home addresses out of the chat, and a short reminder you can paste. The bot is there when you want that attendance on a card instead of in the thread.',
@@ -1444,6 +1450,7 @@ function trailGuideRu(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const hiking = localeHref(locale, '/activities/hiking/');
   const gravel = localeHref(locale, '/activities/gravel-cycling/');
+  const yoga = localeHref(locale, '/activities/yoga/');
   const bot = SITE.botUrl;
   const countryside =
     'https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors';
@@ -1453,7 +1460,7 @@ function trailGuideRu(locale: LangCode): ActivityGuide {
   const hydromet = 'https://meteoinfo.ru/';
 
   return {
-    openingHtml: `<strong>Трейлраннинг с компанией</strong> — это когда свободная компания бегает один и тот же круг по тропе в постоянный день: еженедельная группа, без клуба и без твёрдого списка, кто обязан прийти. <strong>Круг без отрыва</strong> (no-drop) — это такая пробежка, где группа ждёт на заранее названных точках, и тот, кто медленнее, не остаётся один искать тропу. Собрать группу на трейлраннинг сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> <a href="${bot}">@ToGetheredBot</a>: старт — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и явку группы видно без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a> и <a href="${gravel}">групповой гравел-заезд</a>.`,
+    openingHtml: `<strong>Трейлраннинг с компанией</strong> — это когда свободная компания бегает один и тот же круг по тропе в постоянный день: еженедельная группа, без клуба и без твёрдого списка, кто обязан прийти. <strong>Круг без отрыва</strong> (no-drop) — это такая пробежка, где группа ждёт на заранее названных точках, и тот, кто медленнее, не остаётся один искать тропу. Собрать группу на трейлраннинг сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> <a href="${bot}">@ToGetheredBot</a>: старт — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и явку группы видно без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a>, <a href="${gravel}">групповой гравел-заезд</a> и <a href="${yoga}">йога с компанией</a>.`,
     followUp: [
       'Обычно такой выход затихает не на тропе, а в чате. Кто-то пишет «кто бежит в четверг?», несколько человек отвечают «да», несколько — «посмотрю, как посплю», и к вечеру накануне никто не знает, ставить ли будильник и ехать ли к началу тропы.',
       'Ниже — как собрать группу на трейлраннинг на практике: где найти людей и не спамить, постоянный старт, дистанция и набор высоты, минимум, темп и точки, где ждёте, «точно» и «может быть», подвоз без домашнего адреса и короткое напоминание, которое можно скопировать. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.',
@@ -1794,6 +1801,230 @@ function volleyballGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'ToGethered напоминает, делит составы или ведёт счёт?',
         a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на площадку, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Составы компания делит, когда люди уже пришли, а бронь зала держит кто-то один. Если нужен живой счёт на телефоне или на экране у площадки, для этого есть GameBoard.live. ToGethered собирает, кто придёт.',
+      },
+    ],
+  };
+}
+
+function yogaGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const bot = SITE.botUrl;
+
+  return {
+    openingHtml: `<strong>A self-organised yoga group</strong> is a loose group that practises yoga together on a repeating slot, with no studio membership and no fixed roster. <strong>How to organise a yoga group</strong> is the practical work of keeping that slot alive: who is coming, where you meet, and whether the session is worth holding. A <strong>community yoga group</strong> is the same idea when the people are neighbours, colleagues or friends who keep coming back, not a paid class with a teacher on a payroll. A <strong>regular yoga group</strong> is that group when the day and time stay put, week after week. A <strong>minimum</strong>, also called a <strong>quorum</strong>, is the smallest number that makes the session worthwhile, or that makes an informal split of a hall cost fair. ToGethered keeps that group going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the usual park, hall or shared room is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see who is coming without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a> and a <a href="${trailRunning}">trail running group</a> are the neighbouring outdoor guides.`,
+    followUp: [
+      'The session usually fades in the chat, not on the mat. Someone asks who is in, a few people say yes, a few say maybe, and by the evening nobody knows whether to book the hall, carry extra mats, or stay home.',
+      'What follows is how to organise a regular yoga group on its own: finding regulars, a consistent day, time and venue, a minimum so the session is worth holding, a definite yes against a maybe, and a reminder that does not turn into a noisy thread. Those steps are useful on their own. The bot is there when you want that attendance to live outside the thread.',
+    ],
+    sectionsHeading: 'How to organise a regular self-organised yoga group',
+    sections: [
+      {
+        heading: 'Finding regulars, without the spam',
+        paragraphs: [
+          'Start with people who already practise with you, or who would actually travel to the park or the hall. Say the weekday, the time and whether you meet outdoors or indoors, and ask who wants that as a standing thing. One message in a chat you already have is enough.',
+          'Keeping the group open is not the same as posting the call into every other chat you can find. Unrelated groups mute that, and a stranger’s chat is not a noticeboard. A new person joins because the place and the time stay the same, or because someone already in the group brings a friend. Do not publish a real group’s member list, a private chat link, or a home address on a public page.',
+          `ToGethered does not send invitations, and it does not message people who have not chosen to follow the place. There is no guest list to maintain. Someone who follows the place can post their own intent. A public <strong>spot-day</strong> — everyone’s intents for that place on that date — shows how many people are coming, not their names, to a visitor who is not signed in. Posting an intent, or following the place, needs an account. The <a href="${faq}">FAQ</a> explains why.`,
+        ],
+      },
+      {
+        heading: 'Pick a consistent day, time and venue',
+        paragraphs: [
+          'Agree the same weekday and the same start time before you argue about who brings spare mats. Weekly is the usual rhythm for a regular yoga group; fortnightly works if diaries are tight. There are three common venues, and they need different decisions. A park or other outdoor space often has no booking: you turn up, share the grass with whoever else is there, and weather can still call it off. A community hall is booked: one person holds the slot, and the group settles any cost among themselves. A shared space — a spare room at work, a friend’s living room, a club room — needs a host who can actually open the door that day. In any chat you might forward, a general name is enough. “The usual park”, “the community hall” or “the shared room” will do. Do not publish a private address, a door code, or a real group’s home studio on a public page.',
+          `In ToGethered that place is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually practise, and they hear when someone posts a plan. Nobody has to create a new event each week.`,
+          `Once a Telegram group is bound to that one place, <code>/date</code> posts or refreshes a live card for the day you practise. The day is resolved in UTC (Coordinated Universal Time), not in local time. The <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not book a hall, set a minimum, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s session to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+        ],
+      },
+      {
+        heading: 'Set a minimum so the session is worth holding',
+        paragraphs: [
+          'Agree the smallest number that makes the session worthwhile, and keep that number stable. For a park session, two or three is a common floor, so nobody turns up alone with a mat. For a booked hall, the floor is often higher, because the group is splitting a cost informally and a near-empty room is a wasted booking. That number is the group’s. ToGethered does not set it, and the card will not cancel the session when you are short. The bot does not take payment, hold a booking, or split a hall fee. If you hire a room, one person is the contact with whoever runs it, and everyone else pays them back in whatever way the group already uses.',
+          'Pick a moment when you will look at the likely numbers and decide. For a Thursday evening session, Wednesday lunchtime is a common choice, because people can still change their plans. A park with nothing booked can wait until the morning of the session. If you hire a hall, set the cut-off early enough that you can still release it under the terms you agreed with whoever runs the hall. Those terms are theirs. This page cannot state them.',
+          'ToGethered does not cancel the session. Before the cut-off, open the spot-day or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “4 going (1 likely) · 2 maybe”. Those figures describe the card, not a real group. Count yes and likely toward your minimum, and decide in advance whether maybes count. If you are short of the number you agreed, say the session is off, or say exactly how many more people you need.',
+        ],
+      },
+      {
+        heading: 'Know who is actually coming',
+        paragraphs: [
+          `In the chat you already use, people often reply yes, likely, maybe, or can’t make it. ToGethered uses five levels — no, unlikely, maybe, likely, yes — because “I can come if I leave work on time” is real information. A yes is definite. Likely sits between yes and maybe. A maybe is not a polite yes, and it is not a reserved mat. Can’t make it is no or unlikely. Only maybe, likely and yes notify people following the place; no and unlikely stay quiet. Change your mind when you know more. That is expected, not rude. The <a href="${faq}">FAQ</a> covers the scale.`,
+          'Before the cut-off, send a short check to the people who said maybe. One line is enough. Do not hold a hall booking open for a maybe that was never going to become a yes, if your rule was to meet only with the minimum you agreed. If the session later becomes a booked class people must commit to, that is the RSVP.express handoff already on this page. A regular yoga group does not need a firm guest list.',
+        ],
+      },
+      {
+        heading: 'Reminders, without a noisy chat thread',
+        paragraphs: [
+          `A simple reminder is one short line in the chat the group already uses, the day before, with the place, the start time and the cut-off. ToGethered does not send that line, and it does not run a scheduled reminder. It also does not read the thread and decide who still needs a nudge. What is live is the follow: people who follow the place hear when someone posts maybe, likely or yes, and they can limit that to the weekdays they actually practise. No and unlikely stay quiet. The card does not chase replies. That is how the headcount stays out of a thread of “who’s in?” messages.`,
+          `If the person who usually writes the line is away, anyone who follows the place can still post an intent and open the spot-day. That is the point of a <a href="${howItWorks}">recurring meetup without an organiser</a>. The attendance is already outside the thread, on the card, for anyone in the group to read.`,
+        ],
+      },
+      {
+        heading: 'When the weather or a dropout changes the plan',
+        paragraphs: [
+          'Ask people to change their intent as soon as they know they cannot come, rather than going quiet. A last-minute no is more useful than a yes that never arrives. A park session can move indoors, or be called off, when the weather is poor — check the official forecast for where you meet, and say the go/no-go in the same chat, early enough that people can change their evening. ToGethered does not read the forecast, pick a substitute, or call the session off for you. It shows the updated intents, so the group can apply the rule it already wrote down. It is not a safety tool, and it does not teach the poses.',
+        ],
+      },
+      {
+        heading: 'A message for the yoga group chat',
+        paragraphs: [
+          'When you still want a line in the chat you already use, keep it short. This is an illustration, not a real group or a real place:',
+        ],
+        template: {
+          text: 'Thursday yoga — who’s in?\n19:00 at the usual park, or the community hall if it is wet.\nPlease reply by Wednesday 12:00: yes / likely / maybe / can’t make it.\nWe meet if we have the minimum we agreed. Bring your own mat.\nSay if you can offer a spare mat.',
+        },
+      },
+      {
+        heading: 'Paste it into the chat you already use',
+        paragraphs: [
+          'ToGethered posts in Telegram today, and the bot will not send this message for you. Paste the line into the chat the yoga group already uses. Say the cut-off in the first message. If the session is off, say so in that same chat, early enough that people can change their evening.',
+        ],
+      },
+      {
+        heading: 'Mats, the hall, and who opens the door',
+        paragraphs: [
+          'Agree in the chat who brings spare mats, who holds any hall booking, and who can open a shared room. Rotate those jobs so they do not settle on one person forever. ToGethered does not book the hall, collect a fee, or check who packed a mat. A park needs a meeting point more than a booking — “the grass by the usual tree”, not a street address.',
+          `If someone is carrying spare mats across town, they can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. The group card shows how many lifts are offered and how many people need one, not the details. ToGethered does not pair people, plan a route, or handle money. The <a href="${faq}">FAQ</a> has the short version.`,
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How do you organise a yoga group that meets regularly?',
+        a: 'Keep one weekday, one start time and one place — a park, a community hall, or a shared room. Agree a minimum so the session is worth holding, and so a hall cost can be split informally if you hired a room. Each person posts an intent in ToGethered — how likely they are to be there — and you read the spot-day before a cut-off you agreed. The Telegram bot can show that attendance on a group card. It does not book the hall or take payment.',
+      },
+      {
+        q: 'What is a self-organised yoga group?',
+        a: 'A self-organised yoga group is a loose group that practises yoga together on a repeating slot, with no studio membership and no fixed roster. A community yoga group is the same idea among people who keep coming back. A regular yoga group is that group when the day and time stay put.',
+      },
+      {
+        q: 'How many people do you need for a community yoga group?',
+        a: 'That is a group agreement, not a statistic. A park session can go ahead with two or three. A booked hall often needs a higher floor, because the group is splitting a cost among themselves. ToGethered does not set the minimum.',
+      },
+      {
+        q: 'How should a regular yoga group treat a maybe?',
+        a: 'Treat it as uncertain, not as a yes. In ToGethered, maybe notifies people following the place, the same way likely and yes do, and the person can change it later. Can’t make it is no or unlikely. Decide before the cut-off whether maybes count toward your minimum.',
+      },
+      {
+        q: 'Does ToGethered remind people, book a hall, or take payment?',
+        a: 'No. You paste a short reminder into the chat you already use. People who follow the place hear when someone posts maybe, likely or yes. One person holds any hall booking, and the group settles any cost among themselves. ToGethered does not send a scheduled reminder, book a room, or take payment.',
+      },
+    ],
+  };
+}
+
+function yogaGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const bot = SITE.botUrl;
+
+  return {
+    openingHtml: `<strong>Самостоятельная группа по йоге</strong> — свободная компания, которая занимается йогой в повторяющийся слот: абонемента в студию и постоянного состава нет. <strong>Как собрать группу на йогу</strong> — это практическая работа, чтобы слот жил: кто придёт, где встречаетесь и стоит ли вообще проводить занятие. <strong>Йога с компанией</strong> — та же идея, когда люди — соседи, коллеги или друзья, которые возвращаются снова, а не платный класс с преподавателем в штате. <strong>Регулярная группа по йоге</strong> — та же компания, если день и время не прыгают от недели к неделе. <strong>Минимум</strong>, или <strong>кворум</strong>, — наименьшее число людей, при котором занятие стоит проводить, или при котором неформально делить стоимость зала ещё честно. Собрать такую группу сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered, <a href="${bot}">@ToGetheredBot</a>: привычный парк, зал или общая комната — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто придёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a> и <a href="${trailRunning}">трейлраннинг с компанией</a>.`,
+    followUp: [
+      'Обычно такое занятие затихает не на коврике, а в чате. Кто-то пишет «кто будет?», несколько человек отвечают «да», несколько — «может быть», и к вечеру никто не знает, бронировать зал, нести запасные коврики или остаться дома.',
+      'Ниже — как собрать регулярную группу по йоге на практике: где взять завсегдатаев, постоянный день, время и место, минимум, чтобы занятие стоило проводить, «точно» и «может быть», и напоминание, которое не превращается в шумную переписку. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.',
+    ],
+    sectionsHeading: 'Как собрать регулярную самостоятельную группу по йоге',
+    sections: [
+      {
+        heading: 'Где взять завсегдатаев и не спамить',
+        paragraphs: [
+          'Начни с тех, кто уже занимается с вами или кто реально доедет до парка или зала. Напиши день недели, время и встречаетесь ли вы на улице или в помещении, и спроси, кому это подходит как постоянный сбор. Одной реплики в чате, который уже есть, достаточно.',
+          'Открытая компания — это не то же самое, что кидать объявление во все чужие чаты. Такие чаты это глушат, и чужая переписка — не доска объявлений. Новый человек приходит, потому что место и время не меняются, или потому что кто-то из своих приводит друга. Не публикуйте список участников настоящей компании, ссылку на закрытый чат и домашний адрес на открытой странице.',
+          `ToGethered приглашений не шлёт и не пишет тем, кто сам не подписался на место. Списка гостей вести не нужно. Кто подписан на место, может сам опубликовать план. Публичный <strong>день на месте</strong> — все планы на это место в эту дату — показывает гостю без входа, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться на место, аккаунт нужен. Почему — написано в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+      {
+        heading: 'Постоянный день, время и место',
+        paragraphs: [
+          'Сначала договоритесь об одном и том же дне недели и одном и том же времени — кто несёт запасные коврики, можно решить следом. Обычно занимаются каждую неделю; раз в две недели тоже нормально, если недели плотные. Места бывают трёх видов, и решения у них разные. Парк или другая площадка на улице часто без брони: пришли, делите траву с теми, кто уже там, а погода ещё может всё отменить. Зал бронируют: слот держит один человек, а любую стоимость компания закрывает между собой. Общая комната — свободный кабинет на работе, гостиная у друга, клубная — нужен хозяин, который в этот день реально откроет дверь. В чате, который могут переслать, хватит общего названия: «привычный парк», «зал» или «общая комната». Не публикуйте частный адрес, код от двери и не ставьте на открытую страницу настоящую компанию вместе с её студией.',
+          `В ToGethered это место — <a href="${spots}">место</a>: кто-то добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался, могут ограничить подписку днями, когда реально занимаются, и узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно.`,
+          `Когда группа в Telegram привязана к этому одному месту, команда <code>/date</code> публикует или обновляет живую карточку на день занятия. День считается по UTC (всемирное координированное время), а не по местному времени; точные слова команды — в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка зал не бронирует, минимум не задаёт и ответы не выпрашивает. Кнопки I’m going и Maybe ответ не сохраняют: они открывают личный чат, и план появится, только если ты сам дойдёшь до конца шага через <code>/togethered</code> или <code>/menu</code>. Когда место добавлено, бот может предложить ссылку на сегодняшнее или завтрашнее занятие — её можно вставить в чат. Без входа видно число, а не имена.`,
+        ],
+      },
+      {
+        heading: 'Поставьте минимум, чтобы занятие стоило проводить',
+        paragraphs: [
+          'Заранее зафиксируйте наименьшее число, при котором занятие вообще имеет смысл, и не меняйте его каждую неделю. Для парка обычный пол — двое или трое, чтобы никто не пришёл один с ковриком. Для арендованного зала порог часто выше: компания неформально делит стоимость, и почти пустая комната — зря потраченная бронь. Этот порог — ваш. ToGethered его не задаёт, и карточка занятие не отменит, если людей не хватает. Бот деньги не принимает, бронь не держит и стоимость зала не делит. Если комнату снимаете, один человек на связи с теми, кто её сдаёт, а остальные возвращают ему долю так, как компания уже привыкла.',
+          'Выберите момент, когда вы смотрите на вероятное число и решаете. Для занятия в четверг вечером часто берут обед среды: у людей ещё есть время изменить планы. Парк без брони может подождать до утра того же дня. Если зал арендуете, поставьте точку достаточно рано, чтобы успеть её отменить на тех условиях, о которых вы договорились с залом. Эти условия — их, и эта страница их не формулирует.',
+          'ToGethered занятие не отменяет. До этой точки открой день на месте или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «4 going (1 likely) · 2 maybe». Эти цифры описывают карточку, а не настоящую компанию. К вашему минимуму считайте «точно» и «скорее всего», а входит ли в него «может быть» — решите заранее. Если до согласованного числа не хватает, напишите, что занятия не будет, или сколько ещё людей нужно.',
+        ],
+      },
+      {
+        heading: 'Кто идёт: точно, скорее всего, может быть, не смогу',
+        paragraphs: [
+          `В чате люди часто отвечают «точно», «скорее всего», «может быть» или «не смогу». В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — потому что «приду, если вовремя уйду с работы» — настоящая информация. «Точно» — твёрдое «да». «Скорее всего» между «точно» и «может быть». «Может быть» — это не вежливое «да» и не забронированный коврик. «Не смогу» — это «нет» или «вряд ли». Только «может быть», «скорее всего» и «точно» уведомляют тех, кто подписан на место; «нет» и «вряд ли» остаются тихими. Передумать, когда узнаешь больше, — нормально, а не невежливо. Шкала разобрана в <a href="${faq}">вопросах</a>.`,
+          'До точки «занимаемся / не занимаемся» напиши коротко тем, кто ответил «может быть». Одной реплики достаточно. Не держи бронь зала в надежде, что «может быть» в последнюю минуту станет «точно», если вы договорились встречаться только при согласованном минимуме. Если сбор позже станет платным классом, куда нужно твёрдо записаться, для этого уже есть переход к RSVP.express — он показан на этой странице. Регулярной группе твёрдый список гостей не нужен.',
+        ],
+      },
+      {
+        heading: 'Напоминание, без шумной переписки',
+        paragraphs: [
+          'Короткое напоминание — одна реплика в чате, которым компания уже пользуется, накануне: место, время и крайний срок. ToGethered эту реплику не отправляет и по расписанию никого не будит. Он также не читает переписку и не решает, кого ещё нужно поторопить. Живое здесь — подписка: те, кто следит за местом, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно», и могут ограничить это днями, когда реально занимаются. «Нет» и «вряд ли» остаются тихими. Карточка ответы не выпрашивает. Так явка живёт не в ленте «кто будет?».',
+          `Если тот, кто обычно пишет эту реплику, в отъезде, любой, кто подписан на место, всё равно может опубликовать план и открыть день на месте. В этом и смысл <a href="${howItWorks}">регулярных встреч без организатора</a>. Явка уже не в переписке, а на карточке — её может открыть любой в группе.`,
+        ],
+      },
+      {
+        heading: 'Если погода или кто-то сорвался меняет план',
+        paragraphs: [
+          'Попросите менять план, как только ясно, что прийти не получится, а не пропадать. «Нет» в последний момент полезнее, чем «точно», которое так и не пришло. Занятие в парке можно перенести в помещение или отменить, если погода плохая: посмотрите официальный прогноз там, где встречаетесь, и напишите решение в том же чате, пока вечер ещё можно переиграть. ToGethered прогноз не читает, запасного не ищет и занятие за вас не отменяет. Он показывает обновлённые планы, чтобы компания применила правило, которое уже записала. Это не инструмент безопасности, и позы он не учит.',
+        ],
+      },
+      {
+        heading: 'Сообщение в чат группы по йоге',
+        paragraphs: [
+          'Если короткая реплика в чате, которым вы и так пользуетесь, всё ещё нужна — пусть она будет короткой. Это пример, а не настоящая компания и не настоящее место:',
+        ],
+        template: {
+          text: 'Йога в четверг — кто будет?\n19:00 в привычном парке, или в зале, если мокро.\nОтветьте, пожалуйста, до среды 12:00: точно / скорее всего / может быть / не смогу.\nВстречаемся, если нас не меньше согласованного минимума. Коврик свой.\nНапиши, если можешь дать запасной коврик.',
+        },
+      },
+      {
+        heading: 'Вставь текст в чат, которым уже пользуетесь',
+        paragraphs: [
+          'Сегодня ToGethered пишет в Telegram, и это сообщение бот за тебя не отправит. Вставь текст в тот чат, которым компания уже пользуется. Крайний срок поставь уже в первом сообщении. Если занятия не будет, напиши об этом в том же чате, пока вечер ещё можно переиграть.',
+        ],
+      },
+      {
+        heading: 'Коврики, зал и кто открывает дверь',
+        paragraphs: [
+          'В чате договоритесь, кто несёт запасные коврики, кто держит бронь зала и кто может открыть общую комнату. Передавайте эти роли по кругу, чтобы они не прилипли к одному человеку. ToGethered зал не бронирует, взнос не собирает и не проверяет, взял ли кто коврик. Парку важнее точка сбора, чем бронь: «трава у привычного дерева», а не адрес дома.',
+          `Если кому-то тащить через город запасные коврики, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. На карточке в группе видно, сколько предложений подвезти и сколько запросов, без подробностей. ToGethered никого не сводит, маршруты не строит и деньги не считает. Короткая версия — в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Как собрать группу на йогу, чтобы она встречалась регулярно?',
+        a: 'Оставьте один день недели, одно время и одно место — парк, зал или общую комнату. Договоритесь о минимуме, чтобы занятие стоило проводить, и чтобы стоимость зала можно было неформально разделить, если комнату снимали. Каждый публикует в ToGethered план — насколько вероятно, что придёт, — а до заранее выбранной точки вы смотрите день на месте. Карточка в Telegram-группе может показать эту явку. Зал бот не бронирует и деньги не принимает.',
+      },
+      {
+        q: 'Что такое самостоятельная группа по йоге?',
+        a: 'Самостоятельная группа по йоге — свободная компания, которая занимается йогой в повторяющийся слот: абонемента в студию и постоянного состава нет. Йога с компанией — та же идея среди людей, которые возвращаются снова. Регулярная группа по йоге — та же компания, если день и время не прыгают.',
+      },
+      {
+        q: 'Сколько людей нужно компании, чтобы заниматься йогой вместе?',
+        a: 'Это договорённость группы, не статистика. Занятие в парке может состояться вдвоём или втроём. Для арендованного зала порог часто выше, потому что стоимость делят между собой. ToGethered минимум не задаёт.',
+      },
+      {
+        q: 'Как относиться к ответу «может быть»?',
+        a: 'Как к неуверенности, а не как к «да». В ToGethered «может быть» уведомляет тех, кто подписан на место, так же, как «скорее всего» и «точно», и ответ можно потом изменить. «Не смогу» — это «нет» или «вряд ли». До точки «занимаемся / не занимаемся» решите, входит ли «может быть» в ваш минимум.',
+      },
+      {
+        q: 'ToGethered напоминает, бронирует зал или принимает оплату?',
+        a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на место, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Бронь зала держит кто-то один, а любую стоимость компания закрывает между собой. ToGethered по расписанию никого не будит, комнату не бронирует и деньги не принимает.',
       },
     ],
   };
