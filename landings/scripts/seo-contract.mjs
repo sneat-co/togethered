@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 68;
+const EXPECTED_URLS = 70;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -245,6 +245,7 @@ async function assertBuiltPages() {
   assertTrailRunning(pages);
   assertPickupVolleyball(pages);
   assertYogaGroup(pages);
+  assertDanceGroup(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -1370,6 +1371,110 @@ function assertYogaGroup(pages) {
       if (!sibling || !sibling.html.includes('>собрать группу на йогу</h3>')) {
         fail(`Russian ${slug} page does not link with the anchor «собрать группу на йогу»`);
       }
+    }
+  }
+}
+
+function assertDanceGroup(pages) {
+  const en = `${SITE}/en/activities/dance/`;
+  const ru = `${SITE}/ru/activities/dance/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'Community dance classes: run a regular dance group · ToGethered') {
+    fail(`dance title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['how to organise a dance group', 'community dance classes', 'regular social dance group']) {
+    if (!description.includes(needle)) fail(`English dance meta description is missing “${needle}”`);
+  }
+  for (const [needle, label] of [
+    ['<strong>A community dance group</strong> is a loose group', 'a community dance group'],
+    ['<strong>Community dance classes</strong>', 'community dance classes'],
+    ['<strong>How to organise a dance group</strong>', 'how to organise a dance group'],
+    ['<strong>regular social dance group</strong>', 'a regular social dance group'],
+    ['<strong>quorum</strong>', 'a quorum'],
+  ]) {
+    if (!enPage.html.includes(needle)) fail(`English dance page does not define ${label} in the opening`);
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English dance page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) fail('English dance page does not expand UTC');
+  if (!enPage.html.includes('Wednesday dance night')) fail('English dance page is missing the copyable message');
+  if (!enPage.html.includes('FAQPage')) fail('English dance page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('does not run a scheduled reminder')) {
+    fail('English dance page claims a scheduled reminder or omits the limit');
+  }
+  if (!enPage.html.includes('does not take payment')) fail('English dance page does not say the bot does not take payment');
+  if (!enPage.html.includes('does not pair dance partners')) {
+    fail('English dance page does not say the bot does not pair dance partners');
+  }
+  if (/WhatsApp/i.test(enPage.html) || /\bAI\b/.test(enPage.html) || /coming soon/i.test(enPage.html)) {
+    fail('English dance page mentions WhatsApp, AI, or coming-soon wording');
+  }
+  if (!enPage.html.includes('Sneat Co.')) fail('English dance page is missing the Sneat Co. organisation name');
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/activities/',
+    '/en/activities/yoga/',
+    'https://t.me/ToGetheredBot',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English dance page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>community dance group</h3>') || !hub.html.includes('/en/activities/dance/')) {
+    fail('English activities hub does not link to dance with the anchor “community dance group”');
+  }
+  for (const slug of ['hiking', 'climbing', 'trail-running', 'yoga']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>community dance group</h3>')) {
+      fail(`English ${slug} page does not link to community dance group from Also in Hiking / Outdoor`);
+    }
+  }
+  const yoga = pages.get(`${SITE}/en/activities/yoga/`);
+  if (!yoga || !yoga.html.includes('>community dance group</a>')) {
+    fail('English yoga page does not link to the dance guide in the body');
+  }
+  const telegram = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (!telegram || !telegram.html.includes('>Community dance group</a>')) {
+    fail('English telegram meetup guide does not link to the dance guide');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`dance canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  const hreflang = hreflangOf(enPage.html);
+  if (hreflang.en !== en || hreflang.ru !== ru || hreflang['x-default'] !== en) {
+    fail(`English dance hreflang is ${JSON.stringify(hreflang)}`);
+  }
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian dance canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Танцы с компанией')) fail('Russian dance page is missing «Танцы с компанией»');
+    if (!ruPage.html.includes('кворум')) fail('Russian dance page does not define кворум');
+    if (!ruPage.html.includes('FAQPage')) fail('Russian dance page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('всемирное координированное время')) fail('Russian dance page does not expand UTC');
+    if (!ruPage.html.includes('по расписанию никого не будит')) {
+      fail('Russian dance page claims a scheduled reminder or omits the limit');
+    }
+    if (/WhatsApp/i.test(ruPage.html) || /coming soon/i.test(ruPage.html) || ruPage.html.includes('в планах')) {
+      fail('Russian dance page mentions WhatsApp, coming-soon, or planned-feature wording');
+    }
+    const ruHreflang = hreflangOf(ruPage.html);
+    if (ruHreflang.en !== en || ruHreflang.ru !== ru || ruHreflang['x-default'] !== en) {
+      fail(`Russian dance hreflang is ${JSON.stringify(ruHreflang)}`);
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>собрать группу на танцы</h3>')) {
+      fail('Russian activities hub does not link with the anchor «собрать группу на танцы»');
+    }
+    const ruYoga = pages.get(`${SITE}/ru/activities/yoga/`);
+    if (!ruYoga || !ruYoga.html.includes('>танцы с компанией</a>')) {
+      fail('Russian yoga page does not link to the dance guide in the body');
     }
   }
 }
