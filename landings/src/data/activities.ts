@@ -483,6 +483,25 @@ export const activities: Activity[] = [
       'How to organise a yoga group: a self-organised yoga group, a community yoga group and a regular yoga group, with a standing park or hall and who is coming.',
     linkAnchor: 'self-organised yoga group',
   },
+  {
+    slug: 'dance',
+    name: 'Community dance group',
+    category: 'outdoor',
+    emoji: '💃',
+    tagline: 'Same night, same floor, and a clear yes or maybe.',
+    intro:
+      'A community dance group is a loose group of neighbours or friends who dance together on a repeating night, with no studio membership and no fixed roster.',
+    why: [
+      'The usual hall, studio or park stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as a dance partner who will turn up.',
+      'In a Telegram group tied to that place, the live card shows who is coming.',
+      'Music, teaching and any hall booking stay with the group. A firm guest list is only if it becomes a booked class.',
+    ],
+    seoTitle: 'Community dance classes: run a regular dance group',
+    seoDescription:
+      'How to organise a dance group: community dance classes and a regular social dance group, with a standing hall or studio, a minimum, and who is coming.',
+    linkAnchor: 'community dance group',
+  },
 
   // ---- Cycling -----------------------------------------------------------
   {

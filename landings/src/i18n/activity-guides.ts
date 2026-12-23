@@ -62,6 +62,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   if (slug === 'yoga') {
     return locale === 'ru' ? yogaGuideRu(locale) : yogaGuideEn(locale);
   }
+  if (slug === 'dance') {
+    return locale === 'ru' ? danceGuideRu(locale) : danceGuideEn(locale);
+  }
   return undefined;
 }
 
@@ -1815,10 +1818,11 @@ function yogaGuideEn(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const hiking = localeHref(locale, '/activities/hiking/');
   const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const dance = localeHref(locale, '/activities/dance/');
   const bot = SITE.botUrl;
 
   return {
-    openingHtml: `<strong>A self-organised yoga group</strong> is a loose group that practises yoga together on a repeating slot, with no studio membership and no fixed roster. <strong>How to organise a yoga group</strong> is the practical work of keeping that slot alive: who is coming, where you meet, and whether the session is worth holding. A <strong>community yoga group</strong> is the same idea when the people are neighbours, colleagues or friends who keep coming back, not a paid class with a teacher on a payroll. A <strong>regular yoga group</strong> is that group when the day and time stay put, week after week. A <strong>minimum</strong>, also called a <strong>quorum</strong>, is the smallest number that makes the session worthwhile, or that makes an informal split of a hall cost fair. ToGethered keeps that group going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the usual park, hall or shared room is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see who is coming without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a> and a <a href="${trailRunning}">trail running group</a> are the neighbouring outdoor guides.`,
+    openingHtml: `<strong>A self-organised yoga group</strong> is a loose group that practises yoga together on a repeating slot, with no studio membership and no fixed roster. <strong>How to organise a yoga group</strong> is the practical work of keeping that slot alive: who is coming, where you meet, and whether the session is worth holding. A <strong>community yoga group</strong> is the same idea when the people are neighbours, colleagues or friends who keep coming back, not a paid class with a teacher on a payroll. A <strong>regular yoga group</strong> is that group when the day and time stay put, week after week. A <strong>minimum</strong>, also called a <strong>quorum</strong>, is the smallest number that makes the session worthwhile, or that makes an informal split of a hall cost fair. ToGethered keeps that group going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the usual park, hall or shared room is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see who is coming without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a> and a <a href="${trailRunning}">trail running group</a> are the neighbouring outdoor guides, and a <a href="${dance}">community dance group</a> keeps the same weekly rhythm in a hall or studio.`,
     followUp: [
       'The session usually fades in the chat, not on the mat. Someone asks who is in, a few people say yes, a few say maybe, and by the evening nobody knows whether to book the hall, carry extra mats, or stay home.',
       'What follows is how to organise a regular yoga group on its own: finding regulars, a consistent day, time and venue, a minimum so the session is worth holding, a definite yes against a maybe, and a reminder that does not turn into a noisy thread. Those steps are useful on their own. The bot is there when you want that attendance to live outside the thread.',
@@ -1927,10 +1931,11 @@ function yogaGuideRu(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const hiking = localeHref(locale, '/activities/hiking/');
   const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const dance = localeHref(locale, '/activities/dance/');
   const bot = SITE.botUrl;
 
   return {
-    openingHtml: `<strong>Самостоятельная группа по йоге</strong> — свободная компания, которая занимается йогой в повторяющийся слот: абонемента в студию и постоянного состава нет. <strong>Как собрать группу на йогу</strong> — это практическая работа, чтобы слот жил: кто придёт, где встречаетесь и стоит ли вообще проводить занятие. <strong>Йога с компанией</strong> — та же идея, когда люди — соседи, коллеги или друзья, которые возвращаются снова, а не платный класс с преподавателем в штате. <strong>Регулярная группа по йоге</strong> — та же компания, если день и время не прыгают от недели к неделе. <strong>Минимум</strong>, или <strong>кворум</strong>, — наименьшее число людей, при котором занятие стоит проводить, или при котором неформально делить стоимость зала ещё честно. Собрать такую группу сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered, <a href="${bot}">@ToGetheredBot</a>: привычный парк, зал или общая комната — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто придёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a> и <a href="${trailRunning}">трейлраннинг с компанией</a>.`,
+    openingHtml: `<strong>Самостоятельная группа по йоге</strong> — свободная компания, которая занимается йогой в повторяющийся слот: абонемента в студию и постоянного состава нет. <strong>Как собрать группу на йогу</strong> — это практическая работа, чтобы слот жил: кто придёт, где встречаетесь и стоит ли вообще проводить занятие. <strong>Йога с компанией</strong> — та же идея, когда люди — соседи, коллеги или друзья, которые возвращаются снова, а не платный класс с преподавателем в штате. <strong>Регулярная группа по йоге</strong> — та же компания, если день и время не прыгают от недели к неделе. <strong>Минимум</strong>, или <strong>кворум</strong>, — наименьшее число людей, при котором занятие стоит проводить, или при котором неформально делить стоимость зала ещё честно. Собрать такую группу сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered, <a href="${bot}">@ToGetheredBot</a>: привычный парк, зал или общая комната — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто придёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a>, <a href="${trailRunning}">трейлраннинг с компанией</a> и <a href="${dance}">танцы с компанией</a> — тот же недельный ритм, только в зале или студии.`,
     followUp: [
       'Обычно такое занятие затихает не на коврике, а в чате. Кто-то пишет «кто будет?», несколько человек отвечают «да», несколько — «может быть», и к вечеру никто не знает, бронировать зал, нести запасные коврики или остаться дома.',
       'Ниже — как собрать регулярную группу по йоге на практике: где взять завсегдатаев, постоянный день, время и место, минимум, чтобы занятие стоило проводить, «точно» и «может быть», и напоминание, которое не превращается в шумную переписку. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.',
@@ -2025,6 +2030,206 @@ function yogaGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'ToGethered напоминает, бронирует зал или принимает оплату?',
         a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на место, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Бронь зала держит кто-то один, а любую стоимость компания закрывает между собой. ToGethered по расписанию никого не будит, комнату не бронирует и деньги не принимает.',
+      },
+    ],
+  };
+}
+
+function danceGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const yoga = localeHref(locale, '/activities/yoga/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const bot = SITE.botUrl;
+
+  return {
+    openingHtml: `<strong>A community dance group</strong> is a loose group of neighbours or friends who dance together on a repeating night, with no studio membership and no fixed roster. <strong>Community dance classes</strong> are the sessions that group runs for itself: someone who knows the steps walks the others through them, or the music goes on and people dance. <strong>How to organise a dance group</strong> is the practical work of keeping that night alive: who is coming, where you meet, and whether the session is worth running. A <strong>regular social dance group</strong> is that group when the night and the time stay put, week after week, and people come as much to dance with each other as to learn. In a partner dance, the <strong>lead</strong> and the <strong>follow</strong> are the two roles in each couple. A <strong>minimum</strong>, also called a <strong>quorum</strong>, is the smallest number that makes the session worthwhile — enough people and partners, or enough to share a hall fee fairly. ToGethered keeps that group going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the usual hall, studio or park is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see who is coming without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${yoga}">self-organised yoga group</a> and a <a href="${hiking}">group hike</a> are the neighbouring guides.`,
+    followUp: [
+      'The night usually fades in the chat, not on the floor. Someone asks who is in, a few people say yes, a few say maybe, and by the afternoon nobody knows whether to book the hall, bring the speaker, or whether there will be anyone to partner with.',
+      'What follows is how to organise a regular social dance group on its own: finding regulars and partners, a consistent night, time and venue, a minimum so the session is worth running, a definite yes against a maybe, and a reminder that keeps the night going when the usual organiser is away. Those steps are useful on their own. The bot is there when you want that attendance to live outside the thread.',
+    ],
+    sectionsHeading: 'How to organise a regular community dance group',
+    sections: [
+      {
+        heading: 'Finding regulars and dance partners',
+        paragraphs: [
+          'Start with people who already dance with you, or who would actually travel to the hall on a weeknight. Say the style, the night, the time and the venue, and ask who wants that as a standing thing. One message in a chat you already have is enough, and you do not need a paid event listing to find the first few regulars.',
+          'For a partner dance, ask people to say whether they usually lead, follow or are happy to do both, and whether they are coming with a partner. That is information for the group, kept in the group’s own chat. Keeping the group open is not the same as posting the call into every chat you can find. A new person joins because the night and the place stay the same, or because a regular brings a friend. Do not publish a real group’s member list, a private chat link, or a home address on a public page.',
+          `ToGethered does not send invitations, and it does not message anyone who has not chosen to follow the place. It does not pair dance partners or balance leads and follows. Anyone who follows the place can post their own plan. A public <strong>spot-day</strong> — everyone’s intents for that place on that date — shows a signed-out visitor how many people are coming, not their names. Posting an intent or following a place needs an account. The <a href="${faq}">FAQ</a> explains why.`,
+        ],
+      },
+      {
+        heading: 'Pick a consistent night, time and venue',
+        paragraphs: [
+          'Agree the same weekday and the same start time before you argue about the playlist. Weekly is the usual rhythm for a regular social dance group; every other week works if diaries are tight. There are three common venues, and they need different decisions. A community hall is booked: one person holds the slot, and the group settles any cost among themselves. A studio is usually hired by the hour from whoever runs it, on their terms. A park or other outdoor space often has no booking, works for some styles in summer, and weather can still call it off. In any chat you might forward, a general name is enough. “The community hall”, “the usual studio” or “the bandstand in the park” will do. Do not publish a private address, a door code, or a real group’s home venue on a public page.',
+          `In ToGethered that place is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually dance, and they hear when someone posts a plan. Nobody has to create a new event each week.`,
+          `Once a Telegram group is bound to that one place, <code>/date</code> posts or refreshes a live card for the night you dance. The day is resolved in UTC (Coordinated Universal Time), not in local time. The <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not book a hall, set a minimum, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s session to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+        ],
+      },
+      {
+        heading: 'Set a minimum so the session is worth running',
+        paragraphs: [
+          'Agree the smallest number that makes the night worthwhile, and keep that number stable. For a partner dance, think in couples as well as heads: an odd number or a room of only leads can still work if people rotate, but say what your group will accept. For a hired hall or studio, the floor is often higher, because the group is splitting a cost informally and a near-empty room is a wasted booking. That number is the group’s. ToGethered does not set it, and the card will not cancel the session when you are short. The bot does not take payment, hold a booking, or split a hall fee. If you hire a room, one person is the contact with whoever runs it, and everyone else pays them back in whatever way the group already uses.',
+          'Pick a moment when you will look at the likely numbers and decide. For a Wednesday evening session, Tuesday evening or Wednesday lunchtime is a common choice, because people can still change their plans. If you hire a hall or studio, set the cut-off early enough that you can still release it under the terms you agreed with whoever runs it. Those terms are theirs. This page cannot state them.',
+          'Before the cut-off, open the spot-day or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “6 going (2 likely) · 3 maybe”. Those figures describe the card, not a real group. Count yes and likely toward your minimum, and decide in advance whether maybes count. If you are short of the number you agreed, say the session is off, or say exactly how many more people — or partners — you need.',
+        ],
+      },
+      {
+        heading: 'Know who is actually coming',
+        paragraphs: [
+          `In the chat you already use, people often reply yes, likely, maybe, or can’t make it. ToGethered uses five levels — no, unlikely, maybe, likely, yes — because “I can come if my partner is free” is real information. A yes is definite. Likely sits between yes and maybe. A maybe is not a polite yes, and it is not a promised partner for someone else. Can’t make it is no or unlikely. Only maybe, likely and yes notify people following the place; no and unlikely stay quiet. Change your mind when you know more. That is expected, not rude. The <a href="${faq}">FAQ</a> covers the scale.`,
+          'All of that sits in one shared view — the spot-day and the group card — instead of being scattered through group-chat scrollback. Before the cut-off, send a short check to the people who said maybe. One line is enough. If the session later becomes a paid class people must commit to, that is the RSVP.express handoff already on this page. A regular social dance group does not need a firm guest list.',
+        ],
+      },
+      {
+        heading: 'Reminders, and keeping the night going without the usual organiser',
+        paragraphs: [
+          `A simple reminder is one short line in the chat the group already uses, the day before, with the place, the start time and the cut-off. ToGethered does not send that line, and it does not run a scheduled reminder. It also does not read the thread and decide who still needs a nudge. What is live is the follow: people who follow the place hear when someone posts maybe, likely or yes, and they can limit that to the weekdays they actually dance. No and unlikely stay quiet. The card does not chase replies.`,
+          `If the person who usually writes the line, holds the hall key or runs the music is away, anyone who follows the place can still post an intent and open the spot-day. That is the point of a <a href="${howItWorks}">recurring meetup without an organiser</a>: the attendance is already outside the thread, on the card, for anyone in the group to read. Agree in the chat who covers the booking, the key and the speaker that week, and rotate those jobs so a weekly or fortnightly night does not depend on one person.`,
+        ],
+      },
+      {
+        heading: 'A message for the dance group chat',
+        paragraphs: [
+          'When you still want a line in the chat you already use, keep it short. This is an illustration, not a real group or a real place:',
+        ],
+        template: {
+          text: 'Wednesday dance night — who’s in?\n19:30 at the community hall.\nPlease reply by Tuesday 20:00: yes / likely / maybe / can’t make it — and lead, follow or either.\nWe go ahead if we have the minimum we agreed.\nSay if you can bring the speaker.',
+        },
+      },
+      {
+        heading: 'Paste it into the chat you already use',
+        paragraphs: [
+          'ToGethered posts in Telegram today, and the bot will not send this message for you. Paste the line into the chat the dance group already uses. Say the cut-off in the first message. If the session is off, say so in that same chat, early enough that people can change their evening.',
+          `If someone is carrying the speaker across town, or needs a ride home after a late session, they can add a <strong>lift</strong> on their intent: that they need a ride or can offer seats, from which area, and how many seats. The group card shows how many lifts are offered and how many people need one, not the details. ToGethered does not pair people, plan a route, or handle money. It is not a safety tool, and it does not teach the steps.`,
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How do you organise a dance group that meets regularly?',
+        a: 'Keep one weekday, one start time and one place — a community hall, a studio, or a park in good weather. Agree a minimum so the night is worth running, with enough partners, and so a hall fee can be split informally if you hired a room. Each person posts an intent in ToGethered — how likely they are to be there — and you read the spot-day before a cut-off you agreed. The Telegram bot can show that attendance on a group card. It does not book the hall or take payment.',
+      },
+      {
+        q: 'What are community dance classes?',
+        a: 'Community dance classes are sessions a community dance group runs for itself: someone who knows the steps walks the others through them, or the music goes on and people dance. A regular social dance group is that group when the night and the time stay put.',
+      },
+      {
+        q: 'How many people do you need for a social dance group?',
+        a: 'That is a group agreement, not a statistic. A partner dance needs enough couples, or people happy to rotate. A hired hall or studio often needs a higher floor, because the group is splitting a cost among themselves. ToGethered does not set the minimum.',
+      },
+      {
+        q: 'Does ToGethered find dance partners?',
+        a: 'No. It does not pair partners or balance leads and follows. People can say in the group chat whether they lead, follow or both, and the spot-day shows who is coming.',
+      },
+      {
+        q: 'Does ToGethered remind people, book a hall, or take payment?',
+        a: 'No. You paste a short reminder into the chat you already use. People who follow the place hear when someone posts maybe, likely or yes. One person holds any hall booking, and the group settles any cost among themselves. ToGethered does not send a scheduled reminder, book a room, or take payment.',
+      },
+    ],
+  };
+}
+
+function danceGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const yoga = localeHref(locale, '/activities/yoga/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const bot = SITE.botUrl;
+
+  return {
+    openingHtml: `<strong>Танцы с компанией</strong> — свободная компания соседей или друзей, которая танцует вместе в повторяющийся вечер: абонемента в студию и постоянного состава нет. <strong>Танцевальные занятия для своих</strong> — это вечера, которые такая компания проводит сама: кто-то, кто знает шаги, показывает их остальным, или просто включают музыку и танцуют. <strong>Как собрать группу на танцы</strong> — это практическая работа, чтобы вечер жил: кто придёт, где встречаетесь и стоит ли вообще проводить занятие. <strong>Регулярная танцевальная группа</strong> — та же компания, если день и время не прыгают от недели к неделе, а люди приходят не только учиться, но и потанцевать друг с другом. В парном танце <strong>ведущий</strong> и <strong>ведомый</strong> — две роли в каждой паре. <strong>Минимум</strong>, или <strong>кворум</strong>, — наименьшее число людей, при котором вечер стоит проводить: хватает людей и пар, или стоимость зала можно честно разделить. Собрать такую группу сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered, <a href="${bot}">@ToGetheredBot</a>: привычный зал, студия или парк — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто придёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${yoga}">йога с компанией</a> и <a href="${hiking}">поход с друзьями</a>.`,
+    followUp: [
+      'Обычно такой вечер затихает не на паркете, а в чате. Кто-то пишет «кто будет?», несколько человек отвечают «да», несколько — «может быть», и к обеду никто не знает, бронировать зал, нести колонку и будет ли с кем встать в пару.',
+      'Ниже — как собрать регулярную танцевальную группу на практике: где взять завсегдатаев и партнёров, постоянный вечер, время и место, минимум, чтобы занятие стоило проводить, «точно» и «может быть», и напоминание, которое держит вечер живым, даже когда обычного организатора нет. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.',
+    ],
+    sectionsHeading: 'Как собрать регулярную группу на танцы',
+    sections: [
+      {
+        heading: 'Где взять завсегдатаев и партнёров',
+        paragraphs: [
+          'Начни с тех, кто уже танцует с тобой или кто реально доедет до зала в будний вечер. Напиши стиль, день, время и место и спроси, кому это подходит как постоянный сбор. Одной реплики в чате, который уже есть, достаточно — платная афиша, чтобы найти первых завсегдатаев, не нужна.',
+          'Для парного танца попроси написать, кто обычно ведёт, кто ведомый, а кому всё равно, и придёт ли человек со своей парой. Это информация для компании, и живёт она в её собственном чате. Открытая компания — это не то же самое, что кидать объявление во все чужие чаты. Новый человек приходит, потому что вечер и место не меняются, или потому что кто-то из своих приводит друга. Не публикуй список участников настоящей компании, ссылку на закрытый чат и домашний адрес на открытой странице.',
+          `ToGethered приглашений не шлёт и не пишет тем, кто сам не подписался на место. Пары он не подбирает и ведущих с ведомыми не уравнивает. Кто подписан на место, может сам опубликовать план. Публичный <strong>день на месте</strong> — все планы на это место в эту дату — показывает гостю без входа, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться на место, аккаунт нужен. Почему — написано в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+      {
+        heading: 'Постоянный вечер, время и место',
+        paragraphs: [
+          'Сначала договоритесь об одном и том же дне недели и одном и том же времени — плейлист можно обсудить следом. Обычно встречаются каждую неделю; раз в две недели тоже нормально, если недели плотные. Места бывают трёх видов, и решения у них разные. Зал в доме культуры или общественном центре бронируют: слот держит один человек, а любую стоимость компания закрывает между собой. Студию обычно снимают по часам у тех, кто её держит, на их условиях. Парк или другая площадка на улице часто без брони, летом подходит для части стилей, а погода ещё может всё отменить. В чате, который могут переслать, хватит общего названия: «зал», «привычная студия» или «площадка в парке». Не публикуй частный адрес, код от двери и не ставь на открытую страницу настоящую компанию вместе с её залом.',
+          `В ToGethered это место — <a href="${spots}">место</a>: кто-то добавляет его один раз в Telegram-боте, и оно остаётся от недели к неделе. Те, кто подписался, могут ограничить подписку днями, когда реально танцуют, и узнают, когда кто-то публикует план. Новое событие каждую неделю создавать не нужно.`,
+          `Когда группа в Telegram привязана к этому одному месту, команда <code>/date</code> публикует или обновляет живую карточку на вечер занятия. День считается по UTC (всемирное координированное время), а не по местному времени; точные слова команды — в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка зал не бронирует, минимум не задаёт и ответы не выпрашивает. Кнопки I’m going и Maybe ответ не сохраняют: они открывают личный чат, и план появится, только если ты сам дойдёшь до конца шага через <code>/togethered</code> или <code>/menu</code>. Когда место добавлено, бот может предложить ссылку на сегодняшнее или завтрашнее занятие — её можно вставить в чат. Без входа видно число, а не имена.`,
+        ],
+      },
+      {
+        heading: 'Поставь минимум, чтобы вечер стоило проводить',
+        paragraphs: [
+          'Заранее зафиксируйте наименьшее число, при котором вечер вообще имеет смысл, и не меняйте его каждую неделю. Для парного танца считайте не только людей, но и пары: нечётное число или одни ведущие ещё могут сработать, если меняться партнёрами, но скажите, что ваша компания готова принять. Для арендованного зала или студии порог часто выше: компания неформально делит стоимость, и почти пустой зал — зря потраченная бронь. Этот порог — ваш. ToGethered его не задаёт, и карточка занятие не отменит, если людей не хватает. Бот деньги не принимает, бронь не держит и стоимость зала не делит. Если зал снимаете, один человек на связи с теми, кто его сдаёт, а остальные возвращают ему долю так, как компания уже привыкла.',
+          'Выберите момент, когда вы смотрите на вероятное число и решаете. Для занятия в среду вечером часто берут вечер вторника или обед среды: у людей ещё есть время изменить планы. Если зал или студию арендуете, поставьте точку достаточно рано, чтобы успеть отменить бронь на тех условиях, о которых вы договорились. Эти условия — их, и эта страница их не формулирует.',
+          'До этой точки открой день на месте или карточку в группе. На карточке «going» складывает «точно» и «скорее всего», а «может быть» считается отдельно, в форме «6 going (2 likely) · 3 maybe». Эти цифры описывают карточку, а не настоящую компанию. К вашему минимуму считайте «точно» и «скорее всего», а входит ли в него «может быть» — решите заранее. Если до согласованного числа не хватает, напишите, что занятия не будет, или сколько ещё людей — или партнёров — нужно.',
+        ],
+      },
+      {
+        heading: 'Кто идёт: точно, скорее всего, может быть, не смогу',
+        paragraphs: [
+          `В чате люди часто отвечают «точно», «скорее всего», «может быть» или «не смогу». В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — потому что «приду, если партнёр свободен» — настоящая информация. «Точно» — твёрдое «да». «Скорее всего» между «точно» и «может быть». «Может быть» — это не вежливое «да» и не обещанный кому-то партнёр. «Не смогу» — это «нет» или «вряд ли». Только «может быть», «скорее всего» и «точно» уведомляют тех, кто подписан на место; «нет» и «вряд ли» остаются тихими. Передумать, когда узнаешь больше, — нормально, а не невежливо. Шкала разобрана в <a href="${faq}">вопросах</a>.`,
+          'Всё это видно в одном общем месте — на дне на месте и на карточке в группе, — а не теряется в ленте чата. До точки «танцуем / не танцуем» напиши коротко тем, кто ответил «может быть». Одной реплики достаточно. Если сбор позже станет платным классом, куда нужно твёрдо записаться, для этого уже есть переход к RSVP.express — он показан на этой странице. Регулярной танцевальной группе твёрдый список гостей не нужен.',
+        ],
+      },
+      {
+        heading: 'Напоминание и вечер без обычного организатора',
+        paragraphs: [
+          'Короткое напоминание — одна реплика в чате, которым компания уже пользуется, накануне: место, время и крайний срок. ToGethered эту реплику не отправляет и по расписанию никого не будит. Он также не читает переписку и не решает, кого ещё нужно поторопить. Живое здесь — подписка: те, кто следит за местом, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно», и могут ограничить это днями, когда реально танцуют. «Нет» и «вряд ли» остаются тихими. Карточка ответы не выпрашивает.',
+          `Если тот, кто обычно пишет эту реплику, держит ключ от зала или отвечает за музыку, в отъезде, любой, кто подписан на место, всё равно может опубликовать план и открыть день на месте. В этом и смысл <a href="${howItWorks}">регулярных встреч без организатора</a>: явка уже не в переписке, а на карточке — её может открыть любой в группе. Договоритесь в чате, кто на этой неделе отвечает за бронь, ключ и колонку, и передавайте эти роли по кругу, чтобы еженедельный или двухнедельный вечер не держался на одном человеке.`,
+        ],
+      },
+      {
+        heading: 'Сообщение в чат танцевальной группы',
+        paragraphs: [
+          'Если короткая реплика в чате, которым вы и так пользуетесь, всё ещё нужна — пусть она будет короткой. Это пример, а не настоящая компания и не настоящее место:',
+        ],
+        template: {
+          text: 'Танцы в среду — кто будет?\n19:30 в зале.\nОтветьте, пожалуйста, до вторника 20:00: точно / скорее всего / может быть / не смогу — и веду, ведомый или всё равно.\nСобираемся, если нас не меньше согласованного минимума.\nНапиши, если можешь взять колонку.',
+        },
+      },
+      {
+        heading: 'Вставь текст в чат, которым уже пользуетесь',
+        paragraphs: [
+          'Сегодня ToGethered пишет в Telegram, и это сообщение бот за тебя не отправит. Вставь текст в тот чат, которым компания уже пользуется. Крайний срок поставь уже в первом сообщении. Если занятия не будет, напиши об этом в том же чате, пока вечер ещё можно переиграть.',
+          `Если кому-то везти колонку через город или нужно добраться домой после позднего вечера, к своему плану можно добавить <strong>подвоз</strong>: нужно подвезти или есть свободные места, из какого района и сколько мест. На карточке в группе видно, сколько предложений подвезти и сколько запросов, без подробностей. ToGethered никого не сводит, маршруты не строит и деньги не считает. Это не инструмент безопасности, и шагам он не учит.`,
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Как собрать группу на танцы, чтобы она встречалась регулярно?',
+        a: 'Оставьте один день недели, одно время и одно место — зал, студию или парк в хорошую погоду. Договоритесь о минимуме, чтобы вечер стоило проводить и хватало партнёров, и чтобы стоимость зала можно было неформально разделить, если его снимали. Каждый публикует в ToGethered план — насколько вероятно, что придёт, — а до заранее выбранной точки вы смотрите день на месте. Карточка в Telegram-группе может показать эту явку. Зал бот не бронирует и деньги не принимает.',
+      },
+      {
+        q: 'Что такое танцевальные занятия для своих?',
+        a: 'Это вечера, которые танцевальная компания проводит сама: кто-то, кто знает шаги, показывает их остальным, или просто включают музыку и танцуют. Регулярная танцевальная группа — та же компания, если день и время не прыгают.',
+      },
+      {
+        q: 'Сколько людей нужно танцевальной группе?',
+        a: 'Это договорённость компании, не статистика. Парному танцу нужно достаточно пар или людей, готовых меняться партнёрами. Для арендованного зала или студии порог часто выше, потому что стоимость делят между собой. ToGethered минимум не задаёт.',
+      },
+      {
+        q: 'ToGethered подбирает партнёров для танцев?',
+        a: 'Нет. Пары он не подбирает и ведущих с ведомыми не уравнивает. В чате компании можно написать, кто ведёт, кто ведомый, а кому всё равно, а день на месте показывает, кто придёт.',
+      },
+      {
+        q: 'ToGethered напоминает, бронирует зал или принимает оплату?',
+        a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на место, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Бронь зала держит кто-то один, а любую стоимость компания закрывает между собой. ToGethered по расписанию никого не будит, зал не бронирует и деньги не принимает.',
       },
     ],
   };
