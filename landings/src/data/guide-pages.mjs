@@ -143,6 +143,19 @@
  *                    Both locales land together. If a squash onto main changes
  *                    the committer timestamp, move both dates to that instant.
  *     dateModified   same instant as datePublished.
+ *
+ *   Yoga (/en/activities/yoga/ and /ru/activities/yoga/)
+ *     dateModified   2026-12-23T10:41:21Z  2605705ed98869f99caf4f5cb183cb643253fb12
+ *                    The opening gained a link to the dance guide. Earlier
+ *                    dateModified was 2026-12-22T10:34:26Z,
+ *                    41c9d37a02caee3d5c717d1b3390d11b5e82cba5.
+ *
+ *   Dance (/en/activities/dance/ and /ru/activities/dance/)
+ *     datePublished  2026-12-23T10:41:21Z  2605705ed98869f99caf4f5cb183cb643253fb12
+ *                    First ship of this URL. Both locales land together. If a
+ *                    squash onto main changes the committer timestamp, move
+ *                    both dates to that instant.
+ *     dateModified   same instant as datePublished.
  */
 const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
@@ -156,6 +169,8 @@ const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
 const MODIFIED_TRAIL = '2026-12-22T10:34:26Z';
 const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
 const PUBLISHED_YOGA = '2026-12-22T10:34:26Z';
+const MODIFIED_YOGA = '2026-12-23T10:41:21Z';
+const PUBLISHED_DANCE = '2026-12-23T10:41:21Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -209,8 +224,12 @@ export const GUIDE_PAGES = {
     ru: localeDates(PUBLISHED_VOLLEYBALL, PUBLISHED_VOLLEYBALL),
   },
   '/activities/yoga/': {
-    en: localeDates(PUBLISHED_YOGA, PUBLISHED_YOGA),
-    ru: localeDates(PUBLISHED_YOGA, PUBLISHED_YOGA),
+    en: localeDates(PUBLISHED_YOGA, MODIFIED_YOGA),
+    ru: localeDates(PUBLISHED_YOGA, MODIFIED_YOGA),
+  },
+  '/activities/dance/': {
+    en: localeDates(PUBLISHED_DANCE, PUBLISHED_DANCE),
+    ru: localeDates(PUBLISHED_DANCE, PUBLISHED_DANCE),
   },
 };
 
