@@ -503,6 +503,26 @@ export const activities: Activity[] = [
     linkAnchor: 'community dance group',
   },
 
+  {
+    slug: 'running',
+    name: 'Social running club',
+    category: 'outdoor',
+    emoji: '🏃‍♀️',
+    tagline: 'Same gate, same loop, and a pace group for everyone.',
+    intro:
+      'A social running club is a loose group of friends, colleagues or neighbours who meet to run a 5K or 10K loop through a park or along city streets on a set weekday, with no membership and no race entry.',
+    why: [
+      'The usual meeting point stays as a spot, so regular runners follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as someone who will be at the start.',
+      'In a Telegram group tied to that meeting point, the live card shows who is coming and the note can say which pace group.',
+      'Routes, pace groups and who leads them stay with the runners.',
+    ],
+    seoTitle: 'How to start a running club: a weekly social running group',
+    seoDescription:
+      'How to start a running club: a recurring running group and social running club with a fixed meeting point, pace groups, a minimum turnout, and who is coming.',
+    linkAnchor: 'social running club',
+  },
+
   // ---- Cycling -----------------------------------------------------------
   {
     slug: 'cycling',
