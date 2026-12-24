@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 70;
+const EXPECTED_URLS = 72;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -246,6 +246,7 @@ async function assertBuiltPages() {
   assertPickupVolleyball(pages);
   assertYogaGroup(pages);
   assertDanceGroup(pages);
+  assertRunningClub(pages);
   assertBreadcrumbUrls(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
@@ -1475,6 +1476,118 @@ function assertDanceGroup(pages) {
     const ruYoga = pages.get(`${SITE}/ru/activities/yoga/`);
     if (!ruYoga || !ruYoga.html.includes('>танцы с компанией</a>')) {
       fail('Russian yoga page does not link to the dance guide in the body');
+    }
+  }
+}
+
+
+function assertRunningClub(pages) {
+  const en = `${SITE}/en/activities/running/`;
+  const ru = `${SITE}/ru/activities/running/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (enPage.title !== 'How to start a running club: a weekly social running group · ToGethered') {
+    fail(`running title is ${enPage.title}`);
+  }
+  const description = descriptionOf(enPage.html).toLowerCase();
+  for (const needle of ['how to start a running club', 'recurring running group', 'social running club']) {
+    if (!description.includes(needle)) fail(`English running meta description is missing “${needle}”`);
+  }
+  for (const [needle, label] of [
+    ['<strong>A social running club</strong> is a loose group', 'a social running club'],
+    ['<strong>A recurring running group</strong>', 'a recurring running group'],
+    ['<strong>How to start a running club</strong>', 'how to start a running club'],
+    ['<strong>pace group</strong>', 'a pace group'],
+    ['<strong>quorum</strong>', 'a quorum'],
+  ]) {
+    if (!enPage.html.includes(needle)) fail(`English running page does not define ${label} in the opening`);
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English running page does not expand RSVP');
+  }
+  if (!enPage.html.includes('Coordinated Universal Time')) fail('English running page does not expand UTC');
+  if (!enPage.html.includes('Tuesday run — who’s in?')) fail('English running page is missing the copyable message');
+  if (!enPage.html.includes('FAQPage')) fail('English running page has no FAQPage JSON-LD');
+  if (!enPage.html.includes('does not run a scheduled reminder')) {
+    fail('English running page claims a scheduled reminder or omits the limit');
+  }
+  if (!enPage.html.includes('/en/activities/trail-running/')) {
+    fail('English running page does not link to the trail running guide');
+  }
+  if (/WhatsApp/i.test(enPage.html) || /\bAI\b/.test(enPage.html) || /coming soon/i.test(enPage.html) || /open[- ]source/i.test(enPage.html)) {
+    fail('English running page mentions WhatsApp, AI, coming-soon, or open-source wording');
+  }
+  if (!enPage.html.includes('Sneat Co.')) fail('English running page is missing the Sneat Co. organisation name');
+  for (const href of [
+    '/en/how-it-works/',
+    '/en/spots/',
+    '/en/chat-bots/',
+    '/en/guides/telegram-meetup-bot/',
+    '/en/activities/',
+    '/en/activities/hiking/',
+    'https://t.me/ToGetheredBot',
+  ]) {
+    if (!enPage.html.includes(href)) fail(`English running page does not link to ${href}`);
+  }
+  const hub = pages.get(`${SITE}/en/activities/`);
+  if (!hub || !hub.html.includes('>social running club</h3>') || !hub.html.includes('/en/activities/running/')) {
+    fail('English activities hub does not link to running with the anchor “social running club”');
+  }
+  for (const slug of ['hiking', 'climbing', 'trail-running', 'yoga', 'dance']) {
+    const sibling = pages.get(`${SITE}/en/activities/${slug}/`);
+    if (!sibling || !sibling.html.includes('>social running club</h3>')) {
+      fail(`English ${slug} page does not link to social running club from Also in Hiking / Outdoor`);
+    }
+  }
+  const hiking = pages.get(`${SITE}/en/activities/hiking/`);
+  if (!hiking || !hiking.html.includes('>social running club</a>')) {
+    fail('English hiking page does not link to the running guide in the body');
+  }
+  const trail = pages.get(`${SITE}/en/activities/trail-running/`);
+  if (!trail || !trail.html.includes('>social running club</a>')) {
+    fail('English trail running page does not link to the running guide in the body');
+  }
+  const telegram = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
+  if (!telegram || !telegram.html.includes('>Social running club</a>')) {
+    fail('English telegram meetup guide does not link to the running guide');
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`running canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  const hreflang = hreflangOf(enPage.html);
+  if (hreflang.en !== en || hreflang.ru !== ru || hreflang['x-default'] !== en) {
+    fail(`English running hreflang is ${JSON.stringify(hreflang)}`);
+  }
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian running canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.html.includes('Беговой клуб для своих')) fail('Russian running page is missing «Беговой клуб для своих»');
+    if (!ruPage.html.includes('кворум')) fail('Russian running page does not define кворум');
+    if (!ruPage.html.includes('FAQPage')) fail('Russian running page has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('всемирное координированное время')) fail('Russian running page does not expand UTC');
+    if (!ruPage.html.includes('по расписанию никого не будит')) {
+      fail('Russian running page claims a scheduled reminder or omits the limit');
+    }
+    if (/WhatsApp/i.test(ruPage.html) || /coming soon/i.test(ruPage.html) || ruPage.html.includes('в планах') || /открыт\S* исходн/i.test(ruPage.html)) {
+      fail('Russian running page mentions WhatsApp, coming-soon, planned-feature, or open-source wording');
+    }
+    const ruHreflang = hreflangOf(ruPage.html);
+    if (ruHreflang.en !== en || ruHreflang.ru !== ru || ruHreflang['x-default'] !== en) {
+      fail(`Russian running hreflang is ${JSON.stringify(ruHreflang)}`);
+    }
+    const ruHub = pages.get(`${SITE}/ru/activities/`);
+    if (!ruHub || !ruHub.html.includes('>создать беговой клуб</h3>')) {
+      fail('Russian activities hub does not link with the anchor «создать беговой клуб»');
+    }
+    const ruHiking = pages.get(`${SITE}/ru/activities/hiking/`);
+    if (!ruHiking || !ruHiking.html.includes('>бегового клуба для своих</a>')) {
+      fail('Russian hiking page does not link to the running guide in the body');
+    }
+    const ruTrail = pages.get(`${SITE}/ru/activities/trail-running/`);
+    if (!ruTrail || !ruTrail.html.includes('>беговой клуб для своих</a>')) {
+      fail('Russian trail running page does not link to the running guide in the body');
     }
   }
 }
