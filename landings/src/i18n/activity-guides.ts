@@ -65,6 +65,9 @@ export function getActivityGuide(locale: LangCode, slug: string): ActivityGuide 
   if (slug === 'dance') {
     return locale === 'ru' ? danceGuideRu(locale) : danceGuideEn(locale);
   }
+  if (slug === 'running') {
+    return locale === 'ru' ? runningGuideRu(locale) : runningGuideEn(locale);
+  }
   return undefined;
 }
 
@@ -875,6 +878,7 @@ function hikingGuideEn(locale: LangCode): ActivityGuide {
   const climbing = localeHref(locale, '/activities/climbing/');
   const trailRunning = localeHref(locale, '/activities/trail-running/');
   const yoga = localeHref(locale, '/activities/yoga/');
+  const running = localeHref(locale, '/activities/running/');
   const metOffice = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
   const bmc = 'https://www.thebmc.co.uk/en/hill-walking-safety';
   const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
@@ -884,7 +888,7 @@ function hikingGuideEn(locale: LangCode): ActivityGuide {
     openingHtml: `<strong>A group hike</strong> is a walk that a loose group of friends takes together, usually on the same weekday, with no club and no fixed list of who must come. ToGethered keeps that hike going today in a free <a href="${chatBots}">Telegram bot</a>: the meeting point is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the hiking group can see who is likely in without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>.`,
     followUp: [
       'The hike usually fades in the chat, not on the trail. Someone asks who is in, a few people say yes, a few say they will decide when they see the forecast, and by Friday night nobody knows whether to drive to the trailhead.',
-      `The same loose attendance shows up for <a href="${climbing}">climbing</a>, <a href="${trailRunning}">trail running</a> and a <a href="${yoga}">self-organised yoga group</a>. What follows is hiking group planning you can use on its own: a standing day, a public meeting point, maybes, a weather cut-off, lifts, a message you can copy, and what each person brings. The bot is there when you want that headcount to live outside the thread.`,
+      `The same loose attendance shows up for <a href="${climbing}">climbing</a>, <a href="${trailRunning}">trail running</a>, a <a href="${yoga}">self-organised yoga group</a> and a <a href="${running}">social running club</a>. What follows is hiking group planning you can use on its own: a standing day, a public meeting point, maybes, a weather cut-off, lifts, a message you can copy, and what each person brings. The bot is there when you want that headcount to live outside the thread.`,
     ],
     sectionsHeading: 'How to organise a regular group hike',
     sections: [
@@ -980,6 +984,7 @@ function hikingGuideRu(locale: LangCode): ActivityGuide {
   const climbing = localeHref(locale, '/activities/climbing/');
   const trailRunning = localeHref(locale, '/activities/trail-running/');
   const yoga = localeHref(locale, '/activities/yoga/');
+  const running = localeHref(locale, '/activities/running/');
   const metOffice = 'https://weather.metoffice.gov.uk/specialist-forecasts/mountain';
   const bmc = 'https://www.thebmc.co.uk/en/hill-walking-safety';
   const nps = 'https://www.nps.gov/articles/hiking-safety.htm';
@@ -989,7 +994,7 @@ function hikingGuideRu(locale: LangCode): ActivityGuide {
     openingHtml: `<strong>Поход с друзьями</strong> — это выход, куда собирается свободная компания, обычно в один и тот же день, без клуба и без твёрдого списка, кто обязан прийти. Собрать группу в поход сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a>: точка сбора — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто скорее всего идёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>.`,
     followUp: [
       'Обычно такой выход затихает не на тропе, а в чате. Кто-то пишет «кто идёт в субботу?», несколько человек отвечают «да», несколько — «посмотрю прогноз», и к вечеру пятницы никто не знает, ехать ли к началу маршрута.',
-      `Тот же вопрос с гибкой явкой есть у <a href="${climbing}">скалолазания</a>, <a href="${trailRunning}">трейлраннинга</a> и <a href="${yoga}">йоги с компанией</a>. Ниже — как организовать поход с друзьями на практике: постоянный день, понятная точка сбора, «может быть», точка «идём / не идём» по погоде, подвоз, сообщение, которое можно скопировать, и кто что берёт. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
+      `Тот же вопрос с гибкой явкой есть у <a href="${climbing}">скалолазания</a>, <a href="${trailRunning}">трейлраннинга</a>, <a href="${yoga}">йоги с компанией</a> и <a href="${running}">бегового клуба для своих</a>. Ниже — как организовать поход с друзьями на практике: постоянный день, понятная точка сбора, «может быть», точка «идём / не идём» по погоде, подвоз, сообщение, которое можно скопировать, и кто что берёт. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.`,
     ],
     sectionsHeading: 'Как собрать группу в поход',
     sections: [
@@ -1327,6 +1332,7 @@ function trailGuideEn(locale: LangCode): ActivityGuide {
   const hiking = localeHref(locale, '/activities/hiking/');
   const gravel = localeHref(locale, '/activities/gravel-cycling/');
   const yoga = localeHref(locale, '/activities/yoga/');
+  const running = localeHref(locale, '/activities/running/');
   const bot = SITE.botUrl;
   const countryside =
     'https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors';
@@ -1336,7 +1342,7 @@ function trailGuideEn(locale: LangCode): ActivityGuide {
   const hydromet = 'https://meteoinfo.ru/';
 
   return {
-    openingHtml: `<strong>A trail running group</strong> is a loose group of friends who run the same trail loop on a regular day — a weekly trail run group, with no club and no fixed list of who must come. A <strong>no-drop loop</strong> is that run when the group waits at agreed points, so a slower runner is not left to find the way alone. ToGethered keeps the loop going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the trailhead is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see the running group attendance without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a>, a <a href="${gravel}">group gravel ride</a> and a <a href="${yoga}">self-organised yoga group</a> are the neighbouring guides.`,
+    openingHtml: `<strong>A trail running group</strong> is a loose group of friends who run the same trail loop on a regular day — a weekly trail run group, with no club and no fixed list of who must come. A <strong>no-drop loop</strong> is that run when the group waits at agreed points, so a slower runner is not left to find the way alone. ToGethered keeps the loop going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the trailhead is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see the running group attendance without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. A <a href="${hiking}">group hike</a>, a <a href="${gravel}">group gravel ride</a> and a <a href="${yoga}">self-organised yoga group</a> are the neighbouring guides. For city, park and road runs with pace groups and a fixed meeting point, see the <a href="${running}">social running club</a>.`,
     followUp: [
       'The run usually fades in the chat, not on the trail. Someone asks who is in, a few people say yes, a few say they will see how they slept, and by the evening before nobody knows whether to set the alarm or drive to the trailhead.',
       'What follows is how to organise a trail running group on its own: finding runners without spam, a standing trailhead, distance and climb, a minimum, pace and no-drop points, a definite yes against a maybe, lifts that keep home addresses out of the chat, and a short reminder you can paste. The bot is there when you want that attendance on a card instead of in the thread.',
@@ -1454,6 +1460,7 @@ function trailGuideRu(locale: LangCode): ActivityGuide {
   const hiking = localeHref(locale, '/activities/hiking/');
   const gravel = localeHref(locale, '/activities/gravel-cycling/');
   const yoga = localeHref(locale, '/activities/yoga/');
+  const running = localeHref(locale, '/activities/running/');
   const bot = SITE.botUrl;
   const countryside =
     'https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors';
@@ -1463,7 +1470,7 @@ function trailGuideRu(locale: LangCode): ActivityGuide {
   const hydromet = 'https://meteoinfo.ru/';
 
   return {
-    openingHtml: `<strong>Трейлраннинг с компанией</strong> — это когда свободная компания бегает один и тот же круг по тропе в постоянный день: еженедельная группа, без клуба и без твёрдого списка, кто обязан прийти. <strong>Круг без отрыва</strong> (no-drop) — это такая пробежка, где группа ждёт на заранее названных точках, и тот, кто медленнее, не остаётся один искать тропу. Собрать группу на трейлраннинг сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> <a href="${bot}">@ToGetheredBot</a>: старт — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и явку группы видно без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a>, <a href="${gravel}">групповой гравел-заезд</a> и <a href="${yoga}">йога с компанией</a>.`,
+    openingHtml: `<strong>Трейлраннинг с компанией</strong> — это когда свободная компания бегает один и тот же круг по тропе в постоянный день: еженедельная группа, без клуба и без твёрдого списка, кто обязан прийти. <strong>Круг без отрыва</strong> (no-drop) — это такая пробежка, где группа ждёт на заранее названных точках, и тот, кто медленнее, не остаётся один искать тропу. Собрать группу на трейлраннинг сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> <a href="${bot}">@ToGetheredBot</a>: старт — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и явку группы видно без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Рядом по теме — <a href="${hiking}">поход с друзьями</a>, <a href="${gravel}">групповой гравел-заезд</a> и <a href="${yoga}">йога с компанией</a>. О пробежках по городу, парку и шоссе, с группами по темпу и постоянным местом встречи, — <a href="${running}">беговой клуб для своих</a>.`,
     followUp: [
       'Обычно такой выход затихает не на тропе, а в чате. Кто-то пишет «кто бежит в четверг?», несколько человек отвечают «да», несколько — «посмотрю, как посплю», и к вечеру накануне никто не знает, ставить ли будильник и ехать ли к началу тропы.',
       'Ниже — как собрать группу на трейлраннинг на практике: где найти людей и не спамить, постоянный старт, дистанция и набор высоты, минимум, темп и точки, где ждёте, «точно» и «может быть», подвоз без домашнего адреса и короткое напоминание, которое можно скопировать. Этим шагам бот не обязателен. Он пригождается, когда явку хочется видеть на карточке, а не вычитывать из чата.',
@@ -2230,6 +2237,208 @@ function danceGuideRu(locale: LangCode): ActivityGuide {
       {
         q: 'ToGethered напоминает, бронирует зал или принимает оплату?',
         a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на место, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». Бронь зала держит кто-то один, а любую стоимость компания закрывает между собой. ToGethered по расписанию никого не будит, зал не бронирует и деньги не принимает.',
+      },
+    ],
+  };
+}
+
+function runningGuideEn(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const bot = SITE.botUrl;
+
+  return {
+    openingHtml: `<strong>A social running club</strong> is a loose group of friends, colleagues or neighbours who meet to run together on a set weekday, usually a 5K or 10K loop through a park, along a river path or on quiet city streets, with no membership and no race entry. <strong>A recurring running group</strong> is that club when the day, the start time and the meeting point stay the same from week to week, so nobody has to send a fresh invitation each time. <strong>How to start a running club</strong> like that is mostly a short list of decisions made once: where you meet, which route you run, how you split into pace groups, and how many people it takes for the run to go ahead. A <strong>pace group</strong> is a smaller group inside the run that keeps one pace, so a first-timer on the 5K and a regular chasing a 10K personal best both have company. A <strong>bag drop</strong> is a place to leave a coat, a rucksack or a change of clothes while you run, such as a café counter or a boot of a car by the start. A <strong>minimum</strong>, also called a <strong>quorum</strong>, is the smallest turnout at which the run goes ahead, which for many groups simply means nobody ends up running alone. ToGethered keeps a group like this going today in a free <a href="${chatBots}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>: the meeting point is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group can see who is coming without a new poll. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, and the other <a href="${activities}">activities</a>. If you run trail loops with climbs and lifts to the trailhead, the <a href="${trailRunning}">trail running group</a> guide covers that, and a <a href="${hiking}">group hike</a> is the walking neighbour.`,
+    followUp: [
+      'Most weekly runs do not stop because people stop wanting to run. They stop because the chat goes quiet. Someone writes “still on for Tuesday?”, two people react, one says “maybe if work is ok”, and by Monday night nobody knows whether three people or eight will be at the park gate, or who will run with the slowest person.',
+      'What follows works without any app: where to find regular runners, a fixed day, route and meeting point, pace groups and a minimum turnout, an honest count of who is in, and a reminder that keeps the run going when the usual organiser is away. The bot helps when you want that count on one card instead of spread through the chat.',
+    ],
+    sectionsHeading: 'How to start a social running club that meets every week',
+    sections: [
+      {
+        heading: 'Finding regular runners without a paid directory',
+        paragraphs: [
+          'Start with people who already run near you: colleagues who jog at lunch, neighbours you see on the river path, friends who keep saying they want to get back into running. Tell them the day, the time, the meeting point and roughly how far you go, and ask who would like that to become a weekly thing. One message in a chat you already share is enough, and you do not need a paid listing on a meetup directory to find the first few regulars.',
+          'Say the pace and the distance in plain words. “About 6:30 per kilometre, 5K, we regroup at the bridge” tells a newcomer more than “easy social run”. People decide more readily when they know they will not be dropped halfway. A new runner usually joins because the day and the start stay the same, or because a regular brings them along. You do not need to post the call in every chat you can find, and a real group’s member list, a private chat link or anyone’s home address should never go on a public page.',
+          `ToGethered does not send invitations, and it does not message anyone who has not chosen to follow the meeting point. It does not match runners by pace. Anyone who follows the meeting point can post their own plan. A public <strong>spot-day</strong> — everyone’s intents for that place on that date — shows a signed-out visitor how many people are coming, not their names. Posting an intent or following a place needs an account. The <a href="${faq}">FAQ</a> explains why.`,
+        ],
+      },
+      {
+        heading: 'A fixed day, time, route and meeting point',
+        paragraphs: [
+          'Pick one weekday and one start time and leave them alone. Tuesday or Wednesday evenings and Saturday mornings are common, but the day that suits your own people matters more than the day that sounds right. Choose a meeting point that is easy to describe and easy to reach: a park gate, a café on the corner, the steps by the footbridge. Then settle the route. A short loop of about 5K works for mixed groups because slower runners are never far from the start, and a longer 10K route can branch off for those who want it.',
+          'Agree where bags go. Some cafés let a regular group leave bags behind the counter if the group buys coffee afterwards; otherwise a car parked by the start works, or people bring only what they can carry. Say whether there is coffee or breakfast afterwards, because for a social running club that part is often why people keep coming.',
+          `In ToGethered the meeting point is a <a href="${spots}">spot</a>: someone adds it once in the Telegram bot, and it stays there week after week. People who follow it can limit that to the weekdays they actually run, and they hear when someone posts a plan. Nobody has to set up a new event each week.`,
+          `Once a Telegram group is bound to that one place, <code>/date</code> posts or refreshes a live card for the day you run. The day is resolved in UTC (Coordinated Universal Time), not in local time. The <a href="${groupGuide}">Telegram meetup bot guide</a> lists the exact words the command accepts. The card does not choose a route, set a minimum, or chase replies. Tapping I’m going or Maybe on the card does not save an answer. It opens a private chat, and the intent is posted only if you finish that step yourself with <code>/togethered</code> or <code>/menu</code>. When the spot is added, the bot can also offer a link to today’s or tomorrow’s run to paste into the chat. Someone who is not signed in sees the count, not the names.`,
+        ],
+      },
+      {
+        heading: 'Pace groups, and a minimum so nobody runs alone',
+        paragraphs: [
+          'A social running club usually has more than one pace. Split into two or three pace groups before you set off, and name someone in each who knows the route and waits at the agreed points, such as the bridge, the bandstand or the halfway mark. Write the paces down in the message: for example a steady group around 7:00 per kilometre and a faster group nearer 5:30. Regroup at the end, so the run finishes together even if it split in the middle.',
+          'Agree the smallest turnout at which the run goes ahead. For many groups that is two, because the point is that nobody runs alone; a group with several pace groups may want more, so each pace has company. That number belongs to the group. ToGethered does not set it, and the card will not cancel a run when you are short.',
+          'Pick a moment to look at the numbers. For a Tuesday 19:00 run, Monday evening or Tuesday lunchtime gives people time to change plans. Open the spot-day or the group card. On the card, “going” is yes and likely together, and maybe is counted on its own, in the shape “5 going (1 likely) · 2 maybe”. Those figures describe the card, not a real group. Count yes and likely toward your minimum, and decide in advance whether maybes count. If the faster pace group has nobody yet, say so, so the one fast runner knows they may end up on their own.',
+        ],
+      },
+      {
+        heading: 'Who is in, maybe, or out, in one shared view',
+        paragraphs: [
+          `In the chat you already use, people answer with “in”, “probably”, “maybe if it stops raining” or “can’t this week”. ToGethered uses five levels — no, unlikely, maybe, likely, yes — so a maybe stays a maybe instead of being read as a yes. A yes is definite. Likely sits between yes and maybe. Can’t make it is no or unlikely. Only maybe, likely and yes notify people following the meeting point; no and unlikely stay quiet. Changing your mind when plans shift is expected. The <a href="${faq}">FAQ</a> covers the scale.`,
+          'All of those answers sit in one shared view, the spot-day and the group card, instead of being spread through days of chat. Before the cut-off, a short check with the people who said maybe is enough. The note on an intent can carry a detail such as “10K pace group” or “5K only, then coffee”.',
+        ],
+      },
+      {
+        heading: 'Reminders, and keeping the weekly run going when the organiser is away',
+        paragraphs: [
+          'A useful reminder is one short line in the group chat, the day before, with the meeting point, the start time, the route and the cut-off. ToGethered does not send that line, and it does not run a scheduled reminder. It also does not read the thread and decide who still needs a nudge. What is live is the follow: people who follow the meeting point hear when someone posts maybe, likely or yes, and they can limit that to the weekdays they actually run. No and unlikely stay quiet. The card does not chase replies.',
+          `When the person who usually writes that line is on holiday, ill or just busy, the run should still happen. Anyone who follows the meeting point can post an intent and open the spot-day, so the count is already there for whoever turns up first. That is the idea behind a <a href="${howItWorks}">recurring meetup without an organiser</a>. Agree in the chat who leads each pace group that week, and take turns, so the weekly run does not depend on one person.`,
+        ],
+      },
+      {
+        heading: 'A message for the running group chat',
+        paragraphs: [
+          'When you still want a line in the chat, keep it short. This is an illustration, not a real group or a real place:',
+        ],
+        template: {
+          text: 'Tuesday run — who’s in?\n19:00 at the park gate, 5K loop (10K for anyone who wants it).\nTwo pace groups: steady around 7:00/km, faster around 5:30/km. We regroup at the bridge.\nBags behind the café counter, coffee after.\nReply by Tuesday 12:00: yes / likely / maybe / can’t make it — and which pace.',
+        },
+      },
+      {
+        heading: 'Paste it into the chat you already use',
+        paragraphs: [
+          'ToGethered posts in Telegram today, and the bot will not send this message for you. Paste it into the chat the running group already uses, with the cut-off in the first message. If the run is off because of ice, a storm or too few people, say so in that same chat early enough for people to change their evening.',
+          'If someone drives to the meeting point and has spare seats, they can add a <strong>lift</strong> on their intent: that they can offer seats or need a ride, from which area, and how many seats. The group card shows how many lifts are offered and how many people need one, not the details. ToGethered does not pair people, plan a route, track a run, or handle money. It is not a safety or navigation tool, and it does not coach.',
+        ],
+      },
+    ],
+    faqHeading: 'Questions',
+    faqs: [
+      {
+        q: 'How do you start a running club that meets every week?',
+        a: 'Ask a few people who already run near you, then fix one weekday, one start time, one meeting point and one route, such as a 5K park loop. Agree pace groups and a minimum turnout, and read who is coming before a cut-off you agreed. In ToGethered the meeting point is a spot, each runner posts an intent, and the Telegram group card shows the count.',
+      },
+      {
+        q: 'What is a social running club?',
+        a: 'A social running club is a loose group that meets to run together on a set day, often a 5K or 10K loop in a park or on city streets, sometimes with coffee afterwards. It has no membership, coach or race entry, and people come as much for the company as for the training.',
+      },
+      {
+        q: 'How is this different from a trail running group?',
+        a: 'This guide is about city, park and road runs: a fixed meeting point, pace groups, a bag drop or coffee afterwards. The trail running group guide covers trail loops, distance and climb, terrain, no-drop regroup points and lifts to the trailhead.',
+      },
+      {
+        q: 'How many people do you need for a weekly social run?',
+        a: 'That is the group’s own decision, not a statistic. Many groups treat two as enough so nobody runs alone, and a group with several pace groups may want more. ToGethered does not set the minimum.',
+      },
+      {
+        q: 'Does ToGethered send reminders or split runners into pace groups?',
+        a: 'No. You paste a short reminder into the chat you already use. People who follow the meeting point hear when someone posts maybe, likely or yes. Pace groups are agreed by the runners themselves. ToGethered does not send a scheduled reminder, sort people by pace, or take payment.',
+      },
+    ],
+  };
+}
+
+function runningGuideRu(locale: LangCode): ActivityGuide {
+  const howItWorks = localeHref(locale, '/how-it-works/');
+  const spots = localeHref(locale, '/spots/');
+  const chatBots = localeHref(locale, '/chat-bots/');
+  const activities = localeHref(locale, '/activities/');
+  const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+  const faq = localeHref(locale, '/faq/');
+  const trailRunning = localeHref(locale, '/activities/trail-running/');
+  const hiking = localeHref(locale, '/activities/hiking/');
+  const bot = SITE.botUrl;
+
+  return {
+    openingHtml: `<strong>Беговой клуб для своих</strong> — свободная компания друзей, коллег или соседей, которая собирается побегать вместе в постоянный день недели: обычно круг на 5 или 10 км по парку, вдоль набережной или по тихим городским улицам, без членских взносов и без заявки на забег. <strong>Регулярная беговая группа</strong> — тот же клуб, если день, время старта и место встречи не меняются от недели к неделе, и каждый раз заново никого звать не нужно. <strong>Как создать беговой клуб</strong> такого формата — это в основном несколько решений, которые принимают один раз: где встречаться, каким маршрутом бежать, как делиться на группы по темпу и сколько людей нужно, чтобы пробежка состоялась. <strong>Группа по темпу</strong> (pace group) — небольшая часть общей компании, которая держит один темп: так и новичок на пятёрке, и завсегдатай, который бежит десятку на личный рекорд, бегут не одни. <strong>Место для вещей</strong> — стойка кафе, багажник машины у старта или другое место, где можно оставить куртку, рюкзак или сменную одежду на время пробежки. <strong>Минимум</strong>, или <strong>кворум</strong>, — наименьшее число участников, при котором пробежка состоится; для многих компаний это просто значит, что никто не побежит в одиночку. Держать такую компанию сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered, <a href="${bot}">@ToGetheredBot</a>: место встречи — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, кто придёт, без нового опроса. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой и остальные <a href="${activities}">занятия</a>. Если вы бегаете круги по тропам, с набором высоты и подвозом к старту, об этом — <a href="${trailRunning}">трейлраннинг с компанией</a>, а рядом по теме ещё <a href="${hiking}">поход с друзьями</a>.`,
+    followUp: [
+      'Еженедельные пробежки чаще всего затухают не потому, что людям расхотелось бегать, а потому, что замолкает чат. Кто-то пишет «во вторник бежим?», двое ставят реакцию, один отвечает «может, если на работе отпустят», и к вечеру понедельника никто не знает, придут к воротам парка трое или восемь и кто побежит с самым медленным.',
+      'Дальше — то, что работает и без всякого приложения: где найти постоянных бегунов, постоянный день, маршрут и место встречи, группы по темпу и минимум участников, честный подсчёт, кто будет, и напоминание, которое держит пробежку живой, даже когда обычного организатора нет. Бот пригодится, когда этот подсчёт хочется видеть на одной карточке, а не вычитывать из переписки.',
+    ],
+    sectionsHeading: 'Как создать беговой клуб, который собирается каждую неделю',
+    sections: [
+      {
+        heading: 'Где найти постоянных бегунов без платной афиши',
+        paragraphs: [
+          'Начни с тех, кто уже бегает рядом: коллеги, которые выходят на пробежку в обед, соседи, которых ты встречаешь на набережной, друзья, которые давно собираются вернуться к бегу. Напиши им день, время, место встречи и примерную дистанцию и спроси, кому это подходит как еженедельная пробежка. Одной реплики в общем чате достаточно — платное объявление на сайте встреч, чтобы найти первых постоянных участников, не нужно.',
+          'Темп и дистанцию называй простыми словами. «Примерно 6:30 на километр, 5 км, у моста собираемся вместе» скажет новичку больше, чем «лёгкая пробежка для всех». Люди охотнее соглашаются, когда знают, что их не бросят на полпути. Новый человек обычно приходит, потому что день и место старта не меняются, или потому что его приводит кто-то из своих. Рассылать объявление по всем чужим чатам не нужно, а список участников настоящей компании, ссылку на закрытый чат и чей-либо домашний адрес нельзя выкладывать на открытой странице.',
+          `ToGethered приглашений не шлёт и не пишет тем, кто сам не подписался на место встречи. По темпу он бегунов не подбирает. Кто подписан на место, может сам опубликовать план. Публичный <strong>день на месте</strong> — все планы на это место в эту дату — показывает гостю без входа, сколько людей придёт, но не их имена. Чтобы опубликовать план или подписаться на место, аккаунт нужен. Почему — написано в <a href="${faq}">вопросах</a>.`,
+        ],
+      },
+      {
+        heading: 'Постоянный день, время, маршрут и место встречи',
+        paragraphs: [
+          'Выбери один день недели и одно время старта и больше их не двигай. Часто бегают вечером во вторник или среду и утром в субботу, но важнее день, который подходит именно твоим людям. Место встречи должно быть легко назвать и легко найти: ворота парка, кафе на углу, ступеньки у пешеходного моста. Потом договоритесь о маршруте. Короткий круг примерно на 5 км удобен для смешанной компании: медленные бегуны не уходят далеко от старта, а те, кому хочется больше, могут уйти на десятку по ответвлению.',
+          'Решите, куда девать вещи. Некоторые кафе разрешают постоянной компании оставить сумки за стойкой, если после пробежки все берут кофе; иначе подойдёт машина у старта, или каждый берёт только то, что может нести с собой. Сразу скажи, будет ли после пробежки кофе или завтрак: в беговом клубе для своих именно ради этого люди часто и возвращаются.',
+          `В ToGethered место встречи — это <a href="${spots}">место</a>: кто-то один раз добавляет его в Telegram-боте, и оно остаётся там неделю за неделей. Те, кто на него подписан, могут ограничить подписку днями, когда они действительно бегают, и узнают, когда кто-то публикует план. Каждую неделю заводить новое событие не нужно.`,
+          `Когда группа в Telegram привязана к одному такому месту, <code>/date</code> публикует или обновляет живую карточку на день пробежки. День определяется по UTC (всемирное координированное время), а не по местному времени. Какие слова принимает команда, перечислено в <a href="${groupGuide}">гиде по боту в группе</a>. Карточка не выбирает маршрут, не задаёт минимум и не торопит с ответами. Нажатие «Иду» или «Может быть» на карточке само по себе ответ не сохраняет: открывается личный чат, и план публикуется, только если ты сам закончишь этот шаг через <code>/togethered</code> или <code>/menu</code>. При добавлении места бот может ещё предложить ссылку на сегодняшнюю или завтрашнюю пробежку, чтобы вставить её в чат. Без входа видно количество, а не имена.`,
+        ],
+      },
+      {
+        heading: 'Группы по темпу и минимум, чтобы никто не бежал один',
+        paragraphs: [
+          'В беговом клубе для своих обычно больше одного темпа. Перед стартом разделитесь на две-три группы по темпу и в каждой назовите человека, который знает маршрут и ждёт остальных в условленных точках: у моста, у ротонды, на середине круга. Темп лучше сразу написать в сообщении, например спокойная группа около 7:00 на километр и быстрая ближе к 5:30. В конце собирайтесь вместе, чтобы пробежка закончилась общей компанией, даже если по дороге вы разделились.',
+          'Договоритесь, при каком наименьшем числе участников пробежка состоится. Для многих компаний хватает двоих, ведь главное — чтобы никто не бежал один; если групп по темпу несколько, может понадобиться больше, чтобы в каждом темпе было с кем бежать. Это число выбирает сама компания. ToGethered его не задаёт и не отменяет пробежку, если людей не хватает.',
+          'Выбери момент, когда посмотришь на цифры. Для пробежки во вторник в 19:00 подойдёт вечер понедельника или обед вторника: у людей ещё будет время переиграть планы. Открой день на месте или карточку в группе. На карточке «идут» — это «точно» и «скорее всего» вместе, а «может быть» считается отдельно, например «5 идут (1 скорее всего) · 2 может быть». Эти цифры описывают карточку, а не настоящую компанию. Считай «точно» и «скорее всего» в минимум и заранее реши, учитывать ли «может быть». Если в быстрой группе пока никого нет, так и напиши, чтобы единственный быстрый бегун знал, что может оказаться один.',
+        ],
+      },
+      {
+        heading: 'Кто будет, кто «может быть», а кто нет — в одном месте',
+        paragraphs: [
+          `В привычном чате отвечают по-разному: «буду», «скорее всего», «может, если дождь кончится», «на этой неделе не смогу». В ToGethered пять уровней — нет, вряд ли, может быть, скорее всего, точно, — поэтому «может быть» так и остаётся «может быть», а не превращается в «да». «Точно» — окончательный ответ. «Скорее всего» — между «точно» и «может быть». «Не смогу» — это «нет» или «вряд ли». Подписчикам места встречи приходят только «может быть», «скорее всего» и «точно»; «нет» и «вряд ли» проходят тихо. Если планы поменялись, поменять ответ — нормально. Шкала описана в <a href="${faq}">вопросах</a>.`,
+          'Все эти ответы собраны в одном месте — на дне на месте и на карточке в группе, — а не разбросаны по переписке за несколько дней. Перед крайним сроком достаточно коротко уточнить у тех, кто ответил «может быть». В заметке к плану можно указать деталь, например «десятка» или «только пятёрка, потом кофе».',
+        ],
+      },
+      {
+        heading: 'Напоминание и как сохранить еженедельную пробежку, когда организатора нет',
+        paragraphs: [
+          'Полезное напоминание — одна короткая строка в чате компании накануне: место встречи, время старта, маршрут и крайний срок ответа. ToGethered эту строку не отправляет и по расписанию никого не будит. Он и не читает переписку, чтобы решить, кого ещё нужно поторопить. Работает другое: подписка. Те, кто подписан на место встречи, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно», и могут ограничить это днями, когда они действительно бегают. «Нет» и «вряд ли» проходят тихо. Карточка ответы не выпрашивает.',
+          `Если тот, кто обычно пишет эту строку, в отпуске, болеет или просто занят, пробежка всё равно должна состояться. Любой, кто подписан на место встречи, может опубликовать план и открыть день на месте, так что подсчёт уже готов для того, кто придёт первым. В этом и смысл <a href="${howItWorks}">регулярных встреч без организатора</a>. Договоритесь в чате, кто на этой неделе ведёт каждую группу по темпу, и меняйтесь, чтобы еженедельная пробежка не держалась на одном человеке.`,
+        ],
+      },
+      {
+        heading: 'Сообщение для бегового чата',
+        paragraphs: [
+          'Если строка в чате всё-таки нужна, пусть она будет короткой. Это пример, а не настоящая компания и не настоящее место:',
+        ],
+        template: {
+          text: 'Пробежка во вторник — кто бежит?\n19:00 у ворот парка, круг 5 км (кому хочется — 10 км).\nДве группы: спокойная около 7:00/км, быстрая около 5:30/км. У моста собираемся вместе.\nВещи можно оставить за стойкой кафе, после — кофе.\nОтветьте до вторника 12:00: точно / скорее всего / может быть / не смогу — и в каком темпе.',
+        },
+      },
+      {
+        heading: 'Вставь текст в чат, которым уже пользуетесь',
+        paragraphs: [
+          'Сегодня ToGethered пишет в Telegram, и это сообщение бот за тебя не отправит. Вставь текст в чат, которым беговая компания уже пользуется, и поставь крайний срок уже в первом сообщении. Если пробежка отменяется из-за гололёда, непогоды или нехватки людей, напиши об этом в том же чате, пока вечер ещё можно переиграть.',
+          'Если кто-то едет к месту встречи на машине и у него есть свободные места, к своему плану можно добавить <strong>подвоз</strong>: есть свободные места или нужно подвезти, из какого района и сколько мест. На карточке в группе видно, сколько предложений подвезти и сколько запросов, без подробностей. ToGethered никого не сводит, маршруты не строит, пробежку не записывает и деньги не считает. Это не инструмент безопасности или навигации, и тренировки он не ведёт.',
+        ],
+      },
+    ],
+    faqHeading: 'Вопросы',
+    faqs: [
+      {
+        q: 'Как создать беговой клуб, который собирается каждую неделю?',
+        a: 'Позови нескольких человек, которые уже бегают рядом, и закрепи один день недели, одно время старта, одно место встречи и один маршрут, например круг по парку на 5 км. Договоритесь о группах по темпу и минимуме участников и посмотри, кто придёт, до согласованного крайнего срока. В ToGethered место встречи — это место, каждый бегун публикует план, а карточка в группе Telegram показывает количество.',
+      },
+      {
+        q: 'Что такое беговой клуб для своих?',
+        a: 'Это свободная компания, которая собирается побегать вместе в постоянный день, часто круг на 5 или 10 км по парку или городским улицам, иногда с кофе после. Взносов, тренера и заявки на забег нет, и приходят туда не только ради тренировки, но и ради компании.',
+      },
+      {
+        q: 'Чем это отличается от трейлраннинга с компанией?',
+        a: 'Здесь речь о пробежках по городу, парку и шоссе: постоянное место встречи, группы по темпу, место для вещей или кофе после. Страница про трейлраннинг с компанией — о кругах по тропам, дистанции и наборе высоты, покрытии, точках, где группа ждёт отставших, и подвозе к старту.',
+      },
+      {
+        q: 'Сколько людей нужно для еженедельной пробежки?',
+        a: 'Это решение самой компании, не статистика. Многие считают, что двоих достаточно, чтобы никто не бежал один, а если групп по темпу несколько, может понадобиться больше. ToGethered минимум не задаёт.',
+      },
+      {
+        q: 'ToGethered присылает напоминания или делит бегунов по темпу?',
+        a: 'Нет. Короткое напоминание ты вставляешь в чат, которым компания уже пользуется. Те, кто подписан на место встречи, узнают, когда кто-то публикует «может быть», «скорее всего» или «точно». О группах по темпу бегуны договариваются сами. ToGethered по расписанию никого не будит, по темпу никого не распределяет и деньги не принимает.',
       },
     ],
   };
