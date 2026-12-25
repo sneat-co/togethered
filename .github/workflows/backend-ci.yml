@@ -25,8 +25,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      # Other events already passed the path filter above (or were started by
-      # hand), so the step is skipped and the backend runs.
+      # The backend also runs whenever the step below is skipped.
       backend: ${{ steps.diff.outputs.backend || 'true' }}
     steps:
       - uses: actions/checkout@v7
@@ -34,7 +33,11 @@ jobs:
           fetch-depth: 2
       - name: Compare the pull request with its base
         id: diff
-        if: github.event_name == 'pull_request'
+        # Only a pull request into main may skip the backend. One stacked on
+        # another branch can later be retargeted to main, which starts no new
+        # run, so its result must not rely on that branch's backend. Pushes
+        # and manual runs have no base_ref.
+        if: github.base_ref == 'main'
         shell: bash
         run: |
           # The checked-out commit merges the pull request into its base, so
