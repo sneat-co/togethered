@@ -11,16 +11,45 @@ on:
       - backend/**
       - .github/workflows/backend-ci.yml
   pull_request:
-    paths:
-      - backend/**
-      - .github/workflows/backend-ci.yml
 
 concurrency:
   group: backend-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # The workflow starts on every pull request, so that "backend gate" below can
+  # be a required check. This job decides whether the backend jobs are needed.
+  changes:
+    name: Detect backend changes
+    runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
+    permissions:
+      contents: read
+    outputs:
+      # Other events already passed the path filter above (or were started by
+      # hand), so the step is skipped and the backend runs.
+      backend: ${{ steps.diff.outputs.backend || 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Compare the pull request with its base
+        id: diff
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          # The checked-out commit merges the pull request into its base, so
+          # HEAD^1 is the base. Anything unexpected, including a git error,
+          # leaves backend=true. A file moved out of backend/ counts as a change.
+          backend=true
+          if git rev-parse --quiet --verify 'HEAD^2' >/dev/null &&
+            git diff --quiet 'HEAD^1' HEAD -- backend .github/workflows/backend-ci.yml; then
+            backend=false
+          fi
+          echo "backend=$backend" | tee -a "$GITHUB_OUTPUT"
+
   architecture:
+    needs: changes
+    if: ${{ needs.changes.outputs.backend != 'false' }}
     runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v7
@@ -68,3 +97,31 @@ jobs:
       tag_prefix: backend/v
       # 100% test coverage gate: 0 uncovered statements.
       min_test_coverage_percent: 100
+
+  # Require this check in branch protection, not the jobs above: they are
+  # skipped when a pull request does not touch the backend. It must run even
+  # after a failure or cancellation, because GitHub accepts a skipped check.
+  backend-gate:
+    name: backend gate
+    needs: [changes, architecture, backend]
+    if: ${{ always() }}
+    runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
+    permissions: {}
+    steps:
+      - name: Backend passed, or was skipped because nothing relevant changed
+        env:
+          DETECTION: ${{ needs.changes.result }}
+          AFFECTED: ${{ needs.changes.outputs.backend }}
+          ARCHITECTURE: ${{ needs.architecture.result }}
+          BACKEND: ${{ needs.backend.result }}
+        shell: bash
+        run: |
+          summary="detection=$DETECTION affected=$AFFECTED architecture=$ARCHITECTURE backend=$BACKEND"
+          case "$DETECTION/$AFFECTED/$ARCHITECTURE/$BACKEND" in
+            success/true/success/success) echo "Backend checks passed: $summary" ;;
+            success/false/skipped/skipped) echo "No backend changes: $summary" ;;
+            *)
+              echo "::error title=Backend gate::$summary"
+              exit 1
+              ;;
+          esac
