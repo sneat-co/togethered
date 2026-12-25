@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -32,3 +32,6 @@ Try two Tuesdays with the existing poll. Time the quote and closing steps. Proce
 ## Open Questions
 
 Who is authorised to close a group session in production? What is the approved use of surplus? Which cancellations count towards cost? Never spend the surplus automatically.
+
+---
+*This document follows the https://specscore.org/idea-specification*

@@ -22,6 +22,7 @@ const activities = localeHref(locale, '/activities/');
 const dnd = localeHref(locale, '/activities/dungeons-and-dragons/');
 const boardGames = localeHref(locale, '/activities/board-games/');
 const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
+const spondCompare = localeHref(locale, '/compare/spond/');
 
 interface IdeaCard {
   name: string;
@@ -37,6 +38,7 @@ interface Copy {
   exampleNote: string;
   differH: string;
   differBody: string;
+  differCompare: string;
   metaTitle: string;
   metaDescription: string;
   heroEyebrow: string;
@@ -103,6 +105,7 @@ const COPY: Record<LangCode, Copy> = {
     exampleNote: `Illustration of the flow, not a real group or place.`,
     differH: `How this differs from event tools`,
     differBody: `Event tools start with a host: someone creates the event, invites guests and chases RSVPs (replies to the invitation). That works for a one-off party and wears people out for a game that happens every week. In ToGethered the place stays, nobody sends invitations, and each person posts their own plan, with "maybe" as an honest answer.`,
+    differCompare: `Choosing between tools? <a href="${spondCompare}">ToGethered vs Spond</a> sets a club app for coached teams beside a bot for casual pickup games in a Telegram group.`,
     metaTitle: `How it works`,
     metaDescription: `How recurring meetups work without an organiser: follow a spot, post an intent with how likely you are, and see who's coming on the spot-day, in Telegram.`,
     heroEyebrow: `How it works`,
@@ -179,6 +182,7 @@ const COPY: Record<LangCode, Copy> = {
     exampleNote: `Иллюстрация того, как это устроено, а не реальная группа или место.`,
     differH: `Чем это отличается от сервисов для мероприятий`,
     differBody: `Сервисы для мероприятий начинаются с организатора: он создаёт событие, рассылает приглашения и собирает ответы. Для разовой вечеринки это работает, а для игры, которая бывает каждую неделю, — утомляет. В ToGethered место остаётся, приглашений никто не рассылает, и каждый сам публикует свой план, где «может быть» — честный ответ.`,
+    differCompare: `Выбираешь между сервисами? <a href="${spondCompare}">ToGethered или Spond</a> сравнивает клубное приложение для команд с тренером и бота для дворовых игр в группе Telegram.`,
     metaTitle: `Как это работает`,
     metaDescription: `Как устроены регулярные встречи без организатора: подпишись на место, опубликуй план с вероятностью и смотри, кто придёт в день на месте. Всё в Telegram.`,
     heroEyebrow: `Как это работает`,
@@ -481,6 +485,7 @@ const jsonld = [
       <p class="sketch-tag" style="display: inline-block;">{c.exampleNote}</p>
       <h2>{c.differH}</h2>
       <p>{c.differBody}</p>
+      <p set:html={c.differCompare} />
     </div>
   </section>
 

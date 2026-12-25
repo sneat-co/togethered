@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
 # Feature: ToGethered shared game night
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-shared-game-night?op=request-change) |
 **Status:** Implementing
 **Source Ideas:** —
 
@@ -56,4 +56,4 @@ None. The owner approved authenticated attendance egress to
 cutover on 2026-08-15. Public output remains aggregate-only.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

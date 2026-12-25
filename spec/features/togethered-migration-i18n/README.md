@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
 # Feature: ToGethered site migration + i18n
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/togethered/spec/features/togethered-migration-i18n?op=request-change) |
 **Status:** Stable
 **Source Ideas:** —
 
@@ -134,4 +134,4 @@ Then `astro check` fails, so a half-translated page cannot ship.
   can refine wording in place (the `ru` overlay + co-located page COPY blocks).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

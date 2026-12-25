@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Social Basketball · Game night</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 system-ui,sans-serif;color:#142e2a;background:#f4f6f3;--green:#00694e;--edge:#dce4df;--ink:#10352e;--grey:#526960}
+body,h1,h2,p{margin:0}button,input,select,a{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation;font-weight:650;font-size:14px}
+button,input,select,.button{border:1px solid var(--edge);background:white;padding:11px 15px;border-radius:12px;min-height:44px}
+a{overflow-wrap:anywhere;color:var(--green)}button:hover{filter:brightness(.95)}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}
+.primary,.button{background:var(--green);color:white;border-color:transparent;text-decoration:none;text-align:center}
+button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bare{background:transparent;border:0;color:var(--green);padding:8px}
+.wrap{width:min(1120px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+header .wrap,.line,.buttons,.person,.name,.nav{display:flex;align-items:center;gap:10px}
+header .wrap,.line,.person{justify-content:space-between}
+header .wrap{height:68px}
+.brand{font:700 23px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.brand i{width:34px;height:20px;position:relative}
+.brand i:before,.brand i:after{content:'';position:absolute;left:0;width:15px;height:15px;border:4px solid #00946e;border-radius:50%}.brand i:after{left:12px}
+.pill{display:inline-block;background:#fff0d6;color:#834808;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:600}
+main{padding:26px 0 75px}.banner{position:relative;overflow:hidden;padding:28px 32px;border-radius:24px;color:white;background:linear-gradient(115deg,#102f2d,#125045);margin-bottom:20px}
+.banner h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.6px;line-height:1.14;margin:12px 0 7px}.banner p{color:#d1e4dc;font-size:15px}
+.court{position:absolute;height:135%;right:-2%;top:-19%;opacity:.18;pointer-events:none}
+.banner .line{position:relative}.banner button{color:var(--ink);border:0;background:#c9f793;padding:13px 22px}
+.label{font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;color:#bdea96}
+.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(295px,1fr);gap:20px;align-items:start}
+section{background:white;border:1px solid var(--edge);border-radius:20px;margin-bottom:16px;box-shadow:0 2px 6px #18312804}
+.pad{padding:22px}
+h2{font-size:21px;letter-spacing:-.7px}
+h3{margin:0 0 10px;font-size:16px}
+small,.note{font-size:13px;color:var(--grey);display:block}.note{margin:12px 0}
+#roster{padding:20px 22px 4px}
+#roster .nav{gap:4px;margin:15px 0 4px;overflow:auto;scrollbar-width:none}
+.nav button{white-space:nowrap;min-height:38px;padding:8px 13px;border-radius:25px;border:0;color:var(--grey);font-size:13px}
+.nav button.on{background:#e2f4eb;color:#00573d}
+.person{padding:13px 0;min-height:77px;border-top:1px solid #edf0ed}
+.person b{display:block;font-size:15px;overflow-wrap:anywhere}
+.name{min-width:0;gap:12px}
+.avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;font-weight:700;font-size:13px;color:#246050;background:#ddf0e9}
+.person:nth-child(3n+2) .avatar{background:#e4e9fa;color:#43529a}.person:nth-child(3n) .avatar{background:#fbeada;color:#864c1a}
+.person .buttons{flex:none;gap:8px}
+.person button{font-size:13px;color:var(--ink);padding:10px 14px}
+.person .paid{background:#e1f5ea;color:#006042;border-color:#cce9d9}
+.person .due{color:#914d05;background:#fff2df;border:0}
+.good{color:var(--green)}.warn{color:#965300}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stats b{display:block;font-size:24px;letter-spacing:-.9px}
+.track{height:7px;background:#edf1ed;border-radius:8px;overflow:hidden;margin:6px 0 18px}.track div{height:100%;background:#159f75;transition:width .25s}
+.money{padding:7px 0;font-size:14px}.total{border-top:1px solid var(--edge);margin-top:7px;padding-top:13px}
+.full{width:100%;display:block;margin:10px 0 0}.tools button{display:flex;align-items:center;gap:5px;border:0;width:100%;text-align:left;padding:13px 0;color:var(--ink)}.tools button+button{border-top:1px solid #edf0ed;border-radius:0}
+.tools{padding:8px 22px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:14px;width:max-content;max-width:95vw;padding:9px 16px;box-shadow:0 5px 24px #0002;z-index:5}
+#toast button{color:#cef8a3;padding:6px 12px;min-height:34px}
+dialog{background:white;border:none;width:min(440px,94%);border-radius:22px;padding:22px;max-height:92dvh;color:inherit}
+dialog::backdrop{background:#102b27aa}
+input,select{width:100%;margin-top:6px;font-size:16px;min-width:0}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;min-height:auto;accent-color:var(--green)}
+dialog .buttons{flex-wrap:wrap}dialog .buttons button{flex:1}
+#qr{width:min(100%,290px);aspect-ratio:1;object-fit:contain;display:block;margin:12px auto}
+.center{text-align:center}.price{font-size:40px;font-weight:700;letter-spacing:-1px}
+#compact{display:none}.muted{color:var(--grey)}
+@media(max-width:850px){
+.layout{display:block}.wrap{width:min(650px,95%)}.banner{padding:22px}.pad{padding:18px}
+#compact{display:flex;gap:8px;margin:12px 0;align-items:center;justify-content:space-between;font-size:13px}
+#compact button{font-size:13px;padding:8px 12px}
+#roster{padding:12px 14px 4px}.banner{margin-bottom:10px}.nav button{padding:7px 10px}
+}
+@media(max-width:570px){
+header .wrap{height:55px}.brand{font-size:20px}.brand i{zoom:.8}.pill{font-size:11px}
+main{padding-top:12px}.banner{padding:16px;border-radius:18px}.banner .line{display:block}.banner h1{margin-top:8px}
+.banner button{width:100%;margin-top:14px;padding:10px}.banner p{font-size:13px}
+.court{right:-105px;height:100%;top:0}
+.avatar{width:32px;height:32px;font-size:11px}.person{gap:5px;padding:11px 0;min-height:66px}.name{gap:8px}.person b{font-size:13px}.person small{font-size:11px}
+.person .buttons{gap:5px}.person button{padding:9px 8px;font-size:12px;min-height:44px}.person button svg{display:none}
+#roster{padding:12px 10px 4px}.nav button{font-size:12px;padding:6px 9px}#roster .nav{margin:10px 0 4px}
+h2{font-size:19px}.line button{font-size:13px}#toast{font-size:13px;bottom:10px}
+}
+@media(max-width:385px){.avatar{display:none}.person button{padding:8px 6px}.nav button{padding:5px 6px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><i></i>ToGethered</div><div class="buttons"><span class="pill">Practice mode</span><button class="bare" id="undo">↶ Undo</button></div></div></header>
+<main class="wrap">
+<div class="banner">
+<svg class="court" viewBox="0 0 420 300" fill="none" stroke="#dcffc5" stroke-width="2"><g transform="rotate(-18 210 150)"><path d="M25 -50V350H400V-50M25 25H130V275H25M25 80H180V220H25M25 -10C445 -10 445 310 25 310M64 110V190"/><circle cx="180" cy="150" r="70"/><circle cx="79" cy="150" r="15"/><circle cx="400" cy="150" r="51"/></g></svg>
+<div class="line"><div><div class="label" id="phase">Game night</div>
+<h1>Social Basketball</h1><p>Tuesday · 21:00–22:00 · Millennium Centre, Caherconlish</p></div>
+<button id="start">Start game →</button></div>
+</div>
+<div id="compact"></div>
+<div class="layout">
+<section id="roster"><div class="line"><h2>Player check-in</h2><button class="primary" id="add">＋ Add player</button></div>
+<div id="filters" class="nav"></div><div id="rows"></div></section>
+<aside>
+<section class="pad"><div class="line"><h2 id="rate"></h2><small id="status"></small></div>
+<div class="stats" id="stats"></div><div class="track"><div id="bar"></div></div><div id="amounts"></div>
+<button class="primary full" id="revolut">Revolut QR & link</button>
+<small class="note">Check your Revolut activity or count the cash before marking someone paid.</small>
+</section>
+<section class="tools" id="tools"></section>
+<small>Fictional players · Sample session · No real debts, messages or transfers. Changes stay in this tab. Use sample names only.</small>
+</aside>
+</div></main>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog"><div class="line"><h2 id="title"></h2><button class="bare" id="dismiss" aria-label="Close">✕</button></div><div id="content"></div><p role="alert" class="warn note" id="error"></p></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const symbols={check:'M4 13l5 5L20 6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',bell:'M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20q2 3 4 0',reset:'M4 5v6h6M4 11a8 8 0 1 1 2 7',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v4m-7 3h7'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+symbols[k]+'"/></svg>'
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const euro=n=>'€'+(n/100).toLocaleString('en-IE',{maximumFractionDigits:2})
+const dialog=$('dialog')
+let historyList=JSON.parse(sessionStorage.getItem('basketball-actions')||'[]'), b, busy=false, filter='All',timer
+function pop(title,html){
+ $('title').textContent=title;$('content').innerHTML=html;$('error').textContent=''
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+$('dismiss').onclick=()=>dialog.close()
+function say(msg,undo=false){
+ clearTimeout(timer)
+ $('toast').hidden=false
+ $('toast').innerHTML=esc(msg)+(undo?' <button class="bare" id="revert">Undo</button>':'')
+ if(undo)$('revert').onclick=goBack
+ timer=setTimeout(()=>$('toast').hidden=true,4200)
+}
+async function request(path,data){
+ const r=await fetch('/court/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error(await r.text())
+ return r.json()
+}
+async function apply(actions,msg,callback){
+ if(busy)return
+ busy=true
+ try{
+ b=await request('replay',actions)
+ historyList=actions;sessionStorage.setItem('basketball-actions',JSON.stringify(actions))
+ dialog.close();draw();if(msg)say(msg,actions.length>0)
+ if(callback)callback()
+ }catch(e){if(dialog.open)$('error').textContent=e.message;else say(e.message)}
+ finally{busy=false}
+}
+const act=(Kind,ID,msg,extra={},cb)=>apply([...historyList,{Kind,ID,...extra}],msg,cb)
+const goBack=()=>apply(historyList.slice(0,-1),'Last action undone')
+$('undo').onclick=goBack
+function draw(){
+ const price=b.Price
+ const counts={All:b.Rows,Here:b.Rows.filter(p=>p.Here),Owes:b.Rows.filter(p=>!p.Cash&&(p.Here||b.Started)),Paid:b.Rows.filter(p=>p.Cash)}
+ const here=counts.Here.length,n=counts.All.length,paid=counts.Paid.length
+ const change=b.Rows.reduce((v,p)=>v+Math.max(0,p.Cash-price),0)
+ const collected=paid*price
+ const metric=(label,v)=>'<div><small>'+label+'</small><b>'+v+'</b></div>'
+ const money=(l,v,cl='')=>'<div class="line money '+cl+'"><span>'+l+'</span><b>'+euro(v)+'</b></div>'
+ $('phase').textContent=b.Started?'In play · Final price':b.Locked?'Commitments locked · Walk-ins open':'Game night · Organiser'
+ $('start').textContent=b.Started?'View summary →':'Start game →'
+ $('add').disabled=b.Started||n>=12
+ $('undo').disabled=!historyList.length
+ $('rate').textContent=euro(price)+' each'
+ $('status').textContent=b.Started?'Final':'Estimate'
+ $('stats').innerHTML=metric('Here',here+'/'+n)+metric('Paid',paid)+metric('Collected',euro(collected))
+ $('bar').style.width=100*paid/n+'%'
+ $('amounts').innerHTML=money('Court hire',3000)+money(b.Started?'Still owed':'Still to collect',(n-paid)*price)+(change?money('Give back',change,'warn'):'')+money('Surplus when paid',n*price-3000,'total good')
+ $('compact').innerHTML='<b>'+euro(price)+' each · '+euro(collected)+' collected</b><button id="qrMini">'+icon('qr')+'Revolut</button>'
+ $('qrMini').onclick=showQR
+ $('filters').innerHTML=Object.entries(counts).map(([k,v])=>'<button aria-pressed="'+(k===filter)+'" class="'+(k===filter?'on':'')+'" data-filter="'+k+'">'+k+' '+v.length+'</button>').join('')
+ $('rows').innerHTML=counts[filter].map(p=>{
+ const cash=p.Cash>0,over=p.Cash>price
+ const btn=(k,label,cls='')=>'<button data-kind="'+k+'" data-id="'+p.ID+'" class="'+cls+'" aria-label="'+esc(p.Name)+' '+label+'">'+icon(k==='here'?'clock':'check')+label+'</button>'
+ const initial=p.Name.split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase()
+ let note=(p.WalkIn?'Walk-in · ':'')+(p.Here?'Here':'Expected')
+ if(cash)note+=' · Paid '+euro(p.Cash)
+ else if(p.Here||b.Started)note+=b.Started?' · Owes '+euro(price):' · Unpaid'
+ let buttons=''
+ if(!p.Here)buttons+=btn('here',cash?'Here':'Here · owes')
+ if(!cash)buttons+=btn('pay',p.Here?'Paid '+euro(price):'Here + paid','paid')
+ else if(over)buttons+=b.Started?btn('return','Return '+euro(p.Cash-price),'due'):'<b class="warn">Change '+euro(p.Cash-price)+'</b>'
+ else buttons+='<b class="good">✓ Paid</b>'
+ return '<div class="person"><div class="name"><span class="avatar">'+esc(initial)+'</span><div><b>'+esc(p.Name)+'</b><small class="'+(cash?'good':p.Here?'warn':'')+'">'+esc(note)+'</small></div></div><div class="buttons">'+buttons+'</div></div>'
+ }).join('')||'<p class="note">No players in this view.</p>'
+ $('tools').innerHTML='<button id="policy">'+icon('clock')+'Cutoff · '+b.Cutoff+'</button><button id="lock" '+(b.Locked?'disabled':'')+'>'+icon('lock')+(b.Locked?'Commitments locked':'Lock commitments now')+'</button><button id="watch">'+icon('bell')+'RSVP alerts · '+(b.Alerts||[]).length+'</button><button id="reset">'+icon('reset')+'Reset demo</button>'
+ $('policy').onclick=policy;$('watch').onclick=alerts
+ $('lock').onclick=()=>act('lock','','Withdrawals now remain payable. No debts yet.')
+ $('reset').onclick=()=>{pop('Reset this game?','<p class="note">Clear the sample checklist and replies. Your Revolut setting stays on this device.</p><button id="clear" class="primary full">Reset game</button>');$('clear').onclick=()=>{filter='All';apply([],'Demo reset')}}
+}
+$('filters').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;draw()}}
+$('rows').onclick=e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ const {kind,id}=button.dataset,p=b.Rows.find(x=>x.ID===id)
+ act(kind,id,p.Name+' · '+({here:'Here, unpaid',pay:'Paid '+euro(b.Price),return:'Change returned'})[kind])
+}
+$('add').onclick=()=>{
+ pop('Add a walk-in','<form id="walkForm"><label>Player name<input id="player" autocomplete="off" placeholder="Sample name" required maxlength="50"></label><p class="note">They count towards the final split. The price may fall for everyone.</p><div class="buttons"><button value="walk">Here · owes</button><button class="primary" value="walkPaid">Here + paid</button></div></form>')
+ $('player').focus()
+ $('walkForm').onsubmit=e=>{e.preventDefault();filter='All';act(e.submitter?.value||'walk','',$('player').value+' added',{Name:$('player').value})}
+}
+$('start').onclick=()=>{
+ const present=b.Rows.filter(p=>p.Here).length
+ const n=b.Rows.length
+ if(b.Started){
+ pop('Game summary','<p class="note">Debtus simulation · no live postings</p>'+b.Rows.map(p=>'<div class="line money"><span>'+esc(p.Name)+'</span><b>'+(p.Applied?'Paid ':'Owes ')+euro(b.Price)+'</b></div>').join('')+$('amounts').innerHTML)
+ return
+ }
+ pop('Start the game?','<p class="note">'+present+' checked in. All '+n+' committed players and walk-ins are included, even if not yet checked in. Add walk-ins before starting.</p><div class="price">'+euro(b.Price)+' each</div><p class="note">The price will freeze. The demo creates debts and applies any payments you recorded. It won’t send real payments or messages.</p><button class="primary full" id="go">Start · '+n+' players</button>')
+ $('go').onclick=()=>act('start','','Game started · '+euro(b.Price)+' each')
+}
+function policy(){
+ pop('Cancellation cutoff','<p class="note">Lock cancellation liability this many hours before tip-off. A manual lock can make it earlier. Actual debts wait for Start game.</p><label>Hours before 21:00<input type="number" id="hours" min="0" max="24" value="'+(historyList[0]?.Hours??3)+'"></label><button class="primary full" id="savePolicy">Save cutoff</button>')
+ if(historyList.length&&!(historyList.length===1&&historyList[0].Kind==='policy')){
+ $('savePolicy').disabled=true;$('error').textContent='Reset the demo before changing agreed terms.'
+ }
+ $('savePolicy').onclick=()=>{if($('hours').reportValidity()&&$('hours').value)apply([{Kind:'policy',Hours:Number($('hours').value)}],'Cutoff saved')}
+}
+function alerts(){
+ const w=b.Watch
+ pop('My RSVP alerts','<p class="note">Preview as Aoife. Alerts appear here only. Try Jamie’s reply below.</p><label>Someone else replies<select id="people"><option value="none">Off</option><option value="all">Anyone else</option><option value="guest">Jamie Lee only</option></select></label><label>Notify me about<select id="answers"><option value="">Any response</option><option value="yes">Can make it</option><option value="maybe">Maybe</option><option value="no">Can’t make it</option></select></label><div class="buttons"><label>Rises above<input type="number" min="0" max="12" placeholder="Off" id="above"></label><label>Drops below<input type="number" min="0" max="12" placeholder="Off" id="below"></label></div><button class="primary full" id="saveAlerts">Save alerts</button><p class="note">Jamie’s RSVP · '+(b.GuestAnswer||'No reply')+'</p><div class="buttons" id="reply"><button value="yes">Yes</button><button value="maybe">Maybe</button><button value="no">No</button></div><div id="feed"></div>')
+ $('people').value=w.Replies?w.People?.[0]||'all':'none'
+ $('answers').value=w.Answers?.[0]||''
+ $('above').value=w.Above??''
+ $('below').value=w.Below??''
+ $('saveAlerts').onclick=()=>{
+ if(!$('above').reportValidity()||!$('below').reportValidity())return
+ const val=id=>$(id).value?Number($(id).value):null
+ const Watch={Replies:$('people').value!=='none',People:$('people').value==='guest'?['guest']:[],Answers:$('answers').value?[$('answers').value]:[],Above:val('above'),Below:val('below')}
+ act('watch','','Alerts updated',{Watch},alerts)
+ }
+ $('reply').onclick=e=>{if(e.target.value)act('guest','guest','Reply updated',{Answer:e.target.value},alerts)}
+ $('feed').innerHTML=(b.Alerts||[]).slice().reverse().map(a=>'<p class="note">'+(a.Kind==='reply'?'Jamie · '+esc(a.Answer):'Count crossed '+a.Kind+' threshold · '+a.Count+' confirmed')+'</p>').join('')
+}
+let payment
+try{payment=JSON.parse(localStorage.getItem('court-revolut-demo'))}catch{}
+function setupQR(){
+ pop('Revolut details','<form id="qrForm"><label>Revtag or payment URL<input id="tag" placeholder="@yourname or https://revolut.me/…" maxlength="512" autocomplete="off"></label><small>Check your exact link in Revolut. A Revtag generates a Revolut.me link and QR. Use a reusable link without a fixed amount.</small><label>Or upload a QR image<input id="upload" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="note">The private preview generates codes from your link. Uploaded images stay in this browser. Check who receives the payment before sharing.</p><button class="primary full">Preview QR</button></form>')
+ $('tag').value=payment?.link||''
+ $('qrForm').onsubmit=async e=>{
+ e.preventDefault()
+ try{
+ const file=$('upload').files[0],value=$('tag').value.trim()
+ if(!file&&!value)throw Error('Enter a Revtag, link or image.')
+ let draft={}
+ if(value){
+ const result=await request('qr',{Value:value})
+ draft={link:result.link,image:'data:image/png;base64,'+result.image}
+ }
+ if(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>1500000)throw Error('Use a PNG, JPEG or WebP under 1.5 MB.')
+ if(value)throw Error('Clear the link to use an uploaded image, or remove the file to generate a matching code from the link.')
+ draft.image=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=()=>fail(Error('Could not load QR'));reader.readAsDataURL(file)})
+ await new Promise((ok,fail)=>{const img=new Image();img.onload=ok;img.onerror=()=>fail(Error('Invalid image'));img.src=draft.image})
+ }
+ showQR(draft)
+ }catch(err){$('error').textContent=err.message}
+ }
+}
+function showQR(draft){
+ const preview=!!draft&&!(draft instanceof Event)
+ const info=preview?draft:payment
+ if(!info)return setupQR()
+ pop(preview?'Check the recipient':'Pay by Revolut','<div class="center"><div class="price">'+euro(b.Price)+'</div><small>'+(b.Started?'Per player':'Estimate · may change before tip-off')+'</small><img id="qr" alt="Revolut payment QR">'+(info.link?'<a id="openLink" rel="noopener noreferrer" target="_blank"></a>':'<b>Organiser’s uploaded code</b>')+'</div><p class="note">Check the recipient and amount in Revolut. Scanning this code won’t mark anyone paid.</p>'+(preview?'<label><input id="verified" type="checkbox">I checked this code belongs to the intended recipient.</label><button id="saveQR" class="primary full" disabled>Save on this device</button>':info.link?'<button id="copyLink" class="primary full">Copy payment link</button>':'')+'<div class="line"><button class="bare" id="editQR">Edit details</button><button class="bare" id="forget">'+(preview?'Cancel':'Remove')+'</button></div>')
+ $('qr').src=info.image
+ if(info.link){
+ $('openLink').textContent=info.link
+ if(/^https:\/\/(revolut\.me|(?:www\.)?revolut\.com)\//.test(info.link))$('openLink').href=info.link
+ }
+ if(preview){
+ $('verified').onchange=()=>$('saveQR').disabled=!$('verified').checked
+ $('saveQR').onclick=()=>{try{localStorage.setItem('court-revolut-demo',JSON.stringify(info));payment=info;showQR()}catch{$('error').textContent='Storage unavailable. Try a smaller image.'}}
+ }else if(info.link)$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(info.link);$('copyLink').textContent='Copied'}catch{$('error').textContent='Select the link above to copy it.'}}
+ $('editQR').onclick=setupQR
+ $('forget').onclick=()=>{if(!preview){payment=null;localStorage.removeItem('court-revolut-demo')}dialog.close()}
+}
+$('revolut').onclick=showQR
+apply(historyList)
+</script></body></html>

@@ -113,7 +113,7 @@ export const categories: Category[] = [
     lead: 'A game only happens when enough people turn up.',
     copy:
       'Nobody wants to be the one nagging the group chat again. Say you are in, watch the number build, and when there are enough of you — play.',
-    examples: ['Tuesday 5-a-side', 'Sunday pickup basketball', 'Winter hockey', 'Park kickabout'],
+    examples: ['Tuesday 5-a-side', 'Sunday pickup basketball', 'Weekly volleyball', 'Winter hockey'],
     overlay: { count: '8 likely', activity: 'Basketball · 18:00', lift: '2 seats from Northside' },
     // The full ladder, and the clearest example of it: a kickabout becomes a
     // match (GameBoard.live), a match becomes a fixture people must commit to
@@ -168,7 +168,7 @@ export const categories: Category[] = [
     lead: 'One meeting point. Everyone else can be flexible.',
     copy:
       'Some will commit weeks ahead, some decide on Friday night, and both are fine. Attendance stays loose while the trailhead, the timing and who needs a lift stay clear.',
-    examples: ['Saturday ridge walk', 'Evening climbing session', 'Trail run loop', 'Sunrise summit'],
+    examples: ['Saturday ridge walk', 'Evening climbing session', 'Trail run loop', 'Park yoga'],
     overlay: { count: '7 likely', activity: 'Hiking · 08:00', lift: '3 seats from the station' },
     handoffs: [ecosystem.rsvp],
     photos: [
@@ -253,6 +253,26 @@ export const activities: Activity[] = [
     seoTitle: 'Pickup hockey — fill the roster before the ice time',
     seoDescription:
       'Fill a pickup hockey session without chasing people. See the likely roster early, sort lifts for the gear, and skate. Less coordination. More together.',
+  },
+  {
+    slug: 'volleyball',
+    name: 'Pickup volleyball',
+    category: 'field-games',
+    emoji: '🏐',
+    tagline: 'Get to eight. Then play.',
+    intro:
+      'A recurring pickup volleyball group is a loose group that plays volleyball on a repeating slot, with no club and no fixed roster.',
+    why: [
+      'The usual court or net stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as a yes.',
+      'In a Telegram group tied to that court, the live card shows who is going.',
+      'Sides, the ball and any gym booking stay with the group. A firm guest list is only if it becomes a fixture.',
+    ],
+    seoTitle: 'Organise a regular pickup volleyball group',
+    seoDescription:
+      'How to organise a regular pickup volleyball group: 4v4 or 6v6, 8–12 players, a standing court, and a minimum so nobody finds an empty net.',
+    linkAnchor: 'pickup volleyball group',
+    messageLabel: 'Volleyball',
   },
 
   // ---- Watersports -------------------------------------------------------
@@ -427,21 +447,80 @@ export const activities: Activity[] = [
   },
   {
     slug: 'trail-running',
-    name: 'Trail running',
+    name: 'Trail running group',
     category: 'outdoor',
     emoji: '🏃',
-    tagline: 'Company at 6am is the only motivation that works.',
+    tagline: 'A regular loop, a public trailhead, and room for a maybe.',
     intro:
-      'The run you skip is the one nobody knew you had planned. The run you do is the one someone is waiting at the gate for.',
+      'A trail running group is a loose group of friends who run the same trail loop on a regular day, with no club and no fixed list of who must come.',
     why: [
       'Recurring outdoor communities gather without a host-and-guest hierarchy.',
       'Turning up is easier when the likely group is visible the night before.',
       'Follow a loop or a park and get pinged only on your days.',
       'Pace and distance sit in the note, so nobody is surprised.',
     ],
-    seoTitle: 'Trail running groups — find your regular loop',
+    seoTitle: 'Organise a trail running group: loop, pace and lifts',
     seoDescription:
-      'Find people to run trails with. Follow a loop, see who is going, and turn up. Less coordination. More together.',
+      'Organise a trail running group in Telegram: a weekly loop and public trailhead, who is still a maybe, a no-drop regroup, and lifts without home addresses.',
+    linkAnchor: 'trail running group planning',
+  },
+  {
+    slug: 'yoga',
+    name: 'Yoga group',
+    category: 'outdoor',
+    emoji: '🧘',
+    tagline: 'Same day, same mats, and a clear yes or maybe.',
+    intro:
+      'A self-organised yoga group is a loose group that practises yoga together on a repeating slot, with no studio membership and no fixed roster.',
+    why: [
+      'The usual park, hall or shared room stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as a yes.',
+      'In a Telegram group tied to that place, the live card shows who is coming.',
+      'Mats, the session itself and any hall booking stay with the group. A firm guest list is only if it becomes a booked class.',
+    ],
+    seoTitle: 'Organise a regular self-organised yoga group',
+    seoDescription:
+      'How to organise a yoga group: a self-organised yoga group, a community yoga group and a regular yoga group, with a standing park or hall and who is coming.',
+    linkAnchor: 'self-organised yoga group',
+  },
+  {
+    slug: 'dance',
+    name: 'Community dance group',
+    category: 'outdoor',
+    emoji: '💃',
+    tagline: 'Same night, same floor, and a clear yes or maybe.',
+    intro:
+      'A community dance group is a loose group of neighbours or friends who dance together on a repeating night, with no studio membership and no fixed roster.',
+    why: [
+      'The usual hall, studio or park stays as a spot, so regulars follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as a dance partner who will turn up.',
+      'In a Telegram group tied to that place, the live card shows who is coming.',
+      'Music, teaching and any hall booking stay with the group. A firm guest list is only if it becomes a booked class.',
+    ],
+    seoTitle: 'Community dance classes: run a regular dance group',
+    seoDescription:
+      'How to organise a dance group: community dance classes and a regular social dance group, with a standing hall or studio, a minimum, and who is coming.',
+    linkAnchor: 'community dance group',
+  },
+
+  {
+    slug: 'running',
+    name: 'Social running club',
+    category: 'outdoor',
+    emoji: '🏃‍♀️',
+    tagline: 'Same gate, same loop, and a pace group for everyone.',
+    intro:
+      'A social running club is a loose group of friends, colleagues or neighbours who meet to run a 5K or 10K loop through a park or along city streets on a set weekday, with no membership and no race entry.',
+    why: [
+      'The usual meeting point stays as a spot, so regular runners follow it once instead of restarting the chat.',
+      'Five levels — no, unlikely, maybe, likely, yes — so a maybe is not counted as someone who will be at the start.',
+      'In a Telegram group tied to that meeting point, the live card shows who is coming and the note can say which pace group.',
+      'Routes, pace groups and who leads them stay with the runners.',
+    ],
+    seoTitle: 'How to start a running club: a weekly social running group',
+    seoDescription:
+      'How to start a running club: a recurring running group and social running club with a fixed meeting point, pace groups, a minimum turnout, and who is coming.',
+    linkAnchor: 'social running club',
   },
 
   // ---- Cycling -----------------------------------------------------------

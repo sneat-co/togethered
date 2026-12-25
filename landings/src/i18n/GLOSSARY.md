@@ -49,11 +49,12 @@ hang out, and «вы» would make it stiff. Use typographic quotes «…» and e
 ## Activity names (SEO — use the natural Russian term)
 
 field games → командные игры · football → футбол · basketball → баскетбол ·
+volleyball → волейбол; на странице занятия заголовок «Дворовый волейбол» ·
 hockey → хоккей · watersports → водный спорт · kitesurfing → кайтсёрфинг ·
 windsurfing → виндсёрфинг · paddleboarding → сапбординг · open-water swimming →
 плавание на открытой воде · board games → настольные игры · chess → шахматы ·
 D&D / tabletop RPGs → ДнД (D&D, Dungeons & Dragons); на странице занятия заголовок «ДнД сессия» · hiking → походы ·
-climbing → скалолазание · trail running → трейлраннинг · cycling → велоспорт ·
+climbing → скалолазание · trail running → трейлраннинг; на странице занятия заголовок «Трейлраннинг с компанией» · yoga → йога; на странице занятия заголовок «Йога с компанией» · dance → танцы; на странице занятия заголовок «Танцы с компанией» · running → бег; на странице занятия заголовок «Беговой клуб для своих» · cycling → велоспорт ·
 road cycling → шоссейный велоспорт · gravel riding → гравел; на странице занятия заголовок «Групповой гравел-заезд» · mountain biking →
 маунтинбайк · outdoor → на природе.
 

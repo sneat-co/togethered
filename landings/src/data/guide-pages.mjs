@@ -102,21 +102,114 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-08T10:58:09Z  555da94af1cd766394f123dec4b62c23dbbb901b
- *                    (committer 2026-12-08T10:58:09Z). The guide no longer
- *                    says followers see a lift’s area and seat count, and
- *                    the new Moments line is gone. The guide itself landed
- *                    in df73ca8 (2026-12-08T10:46:59Z).
+ *     dateModified   2026-12-18T10:47:30Z  add18664c827c697c4c4e6e3800a81414a372241
+ *                    (committer 2026-12-18T10:47:30Z). The lift sentence now
+ *                    links to the trail running guide. Earlier dateModified
+ *                    was 2026-12-08T10:58:09Z,
+ *                    555da94af1cd766394f123dec4b62c23dbbb901b.
+ *
+ *   Trail running (/en/activities/trail-running/ and
+ *                  /ru/activities/trail-running/)
+ *     datePublished  same July dates. The slug has been on the activities
+ *                    list since 2b8719e (English) and the /ru/ routes since
+ *                    1997b28.
+ *     dateModified   2026-12-18T10:47:30Z  add18664c827c697c4c4e6e3800a81414a372241
+ *                    (committer 2026-12-18T10:47:30Z). The short promo became
+ *                    the trail running group guide.
+ *
+ *   Volleyball (/en/activities/volleyball/ and /ru/activities/volleyball/)
+ *     datePublished  2026-12-21T10:37:50Z  66e42cbafabbd3664036db4f551e4cf54d079a7b
+ *                    (committer 2026-12-21T10:37:50Z). First ship of this URL.
+ *                    Both locales land together. If a squash onto main changes
+ *                    the committer timestamp, move both dates to that instant.
+ *     dateModified   same instant as datePublished.
+ *
+ *   Hiking (/en/activities/hiking/ and /ru/activities/hiking/)
+ *     dateModified   2026-12-22T10:34:26Z  41c9d37a02caee3d5c717d1b3390d11b5e82cba5
+ *                    (committer 2026-12-22T10:34:26Z). The follow-up gained a
+ *                    link to the yoga guide. Earlier dateModified was
+ *                    2026-12-07T10:41:40Z, ff9c91bc7275d4f57d04b69967b20fac7a9c6f24.
+ *
+ *   Trail running (/en/activities/trail-running/ and
+ *                  /ru/activities/trail-running/)
+ *     dateModified   2026-12-22T10:34:26Z  41c9d37a02caee3d5c717d1b3390d11b5e82cba5
+ *                    (committer 2026-12-22T10:34:26Z). The opening gained a
+ *                    link to the yoga guide. Earlier dateModified was
+ *                    2026-12-18T10:47:30Z, add18664c827c697c4c4e6e3800a81414a372241.
+ *
+ *   Yoga (/en/activities/yoga/ and /ru/activities/yoga/)
+ *     datePublished  2026-12-22T10:34:26Z  41c9d37a02caee3d5c717d1b3390d11b5e82cba5
+ *                    (committer 2026-12-22T10:34:26Z). First ship of this URL.
+ *                    Both locales land together. If a squash onto main changes
+ *                    the committer timestamp, move both dates to that instant.
+ *     dateModified   same instant as datePublished.
+ *
+ *   Yoga (/en/activities/yoga/ and /ru/activities/yoga/)
+ *     dateModified   2026-12-23T10:41:21Z  2605705ed98869f99caf4f5cb183cb643253fb12
+ *                    The opening gained a link to the dance guide. Earlier
+ *                    dateModified was 2026-12-22T10:34:26Z,
+ *                    41c9d37a02caee3d5c717d1b3390d11b5e82cba5.
+ *
+ *   Dance (/en/activities/dance/ and /ru/activities/dance/)
+ *     datePublished  2026-12-23T10:41:21Z  2605705ed98869f99caf4f5cb183cb643253fb12
+ *                    First ship of this URL. Both locales land together. If a
+ *                    squash onto main changes the committer timestamp, move
+ *                    both dates to that instant.
+ *     dateModified   same instant as datePublished.
+ *
+ *   Hiking (/en/activities/hiking/ and /ru/activities/hiking/)
+ *     dateModified   2026-12-24T10:35:45Z  28af9c24fecf8504f91cc851a652c120537bb590
+ *                    The follow-up gained a link to the running guide. Earlier
+ *                    dateModified was 2026-12-22T10:34:26Z,
+ *                    41c9d37a02caee3d5c717d1b3390d11b5e82cba5.
+ *
+ *   Trail running (/en/activities/trail-running/ and
+ *                  /ru/activities/trail-running/)
+ *     dateModified   2026-12-24T10:35:45Z  28af9c24fecf8504f91cc851a652c120537bb590
+ *                    The opening gained a link to the running guide. Earlier
+ *                    dateModified was 2026-12-22T10:34:26Z,
+ *                    41c9d37a02caee3d5c717d1b3390d11b5e82cba5.
+ *
+ *   Running (/en/activities/running/ and /ru/activities/running/)
+ *     datePublished  2026-12-24T10:35:45Z  28af9c24fecf8504f91cc851a652c120537bb590
+ *                    First ship of this URL. Both locales land together. If a
+ *                    squash onto main changes the committer timestamp, move
+ *                    both dates to that instant.
+ *     dateModified   same instant as datePublished.
+
+ *
+ *   How it works (/en/how-it-works/ and /ru/how-it-works/)
+ *     dateModified   2026-12-25T10:34:48Z  efb9d8d1f26e530c11e80971d0f09cd15a0be8ff
+ *                    The "differs from event tools" section gained a link to
+ *                    the Spond comparison. Earlier dateModified was
+ *                    2026-12-03T10:36:10Z.
+ *
+ *   Football (/en/activities/football/ and /ru/activities/football/)
+ *     dateModified   2026-12-25T10:34:48Z  efb9d8d1f26e530c11e80971d0f09cd15a0be8ff
+ *                    The paste section gained a link to the Spond comparison.
+ *                    Earlier dateModified was 2026-12-04T10:51:40Z.
+ *
+ *   Spond comparison (/en/compare/spond/ and /ru/compare/spond/)
+ *     datePublished  2026-12-25T10:34:48Z  efb9d8d1f26e530c11e80971d0f09cd15a0be8ff
+ *                    First ship of this URL. Both locales land together. If a
+ *                    squash onto main changes the committer timestamp, move
+ *                    both dates to that instant.
+ *     dateModified   same instant as datePublished.
  */
-const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
-const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
-const MODIFIED_HIKING = '2026-12-07T10:41:40Z';
 const MODIFIED_BASKETBALL = '2026-12-10T11:17:45Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
-const MODIFIED_GRAVEL = '2026-12-08T10:58:09Z';
+const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
+const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
+const PUBLISHED_YOGA = '2026-12-22T10:34:26Z';
+const MODIFIED_YOGA = '2026-12-23T10:41:21Z';
+const PUBLISHED_DANCE = '2026-12-23T10:41:21Z';
+const MODIFIED_RUNNING_LINK = '2026-12-24T10:35:45Z';
+const PUBLISHED_RUNNING = '2026-12-24T10:35:45Z';
+const MODIFIED_SPOND_LINK = '2026-12-25T10:34:48Z';
+const PUBLISHED_SPOND = '2026-12-25T10:34:48Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -126,8 +219,8 @@ function localeDates(datePublished, dateModified) {
 
 export const GUIDE_PAGES = {
   '/how-it-works/': {
-    en: localeDates(PUBLISHED_EN, MODIFIED_HOW_IT_WORKS),
-    ru: localeDates(PUBLISHED_RU, MODIFIED_HOW_IT_WORKS),
+    en: localeDates(PUBLISHED_EN, MODIFIED_SPOND_LINK),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_SPOND_LINK),
   },
   '/activities/dungeons-and-dragons/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_ACTIVITY_GUIDES),
@@ -138,12 +231,12 @@ export const GUIDE_PAGES = {
     ru: localeDates(PUBLISHED_RU, MODIFIED_ACTIVITY_GUIDES),
   },
   '/activities/football/': {
-    en: localeDates(PUBLISHED_EN, MODIFIED_FOOTBALL),
-    ru: localeDates(PUBLISHED_RU, MODIFIED_FOOTBALL),
+    en: localeDates(PUBLISHED_EN, MODIFIED_SPOND_LINK),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_SPOND_LINK),
   },
   '/activities/hiking/': {
-    en: localeDates(PUBLISHED_EN, MODIFIED_HIKING),
-    ru: localeDates(PUBLISHED_RU, MODIFIED_HIKING),
+    en: localeDates(PUBLISHED_EN, MODIFIED_RUNNING_LINK),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_RUNNING_LINK),
   },
   '/activities/basketball/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_BASKETBALL),
@@ -160,6 +253,30 @@ export const GUIDE_PAGES = {
   '/activities/gravel-cycling/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_GRAVEL),
     ru: localeDates(PUBLISHED_RU, MODIFIED_GRAVEL),
+  },
+  '/activities/trail-running/': {
+    en: localeDates(PUBLISHED_EN, MODIFIED_RUNNING_LINK),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_RUNNING_LINK),
+  },
+  '/activities/volleyball/': {
+    en: localeDates(PUBLISHED_VOLLEYBALL, PUBLISHED_VOLLEYBALL),
+    ru: localeDates(PUBLISHED_VOLLEYBALL, PUBLISHED_VOLLEYBALL),
+  },
+  '/activities/yoga/': {
+    en: localeDates(PUBLISHED_YOGA, MODIFIED_YOGA),
+    ru: localeDates(PUBLISHED_YOGA, MODIFIED_YOGA),
+  },
+  '/activities/dance/': {
+    en: localeDates(PUBLISHED_DANCE, PUBLISHED_DANCE),
+    ru: localeDates(PUBLISHED_DANCE, PUBLISHED_DANCE),
+  },
+  '/compare/spond/': {
+    en: localeDates(PUBLISHED_SPOND, PUBLISHED_SPOND),
+    ru: localeDates(PUBLISHED_SPOND, PUBLISHED_SPOND),
+  },
+  '/activities/running/': {
+    en: localeDates(PUBLISHED_RUNNING, PUBLISHED_RUNNING),
+    ru: localeDates(PUBLISHED_RUNNING, PUBLISHED_RUNNING),
   },
 };
 
