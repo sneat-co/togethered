@@ -1,0 +1,536 @@
+<ion-header
+  ><ion-toolbar
+    ><ion-menu-button slot="start" /><ion-title
+      >Group activities</ion-title
+    ></ion-toolbar
+  ></ion-header
+>
+<ion-content>
+  <main>
+    <nav>
+      <a routerLink="../lists">Space</a><a routerLink=".">All events</a
+      ><button [disabled]="busy()" (click)="run('view')">Refresh</button>
+    </nav>
+    <p role="status">{{ busy() ? 'Updating…' : message() }}</p>
+    @if (data(); as v) {
+      <fieldset [disabled]="busy()">
+        @if (v.Status !== 'member') {
+          <section>
+            <h1>{{ v.Open ? 'Open group' : 'Closed group' }}</h1>
+            @if (v.Status === 'pending' && !v.Open) {
+              <p>Your request is waiting for organiser approval.</p>
+            } @else {
+              <button class="primary" (click)="run('join')">
+                {{
+                  v.Status === 'invited'
+                    ? 'Accept invitation'
+                    : v.Open
+                      ? 'Join group'
+                      : 'Request to join'
+                }}
+              </button>
+            }
+          </section>
+        } @else if (v.Event; as e) {
+          <header>
+            <small>{{ e.Weekly ? 'WEEKLY' : 'ONE-OFF' }} · {{ e.Zone }}</small>
+            <h1>{{ e.Title }}</h1>
+            <p>
+              {{ display(v.Start, e.Zone) }} · {{ e.Minutes }} min ·
+              {{ e.Location }}
+            </p>
+            @if (e.Weekly) {
+              <nav>
+                @if (v.Date > e.Date) {
+                  <a
+                    routerLink="."
+                    [queryParams]="{ event: e.ID, date: shift(v.Date, -7) }"
+                    >← Previous</a
+                  >
+                }
+                <a
+                  routerLink="."
+                  [queryParams]="{ event: e.ID, date: shift(v.Date, 7) }"
+                  >Next week →</a
+                >
+              </nav>
+            }
+          </header>
+          @if (v.Cancelled) {
+            <section>
+              <h2>This session was cancelled</h2>
+              No participation fees are due.
+            </section>
+          } @else {
+            <section>
+              <nav>
+                <strong
+                  >{{ v.Players.length }} /
+                  {{ v.Policy.Capacity }} going</strong
+                ><strong
+                  >{{
+                    v.Price ? euro(v.Price) : 'Up to ' + euro(v.Limit)
+                  }}
+                  each</strong
+                >
+              </nav>
+              <p>
+                {{ v.Policy.Minimum }} minimum · {{ euro(v.Policy.Cost) }} venue
+                hire ·
+                {{
+                  v.Policy.Fixed
+                    ? 'Fixed price'
+                    : 'Shared cost, rounded up · ' +
+                      euro(v.Policy.Floor) +
+                      ' minimum each'
+                }}
+              </p>
+              @if (!v.Started) {
+                <p>
+                  {{
+                    v.Locked
+                      ? 'Commitments locked'
+                      : 'Free cancellation until ' +
+                        display(v.Cutoff, e.Zone) +
+                        ' or earlier organiser lock'
+                  }}. After lock, committed players still owe their share if the
+                  event goes ahead.
+                </p>
+                <p>By joining you agree to pay up to {{ euro(v.Limit) }}.</p>
+                <nav>
+                  @for (
+                    option of [
+                      ['yes', 'Can make it'],
+                      ['maybe', 'Maybe'],
+                      [
+                        'no',
+                        "Can't
+          make it",
+                      ],
+                    ];
+                    track option[0]
+                  ) {
+                    <button
+                      [disabled]="v.Locked && option[0] === 'yes'"
+                      [class.primary]="v.Replies[v.Me] === option[0]"
+                      (click)="
+                        run('rsvp', { Answer: option[0], Limit: v.Limit })
+                      "
+                    >
+                      {{ option[1] }}
+                    </button>
+                  }
+                </nav>
+                @if (v.Queue.includes(v.Me)) {
+                  <p>Waiting list · position {{ v.Queue.indexOf(v.Me) + 1 }}</p>
+                }
+              } @else if (v.Committed.includes(v.Me)) {
+                <p>
+                  {{
+                    v.Paid[v.Me]
+                      ? 'Recorded as paid'
+                      : v.Organizer
+                        ? 'Your own share'
+                        : 'Your
+          share'
+                  }}
+                  · {{ euro(v.Price) }}
+                </p>
+              }
+              <a [href]="share()" target="_blank" rel="noopener noreferrer"
+                >Share on WhatsApp</a
+              >
+            </section>
+            @if (v.Pending) {
+              <section role="alert">
+                Debtus confirmation pending. Check before collecting again.
+                @if (v.Organizer) {
+                  <button (click)="run('sync')">Retry sync</button>
+                }
+              </section>
+            }
+            @if (v.Link && v.Started) {
+              <details>
+                <summary>Pay by Revolut · {{ euro(v.Price) }}</summary>
+                <p>
+                  Check the recipient and amount. The organiser confirms receipt
+                  manually.
+                </p>
+                <img [src]="v.QR" alt="Revolut payment QR code" /><a
+                  [href]="v.Link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ v.Link }}</a
+                >
+              </details>
+            }
+            <section>
+              <h2>{{ v.Organizer ? 'Player check-in' : 'Going' }}</h2>
+              @if (v.Organizer && v.Started) {
+                <p>
+                  {{ euro(collected(v)) }} collected ·
+                  {{ euro(outstanding(v)) }} outstanding
+                </p>
+                <p>
+                  Group balance {{ euro(v.Balance) }} · Session net when paid
+                  {{ euro(v.Price * v.Committed.length - v.Policy.Cost) }}
+                </p>
+              }
+              @if (v.Organizer) {
+                @if (!v.Started) {
+                  <nav>
+                    <select aria-label="Walk-in member" [(ngModel)]="walk">
+                      <option value="">Add a member</option>
+                      @for (k of available(v); track k) {
+                        <option [value]="k">{{ v.People[k] }}</option>
+                      }
+                    </select>
+                    <button
+                      [disabled]="!walk"
+                      (click)="run('walk', { Target: walk, Limit: v.Limit })"
+                    >
+                      Agreed · add here
+                    </button>
+                  </nav>
+                  <p>
+                    Confirm walk-ins agree to the maximum fee. Start at the
+                    scheduled time after adding players to finalise debts.
+                  </p>
+                  <button
+                    class="primary"
+                    (click)="
+                      confirm(
+                        'start',
+                        'Finalise the roster and post participation debts?'
+                      )
+                    "
+                  >
+                    Start game
+                  </button>
+                  @if (!v.Locked) {
+                    <button
+                      (click)="
+                        confirm('lock', 'Make commitments non-refundable now?')
+                      "
+                    >
+                      Lock now
+                    </button>
+                  }
+                } @else {
+                  <label
+                    >Payment received by<select [(ngModel)]="method">
+                      <option value="cash">Cash</option>
+                      <option value="revolut">Revolut</option>
+                    </select></label
+                  >
+                  <p>
+                    Check receipt first. Only mark payments you have received.
+                  </p>
+                }
+              }
+              @for (id of roster(v); track id) {
+                <div class="row">
+                  <div>
+                    <strong>{{ v.People[id] || 'Member' }}</strong>
+                    @if (!v.Players.includes(id)) {
+                      <small>Late withdrawal</small>
+                    }
+                    @if (v.Organizer) {
+                      <small
+                        >{{ v.Here[id] ? 'Here' : 'Not checked in' }}
+                        {{
+                          v.Paid[id]
+                            ? ' · Paid by ' + v.Paid[id]
+                            : v.Started && id !== v.Me
+                              ? ' · Owes ' + euro(v.Price)
+                              : ''
+                        }}</small
+                      >
+                    }
+                  </div>
+                  @if (v.Organizer) {
+                    @if (!v.Here[id] && v.Players.includes(id)) {
+                      <button (click)="run('here', { Target: id })">
+                        Here
+                      </button>
+                    }
+                    @if (v.Started && id !== v.Me && !v.Paid[id]) {
+                      <button
+                        class="primary"
+                        (click)="run('pay', { Target: id, Value: method })"
+                      >
+                        {{
+                          v.Here[id] || !v.Players.includes(id)
+                            ? 'Paid'
+                            : 'Here + paid'
+                        }}
+                      </button>
+                    }
+                  }
+                </div>
+              } @empty {
+                <p>No confirmed players yet.</p>
+              }
+              @for (id of v.Queue; track id) {
+                <p>Waiting · {{ v.People[id] }}</p>
+              }
+              @for (id of members(v); track id) {
+                @if (
+                  v.Replies[id] &&
+                  !v.Players.includes(id) &&
+                  !v.Queue.includes(id)
+                ) {
+                  <p>{{ v.People[id] }} · {{ v.Replies[id] }}</p>
+                }
+              }
+            </section>
+            <details>
+              <summary>My RSVP alerts · {{ v.Alerts?.length || 0 }}</summary>
+              <label
+                >Replies<select [(ngModel)]="person">
+                  <option value="">Off</option>
+                  <option value="*">Anyone else</option>
+                  @for (id of members(v); track id) {
+                    @if (id !== v.Me) {
+                      <option [value]="id">{{ v.People[id] }}</option>
+                    }
+                  }
+                </select></label
+              >
+              <label
+                >Response<select [(ngModel)]="answer">
+                  <option value="">Any</option>
+                  <option value="yes">Yes</option>
+                  <option value="maybe">Maybe</option>
+                  <option value="no">No</option>
+                </select></label
+              >
+              <div class="pair">
+                <label>Above<input type="number" [(ngModel)]="above" /></label
+                ><label>Below<input type="number" [(ngModel)]="below" /></label>
+              </div>
+              <button (click)="watch()">Save alerts</button>
+              <p>Refresh to see updates here.</p>
+              @for (a of v.Alerts; track $index) {
+                <p>
+                  {{
+                    a.Kind === 'reply'
+                      ? v.People[a.Subject] + ' · ' + a.Answer
+                      : 'Turnout crossed ' + a.Kind + ' threshold · ' + a.Count
+                  }}
+                </p>
+              }
+            </details>
+            @if (v.Organizer && !v.Started) {
+              <details>
+                <summary>Manage event</summary>
+                <label>Event title<input [(ngModel)]="editTitle" /></label
+                ><label>Venue<input [(ngModel)]="editLocation" /></label>
+                <button (click)="edit(e)">
+                  Save {{ e.Weekly ? 'series' : 'event' }}
+                </button>
+                <button
+                  (click)="
+                    confirm(
+                      'cancel',
+                      'Cancel this session and release all commitments?'
+                    )
+                  "
+                >
+                  Cancel this date
+                </button>
+              </details>
+            }
+          }
+        } @else {
+          <header>
+            <small
+              >{{ v.Open ? 'OPEN' : 'CLOSED' }} GROUP ·
+              {{ euro(v.Balance) }} GROUP BALANCE</small
+            >
+            <h1>Upcoming activities</h1>
+          </header>
+          @for (e of v.Events; track e.ID) {
+            <a
+              class="card"
+              routerLink="."
+              [queryParams]="{ event: e.ID, date: next(e) }"
+              ><strong>{{ e.Title }} →</strong>
+              <p>{{ next(e) }} · {{ e.Time }} · {{ e.Location }}</p>
+              {{ e.Weekly ? 'Weekly' : 'One-off' }}</a
+            >
+          } @empty {
+            <section>No activities scheduled yet.</section>
+          }
+          @if (v.Admin) {
+            <details>
+              <summary>+ Schedule an activity</summary>
+              <form #form="ngForm" (ngSubmit)="create()">
+                <label
+                  >Activity<input
+                    required
+                    name="title"
+                    placeholder="Social basketball"
+                    [(ngModel)]="title"
+                /></label>
+                <label
+                  >Venue<input required name="place" [(ngModel)]="place"
+                /></label>
+                <div class="pair">
+                  <label
+                    >First date<input
+                      required
+                      type="date"
+                      name="date"
+                      [(ngModel)]="date" /></label
+                  ><label
+                    >Time · {{ zone
+                    }}<input
+                      required
+                      type="time"
+                      name="time"
+                      [(ngModel)]="time"
+                  /></label>
+                </div>
+                <label
+                  >Minutes<input
+                    type="number"
+                    min="1"
+                    name="minutes"
+                    required
+                    [(ngModel)]="minutes"
+                /></label>
+                <label
+                  ><input name="weekly" type="checkbox" [(ngModel)]="weekly" />
+                  Repeat weekly</label
+                >
+                <div class="pair">
+                  <label
+                    >Venue cost €<input
+                      name="cost"
+                      required
+                      min="0"
+                      type="number"
+                      [(ngModel)]="policy.Cost"
+                  /></label>
+                  <label
+                    >Minimum fee €<input
+                      name="floor"
+                      required
+                      min="0"
+                      type="number"
+                      [(ngModel)]="policy.Floor"
+                  /></label>
+                  <label
+                    >Min. players<input
+                      name="min"
+                      required
+                      min="1"
+                      type="number"
+                      [(ngModel)]="policy.Minimum"
+                  /></label>
+                  <label
+                    >Max. players<input
+                      name="max"
+                      required
+                      [min]="policy.Minimum"
+                      max="100"
+                      type="number"
+                      [(ngModel)]="policy.Capacity"
+                  /></label>
+                  <label
+                    >Fixed € (0 splits)<input
+                      name="fixed"
+                      required
+                      min="0"
+                      type="number"
+                      [(ngModel)]="policy.Fixed"
+                  /></label>
+                  <label
+                    >Lock hours before<input
+                      name="hours"
+                      required
+                      min="0"
+                      max="168"
+                      type="number"
+                      [(ngModel)]="policy.Hours"
+                  /></label>
+                </div>
+                <button [disabled]="form.invalid" class="primary">
+                  Create in Calendarius
+                </button>
+              </form>
+            </details>
+            <details>
+              <summary>Group settings & membership</summary>
+              <p>
+                Open allows any member of this Space to join. Closed requires an
+                invitation or approval.
+              </p>
+              <nav>
+                @for (mode of ['closed', 'open']; track mode) {
+                  <button
+                    [class.primary]="v.Open === (mode === 'open')"
+                    (click)="run('access', { Value: mode })"
+                  >
+                    {{ mode }}
+                  </button>
+                }
+              </nav>
+              @for (id of ids(v); track id) {
+                @if (v.States[id] !== 'member') {
+                  <div class="row">
+                    <span>{{ v.People[id] }}</span>
+                    @if (v.States[id] === 'pending') {
+                      <button (click)="run('approve', { Target: id })">
+                        Approve</button
+                      ><button (click)="run('decline', { Target: id })">
+                        Decline
+                      </button>
+                    } @else if (v.States[id] === 'invited') {
+                      Invited
+                    } @else {
+                      <button (click)="run('invite', { Target: id })">
+                        Invite
+                      </button>
+                    }
+                  </div>
+                }
+              }
+            </details>
+            <details>
+              <summary>Group Revolut QR & link</summary>
+              <label
+                >Read QR image<input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  #qrFile
+                  (change)="readQR(qrFile)"
+              /></label>
+              <p>
+                Check that the payment recipient is correct before saving. Only
+                the link is shared with members.
+              </p>
+              <label
+                >Revtag or payment link<input
+                  [(ngModel)]="link"
+                  placeholder="@yourtag"
+              /></label>
+              <button (click)="run('link', { Value: link })">
+                Save payment details
+              </button>
+              @if (v.Link) {
+                <img [src]="v.QR" alt="Group payment code" /><a
+                  [href]="v.Link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ v.Link }}</a
+                >
+              }
+            </details>
+          }
+        }
+      </fieldset>
+    }
+  </main>
+</ion-content>

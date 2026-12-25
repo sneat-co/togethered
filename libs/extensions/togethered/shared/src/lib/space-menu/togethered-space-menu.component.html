@@ -29,6 +29,16 @@
     </ion-select>
   </ion-item>
 
+  <ion-item
+    tappable
+    [routerLink]="spacePageUrl('activities')"
+    routerDirection="root"
+    [disabled]="$disabled()"
+    (click)="closeMenu()"
+  >
+    <ion-label>Group activities</ion-label>
+  </ion-item>
+
   <!-- Lists of the selected space. -->
   <ion-item
     tappable
