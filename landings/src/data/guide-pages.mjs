@@ -176,11 +176,28 @@
  *                    squash onto main changes the committer timestamp, move
  *                    both dates to that instant.
  *     dateModified   same instant as datePublished.
+
+ *
+ *   How it works (/en/how-it-works/ and /ru/how-it-works/)
+ *     dateModified   2026-12-25T10:34:48Z  efb9d8d1f26e530c11e80971d0f09cd15a0be8ff
+ *                    The "differs from event tools" section gained a link to
+ *                    the Spond comparison. Earlier dateModified was
+ *                    2026-12-03T10:36:10Z.
+ *
+ *   Football (/en/activities/football/ and /ru/activities/football/)
+ *     dateModified   2026-12-25T10:34:48Z  efb9d8d1f26e530c11e80971d0f09cd15a0be8ff
+ *                    The paste section gained a link to the Spond comparison.
+ *                    Earlier dateModified was 2026-12-04T10:51:40Z.
+ *
+ *   Spond comparison (/en/compare/spond/ and /ru/compare/spond/)
+ *     datePublished  2026-12-25T10:34:48Z  efb9d8d1f26e530c11e80971d0f09cd15a0be8ff
+ *                    First ship of this URL. Both locales land together. If a
+ *                    squash onto main changes the committer timestamp, move
+ *                    both dates to that instant.
+ *     dateModified   same instant as datePublished.
  */
-const MODIFIED_HOW_IT_WORKS = '2026-12-03T10:36:10Z';
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
-const MODIFIED_FOOTBALL = '2026-12-04T10:51:40Z';
 const MODIFIED_BASKETBALL = '2026-12-10T11:17:45Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
@@ -191,6 +208,8 @@ const MODIFIED_YOGA = '2026-12-23T10:41:21Z';
 const PUBLISHED_DANCE = '2026-12-23T10:41:21Z';
 const MODIFIED_RUNNING_LINK = '2026-12-24T10:35:45Z';
 const PUBLISHED_RUNNING = '2026-12-24T10:35:45Z';
+const MODIFIED_SPOND_LINK = '2026-12-25T10:34:48Z';
+const PUBLISHED_SPOND = '2026-12-25T10:34:48Z';
 const PUBLISHED_EN = '2026-07-16T08:59:19Z';
 const PUBLISHED_RU = '2026-07-17T17:45:41Z';
 
@@ -200,8 +219,8 @@ function localeDates(datePublished, dateModified) {
 
 export const GUIDE_PAGES = {
   '/how-it-works/': {
-    en: localeDates(PUBLISHED_EN, MODIFIED_HOW_IT_WORKS),
-    ru: localeDates(PUBLISHED_RU, MODIFIED_HOW_IT_WORKS),
+    en: localeDates(PUBLISHED_EN, MODIFIED_SPOND_LINK),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_SPOND_LINK),
   },
   '/activities/dungeons-and-dragons/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_ACTIVITY_GUIDES),
@@ -212,8 +231,8 @@ export const GUIDE_PAGES = {
     ru: localeDates(PUBLISHED_RU, MODIFIED_ACTIVITY_GUIDES),
   },
   '/activities/football/': {
-    en: localeDates(PUBLISHED_EN, MODIFIED_FOOTBALL),
-    ru: localeDates(PUBLISHED_RU, MODIFIED_FOOTBALL),
+    en: localeDates(PUBLISHED_EN, MODIFIED_SPOND_LINK),
+    ru: localeDates(PUBLISHED_RU, MODIFIED_SPOND_LINK),
   },
   '/activities/hiking/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_RUNNING_LINK),
@@ -250,6 +269,10 @@ export const GUIDE_PAGES = {
   '/activities/dance/': {
     en: localeDates(PUBLISHED_DANCE, PUBLISHED_DANCE),
     ru: localeDates(PUBLISHED_DANCE, PUBLISHED_DANCE),
+  },
+  '/compare/spond/': {
+    en: localeDates(PUBLISHED_SPOND, PUBLISHED_SPOND),
+    ru: localeDates(PUBLISHED_SPOND, PUBLISHED_SPOND),
   },
   '/activities/running/': {
     en: localeDates(PUBLISHED_RUNNING, PUBLISHED_RUNNING),
