@@ -1,0 +1,429 @@
+---
+/**
+ * Comparison page: ToGethered vs Spond.
+ *
+ * Spond facts are only those on the official pages linked in the copy
+ * (spond.com, checked 25 December 2026, and the Spond help article
+ * "Payments Costs in the Spond App", dated 10 November 2026). The page says
+ * where Spond is the better fit as plainly as where ToGethered is.
+ *
+ * ToGethered is described with live features only: the Telegram bot
+ * @ToGetheredBot and the web. It does not send scheduled reminders and does
+ * not take payment.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PhotoHero from '../../../components/PhotoHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import GuideUpdated from '../../../components/GuideUpdated.astro';
+import { getPagePhotos } from '../../../i18n/data';
+import { localeHref, localeParams, ogImageFor, type LangCode } from '../../../i18n/languages';
+import { getGuideDates } from '../../../data/guide-pages.mjs';
+import { SITE } from '../../../config';
+
+export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as LangCode;
+const pagePhotos = getPagePhotos(locale);
+const bot = SITE.botUrl;
+const howItWorks = localeHref(locale, '/how-it-works/');
+const spots = localeHref(locale, '/spots/');
+const activities = localeHref(locale, '/activities/');
+const meetup = localeHref(locale, '/guides/telegram-meetup-bot/');
+const pollVs = localeHref(locale, '/guides/telegram-poll-vs-attendance/');
+const football = localeHref(locale, '/activities/football/');
+const basketball = localeHref(locale, '/activities/basketball/');
+const volleyball = localeHref(locale, '/activities/volleyball/');
+const faq = localeHref(locale, '/faq/');
+
+const spondHome = 'https://www.spond.com/';
+const spondPayments = 'https://help.spond.com/app/en/articles/118091-payments-costs-in-the-spond-app';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Copy {
+  metaTitle: string;
+  metaDescription: string;
+  crumbParent: string;
+  crumb: string;
+  title: string;
+  lede: string;
+  introHtml: string;
+  tableTitle: string;
+  tableHtml: string;
+  spondTitle: string;
+  spondHtml: string;
+  togetheredTitle: string;
+  togetheredHtml: string;
+  sourcesTitle: string;
+  sourcesHtml: string;
+  relatedTitle: string;
+  relatedHtml: string;
+  faqTitle: string;
+  faqs: FaqItem[];
+  ctaHeading: string;
+  ctaCopy: string;
+}
+
+const COPY: Record<LangCode, Copy> = {
+  en: {
+    metaTitle: 'ToGethered vs Spond: club teams or casual pickup games',
+    metaDescription:
+      'ToGethered vs Spond: when a coached team needs Spond, and when a casual pickup game in a Telegram group is better served by ToGethered.',
+    crumbParent: 'How it works',
+    crumb: 'ToGethered vs Spond',
+    title: 'ToGethered vs Spond',
+    lede: 'A club app for coached teams, or a bot in the Telegram group your friends already use.',
+    introHtml: `<strong>Spond</strong> is a free app for managing sports teams and groups, used by group admins, coaches, club admins, players, and parents and guardians. <strong>Spond Club</strong> is Spond’s separate product for running a whole club, with club management, member and group management, and a club website. <strong>ToGethered</strong> is a free <a href="${bot}">Telegram bot</a>, <a href="${bot}">@ToGetheredBot</a>, plus a web view, for informal groups that meet again and again: the usual place is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the group sees who is coming. A <strong>pickup game</strong> is a casual game that friends or neighbours organise themselves, with no coach, club or season. <strong>RSVP</strong> (répondez s’il vous plaît, “please reply”) is the word the bot uses for the private step where you post an intent. This page compares the two for people choosing a <strong>Spond alternative for casual sports</strong> or a <strong>Spond alternative for pickup games</strong>, and says plainly where Spond is the better fit. For the basics, see <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${meetup}">Telegram meetup bot guide</a> and the <a href="${activities}">activities</a>.`,
+    tableTitle: 'Side by side',
+    tableHtml: `<p>Spond details come from <a href="${spondHome}">spond.com</a> (checked 25 December 2026) and Spond’s help article on payment costs (dated 10 November 2026). ToGethered details describe what is live today.</p>
+      <div class="compare-wrap">
+        <table>
+          <caption>Spond and ToGethered, compared by the job a group needs done.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Compared</span></th>
+              <th scope="col">Spond</th>
+              <th scope="col">ToGethered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Built for</th>
+              <td>Group admins, coaches, club admins, players, and parents and guardians.</td>
+              <td>Informal groups of friends, colleagues or neighbours who meet on a repeating day.</td>
+            </tr>
+            <tr>
+              <th scope="row">Where people use it</th>
+              <td>The Spond app. People who do not use the app get payment requests by email.</td>
+              <td>A Telegram group with @ToGetheredBot added, plus a web page for each spot-day.</td>
+            </tr>
+            <tr>
+              <th scope="row">Events</th>
+              <td>Single events, repeating events, a season planner and time poll events.</td>
+              <td>A spot that stays week after week. Each person posts their own plan for a date; nobody creates an event or sends invitations.</td>
+            </tr>
+            <tr>
+              <th scope="row">Answering</th>
+              <td>Signing up for an event, with a waiting list once the maximum number of participants is reached.</td>
+              <td>Five levels: no, unlikely, maybe, likely, yes. There is no cap and no waiting list.</td>
+            </tr>
+            <tr>
+              <th scope="row">Seeing who is coming</th>
+              <td>Inside the Spond group.</td>
+              <td>The spot-day on the web, and the <code>/date</code> card in a Telegram group bound to one spot.</td>
+            </tr>
+            <tr>
+              <th scope="row">Reminders</th>
+              <td>Spond lists “Invites &amp; Reminders” among its app features.</td>
+              <td>No scheduled reminder. People who follow a spot hear when someone posts maybe, likely or yes.</td>
+            </tr>
+            <tr>
+              <th scope="row">Money</th>
+              <td>Payment requests through Stripe, with a transaction fee per selected product, for example €0.20 + 2.5% in euros.</td>
+              <td>No payments. Any pitch fee or petrol money is settled between the people involved.</td>
+            </tr>
+            <tr>
+              <th scope="row">Club administration</th>
+              <td>Spond Club handles club management, members and groups, and a club website.</td>
+              <td>None. There are no rosters, memberships or club roles.</td>
+            </tr>
+            <tr>
+              <th scope="row">Price</th>
+              <td>Free to use; Spond earns from transaction fees on payments.</td>
+              <td>Free.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`,
+    spondTitle: 'When Spond is the better choice',
+    spondHtml: `<p>Spond is built around a team that someone runs. If you coach a youth or amateur team, you probably need a roster, a way for parents and guardians to answer for their children, a season of fixtures, and a way to collect subs or money for kit. Spond covers that ground: its homepage lists single, repeating, season planner and time poll events, an automatic waiting list when an event reaches its maximum number of participants, payment requests, and messaging with oversight for parents and guardians. For a club with several teams, Spond Club adds club-wide administration.</p>
+      <ul>
+        <li>You coach a team and need to know who is available for training and matches across a season.</li>
+        <li>Parents or guardians answer on behalf of children, and you want that relationship built into the tool.</li>
+        <li>You plan a whole season of fixtures at once, rather than one repeating game.</li>
+        <li>Squads are capped, and you want people who sign up late to go on a waiting list automatically.</li>
+        <li>You collect fees, trip money or membership payments, and want that inside the same app.</li>
+        <li>You run a club and need members, groups and teams managed in one place.</li>
+      </ul>
+      <p>ToGethered does none of these things. It has no rosters, no guardian accounts, no season planner, no caps or waiting lists, and it does not take payment.</p>`,
+    togetheredTitle: 'When ToGethered is the better choice',
+    togetheredHtml: `<p>A casual pickup game is usually arranged in a group chat that already exists. Six friends play football on Thursdays; a few colleagues play basketball at lunch; a running group meets at the park gate on Tuesdays. Nobody is the club secretary, and nobody wants to ask everyone to install a team app, join a group there and learn a new place to answer.</p>
+      <p>ToGethered works inside that Telegram group. An admin adds <a href="${bot}">@ToGetheredBot</a> and binds the group to one spot, the usual pitch, court or meeting point. After that, <code>/date</code> posts or refreshes a live card for a day, and each person answers with how likely they are to come: no, unlikely, maybe, likely or yes. The same answers show on the spot-day on the web. People who follow the spot hear when someone posts maybe, likely or yes, and they can limit that to the weekdays they play. The <a href="${meetup}">Telegram meetup bot guide</a> walks through the setup.</p>
+      <p>What it does not do matters as much. ToGethered does not send invitations, and it does not run a scheduled reminder: if the group wants a nudge the day before, someone pastes a short line into the chat. It does not take payment, keep a roster, or cap numbers. It suits a <a href="${football}">weekly pickup football game</a>, <a href="${basketball}">pickup basketball</a> or a <a href="${volleyball}">pickup volleyball group</a> where the question each week is simply who is coming.</p>`,
+    sourcesTitle: 'Sources',
+    sourcesHtml: `<ul>
+        <li><a href="${spondHome}">Spond homepage</a>, checked 25 December 2026: the free app, its users, event types, the waiting list, payment requests and messaging for parents and guardians.</li>
+        <li><a href="${spondPayments}">Payments Costs in the Spond App</a>, Spond Help Center, dated 10 November 2026: Spond is free, payments are processed by Stripe, and the transaction fees by currency.</li>
+      </ul>
+      <p>Spond is a trademark of its owner. This page is not affiliated with Spond.</p>`,
+    relatedTitle: 'Related pages',
+    relatedHtml: `<ul>
+        <li><a href="${howItWorks}">How recurring meetups work</a> — spot, intent and spot-day.</li>
+        <li><a href="${meetup}">Telegram meetup bot guide</a> — adding the bot, binding a group and the <code>/date</code> card.</li>
+        <li><a href="${pollVs}">Telegram poll vs attendance</a> — when a weekly poll is enough.</li>
+        <li><a href="${football}">Pickup football</a> — a weekly 5-a-side without running a club.</li>
+        <li><a href="${faq}">FAQ</a> — the five levels and who can see names.</li>
+      </ul>`,
+    faqTitle: 'Questions',
+    faqs: [
+      {
+        q: 'Is ToGethered a Spond alternative for pickup games?',
+        a: 'For a casual pickup game arranged in a Telegram group, yes. ToGethered keeps the usual place as a spot, and each person says how likely they are to come. For a coached team that needs rosters, parents answering for children, a season plan or fee collection, Spond is the better fit.',
+      },
+      {
+        q: 'Is Spond free?',
+        a: 'Yes, Spond says the app is free to use. Its help article on payment costs, dated 10 November 2026, says Spond earns from transaction fees on payments processed through Stripe, for example €0.20 + 2.5% in euros, charged per selected product.',
+      },
+      {
+        q: 'Does ToGethered collect payments like Spond?',
+        a: 'No. ToGethered does not take payment. If a group splits a pitch fee, the people involved settle it between themselves.',
+      },
+      {
+        q: 'Does ToGethered have a waiting list or a cap on players?',
+        a: 'No. Spond puts the next person to sign up on a waiting list when an event reaches its maximum number of participants. ToGethered has no cap and no waiting list; the group agrees its own minimum and decides whether the game goes ahead.',
+      },
+      {
+        q: 'Does ToGethered send reminders?',
+        a: 'No. ToGethered does not run a scheduled reminder. People who follow a spot hear when someone posts maybe, likely or yes, and a reminder the day before is a short line someone pastes into the group chat.',
+      },
+    ],
+    ctaHeading: 'Already have the group chat? Add the bot.',
+    ctaCopy: 'Add @ToGetheredBot to the Telegram group you already use, bind it to your usual place, and type /date to see who is coming.',
+  },
+  ru: {
+    metaTitle: 'ToGethered или Spond: клубная команда или дворовая игра',
+    metaDescription:
+      'ToGethered или Spond: когда команде с тренером нужен Spond, а когда дворовой игре в группе Telegram удобнее ToGethered.',
+    crumbParent: 'Как это работает',
+    crumb: 'ToGethered или Spond',
+    title: 'ToGethered или Spond',
+    lede: 'Клубное приложение для команд с тренером или бот в той группе Telegram, где друзья уже общаются.',
+    introHtml: `<strong>Spond</strong> — бесплатное приложение для управления спортивными командами и группами, которым пользуются администраторы групп, тренеры, администраторы клубов, игроки, а также родители и опекуны. <strong>Spond Club</strong> — отдельный продукт Spond для управления целым клубом: администрирование клуба, участники и группы, сайт клуба. <strong>ToGethered</strong> — бесплатный <a href="${bot}">бот в Telegram</a>, <a href="${bot}">@ToGetheredBot</a>, и веб-страница для неформальных компаний, которые встречаются снова и снова: привычное место становится <a href="${spots}">местом</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и компания видит, кто придёт. <strong>Дворовая игра</strong> — игра, которую друзья или соседи собирают сами, без тренера, клуба и сезона. <strong>RSVP</strong> (répondez s’il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь план. На этой странице мы сравниваем оба сервиса для тех, кто ищет <strong>альтернативу Spond для любительского спорта</strong> или <strong>альтернативу Spond для дворовых игр</strong>, и прямо говорим, где Spond подходит лучше. Основы — в разделах <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${meetup}">гид по боту в группе</a> и <a href="${activities}">занятия</a>.`,
+    tableTitle: 'Сравнение',
+    tableHtml: `<p>Сведения о Spond взяты с <a href="${spondHome}">spond.com</a> (проверено 25 декабря 2026 года) и из справочной статьи Spond о стоимости платежей (от 10 ноября 2026 года). Про ToGethered описано то, что работает сегодня.</p>
+      <div class="compare-wrap">
+        <table>
+          <caption>Spond и ToGethered: сравнение по задачам компании.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Что сравниваем</span></th>
+              <th scope="col">Spond</th>
+              <th scope="col">ToGethered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Для кого</th>
+              <td>Администраторы групп, тренеры, администраторы клубов, игроки, родители и опекуны.</td>
+              <td>Неформальные компании друзей, коллег или соседей, которые встречаются в постоянный день.</td>
+            </tr>
+            <tr>
+              <th scope="row">Где пользуются</th>
+              <td>Приложение Spond. Тем, кто приложением не пользуется, запросы на оплату приходят по электронной почте.</td>
+              <td>Группа в Telegram с добавленным @ToGetheredBot и веб-страница дня на месте.</td>
+            </tr>
+            <tr>
+              <th scope="row">События</th>
+              <td>Разовые и повторяющиеся события, планировщик сезона и опросы о времени.</td>
+              <td>Место, которое остаётся неделю за неделей. Каждый сам публикует план на дату; событие никто не создаёт и приглашения не рассылает.</td>
+            </tr>
+            <tr>
+              <th scope="row">Как отвечают</th>
+              <td>Запись на событие; когда набрано максимальное число участников, следующие попадают в лист ожидания.</td>
+              <td>Пять уровней: нет, вряд ли, может быть, скорее всего, точно. Ограничения по числу и листа ожидания нет.</td>
+            </tr>
+            <tr>
+              <th scope="row">Где видно, кто придёт</th>
+              <td>В группе Spond.</td>
+              <td>День на месте на сайте и карточка <code>/date</code> в группе Telegram, привязанной к одному месту.</td>
+            </tr>
+            <tr>
+              <th scope="row">Напоминания</th>
+              <td>Среди функций приложения Spond указаны «Invites &amp; Reminders» (приглашения и напоминания).</td>
+              <td>По расписанию никого не будит. Подписчики места узнают, когда кто-то публикует «может быть», «скорее всего» или «точно».</td>
+            </tr>
+            <tr>
+              <th scope="row">Деньги</th>
+              <td>Запросы на оплату через Stripe с комиссией за каждый выбранный товар, например €0,20 + 2,5% в евро.</td>
+              <td>Платежей нет. Аренду поля или деньги за бензин участники решают между собой.</td>
+            </tr>
+            <tr>
+              <th scope="row">Управление клубом</th>
+              <td>Spond Club ведёт управление клубом, участников и группы, сайт клуба.</td>
+              <td>Нет. Ни составов, ни членства, ни клубных ролей.</td>
+            </tr>
+            <tr>
+              <th scope="row">Цена</th>
+              <td>Бесплатно; Spond зарабатывает на комиссии с платежей.</td>
+              <td>Бесплатно.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`,
+    spondTitle: 'Когда лучше выбрать Spond',
+    spondHtml: `<p>Spond построен вокруг команды, которой кто-то руководит. Если ты тренируешь детскую или любительскую команду, скорее всего, нужны состав, способ для родителей и опекунов отвечать за детей, календарь матчей на сезон и способ собирать взносы или деньги на форму. Всё это у Spond есть: на главной странице перечислены разовые и повторяющиеся события, планировщик сезона и опросы о времени, автоматический лист ожидания, когда событие набрало максимум участников, запросы на оплату и переписка, за которой могут следить родители и опекуны. Клубу с несколькими командами Spond Club даёт управление на уровне всего клуба.</p>
+      <ul>
+        <li>Ты тренируешь команду, и нужно знать, кто будет на тренировках и матчах в течение сезона.</li>
+        <li>За детей отвечают родители или опекуны, и нужно, чтобы это было предусмотрено в самом сервисе.</li>
+        <li>Ты планируешь сразу весь сезон, а не одну повторяющуюся игру.</li>
+        <li>Число мест ограничено, и нужно, чтобы опоздавшие с записью автоматически попадали в лист ожидания.</li>
+        <li>Ты собираешь взносы, деньги на поездку или членские платежи и хочешь делать это в том же приложении.</li>
+        <li>Ты управляешь клубом, и участники, группы и команды должны быть в одном месте.</li>
+      </ul>
+      <p>ToGethered ничего из этого не делает. В нём нет составов, аккаунтов для опекунов, планировщика сезона, ограничений по числу мест и листа ожидания, и платежи он не принимает.</p>`,
+    togetheredTitle: 'Когда лучше выбрать ToGethered',
+    togetheredHtml: `<p>Дворовую игру обычно собирают в чате, который уже есть. Шестеро друзей играют в футбол по четвергам, несколько коллег — в баскетбол в обед, беговая компания встречается у ворот парка по вторникам. Секретаря клуба здесь нет, и никому не хочется просить всех ставить командное приложение, вступать там в группу и разбираться, где теперь отвечать.</p>
+      <p>ToGethered работает прямо в этой группе Telegram. Администратор добавляет <a href="${bot}">@ToGetheredBot</a> и привязывает группу к одному месту — привычному полю, площадке или точке сбора. После этого <code>/date</code> публикует или обновляет живую карточку на нужный день, и каждый отвечает, насколько вероятно, что придёт: нет, вряд ли, может быть, скорее всего или точно. Те же ответы видны на дне на месте на сайте. Подписчики места узнают, когда кто-то публикует «может быть», «скорее всего» или «точно», и могут ограничить это днями, когда они играют. Настройка описана в <a href="${meetup}">гиде по боту в группе</a>.</p>
+      <p>Чего он не делает, тоже важно. ToGethered не рассылает приглашения и по расписанию никого не будит: если компании нужно напомнить накануне, кто-то вставляет короткую строку в чат. Он не принимает платежи, не ведёт состав и не ограничивает число участников. Он подходит для <a href="${football}">еженедельного дворового футбола</a>, <a href="${basketball}">дворового баскетбола</a> или <a href="${volleyball}">дворового волейбола</a>, где каждую неделю вопрос один: кто придёт.</p>`,
+    sourcesTitle: 'Источники',
+    sourcesHtml: `<ul>
+        <li><a href="${spondHome}">Главная страница Spond</a>, проверено 25 декабря 2026 года: бесплатное приложение, его пользователи, типы событий, лист ожидания, запросы на оплату и переписка с участием родителей и опекунов.</li>
+        <li><a href="${spondPayments}">Payments Costs in the Spond App</a>, справочный центр Spond, от 10 ноября 2026 года: Spond бесплатен, платежи проводит Stripe, комиссии по валютам.</li>
+      </ul>
+      <p>Spond — товарный знак своего владельца. Эта страница не связана с Spond.</p>`,
+    relatedTitle: 'Похожие страницы',
+    relatedHtml: `<ul>
+        <li><a href="${howItWorks}">Как устроены регулярные встречи</a> — место, план и день на месте.</li>
+        <li><a href="${meetup}">Гид по боту в группе</a> — как добавить бота, привязать группу и открыть карточку <code>/date</code>.</li>
+        <li><a href="${pollVs}">Опрос в Telegram и список участников</a> — когда еженедельного опроса хватает.</li>
+        <li><a href="${football}">Дворовый футбол</a> — еженедельная игра 5 на 5 без клуба.</li>
+        <li><a href="${faq}">Вопросы</a> — пять уровней и кто видит имена.</li>
+      </ul>`,
+    faqTitle: 'Вопросы',
+    faqs: [
+      {
+        q: 'Можно ли использовать ToGethered вместо Spond для дворовых игр?',
+        a: 'Для дворовой игры, которую собирают в группе Telegram, — да. ToGethered сохраняет привычное место, и каждый говорит, насколько вероятно, что придёт. Команде с тренером, которой нужны составы, ответы родителей за детей, план на сезон или сбор взносов, лучше подойдёт Spond.',
+      },
+      {
+        q: 'Spond бесплатный?',
+        a: 'Да, Spond пишет, что приложение бесплатное. В справочной статье о стоимости платежей от 10 ноября 2026 года сказано, что Spond зарабатывает на комиссии с платежей, которые проходят через Stripe, например €0,20 + 2,5% в евро за каждый выбранный товар.',
+      },
+      {
+        q: 'ToGethered собирает платежи, как Spond?',
+        a: 'Нет. ToGethered платежи не принимает. Если компания делит стоимость аренды поля, участники рассчитываются между собой.',
+      },
+      {
+        q: 'Есть ли в ToGethered лист ожидания или ограничение числа игроков?',
+        a: 'Нет. В Spond следующий записавшийся попадает в лист ожидания, когда событие набрало максимальное число участников. В ToGethered нет ни ограничения, ни листа ожидания: компания сама договаривается о минимуме и решает, состоится ли игра.',
+      },
+      {
+        q: 'ToGethered присылает напоминания?',
+        a: 'Нет. По расписанию ToGethered никого не будит. Подписчики места узнают, когда кто-то публикует «может быть», «скорее всего» или «точно», а напоминание накануне — это короткая строка, которую кто-то вставляет в чат группы.',
+      },
+    ],
+    ctaHeading: 'Чат уже есть? Добавь бота.',
+    ctaCopy: 'Добавь @ToGetheredBot в группу Telegram, которой вы уже пользуетесь, привяжи её к привычному месту и набери /date, чтобы увидеть, кто придёт.',
+  },
+};
+
+const c = COPY[locale];
+const guideDates = getGuideDates('/compare/spond/', locale);
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
+const howItWorksUrl = new URL(howItWorks, Astro.site).href;
+const jsonld = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: c.metaTitle,
+    description: c.metaDescription,
+    inLanguage: locale,
+    isPartOf: { '@id': 'https://togethered.app/#site' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ToGethered', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: c.crumbParent, item: howItWorksUrl },
+      { '@type': 'ListItem', position: 3, name: c.crumb, item: pageUrl },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  transparentNav
+  jsonld={jsonld}
+  ogImage={ogImageFor(locale, 'compare-spond')}
+  article={
+    guideDates
+      ? {
+          datePublished: guideDates.datePublished,
+          dateModified: guideDates.dateModified,
+          headline: c.title,
+        }
+      : undefined
+  }
+>
+  <PhotoHero title={c.title} lede={c.lede} photo={pagePhotos.howItWorks}>
+    <Fragment slot="eyebrow">
+      <a class="crumb" href={localeHref(locale, '/')}>ToGethered</a>
+      <span aria-hidden="true"> / </span>
+      <a class="crumb" href={howItWorks}>{c.crumbParent}</a>
+      <span aria-hidden="true"> / </span>
+      {c.crumb}
+    </Fragment>
+  </PhotoHero>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <p set:html={c.introHtml} />
+      {guideDates && <GuideUpdated locale={locale} dateModified={guideDates.dateModified} />}
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="side-by-side">
+    <div class="container-narrow prose">
+      <h2 id="side-by-side">{c.tableTitle}</h2>
+      <div set:html={c.tableHtml} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2 id="when-spond">{c.spondTitle}</h2>
+      <div set:html={c.spondHtml} />
+      <h2 id="when-togethered">{c.togetheredTitle}</h2>
+      <div set:html={c.togetheredHtml} />
+      <h2>{c.sourcesTitle}</h2>
+      <div set:html={c.sourcesHtml} />
+      <h2>{c.relatedTitle}</h2>
+      <div set:html={c.relatedHtml} />
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="spond-faq">
+    <div class="container-narrow">
+      <h2 id="spond-faq" class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">
+        {c.faqTitle}
+      </h2>
+      {
+        c.faqs.map((item, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand locale={locale} heading={c.ctaHeading} copy={c.ctaCopy} />
+</BaseLayout>
