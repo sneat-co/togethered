@@ -49,6 +49,16 @@ export const getStaticPaths = (() => {
     });
   }
 
+  paths.push({
+    params: { slug: 'compare-spond' },
+    props: {
+      title: 'ToGethered vs Spond',
+      tagline: 'A club app for coached teams, or a bot in the Telegram group you already use.',
+      photo: categories[0].photos[0],
+      kicker: 'Comparison',
+    },
+  });
+
   return paths;
 }) satisfies GetStaticPaths;
 

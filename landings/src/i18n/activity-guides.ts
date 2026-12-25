@@ -462,6 +462,7 @@ function footballGuideEn(locale: LangCode): ActivityGuide {
   const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
   const tool = localeHref(locale, '/tools/pickup-game-message/');
   const faq = localeHref(locale, '/faq/');
+  const spondCompare = localeHref(locale, '/compare/spond/');
   const basketball = localeHref(locale, '/activities/basketball/');
   const hockey = localeHref(locale, '/activities/hockey/');
 
@@ -502,6 +503,7 @@ function footballGuideEn(locale: LangCode): ActivityGuide {
         paragraphs: [
           `A free <a href="${tool}">pickup game message</a> fills in a first call, a reminder, a we’re-short note, or a game-on / game-off line from details you type. It runs in the browser and does not store or send the message. Paste it into the group chat the casual football group already uses. ToGethered posts in Telegram today. WhatsApp is in plans, with no date, and the bot will not send this message for you.`,
           'Post the message at a time people already expect, and say the cut-off in the first one. If you are short, say how many more you need. If the game is off, say so in the same chat, early enough that people can change their evening.',
+          `If your group is weighing a team app against the chat it already uses, <a href="${spondCompare}">ToGethered vs Spond</a> compares the two for casual pickup games.`,
         ],
       },
       {
@@ -561,6 +563,7 @@ function footballGuideRu(locale: LangCode): ActivityGuide {
   const groupGuide = localeHref(locale, '/guides/telegram-meetup-bot/');
   const tool = localeHref(locale, '/tools/pickup-game-message/');
   const faq = localeHref(locale, '/faq/');
+  const spondCompare = localeHref(locale, '/compare/spond/');
   const basketball = localeHref(locale, '/activities/basketball/');
   const hockey = localeHref(locale, '/activities/hockey/');
 
@@ -601,6 +604,7 @@ function footballGuideRu(locale: LangCode): ActivityGuide {
         paragraphs: [
           `Бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a> собирает первый сбор, напоминание, короткую просьбу, что людей не хватает, или строку «игра будет» / «игры не будет» по тем данным, которые ты вводишь. Он работает в браузере и не сохраняет и не отправляет сообщение. Вставь его в тот групповой чат, которым компания уже пользуется. Сегодня ToGethered пишет в Telegram. WhatsApp в планах, без даты, и это сообщение бот за тебя не отправит.`,
           'Пиши в то время, когда в чат и так заглядывают, и крайний срок поставь уже в первом сообщении. Если людей не хватает, скажи, сколько ещё нужно. Если игры не будет, напиши об этом в том же чате, пока вечер ещё можно переиграть.',
+          `Если компания выбирает между командным приложением и привычным чатом, <a href="${spondCompare}">ToGethered или Spond</a> сравнивает их для дворовых игр.`,
         ],
       },
       {

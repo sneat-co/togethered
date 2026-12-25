@@ -21,7 +21,7 @@ import { GUIDE_PAGES } from '../src/data/guide-pages.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const SITE = 'https://togethered.app';
-const EXPECTED_URLS = 72;
+const EXPECTED_URLS = 74;
 const PORT = 8791;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -248,6 +248,7 @@ async function assertBuiltPages() {
   assertDanceGroup(pages);
   assertRunningClub(pages);
   assertBreadcrumbUrls(pages);
+  assertSpondComparison(pages);
   assertGameNightChecklist(pages);
   assertTelegramMeetupGuide(pages);
   assertTelegramGroupBots(pages);
@@ -1588,6 +1589,84 @@ function assertRunningClub(pages) {
     const ruTrail = pages.get(`${SITE}/ru/activities/trail-running/`);
     if (!ruTrail || !ruTrail.html.includes('>беговой клуб для своих</a>')) {
       fail('Russian trail running page does not link to the running guide in the body');
+    }
+  }
+}
+
+
+function assertSpondComparison(pages) {
+  const en = `${SITE}/en/compare/spond/`;
+  const ru = `${SITE}/ru/compare/spond/`;
+  const enPage = pages.get(en);
+  const ruPage = pages.get(ru);
+  if (!enPage) {
+    fail(`${en} is missing from the sitemap`);
+    return;
+  }
+  if (!ruPage) fail(`${ru} is missing from the sitemap`);
+  if (!enPage.title.includes('ToGethered vs Spond')) fail(`Spond comparison title is ${enPage.title}`);
+  const description = descriptionOf(enPage.html);
+  if (!description.includes('ToGethered vs Spond')) fail('English Spond comparison meta description is missing “ToGethered vs Spond”');
+  for (const [needle, label] of [
+    ['<strong>Spond</strong> is a free app', 'Spond'],
+    ['<strong>Spond Club</strong>', 'Spond Club'],
+    ['<strong>ToGethered</strong> is a free', 'ToGethered'],
+    ['<strong>pickup game</strong>', 'a pickup game'],
+  ]) {
+    if (!enPage.html.includes(needle)) fail(`English Spond comparison does not define ${label} in the opening`);
+  }
+  if (!enPage.html.includes('répondez s') || !enPage.html.includes('please reply')) {
+    fail('English Spond comparison does not expand RSVP');
+  }
+  if (!enPage.html.includes('<table')) fail('English Spond comparison has no comparison table');
+  if (!enPage.html.includes('FAQPage')) fail('English Spond comparison has no FAQPage JSON-LD');
+  if (!enPage.html.includes('When Spond is the better choice')) fail('English Spond comparison does not say when Spond is the better choice');
+  if (!enPage.html.includes('does not run a scheduled reminder')) {
+    fail('English Spond comparison claims a scheduled reminder or omits the limit');
+  }
+  for (const src of ['https://www.spond.com/', 'https://help.spond.com/app/en/articles/118091-payments-costs-in-the-spond-app']) {
+    if (!enPage.html.includes(src)) fail(`English Spond comparison does not cite ${src}`);
+  }
+  if (!enPage.html.includes('25 December 2026') || !enPage.html.includes('10 November 2026')) {
+    fail('English Spond comparison is missing the dated Spond sources');
+  }
+  if (/WhatsApp/i.test(enPage.html) || /\bAI\b/.test(enPage.html) || /coming soon|waitlist sign|early access/i.test(enPage.html) || /open[- ]source/i.test(enPage.html)) {
+    fail('English Spond comparison mentions WhatsApp, AI, not-ready, or open-source wording');
+  }
+  if (!enPage.html.includes('Sneat Co.')) fail('English Spond comparison is missing the Sneat Co. organisation name');
+  for (const href of ['/en/how-it-works/', '/en/spots/', '/en/guides/telegram-meetup-bot/', '/en/activities/', 'https://t.me/ToGetheredBot']) {
+    if (!enPage.html.includes(href)) fail(`English Spond comparison does not link to ${href}`);
+  }
+  if (!enPage.html.includes('/og/compare-spond.jpg')) fail('English Spond comparison does not use its own OG card');
+  for (const from of ['/en/how-it-works/', '/en/guides/telegram-meetup-bot/', '/en/activities/football/']) {
+    const page = pages.get(`${SITE}${from}`);
+    if (!page || !page.html.includes('href="/en/compare/spond/"')) fail(`English ${from} does not link to /en/compare/spond/`);
+  }
+  if (canonicalOf(enPage.html) !== en) fail(`Spond comparison canonical is ${canonicalOf(enPage.html) || '(missing)'}`);
+  const hreflang = hreflangOf(enPage.html);
+  if (hreflang.en !== en || hreflang.ru !== ru || hreflang['x-default'] !== en) {
+    fail(`English Spond comparison hreflang is ${JSON.stringify(hreflang)}`);
+  }
+  if (ruPage) {
+    if (canonicalOf(ruPage.html) !== ru) fail(`Russian Spond comparison canonical is ${canonicalOf(ruPage.html) || '(missing)'}`);
+    if (!ruPage.title.includes('ToGethered или Spond')) fail(`Russian Spond comparison title is ${ruPage.title}`);
+    if (!ruPage.html.includes('<table')) fail('Russian Spond comparison has no comparison table');
+    if (!ruPage.html.includes('FAQPage')) fail('Russian Spond comparison has no FAQPage JSON-LD');
+    if (!ruPage.html.includes('Когда лучше выбрать Spond')) fail('Russian Spond comparison does not say when Spond is the better choice');
+    if (!ruPage.html.includes('по расписанию никого не будит')) {
+      fail('Russian Spond comparison claims a scheduled reminder or omits the limit');
+    }
+    if (!ruPage.html.includes('/og/ru/compare-spond.jpg')) fail('Russian Spond comparison does not use its own OG card');
+    if (/WhatsApp/i.test(ruPage.html) || /coming soon/i.test(ruPage.html) || ruPage.html.includes('в планах') || /открыт\S* исходн/i.test(ruPage.html)) {
+      fail('Russian Spond comparison mentions WhatsApp, not-ready, planned-feature, or open-source wording');
+    }
+    const ruHreflang = hreflangOf(ruPage.html);
+    if (ruHreflang.en !== en || ruHreflang.ru !== ru || ruHreflang['x-default'] !== en) {
+      fail(`Russian Spond comparison hreflang is ${JSON.stringify(ruHreflang)}`);
+    }
+    for (const from of ['/ru/how-it-works/', '/ru/guides/telegram-meetup-bot/', '/ru/activities/football/']) {
+      const page = pages.get(`${SITE}${from}`);
+      if (!page || !page.html.includes('href="/ru/compare/spond/"')) fail(`Russian ${from} does not link to /ru/compare/spond/`);
     }
   }
 }
