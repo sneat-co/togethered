@@ -17,7 +17,7 @@ require (
 	github.com/sneat-co/sneat-go-core v0.91.14
 	github.com/sneat-co/sneat-go-core/convo v0.0.0-20261225105400-0d8eb8a4fdd9
 	github.com/sneat-co/sneat-go-core/convospec v0.1.3
-	github.com/strongo/decimal v0.1.5
+	github.com/strongo/decimal v0.2.0
 	github.com/strongo/delaying v0.3.1
 	github.com/strongo/logus v0.4.11
 	github.com/strongo/random v0.0.3
