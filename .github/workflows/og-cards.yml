@@ -1,6 +1,7 @@
 name: Refresh OG cards
 
-# Re-renders the Open Graph cards and commits them when their source changes —
+# Re-renders the Open Graph cards when their source changes, and lands them
+# through a pull request from automation/og-cards that merges by itself —
 # an activity added, a translation edited, the card design touched, a photo
 # swapped. It keeps the *repo* honest: without it, landings/public/og/ slowly
 # drifts from the /og-card/* routes, and any `pnpm deploy` or local build ships
@@ -11,6 +12,11 @@ name: Refresh OG cards
 # is the situation this workflow exists to fix. Running the guard here would make
 # it refuse to do its job. The guard is run explicitly *after* regeneration, to
 # prove the new set is complete before committing it.
+#
+# The pull request is opened with a Sneat Releaser App token, because checks do
+# not start on a pull request opened with GITHUB_TOKEN. Its merge starts
+# deploy-landings.yml, so production gets the new cards. It does not start this
+# workflow again: landings/public/og is not in the path list below.
 on:
   workflow_dispatch:
   push:
@@ -32,16 +38,21 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   refresh:
+    # A manual run from another branch would propose that branch's cards.
+    if: github.ref == 'refs/heads/main'
     runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: landings
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: sneat-co/cicd/actions/setup-pnpm-node@main
         with:
@@ -59,20 +70,97 @@ jobs:
       # Prove the regenerated set is actually complete before committing it.
       - run: node scripts/check-og.mjs
 
-      - name: Commit refreshed cards
+      - name: Get a token for the pull request
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23li26w131Kv6u3IdM # Sneat Releaser
+          private-key: ${{ secrets.SNEAT_RELEASER_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          # GitHub asks for this when the branch catches up with a main commit
+          # that changed a workflow.
+          permission-workflows: write
+
+      - name: Explain a missing token
+        if: failure() && steps.app-token.outcome == 'failure'
         run: |
-          cd "$GITHUB_WORKSPACE"
-          if git diff --quiet -- landings/public/og; then
+          echo "::error title=OG cards not published::No Sneat Releaser token. Share the org secret SNEAT_RELEASER_PRIVATE_KEY with this repository, and install the Sneat Releaser App on it with Contents, Pull requests and Workflows: read and write."
+
+      - name: Land refreshed cards through a pull request
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=automation/og-cards
+          cards=landings/public/og
+
+          fail() {
+            echo "::error title=OG cards not published::$*"
+            exit 1
+          }
+          # Forks can use the same branch name, so accept only our own branch.
+          open_pr() {
+            gh pr list --head "$branch" --base main --state open --json number,isCrossRepository \
+              --jq '.[] | select(.isCrossRepository == false) | .number'
+          }
+
+          # Commit on top of the newest main: it may have moved while the cards
+          # were rendering, for example because the previous refresh merged.
+          gh auth setup-git
+          cp -R "$cards" "$RUNNER_TEMP/og"
+          git fetch --depth=1 origin main
+          git checkout --quiet --force --detach FETCH_HEAD
+          cp -R "$RUNNER_TEMP/og/." "$cards/"
+          git add "$cards"
+
+          if git diff --cached --quiet; then
             echo "OG cards already up to date — nothing to commit."
+            pr="$(open_pr)"
+            if [[ -n "$pr" ]]; then
+              gh pr close "$pr" --comment "main already has the current cards."
+            fi
             exit 0
           fi
+
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add landings/public/og
-          git commit -m "chore(og): refresh OG cards
+          git commit --quiet -m "chore(og): refresh OG cards
 
           Regenerated from the /og-card/* routes because their source changed.
           Automated by .github/workflows/og-cards.yml."
-          git push
-          echo "NOTE: pushes made with GITHUB_TOKEN do not trigger other workflows," \
-               "so this commit does not start a deploy on its own."
+          git push --force origin "HEAD:refs/heads/$branch"
+
+          pr="$(open_pr)"
+          if [[ -z "$pr" ]]; then
+            pr="$(gh pr create --base main --head "$branch" --title "chore(og): refresh OG cards" \
+              --body "Regenerated from the /og-card/* routes because their source changed. Opened by .github/workflows/og-cards.yml. It merges by itself once the required checks pass.")"
+          fi
+
+          # With required checks, --auto makes GitHub merge once they pass.
+          # Without them GitHub refuses auto-merge, but --auto then merges at
+          # once, as soon as GitHub has worked out that the branch is mergeable.
+          # So retry, and wait for the merge to see that it really happened.
+          while ((SECONDS < 1800)); do
+            status="$(gh pr view "$pr" --json state,autoMergeRequest --jq '"\(.state) \(.autoMergeRequest != null)"')" || status=unknown
+            case "$status" in
+              MERGED*)
+                echo "Pull request $pr is merged."
+                exit 0
+                ;;
+              CLOSED*) fail "Pull request $pr was closed without merging." ;;
+              "OPEN false") gh pr merge "$pr" --auto --merge || echo "Not accepted yet, trying again." ;;
+              "OPEN true")
+                # Branch protection can require an up-to-date branch, and
+                # auto-merge does not update it.
+                behind="$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$branch" --jq .behind_by)" || behind=0
+                if ((behind > 0)); then
+                  gh pr update-branch "$pr" || echo "Branch not updated yet, trying again."
+                fi
+                ;;
+            esac
+            sleep 20
+          done
+          fail "Pull request $pr did not merge within 30 minutes. Open it to see whether a check failed or never started. If merging was refused above, the Sneat Releaser App needs Contents, Pull requests and Workflows: read and write."
