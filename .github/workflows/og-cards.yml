@@ -13,6 +13,10 @@ name: Refresh OG cards
 # it refuse to do its job. The guard is run explicitly *after* regeneration, to
 # prove the new set is complete before committing it.
 #
+# Two jobs, so that npm dependency code never runs next to a credential: the
+# first renders the cards without secrets, the second checks the files it gets
+# and opens the pull request.
+#
 # The pull request is opened with a Sneat Releaser App token, because checks do
 # not start on a pull request opened with GITHUB_TOKEN. Its merge starts
 # deploy-landings.yml, so production gets the new cards. It does not start this
@@ -45,7 +49,7 @@ jobs:
     # A manual run from another branch would propose that branch's cards.
     if: github.ref == 'refs/heads/main'
     runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
-    timeout-minutes: 60
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: landings
@@ -70,6 +74,63 @@ jobs:
       # Prove the regenerated set is actually complete before committing it.
       - run: node scripts/check-og.mjs
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: og-cards
+          path: landings/public/og
+          if-no-files-found: error
+          retention-days: 1
+
+  # Holds a write token, so it must not install or run any dependency code.
+  land:
+    needs: refresh
+    runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
+    timeout-minutes: 45
+    steps:
+      # The newest main, not the commit that started this run: main may have
+      # moved while the cards rendered, for example by the previous refresh.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: og-cards
+          path: ${{ runner.temp }}/og
+
+      - name: Accept only card images
+        env:
+          RENDERED: ${{ runner.temp }}/og
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          reject() {
+            printf '::error title=OG cards rejected::%s: %q\n' "$1" "$2"
+            exit 1
+          }
+          # <slug>.jpg or <locale>/<slug>.jpg. Cards are about 100 kB.
+          count=0
+          while IFS= read -r -d '' path; do
+            name="${path#"$RENDERED"/}"
+            if [[ -L "$path" ]]; then
+              reject "Symbolic link" "$name"
+            elif [[ -d "$path" ]]; then
+              [[ "$name" =~ ^[a-z]{2}$ ]] || reject "Unexpected directory" "$name"
+            elif [[ -f "$path" ]]; then
+              [[ "$name" =~ ^([a-z]{2}/)?[a-z0-9-]+\.jpg$ ]] || reject "Unexpected file" "$name"
+              (($(stat -c %s "$path") <= 1000000)) || reject "Larger than 1 MB" "$name"
+              [[ "$(head -c 3 "$path" | od -An -tx1)" == " ff d8 ff" ]] || reject "Not a JPEG image" "$name"
+              count=$((count + 1))
+            else
+              reject "Not a regular file" "$name"
+            fi
+          done < <(find "$RENDERED" -mindepth 1 -print0)
+          ((count >= 1 && count <= 1000)) || reject "Unexpected number of cards" "$count"
+          find "$RENDERED" -type f -exec chmod 644 {} +
+          cp -R "$RENDERED/." landings/public/og/
+
       - name: Get a token for the pull request
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -88,9 +149,10 @@ jobs:
           echo "::error title=OG cards not published::No Sneat Releaser token. Share the org secret SNEAT_RELEASER_PRIVATE_KEY with this repository, and install the Sneat Releaser App on it with Contents, Pull requests and Workflows: read and write."
 
       - name: Land refreshed cards through a pull request
-        working-directory: .
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_LOGIN: ${{ steps.app-token.outputs.app-slug }}[bot]
+          BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         shell: bash
         run: |
           set -euo pipefail
@@ -107,14 +169,21 @@ jobs:
               --jq '.[] | select(.isCrossRepository == false) | .number'
           }
 
-          # Commit on top of the newest main: it may have moved while the cards
-          # were rendering, for example because the previous refresh merged.
           gh auth setup-git
-          cp -R "$cards" "$RUNNER_TEMP/og"
-          git fetch --depth=1 origin main
-          git checkout --quiet --force --detach FETCH_HEAD
-          cp -R "$RUNNER_TEMP/og/." "$cards/"
           git add "$cards"
+
+          # Never discard a person's work: every commit that the branch has and
+          # main lacks must be a refresh, or an update from main by the App.
+          old="$(git ls-remote origin "refs/heads/$branch" | cut -f1)"
+          if [[ -n "$old" ]]; then
+            # shellcheck disable=SC2016 # $ENV belongs to jq
+            others="$(gh api --paginate "repos/$GITHUB_REPOSITORY/compare/main...$old?per_page=100" --jq '.commits[]
+              | select((.commit.author.email == $ENV.BOT_EMAIL and .commit.committer.email == $ENV.BOT_EMAIL)
+                or (.author.login == $ENV.APP_LOGIN and .commit.committer.email == "noreply@github.com") | not)
+              | .sha[:9]')" || fail "Could not list the commits on $branch, so it was left alone."
+            [[ -z "$others" ]] ||
+              fail "$branch has commits that this workflow did not make: ${others//$'\n'/ }. Move them to another branch and delete $branch, then run this workflow again."
+          fi
 
           if git diff --cached --quiet; then
             echo "OG cards already up to date — nothing to commit."
@@ -126,17 +195,19 @@ jobs:
           fi
 
           git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "$BOT_EMAIL"
           git commit --quiet -m "chore(og): refresh OG cards
 
           Regenerated from the /og-card/* routes because their source changed.
           Automated by .github/workflows/og-cards.yml."
-          git push --force origin "HEAD:refs/heads/$branch"
+          # The lease refuses the push if the branch changed since the check.
+          git push --force-with-lease="refs/heads/$branch:$old" origin "HEAD:refs/heads/$branch" ||
+            fail "Could not push $branch. If it changed during this run, run the workflow again."
 
           pr="$(open_pr)"
           if [[ -z "$pr" ]]; then
             pr="$(gh pr create --base main --head "$branch" --title "chore(og): refresh OG cards" \
-              --body "Regenerated from the /og-card/* routes because their source changed. Opened by .github/workflows/og-cards.yml. It merges by itself once the required checks pass.")"
+              --body "Regenerated from the /og-card/* routes because their source changed. Opened by .github/workflows/og-cards.yml. It merges by itself once the required checks pass. Don't commit to this branch: each refresh overwrites it.")"
           fi
 
           # With required checks, --auto makes GitHub merge once they pass.
