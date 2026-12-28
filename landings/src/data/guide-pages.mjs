@@ -75,10 +75,12 @@
  *     datePublished  same July dates. The slug has been on the activities
  *                    list since 2b8719e (English) and the /ru/ routes since
  *                    1997b28.
- *     dateModified   2026-12-28T10:40:00Z. The on-the-day section gained an
- *                    in-text link to GameBoard’s basketball scoreboard, and a
- *                    second link to GameBoard’s guide on keeping score.
- *                    Earlier dateModified was 2026-12-10T11:17:45Z,
+ *     dateModified   2026-12-28T10:45:49Z  cd7081df55a67003d5f7e4b76916a8fc100b2402
+ *                    (committer 2026-12-28T10:45:49Z). The on-the-day section
+ *                    gained an in-text link to GameBoard’s basketball
+ *                    scoreboard, and a second link to GameBoard’s guide on
+ *                    keeping score. Earlier dateModified was
+ *                    2026-12-10T11:17:45Z,
  *                    f3cb352f3ecdb4cd99644fde042cea0405b5dbe5. If a squash
  *                    onto main changes the committer timestamp, move
  *                    dateModified to that instant.
@@ -197,7 +199,7 @@
  */
 const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
-const MODIFIED_BASKETBALL = '2026-12-28T10:40:00Z';
+const MODIFIED_BASKETBALL = '2026-12-28T10:45:49Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
