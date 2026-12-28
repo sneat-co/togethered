@@ -666,6 +666,8 @@ function basketballGuideEn(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const football = localeHref(locale, '/activities/football/');
   const hockey = localeHref(locale, '/activities/hockey/');
+  const scoreboard = 'https://gameboard.live/basketball-scoreboard';
+  const keepScore = 'https://gameboard.live/guides/how-to-keep-score-basketball';
 
   return {
     openingHtml: `<strong>Pickup basketball</strong> is an informal game where whoever turns up at the court splits into teams, with no club and no fixed roster. ToGethered keeps that weekly pickup run going today in a free <a href="${chatBots}">Telegram bot</a>: the usual court is a <a href="${spots}">spot</a>, each person posts an <strong>intent</strong> (a plan to be there, and how likely they are), and the pickup basketball group can see the likely number without a new poll. <strong>5v5</strong> means five players per side, <strong>3v3</strong> means three players per side, and <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is the word the bot uses for the private step where you post that intent; it does not send invitations. See <a href="${howItWorks}">how recurring meetups work</a>, the <a href="${groupGuide}">Telegram meetup bot guide</a> for the live group card, a free <a href="${tool}">pickup game message</a> for the basketball group chat, and the other <a href="${activities}">activities</a>.`,
@@ -728,6 +730,7 @@ function basketballGuideEn(locale: LangCode): ActivityGuide {
         paragraphs: [
           'On a public outdoor court you often share the hoop. A common approach, once more people are waiting than one game can hold, is winners stay: the side that just won keeps the court, and the next group comes on. That waiting group is often called next. On a full court, next is usually five players. On a half court, it is usually three. If several groups are waiting, the usual courtesy is one game and then you rotate off, rather than one side holding the hoop all evening. A booked hall is different: you already have the floor for the slot, so you rotate substitutes inside your own group instead of treating other people in the building as next.',
           'Agree that rule in the chat before you arrive, so you are not inventing it on the sideline. Pick the teams once people are actually there. A common approach is two captains choosing in turn, or light shirts against dark shirts. ToGethered does not pick teams, keep a next-game queue, or decide who stays on. The spot-day tells you how many people are likely to be there, which is what you need in order to know whether a next group will exist at all.',
+          `If you want to keep score during the game, open <a href="${scoreboard}" rel="noopener">GameBoard’s free basketball scoreboard</a> on a phone. You can also read GameBoard’s guide on <a href="${keepScore}" rel="noopener">how to keep score in basketball</a>.`,
         ],
       },
       {
@@ -774,6 +777,8 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
   const faq = localeHref(locale, '/faq/');
   const football = localeHref(locale, '/activities/football/');
   const hockey = localeHref(locale, '/activities/hockey/');
+  const scoreboard = 'https://gameboard.live/basketball-scoreboard';
+  const keepScore = 'https://gameboard.live/guides/how-to-keep-score-basketball';
 
   return {
     openingHtml: `<strong>Дворовый баскетбол</strong> — это неформальная игра, где на площадку приходят кто смог и делятся на команды: клуба и постоянного состава нет. Собрать игру в баскетбол каждую неделю сегодня помогает бесплатный <a href="${chatBots}">Telegram-бот</a> ToGethered: привычная площадка — это <a href="${spots}">место</a>, каждый публикует <strong>план</strong> (будет ли он там и насколько это вероятно), и видно, сколько нас скорее всего будет, без нового опроса. <strong>5 на 5</strong> — по пять игроков в команде, <strong>3 на 3</strong> — по три; уличный 3 на 3 чаще называют <strong>стритболом</strong>. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — так бот называет шаг в личном чате, где ты публикуешь этот план; приглашений он не рассылает. Дальше — <a href="${howItWorks}">как устроены регулярные встречи</a>, <a href="${groupGuide}">гид по боту в группе</a> с живой карточкой, бесплатный <a href="${tool}">шаблон сообщения для дворовой игры</a>, если текст ты по-прежнему пишешь сам, и остальные <a href="${activities}">занятия</a>.`,
@@ -836,6 +841,7 @@ function basketballGuideRu(locale: LangCode): ActivityGuide {
         paragraphs: [
           'На уличной площадке кольцо часто общее. Когда ждущих больше, чем влезает в одну игру, обычная договорённость — победители остаются: сторона, которая только что выиграла, держит площадку, а следующая группа выходит на них. На всю площадку в этой следующей группе обычно пять человек, на половине — трое. Если таких групп несколько, вежливый порядок — одна игра, и вы уступаете кольцо, а не держите его весь вечер. С залом иначе: площадка на этот слот уже ваша, поэтому запасные крутятся внутри своей компании, а не считаются «следующими» вместе с чужими людьми в здании.',
           'Эту договорённость лучше написать в чате до выхода, чтобы не придумывать её уже у кольца. Составы делите, когда люди уже пришли. Обычный способ — два капитана набирают по очереди или светлые майки против тёмных. ToGethered составы не делит, очередь на следующую игру не ведёт и не решает, кто остаётся. День на месте показывает, сколько людей скорее всего будет, — по этому числу и видно, появится ли следующая группа вообще.',
+          `Если хотите вести счёт во время игры, откройте на телефоне <a href="${scoreboard}" rel="noopener">бесплатное баскетбольное табло GameBoard</a>. Ещё у GameBoard есть руководство (на английском) о том, <a href="${keepScore}" rel="noopener">как вести счёт в баскетболе</a>.`,
         ],
       },
       {
