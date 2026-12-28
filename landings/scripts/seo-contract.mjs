@@ -656,6 +656,15 @@ function assertPickupBasketball(pages) {
   if (!enPage.html.includes('lift counts only')) {
     fail('English basketball page does not use the lift-counts wording');
   }
+  if (!enPage.html.includes('https://gameboard.live/basketball-scoreboard')) {
+    fail('English basketball page does not link to GameBoard’s basketball scoreboard');
+  }
+  if (!enPage.html.includes('GameBoard’s free basketball scoreboard')) {
+    fail('English basketball page does not use the basketball scoreboard anchor');
+  }
+  if (!enPage.html.includes('https://gameboard.live/guides/how-to-keep-score-basketball')) {
+    fail('English basketball page does not link to GameBoard’s basketball scorekeeping guide');
+  }
   if (/Followers of the court see that area|see that area and seat count/i.test(enPage.html)) {
     fail('English basketball page says followers see the lift area or seat count');
   }
@@ -714,6 +723,15 @@ function assertPickupBasketball(pages) {
       fail('Russian basketball page says followers see the lift area or seat count');
     }
     if (ruPage.html.includes('Пешая площадка')) fail('Russian basketball page still says «Пешая площадка»');
+    if (!ruPage.html.includes('https://gameboard.live/basketball-scoreboard')) {
+      fail('Russian basketball page does not link to GameBoard’s basketball scoreboard');
+    }
+    if (!ruPage.html.includes('бесплатное баскетбольное табло GameBoard')) {
+      fail('Russian basketball page does not mention the GameBoard basketball scoreboard');
+    }
+    if (ruPage.html.includes('https://gameboard.live/ru/')) {
+      fail('Russian basketball page marks a GameBoard URL as Russian');
+    }
     for (const needle of [
       'Наберитесь до десяти',
       'Четверо на площадке',
@@ -769,6 +787,9 @@ function assertPickupFootball(pages) {
   if (!enPage.html.includes('FAQPage')) fail('English football page has no FAQPage JSON-LD');
   if (!enPage.html.includes('WhatsApp is in plans')) {
     fail('English football page does not label WhatsApp as planned');
+  }
+  if (enPage.html.includes('basketball-scoreboard') || enPage.html.includes('football-scoreboard')) {
+    fail('English football page links to a GameBoard scoreboard URL that does not exist for football');
   }
   for (const href of [
     '/en/how-it-works/',
@@ -1180,6 +1201,9 @@ function assertPickupVolleyball(pages) {
   }
   if (enPage.html.includes('volleyball-scoreboard')) {
     fail('English volleyball page links to the missing GameBoard volleyball scoreboard URL');
+  }
+  if (enPage.html.includes('basketball-scoreboard')) {
+    fail('English volleyball page links to the basketball scoreboard URL');
   }
   for (const href of [
     '/en/how-it-works/',
