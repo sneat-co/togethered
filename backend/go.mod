@@ -10,7 +10,7 @@ require (
 	github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a
 	github.com/gosimple/slug v1.15.0
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
-	github.com/sneat-co/sneat-core-modules v0.144.6
+	github.com/sneat-co/sneat-core-modules v0.144.9
 	github.com/sneat-co/sneat-ext-contracts/bookius v0.5.0
 	github.com/sneat-co/sneat-ext-contracts/calendarius v0.31.1
 	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.14-0.20261128103951-7adf1035b7e6
@@ -37,7 +37,7 @@ require (
 	github.com/gosimple/unidecode v1.0.1 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
 	github.com/sneat-co/sneat-ext-contracts/media v0.1.2 // indirect
-	github.com/sneat-co/sneat-translations v0.11.6 // indirect
+	github.com/sneat-co/sneat-translations v0.11.7 // indirect
 	github.com/strongo/analytics v0.2.18 // indirect
 	github.com/strongo/i18n v0.8.29 // indirect
 	golang.org/x/crypto v0.62.0 // indirect
