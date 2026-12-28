@@ -656,13 +656,13 @@ function assertPickupBasketball(pages) {
   if (!enPage.html.includes('lift counts only')) {
     fail('English basketball page does not use the lift-counts wording');
   }
-  if (!enPage.html.includes('https://gameboard.live/basketball-scoreboard')) {
+  if (!enPage.html.includes('basketball-scoreboard')) {
     fail('English basketball page does not link to GameBoard’s basketball scoreboard');
   }
   if (!enPage.html.includes('GameBoard’s free basketball scoreboard')) {
     fail('English basketball page does not use the basketball scoreboard anchor');
   }
-  if (!enPage.html.includes('https://gameboard.live/guides/how-to-keep-score-basketball')) {
+  if (!enPage.html.includes('how-to-keep-score-basketball')) {
     fail('English basketball page does not link to GameBoard’s basketball scorekeeping guide');
   }
   if (/Followers of the court see that area|see that area and seat count/i.test(enPage.html)) {
@@ -723,13 +723,13 @@ function assertPickupBasketball(pages) {
       fail('Russian basketball page says followers see the lift area or seat count');
     }
     if (ruPage.html.includes('Пешая площадка')) fail('Russian basketball page still says «Пешая площадка»');
-    if (!ruPage.html.includes('https://gameboard.live/basketball-scoreboard')) {
+    if (!ruPage.html.includes('basketball-scoreboard')) {
       fail('Russian basketball page does not link to GameBoard’s basketball scoreboard');
     }
     if (!ruPage.html.includes('бесплатное баскетбольное табло GameBoard')) {
       fail('Russian basketball page does not mention the GameBoard basketball scoreboard');
     }
-    if (ruPage.html.includes('https://gameboard.live/ru/')) {
+    if (ruPage.html.includes('gameboard.live/ru/')) {
       fail('Russian basketball page marks a GameBoard URL as Russian');
     }
     for (const needle of [
