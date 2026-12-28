@@ -83,6 +83,38 @@ function hasNoindex(html) {
   return false;
 }
 
+function anchorHrefs(html) {
+  return tags(html, 'a').map((tag) => attr(tag, 'href'));
+}
+
+function hasExactHref(html, href) {
+  let expected;
+  try {
+    expected = new URL(href);
+  } catch {
+    return false;
+  }
+  return anchorHrefs(html).some((value) => {
+    try {
+      const url = new URL(value);
+      return url.origin === expected.origin && url.pathname === expected.pathname && url.search === expected.search;
+    } catch {
+      return false;
+    }
+  });
+}
+
+function hasGameboardRuHref(html) {
+  return anchorHrefs(html).some((href) => {
+    try {
+      const url = new URL(href);
+      return url.hostname === 'gameboard.live' && (url.pathname === '/ru' || url.pathname.startsWith('/ru/'));
+    } catch {
+      return false;
+    }
+  });
+}
+
 function urlToFile(loc) {
   const pathname = new URL(loc).pathname;
   if (pathname === '/') return path.join(dist, 'index.html');
@@ -656,13 +688,13 @@ function assertPickupBasketball(pages) {
   if (!enPage.html.includes('lift counts only')) {
     fail('English basketball page does not use the lift-counts wording');
   }
-  if (!enPage.html.includes('basketball-scoreboard')) {
+  if (!hasExactHref(enPage.html, 'https://gameboard.live/basketball-scoreboard')) {
     fail('English basketball page does not link to GameBoard’s basketball scoreboard');
   }
   if (!enPage.html.includes('GameBoard’s free basketball scoreboard')) {
     fail('English basketball page does not use the basketball scoreboard anchor');
   }
-  if (!enPage.html.includes('how-to-keep-score-basketball')) {
+  if (!hasExactHref(enPage.html, 'https://gameboard.live/guides/how-to-keep-score-basketball')) {
     fail('English basketball page does not link to GameBoard’s basketball scorekeeping guide');
   }
   if (/Followers of the court see that area|see that area and seat count/i.test(enPage.html)) {
@@ -723,13 +755,16 @@ function assertPickupBasketball(pages) {
       fail('Russian basketball page says followers see the lift area or seat count');
     }
     if (ruPage.html.includes('Пешая площадка')) fail('Russian basketball page still says «Пешая площадка»');
-    if (!ruPage.html.includes('basketball-scoreboard')) {
+    if (!hasExactHref(ruPage.html, 'https://gameboard.live/basketball-scoreboard')) {
       fail('Russian basketball page does not link to GameBoard’s basketball scoreboard');
     }
     if (!ruPage.html.includes('бесплатное баскетбольное табло GameBoard')) {
       fail('Russian basketball page does not mention the GameBoard basketball scoreboard');
     }
-    if (ruPage.html.includes('gameboard.live/ru/')) {
+    if (!hasExactHref(ruPage.html, 'https://gameboard.live/guides/how-to-keep-score-basketball')) {
+      fail('Russian basketball page does not link to GameBoard’s basketball scorekeeping guide');
+    }
+    if (hasGameboardRuHref(ruPage.html)) {
       fail('Russian basketball page marks a GameBoard URL as Russian');
     }
     for (const needle of [
@@ -788,7 +823,10 @@ function assertPickupFootball(pages) {
   if (!enPage.html.includes('WhatsApp is in plans')) {
     fail('English football page does not label WhatsApp as planned');
   }
-  if (enPage.html.includes('basketball-scoreboard') || enPage.html.includes('football-scoreboard')) {
+  if (
+    hasExactHref(enPage.html, 'https://gameboard.live/basketball-scoreboard') ||
+    hasExactHref(enPage.html, 'https://gameboard.live/football-scoreboard')
+  ) {
     fail('English football page links to a GameBoard scoreboard URL that does not exist for football');
   }
   for (const href of [
@@ -1199,10 +1237,10 @@ function assertPickupVolleyball(pages) {
   if (!enPage.html.includes('GameBoard’s free live scoreboard')) {
     fail('English volleyball page does not mention GameBoard’s free live scoreboard');
   }
-  if (enPage.html.includes('volleyball-scoreboard')) {
+  if (hasExactHref(enPage.html, 'https://gameboard.live/volleyball-scoreboard')) {
     fail('English volleyball page links to the missing GameBoard volleyball scoreboard URL');
   }
-  if (enPage.html.includes('basketball-scoreboard')) {
+  if (hasExactHref(enPage.html, 'https://gameboard.live/basketball-scoreboard')) {
     fail('English volleyball page links to the basketball scoreboard URL');
   }
   for (const href of [
