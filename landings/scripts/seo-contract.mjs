@@ -502,57 +502,82 @@ function assertTelegramGroupBots(pages) {
     fail('English telegram group bots meta description is missing the target keyword');
   }
   if (enPage) {
+    if (!enPage.html.includes('<h1>Telegram bots for groups: what they do and how to add one</h1>')) {
+      fail('English telegram group bots H1 is missing or changed');
+    }
+    for (const heading of [
+      'Group management bots',
+      'Engagement bots',
+      'How to add a bot to a Telegram group',
+      'Privacy mode and admin rights',
+      'Invite links',
+    ]) {
+      if (!enPage.html.includes(`>${heading}</h2>`)) {
+        fail(`English telegram group bots page is missing heading ${heading}`);
+      }
+    }
     for (const needle of [
-      'A <strong>Telegram group</strong> is a chat where several people talk together',
-      'A <strong>bot</strong> is a small program that runs inside Telegram',
-      'A <strong>Telegram group bot</strong> is a bot account added to a Telegram group',
-      'A <strong>group management bot</strong> is a group bot',
-      '<strong>Admin rights</strong> are the detailed permissions',
-      '<strong>Privacy mode</strong> is Telegram',
+      'up to 12 options',
+      'Welcome Message',
+      'Aggressive Anti-Spam',
+      'Privacy mode',
+      're-added',
+      'Bot-to-Bot Communication Mode',
       'application programming interface',
-      'Artificial intelligence (AI)',
+      '/date',
+      'attendance card',
       '/en/how-it-works/',
       '/en/spots/',
       '/en/chat-bots/',
       '/en/guides/telegram-meetup-bot/',
       '/en/guides/telegram-poll-vs-attendance/',
       '>a group bot for recurring meetups</a>',
-      'Group management bots',
-      'Engagement bots',
-      'How to add a bot to a Telegram group',
       'Are Telegram bots for groups free?',
       'Can a bot manage a Telegram group?',
       'Why can’t my bot read messages?',
       'https://core.telegram.org/bots',
       'https://core.telegram.org/bots/features#privacy-mode',
+      'https://core.telegram.org/bots/features#bot-to-bot-communication',
       'https://core.telegram.org/bots/faq#what-messages-will-my-bot-get',
+      'https://core.telegram.org/bots/faq#why-doesnt-my-bot-see-messages-from-other-bots',
       'https://telegram.org/faq#q-if-i-add-a-bot-to-my-group-can-it-read-my-messages',
       'https://telegram.org/faq#q-can-i-assign-administrators',
       'https://telegram.org/faq#q-can-i-create-polls-and-quizzes',
+      'https://telegram.org/faq#q-what-makes-telegram-groups-cool',
+      'https://telegram.org/faq#q-how-do-i-add-more-members-what-39s-an-invite-link',
       'WhatsApp is in plans',
     ]) {
       if (!enPage.html.includes(needle)) fail(`English telegram group bots page is missing ${needle}`);
     }
+    const faqQuestions = [...enPage.html.matchAll(/<summary>([^<]+)<\/summary>/g)].map((match) => match[1]);
+    for (const question of faqQuestions) {
+      if (!enPage.html.includes(`"name":"${question}"`) && !enPage.html.includes(`"name": "${question}"`)) {
+        fail(`English telegram group bots FAQ schema is missing visible question ${question}`);
+      }
+    }
   }
   const ruPage = pages.get(ru);
-  if (ruPage && !ruPage.html.includes('Боты для групп в Telegram')) {
+  if (ruPage && !ruPage.html.includes('Боты для групп в Telegram: что умеют и как добавить')) {
     fail('Russian telegram group bots guide is missing its heading');
   }
   if (ruPage && !ruPage.html.includes('программный интерфейс приложения')) {
     fail('Russian telegram group bots page does not expand API');
   }
-  if (ruPage && !ruPage.html.includes('искусственный интеллект')) {
-    fail('Russian telegram group bots page does not expand AI');
+  if (ruPage && !ruPage.html.includes('до двенадцати')) {
+    fail('Russian telegram group bots page is missing the poll option limit');
+  }
+  if (ruPage && !ruPage.html.includes('Aggressive Anti-Spam')) {
+    fail('Russian telegram group bots page is missing Aggressive Anti-Spam');
   }
   const chatBots = pages.get(`${SITE}/en/chat-bots/`);
   if (chatBots && !chatBots.html.includes('>Telegram bots for groups</a>')) {
     fail('English chat-bots page does not link to the group bots guide with the expected anchor');
   }
-  if (chatBots && !chatBots.title.toLowerCase().includes('group chat bot')) {
+  if (chatBots && chatBots.title !== 'Group chat bot for recurring Telegram meetups · ToGethered') {
     fail(`chat-bots title is ${chatBots.title}`);
   }
-  if (chatBots && !chatBots.html.includes('ToGethered')) {
-    fail('English chat-bots page does not name ToGethered');
+  if (chatBots && !chatBots.html.includes('<h1>A group chat bot for recurring meetups.</h1>')) {
+    fail('English chat-bots H1 changed');
   }
   const meetup = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
   if (meetup && !meetup.html.includes('/en/guides/telegram-group-bots/')) {
