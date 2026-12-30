@@ -503,13 +503,27 @@ function assertTelegramGroupBots(pages) {
   }
   if (enPage) {
     for (const needle of [
+      'A <strong>Telegram group</strong> is a chat where several people talk together',
+      'A <strong>bot</strong> is a small program that runs inside Telegram',
       'A <strong>Telegram group bot</strong> is a bot account added to a Telegram group',
+      'A <strong>group management bot</strong> is a group bot',
+      '<strong>Admin rights</strong> are the detailed permissions',
+      '<strong>Privacy mode</strong> is Telegram',
       'application programming interface',
       'Artificial intelligence (AI)',
       '/en/how-it-works/',
       '/en/spots/',
       '/en/chat-bots/',
       '/en/guides/telegram-meetup-bot/',
+      '/en/guides/telegram-poll-vs-attendance/',
+      '>a group bot for recurring meetups</a>',
+      'Group management bots',
+      'Engagement bots',
+      'How to add a bot to a Telegram group',
+      'Are Telegram bots for groups free?',
+      'Can a bot manage a Telegram group?',
+      'Why can’t my bot read messages?',
+      'https://core.telegram.org/bots',
       'https://core.telegram.org/bots/features#privacy-mode',
       'https://core.telegram.org/bots/faq#what-messages-will-my-bot-get',
       'https://telegram.org/faq#q-if-i-add-a-bot-to-my-group-can-it-read-my-messages',
@@ -531,8 +545,14 @@ function assertTelegramGroupBots(pages) {
     fail('Russian telegram group bots page does not expand AI');
   }
   const chatBots = pages.get(`${SITE}/en/chat-bots/`);
-  if (chatBots && !chatBots.html.includes('>Telegram bots for groups explained</a>')) {
+  if (chatBots && !chatBots.html.includes('>Telegram bots for groups</a>')) {
     fail('English chat-bots page does not link to the group bots guide with the expected anchor');
+  }
+  if (chatBots && !chatBots.title.toLowerCase().includes('group chat bot')) {
+    fail(`chat-bots title is ${chatBots.title}`);
+  }
+  if (chatBots && !chatBots.html.includes('ToGethered')) {
+    fail('English chat-bots page does not name ToGethered');
   }
   const meetup = pages.get(`${SITE}/en/guides/telegram-meetup-bot/`);
   if (meetup && !meetup.html.includes('/en/guides/telegram-group-bots/')) {
