@@ -88,8 +88,13 @@
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
  *     datePublished  2026-12-09T10:43:48Z  73a395903188e09c4f08c52ab1b42c73088ed5b2
- *     dateModified   same instant. Both locales first shipped together in
- *                    that commit (committer 2026-12-09T10:43:48Z).
+ *     dateModified   2026-12-30T10:45:13Z. The guide was rewritten so it owns
+ *                    the generic “Telegram bots for groups” intent: management
+ *                    bots, engagement bots, how to add a bot, invite links,
+ *                    and the free / manage / privacy FAQ. Both locales land
+ *                    together. If a squash onto main changes the committer
+ *                    timestamp, move dateModified to that instant. Earlier
+ *                    dateModified was 2026-12-09T10:43:48Z.
  *
  *   Telegram poll vs attendance (/en/guides/telegram-poll-vs-attendance/ and
  *                                /ru/guides/telegram-poll-vs-attendance/)
@@ -201,6 +206,7 @@ const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_BASKETBALL = '2026-12-28T10:45:49Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
+const MODIFIED_GROUP_BOTS = '2026-12-30T10:45:13Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
 const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
@@ -244,8 +250,8 @@ export const GUIDE_PAGES = {
     ru: localeDates(PUBLISHED_RU, MODIFIED_BASKETBALL),
   },
   '/guides/telegram-group-bots/': {
-    en: localeDates(PUBLISHED_GROUP_BOTS, PUBLISHED_GROUP_BOTS),
-    ru: localeDates(PUBLISHED_GROUP_BOTS, PUBLISHED_GROUP_BOTS),
+    en: localeDates(PUBLISHED_GROUP_BOTS, MODIFIED_GROUP_BOTS),
+    ru: localeDates(PUBLISHED_GROUP_BOTS, MODIFIED_GROUP_BOTS),
   },
   '/guides/telegram-poll-vs-attendance/': {
     en: localeDates(PUBLISHED_POLL_ATTENDANCE, PUBLISHED_POLL_ATTENDANCE),
