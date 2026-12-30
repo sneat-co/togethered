@@ -193,13 +193,13 @@ const COPY: Record<LangCode, Copy> = {
         <li>replies to a message meant for this bot</li>
       </ul>
       <p>Every bot also receives service messages, private chats, and channel posts where it is a member. An admin bot, and a bot with privacy mode off, receives the group’s messages.</p>
-      <p>Bots generally cannot see messages from other bots. If Bot-to-Bot Communication Mode is on in @BotFather, a bot can receive a command that mentions it, or a reply to its message, from another bot. An admin bot, or a bot with privacy mode off, that has that mode on can receive every message from other bots in the group. <a href="${botToBot}">Bot-to-bot communication</a> · <a href="${otherBotsDoc}">Messages from other bots</a>.</p>
+      <p>Bots generally cannot see messages from other bots, with some exceptions when a bot's developer turns on Bot-to-Bot Communication Mode in @BotFather. <a href="${botToBot}">Bot-to-bot communication</a> · <a href="${otherBotsDoc}">Messages from other bots</a>.</p>
       <p>The developer turns privacy mode off with <code>/setprivacy</code> in @BotFather. The bot then has to be re-added to the group before the change applies. Telegram highlights commands, can suggest them when you type <code>/</code>, and can show them in a menu. An inline request is separate: you type the bot’s @username in any chat. <a href="${privacyMode}">Privacy mode</a> · <a href="${messagesDoc}">What messages a bot gets</a> · <a href="${editSettings}">/setprivacy</a> · <a href="${commandsDoc}">Commands</a> · <a href="${inlineDoc}">Inline requests</a> · <a href="${faqRead}">Member-list labels</a>.</p>`,
     inviteTitle: 'Invite links',
     inviteHtml: `<p>To invite people, create a link from Group Info, then Add Member, then Invite to Group via Link. Anyone with Telegram can join by following it. You can name the link, set an expiry, limit how many people can use it, or require admin approval. If you revoke it, it stops working at once. You do not need a bot to invite someone. ToGethered does not send invitations. <a href="${faqMembers}">Invite links</a>.</p>`,
     pollTitle: 'When a poll is not enough for a recurring meetup',
-    pollHtml: `<p>A poll answers one question, with up to 12 options. Next week you post another poll. A location can sit on that poll, but the group does not keep the place, and “likely, if I finish on time” has to become another option. See <a href="${pollVs}">Telegram poll vs attendance</a>.</p>
-      <p>ToGethered is a free Telegram bot for a recurring meetup. A spot stays. Each person posts an intent, and the group sees who is likely to come. In a group bound to one spot, <code>/date</code> posts the attendance card. It does not send invitations, keep a guest list, or take payment. The <a href="${faq}">FAQ</a> is the short version of the product rules. WhatsApp is in plans, with no date.</p>`,
+    pollHtml: `<p>A poll answers one question, with up to 12 options. Next week you post another poll. A location can sit on that poll, <a href="${faqPolls}">as Telegram describes</a>, but it is not a place the group keeps, and “likely, if I finish on time” has nowhere to sit except a new option. See <a href="${pollVs}">Telegram poll vs attendance</a>.</p>
+      <p>ToGethered is a free Telegram bot for a recurring meetup at the same place. <a href="${bot}">@ToGetheredBot</a> is live. A spot stays. Each person posts an intent, and the group sees who is likely to come. In a group bound to one spot, <code>/date</code> posts the attendance card. It does not send invitations, keep a guest list, or take payment. It is not a moderation bot, a game, or a replacement for Telegram's poll. The <a href="${faq}">FAQ</a> is the short version of the product rules. WhatsApp is in plans, with no date.</p>`,
     nextTitle: 'Where to go next',
     nextHtml: `<ul>
       <li><a href="${pollVs}">Telegram poll vs attendance</a> — when a native poll is enough, and when a shared view helps.</li>
@@ -236,7 +236,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'What is bot privacy mode?',
-        a: 'Privacy mode is Telegram’s default for a bot in a group: the bot receives messages meant for it, not the whole chat. An admin bot receives the group’s messages. Bots generally cannot see messages from other bots unless Bot-to-Bot Communication Mode is on.',
+        a: 'Privacy mode is Telegram’s default for a bot in a group: the bot receives messages meant for it, not the whole chat. An admin bot receives the group’s messages. Bots generally cannot see messages from other bots, with some exceptions when a bot\'s developer turns on Bot-to-Bot Communication Mode in @BotFather.',
       },
       {
         q: 'Does a group bot need admin rights?',
@@ -244,7 +244,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'When is a poll not enough for a recurring meetup?',
-        a: 'A poll is one question, with up to 12 options. It fits a single yes or no. When the same people meet again and “likely” is an honest answer, ToGethered keeps a spot and an intent, and /date posts the attendance card.',
+        a: 'A poll is one question, with up to 12 options. It fits a single yes or no. When the same people meet again at the same place and “likely” is an honest answer, ToGethered keeps a spot and an intent, and /date posts the attendance card.',
       },
       {
         q: 'Is ToGethered a Telegram bot for groups?',
@@ -252,7 +252,7 @@ const COPY: Record<LangCode, Copy> = {
       },
     ],
     ctaHeading: 'For a recurring meetup, open the live bot',
-    ctaCopy: 'Add @ToGetheredBot when that is the job. The group steps are the Telegram meetup bot guide.',
+    ctaCopy: 'For a recurring meetup, add @ToGetheredBot to your group. The steps in the group are in the Telegram meetup bot guide.',
     howToName: 'How to add a bot to a Telegram group',
   },
   ru: {
@@ -263,7 +263,7 @@ const COPY: Record<LangCode, Copy> = {
     crumb: 'Боты для групп в Telegram',
     title: 'Боты для групп в Telegram: что умеют и как добавить',
     lede: 'Какие бывают боты для группы и как добавить бота с телефона или с компьютера.',
-    introHtml: `Бот для группы в Telegram — небольшая программа, которую ты добавляешь в групповой чат и которая отвечает на сообщения и команды. Таких ботов ставят для модерации, приветствий, опросов или чтобы собирать встречи. Здесь — основные виды и как добавить бота. Если нужен <a href="${chatBots}">бот для группового чата</a> на регулярные встречи, это ToGethered.`,
+    introHtml: `Бот для группы в Telegram — небольшая программа, которую ты добавляешь в групповой чат и которая отвечает на сообщения и команды. Таких ботов ставят для модерации, приветствий, опросов или чтобы собирать встречи. Здесь — основные виды и как добавить бота. Если нужен бот для регулярных встреч в группе, это ToGethered. <a href="${chatBots}">Бот для группового чата</a>.`,
     manageEyebrow: 'Чтобы группа держалась',
     manageTitle: 'Боты для управления группой',
     manageLede:
@@ -275,11 +275,11 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         h: 'Приветствие',
-        html: `Приветствие, которое видят только новые участники, можно задать в профиле группы: Edit &gt; Welcome Message. Для этого бот не нужен. Некоторые группы всё же добавляют бота, который пишет, когда кто-то вошёл. <a href="${faqGroups}">Приветствия</a>.`,
+        html: `Приветствие, которое видят только новые участники, можно задать в профиле группы: «Изменить» → «Welcome Message» (в английской справке Telegram). Для этого бот не нужен. Некоторые группы всё же добавляют бота, который пишет, когда кто-то вошёл. <a href="${faqGroups}">Приветствия</a>.`,
       },
       {
         h: 'Антиспам',
-        html: `В большой группе включи Aggressive Anti-Spam — это собственные инструменты Telegram. Можно требовать заявки на вход и добавить администратором бота с искусственным интеллектом (ИИ), чтобы он их разбирал. <a href="${faqGroups}">Антиспам</a> · <a href="${faqAdmins}">Администраторы</a>.`,
+        html: `В большой группе включи активный антиспам-фильтр (Aggressive Anti-Spam). Можно требовать заявки на вход и добавить администратором бота с искусственным интеллектом (ИИ), чтобы он их разбирал. <a href="${faqGroups}">Антиспам</a> · <a href="${faqAdmins}">Администраторы</a>.`,
       },
       {
         h: 'Правила',
@@ -293,7 +293,7 @@ const COPY: Record<LangCode, Copy> = {
     engage: [
       {
         h: 'Опросы и викторины',
-        html: `Опрос можно опубликовать без бота: нажми значок вложения и выбери Poll. Вариантов может быть до двенадцати. Голоса бывают открытыми или анонимными. Можно разрешить несколько ответов или сделать викторину с правильным ответом. Бот тоже умеет создавать опросы и викторины. <a href="${faqPolls}">Опросы</a> · <a href="${pollsDoc}">Опросы у ботов</a>.`,
+        html: `Опрос можно опубликовать без бота: нажми значок вложения и выбери «Опрос». Вариантов может быть до двенадцати. Голоса бывают открытыми или анонимными. Можно разрешить несколько ответов или сделать викторину с правильным ответом. Бот тоже умеет создавать опросы и викторины. <a href="${faqPolls}">Опросы</a> · <a href="${pollsDoc}">Опросы у ботов</a>.`,
       },
       {
         h: 'Игры',
@@ -325,7 +325,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         name: 'Проверь режим приватности и права',
-        html: `<strong>Посмотри список участников и повышай бота, только если нужно.</strong> «Has no access to messages» значит, что режим приватности включён: бот видит сообщения, адресованные ему, а не всю переписку. «Has access to messages» значит, что он видит сообщения, отправленные в группу. Чтобы повысить: на iOS — сведения о группе, затем настройки группы, затем администраторы. На Android — сведения о группе, затем карандаш, затем администраторы. В Telegram Desktop — меню «…», затем управление группой, затем администраторы. <a href="${faqRead}">Может ли бот читать сообщения?</a> · <a href="${faqAdmins}">Администраторы</a>.`,
+        html: `<strong>Посмотри список участников и повышай бота, только если нужно.</strong> «Не имеет доступа к сообщениям» значит, что режим приватности включён: бот видит сообщения, адресованные ему, а не всю переписку. «Имеет доступ к сообщениям» значит, что он видит сообщения, отправленные в группу. Чтобы повысить: на iOS — сведения о группе, затем настройки группы, затем администраторы. На Android — сведения о группе, затем карандаш, затем администраторы. В Telegram Desktop — меню «…», затем управление группой, затем администраторы. <a href="${faqRead}">Может ли бот читать сообщения?</a> · <a href="${faqAdmins}">Администраторы</a>.`,
       },
     ],
     guestHtml: `Некоторых ботов в группу не добавляют. Упомяни @имя — бот ответит там, хотя его нет среди участников. Он видит только это сообщение и ответы на него. <a href="${faqWhat}">Что такое боты</a>.`,
@@ -339,13 +339,13 @@ const COPY: Record<LangCode, Copy> = {
         <li>ответы на сообщение, которое предназначалось ему</li>
       </ul>
       <p>Любой бот ещё получает служебные сообщения, личную переписку и посты канала, где он участник. Бот-администратор и бот с выключенным режимом получают сообщения группы.</p>
-      <p>Обычно боты не видят сообщения других ботов. Если в @BotFather включён режим общения ботов друг с другом, бот может получить команду, где его упомянули, или ответ на своё сообщение от другого бота. Бот-администратор или бот с выключенным режимом приватности, у которого этот режим включён, может получать все сообщения других ботов в группе. <a href="${botToBot}">Общение ботов друг с другом</a> · <a href="${otherBotsDoc}">Сообщения других ботов</a>.</p>
+      <p>Обычно боты не видят сообщения других ботов; есть исключения, если разработчик включил боту в @BotFather режим общения ботов друг с другом. <a href="${botToBot}">Общение ботов друг с другом</a> · <a href="${otherBotsDoc}">Сообщения других ботов</a>.</p>
       <p>Режим выключает разработчик командой <code>/setprivacy</code> в @BotFather. После этого бота нужно снова добавить в группу. Telegram подсвечивает команды, может подсказывать их, когда ты набираешь <code>/</code>, и показывать их в меню. Инлайн-запрос — другое: ты набираешь @имя бота в любом чате. <a href="${privacyMode}">Режим приватности</a> · <a href="${messagesDoc}">Какие сообщения получает бот</a> · <a href="${editSettings}">/setprivacy</a> · <a href="${commandsDoc}">Команды</a> · <a href="${inlineDoc}">Инлайн-запросы</a> · <a href="${faqRead}">Подписи в списке участников</a>.</p>`,
     inviteTitle: 'Пригласительная ссылка',
-    inviteHtml: `<p>Чтобы пригласить людей, создай ссылку: сведения о группе, затем «Add Member», затем «Invite to Group via Link». Кто установил Telegram, может войти по ней. Ссылке можно дать имя, срок, лимит и требование одобрения администратора. Если отозвать ссылку, она сразу перестаёт работать. Чтобы кого-то пригласить, бот не нужен. ToGethered приглашений не рассылает. <a href="${faqMembers}">Пригласительные ссылки</a>.</p>`,
+    inviteHtml: `<p>Чтобы пригласить людей, создай ссылку: информация о группе, затем «Добавить участников», затем «Пригласить в группу по ссылке». Кто установил Telegram, может войти по ней. Ссылке можно дать имя, срок, лимит и требование одобрения администратора. Если отозвать ссылку, она сразу перестаёт работать. Для этого бот не нужен. ToGethered приглашений не рассылает. <a href="${faqMembers}">Пригласительные ссылки</a>.</p>`,
     pollTitle: 'Когда опроса мало для регулярной встречи',
-    pollHtml: `<p>Опрос отвечает на один вопрос, не больше двенадцати вариантов. На следующей неделе публикуют новый опрос. Геопозицию в опрос вписать можно, но место компания не хранит, а «скорее всего, если освобожусь» приходится делать ещё одним вариантом. Сравнение — <a href="${pollVs}">опрос в Telegram и список участников</a>.</p>
-      <p>ToGethered — бесплатный бот в Telegram для регулярной встречи. Место остаётся. Каждый публикует план, и группа видит, кто скорее всего придёт. В группе, привязанной к одному месту, <code>/date</code> публикует карточку явки. Приглашений, списка гостей и оплаты здесь нет. Короткие правила продукта — в <a href="${faq}">вопросах</a>. WhatsApp в планах, без даты.</p>`,
+    pollHtml: `<p>Опрос отвечает на один вопрос, не больше двенадцати вариантов. На следующей неделе публикуют новый опрос. Геопозицию в опрос вписать можно, <a href="${faqPolls}">как сказано в справке Telegram</a>, но место, куда компания возвращается, он не хранит, а «скорее всего, если освобожусь» некуда положить, кроме ещё одного варианта. Сравнение — <a href="${pollVs}">опрос в Telegram и список участников</a>.</p>
+      <p>ToGethered — бесплатный бот в Telegram для регулярной встречи в том же месте. <a href="${bot}">@ToGetheredBot</a> уже работает. Место остаётся. Каждый публикует план, и группа видит, кто скорее всего придёт. В группе, привязанной к одному месту, <code>/date</code> публикует карточку явки. Приглашений, списка гостей и оплаты здесь нет. Это не бот модерации, не игра и не замена опросу Telegram. Короткие правила продукта — в <a href="${faq}">вопросах</a>. WhatsApp в планах, без даты.</p>`,
     nextTitle: 'Куда дальше',
     nextHtml: `<ul>
       <li><a href="${pollVs}">Опрос в Telegram и список участников</a> — когда хватает встроенного опроса и когда помогает общий вид явки.</li>
@@ -370,7 +370,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Может ли бот управлять группой в Telegram?',
-        a: 'Да, если его добавить и, когда задача того требует, сделать администратором с нужными правами. Приветствия и Aggressive Anti-Spam можно включить и без бота.',
+        a: 'Да, если его добавить и, когда задача того требует, сделать администратором с нужными правами. Приветствия и активный антиспам-фильтр (Aggressive Anti-Spam) можно включить и без бота.',
       },
       {
         q: 'Как добавить бота в группу Telegram?',
@@ -378,11 +378,11 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Почему бот не читает сообщения?',
-        a: 'Режим приватности включён по умолчанию, поэтому бот видит команды, ответы и сообщения, адресованные ему, а не всю переписку. В списке участников «has no access to messages» — это режим по умолчанию. Режим меняет разработчик в @BotFather, после этого бота нужно добавить снова.',
+        a: 'Режим приватности включён по умолчанию, поэтому бот видит команды, ответы и сообщения, адресованные ему, а не всю переписку. В списке участников «не имеет доступа к сообщениям» — это режим по умолчанию. Режим меняет разработчик в @BotFather, после этого бота нужно добавить снова.',
       },
       {
         q: 'Что такое режим приватности бота?',
-        a: 'Режим приватности — правило Telegram по умолчанию: в группе бот получает сообщения, которые адресованы ему, а не всю переписку. Бот-администратор получает сообщения группы. Обычно боты не видят сообщения других ботов, пока не включён режим общения ботов друг с другом.',
+        a: 'Режим приватности — правило Telegram по умолчанию: в группе бот получает сообщения, которые адресованы ему, а не всю переписку. Бот-администратор получает сообщения группы. Обычно боты не видят сообщения других ботов; есть исключения, если разработчик включил боту в @BotFather режим общения ботов друг с другом.',
       },
       {
         q: 'Нужны ли боту права администратора?',
@@ -390,7 +390,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Когда опроса мало для регулярной встречи?',
-        a: 'Опрос — один вопрос, не больше двенадцати вариантов. Он подходит для разового «да» или «нет». Когда те же люди собираются снова и честный ответ — «скорее всего», ToGethered хранит место и план, а /date публикует карточку явки.',
+        a: 'Опрос — один вопрос, не больше двенадцати вариантов. Он подходит для разового «да» или «нет». Когда те же люди снова собираются в том же месте и честный ответ — «скорее всего», ToGethered хранит место и план, а /date публикует карточку явки.',
       },
       {
         q: 'ToGethered — это бот для групп в Telegram?',
@@ -398,7 +398,7 @@ const COPY: Record<LangCode, Copy> = {
       },
     ],
     ctaHeading: 'Для регулярной встречи открой живого бота',
-    ctaCopy: 'Добавь @ToGetheredBot, если задача именно в этом. Шаги в группе — в гиде по боту для встреч.',
+    ctaCopy: 'Для регулярной встречи добавь @ToGetheredBot в свою группу. Шаги в группе — в гиде по боту для встреч.',
     howToName: 'Как добавить бота в группу Telegram',
   },
 };
