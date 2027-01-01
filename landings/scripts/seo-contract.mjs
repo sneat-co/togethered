@@ -453,18 +453,30 @@ function assertTelegramMeetupGuide(pages) {
     if (!page.html.includes('BreadcrumbList')) fail(`${loc} has no BreadcrumbList`);
     if (!page.html.includes('HowTo')) fail(`${loc} has no HowTo JSON-LD`);
     if (!page.html.includes('FAQPage')) fail(`${loc} has no FAQPage JSON-LD`);
+    if (!page.html.includes('"@type":"Article"') && !page.html.includes('"@type": "Article"')) {
+      fail(`${loc} has no Article JSON-LD`);
+    }
     if (canonicalOf(page.html) !== loc) fail(`${loc} canonical is ${canonicalOf(page.html) || '(missing)'}`);
   }
   const enPage = pages.get(en);
   if (enPage && !enPage.title.toLowerCase().includes('telegram meetup bot')) {
     fail(`telegram meetup guide title is ${enPage.title}`);
   }
+  if (enPage && !enPage.title.toLowerCase().startsWith('telegram meetup')) {
+    fail(`telegram meetup guide title does not lead with the query: ${enPage.title}`);
+  }
   if (enPage && !descriptionOf(enPage.html).toLowerCase().includes('telegram meetup bot')) {
     fail('English telegram meetup guide meta description is missing the target keyword');
   }
+  if (enPage && !enPage.html.includes('<h1>Organise a Telegram meetup in the group you already have</h1>')) {
+    fail('English telegram meetup guide H1 is missing or changed');
+  }
+  if (enPage && !enPage.html.includes('How do I run a meetup in Telegram?')) {
+    fail('English telegram meetup guide does not answer how to run a meetup in Telegram');
+  }
   if (enPage && !enPage.html.includes('/date')) fail('English telegram meetup guide does not mention /date');
   const ruPage = pages.get(ru);
-  if (ruPage && !ruPage.html.includes('Как пользоваться ToGethered в группе Telegram')) {
+  if (ruPage && !ruPage.html.includes('Как провести встречу в Telegram в группе, которая уже есть')) {
     fail('Russian telegram meetup guide is missing its heading');
   }
   const chatBots = pages.get(`${SITE}/en/chat-bots/`);
@@ -586,6 +598,12 @@ function assertTelegramGroupBots(pages) {
   const faq = pages.get(`${SITE}/en/faq/`);
   if (faq && !faq.html.includes('/en/guides/telegram-group-bots/')) {
     fail('English FAQ does not link to the group bots guide');
+  }
+  if (faq && !faq.html.includes('>Telegram meetup</a>')) {
+    fail('English FAQ does not link to the telegram meetup guide with the anchor “Telegram meetup”');
+  }
+  if (faq && !faq.html.includes('/en/guides/telegram-meetup-bot/')) {
+    fail('English FAQ does not link to the telegram meetup guide');
   }
   const ruMeetup = pages.get(`${SITE}/ru/guides/telegram-meetup-bot/`);
   if (ruMeetup && !ruMeetup.html.includes('/ru/guides/telegram-group-bots/')) {

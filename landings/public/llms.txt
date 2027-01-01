@@ -16,7 +16,7 @@
 - https://togethered.app/en/tools/game-night-checklist/ — free printable board game night checklist
 - https://togethered.app/en/spots/ — courts, beaches, cafés, trailheads
 - https://togethered.app/en/chat-bots/ — which channels are live
-- https://togethered.app/en/guides/telegram-meetup-bot/ — how to use the live Telegram group card (/date)
+- https://togethered.app/en/guides/telegram-meetup-bot/ — organise a Telegram meetup with the live group card (/date)
 - https://togethered.app/en/guides/telegram-group-bots/ — Telegram bots for groups: what they do and how to add one
 - https://togethered.app/en/guides/telegram-poll-vs-attendance/ — when a Telegram poll is enough for attendance, and when a shared view helps
 - https://togethered.app/en/moments/ — concept only; Moments is not shipping
@@ -33,7 +33,7 @@
 - https://togethered.app/ru/tools/game-night-checklist/ — бесплатный чеклист вечера настолок
 - https://togethered.app/ru/spots/
 - https://togethered.app/ru/chat-bots/
-- https://togethered.app/ru/guides/telegram-meetup-bot/ — как пользоваться ботом в группе Telegram
+- https://togethered.app/ru/guides/telegram-meetup-bot/ — как провести встречу в Telegram в группе, которая уже есть
 - https://togethered.app/ru/guides/telegram-group-bots/ — боты для групп в Telegram: что умеют и как добавить
 - https://togethered.app/ru/guides/telegram-poll-vs-attendance/ — опрос в Telegram и общий список участников на регулярную встречу
 - https://togethered.app/ru/moments/
