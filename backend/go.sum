@@ -58,8 +58,8 @@ github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINE
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e h1:MRM5ITcdelLK2j1vwZ3Je0FKVCfqOLp5zO6trqMLYs0=
 github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e/go.mod h1:XV66xRDqSt+GTGFMVlhk3ULuV0y9ZmzeVGR4mloJI3M=
-github.com/sneat-co/sneat-core-modules v0.152.2 h1:JbwFx9TqcLOGzbQnxVeP+bjwub7hZodnPd3PxLJHtsE=
-github.com/sneat-co/sneat-core-modules v0.152.2/go.mod h1:eF8OoDtt8Vrk3tK5sBvkerHLsHtsxTQKr8D4USJq/Uk=
+github.com/sneat-co/sneat-core-modules v0.153.0 h1:6/mQYVvsKssrzeANl7Q2hLTOiRaHYxqX4nG5KtfcFak=
+github.com/sneat-co/sneat-core-modules v0.153.0/go.mod h1:eF8OoDtt8Vrk3tK5sBvkerHLsHtsxTQKr8D4USJq/Uk=
 github.com/sneat-co/sneat-ext-contracts/bookius v0.5.0 h1:5N4moQcKT3AIllWb7qjqtc8YckooTk8W7kLvUzHKku0=
 github.com/sneat-co/sneat-ext-contracts/bookius v0.5.0/go.mod h1:d37EedmB4jN6r1OlT/dQGx2Kj6RBZHxNFasBfYj17fQ=
 github.com/sneat-co/sneat-ext-contracts/calendarius v0.32.0 h1:Jteoou0MCHxNXP3oD42oA3Nzy+hJWQKuEA5VApSvDIQ=
