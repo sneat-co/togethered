@@ -91,21 +91,22 @@
  *                    (committer 2026-12-03T10:36:10Z). First ship of this URL.
  *                    Both locales land together. If a squash onto main changes
  *                    the committer timestamp, move both dates to that instant.
- *     dateModified   2027-01-01T10:36:40Z  a79e2e67246cf381858a11608d253876990f5947
- *                    (committer 2027-01-01T10:36:40Z). The opening sentences
- *                    were rewritten in plain English and Russian. Earlier
- *                    dateModified was 2027-01-01T10:34:10Z, 469cb76. If a
+ *     dateModified   2027-01-01T10:41:06Z  dcb023ede71baff861a124ba92608374c3677cba
+ *                    (committer 2027-01-01T10:41:06Z). The marketer review
+ *                    wording was applied to the opening, meta description,
+ *                    Russian title and H1, and the how-to section. Earlier
+ *                    dateModified was 2027-01-01T10:36:40Z, a79e2e6. If a
  *                    squash onto main changes the committer timestamp,
  *                    move dateModified to that instant.
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
  *     datePublished  2026-12-09T10:43:48Z  73a395903188e09c4f08c52ab1b42c73088ed5b2
- *     dateModified   2027-01-01T10:36:40Z  a79e2e67246cf381858a11608d253876990f5947
- *                    (committer 2027-01-01T10:36:40Z). The invite-links
- *                    section gained a short note on invite bots, and the
- *                    unconfirmed Invite-button sentence was removed. Earlier
- *                    dateModified was 2027-01-01T10:34:10Z, 469cb76, and
+ *     dateModified   2027-01-01T10:41:06Z  dcb023ede71baff861a124ba92608374c3677cba
+ *                    (committer 2027-01-01T10:41:06Z). The invite-links
+ *                    note was replaced with the marketer review wording,
+ *                    including the verified Invite-button sentence. Earlier
+ *                    dateModified was 2027-01-01T10:36:40Z, a79e2e6, and
  *                    before that 2026-12-30T10:45:13Z. If a squash onto main
  *                    changes the committer timestamp, move dateModified to
  *                    that instant.
@@ -220,9 +221,9 @@ const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_BASKETBALL = '2026-12-28T10:45:49Z';
 const PUBLISHED_MEETUP_BOT = '2026-12-03T10:36:10Z';
-const MODIFIED_MEETUP_BOT = '2027-01-01T10:36:40Z';
+const MODIFIED_MEETUP_BOT = '2027-01-01T10:41:06Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
-const MODIFIED_GROUP_BOTS = '2027-01-01T10:36:40Z';
+const MODIFIED_GROUP_BOTS = '2027-01-01T10:41:06Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
 const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
