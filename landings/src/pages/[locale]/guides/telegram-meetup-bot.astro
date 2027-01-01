@@ -1,6 +1,6 @@
 ---
 /**
- * How to use ToGethered in a Telegram group.
+ * How to organise a Telegram meetup in the group you already have.
  *
  * Commands, button labels and card lines below are the ones the live bot
  * posts today. The three sample commands on /chat-bots/ stay indicative.
@@ -11,8 +11,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PhotoHero from '../../../components/PhotoHero.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import Sketch from '../../../components/Sketch.astro';
+import GuideUpdated from '../../../components/GuideUpdated.astro';
 import { getCategory, getPagePhotos } from '../../../i18n/data';
 import { localeHref, localeParams, type LangCode } from '../../../i18n/languages';
+import { getGuideDates } from '../../../data/guide-pages.mjs';
 import { SITE } from '../../../config';
 
 export const getStaticPaths = (() => localeParams()) satisfies GetStaticPaths;
@@ -55,6 +57,8 @@ interface Copy {
   title: string;
   lede: string;
   introHtml: string;
+  howTitle: string;
+  howHtml: string;
   stepsEyebrow: string;
   stepsTitle: string;
   steps: Step[];
@@ -78,14 +82,16 @@ interface Copy {
 
 const COPY: Record<LangCode, Copy> = {
   en: {
-    metaTitle: 'Telegram meetup bot: use ToGethered in a group',
+    metaTitle: 'Telegram meetup bot: organise a weekly meetup',
     metaDescription:
-      'A Telegram meetup bot for the group you already have. ToGethered posts a live attendance card so you can organise a pickup game in a Telegram group.',
+      'Organise a Telegram meetup in the group you already have. Add @ToGetheredBot, type /date, and see who is coming on a live attendance card.',
     crumbParent: 'Chat bots',
     crumb: 'Telegram meetup bot',
-    title: 'How to use ToGethered in a Telegram group',
-    lede: 'Add the live bot to the group you already use. Once that group is tied to one place, /date posts a card for who is coming.',
-    introHtml: `A <strong>Telegram bot</strong> is a program inside Telegram that can post in a chat you add it to. A <strong>Telegram meetup bot</strong> is a Telegram bot a group uses to see who is coming to a recurring meetup. <strong>ToGethered</strong> is a free Telegram meetup bot, <a href="${bot}">@ToGetheredBot</a>, for informal gatherings that happen again. A <strong>Telegram group</strong> is the group chat those people already share. A <a href="${spots}">spot</a> is a place the group keeps coming back to. An <strong>intent</strong> is one person's plan to be at a spot on a date, with how likely they are. A <strong>spot-day</strong> is everyone's intents for one spot on one date — <a href="${howItWorks}">how recurring meetups work</a>. <strong>Attendance</strong> here means that plan, not a register taken at the door. A <a href="${football}">pickup game</a> is an informal game among whoever turns up, with no fixed team. <strong>RSVP</strong> (répondez s'il vous plaît) is a reply about whether you are coming; the bot uses that word for the private step where you post an intent, and it does not send invitations. The <a href="${chatBots}">chat bots page</a> says which channels are live.`,
+    title: 'Organise a Telegram meetup in the group you already have',
+    lede: 'Add the live bot to the Telegram group you already use. Once that group is bound to one place, /date posts a live attendance card for who is coming.',
+    introHtml: `You can arrange a Telegram meetup right in the group your friends already share. A <strong>Telegram bot</strong> is a program inside Telegram that can post in a chat you add it to. A <strong>Telegram meetup bot</strong> is a Telegram bot a group uses to see who is coming. The bot posts an <strong>attendance card</strong> in the group showing who plans to be at one place on a given day. If the same people meet regularly, you don't need a new event each week; see how <a href="${howItWorks}">recurring meetups</a> work. <strong>ToGethered</strong> is a free Telegram meetup bot, <a href="${bot}">@ToGetheredBot</a>, for informal gatherings that happen again. A <strong>Telegram group</strong> is the group chat those people already share. A <a href="${spots}">spot</a> is a place the group keeps coming back to. An <strong>intent</strong> is one person's plan to be at a spot on a date, with how likely they are. A <strong>spot-day</strong> is everyone's intents for one spot on one date. <strong>Attendance</strong> here means that plan, not a register taken at the door. A <a href="${football}">pickup game</a> is an informal game among whoever turns up, with no fixed team. <strong>RSVP</strong> (répondez s'il vous plaît, “please reply”) is a reply about whether you are coming; the bot uses that word for the private step where you post an intent, and it does not send invitations. The <a href="${chatBots}">chat bots page</a> says which channels are live. <a href="${groupBots}">Telegram bots for groups</a> is the general guide to group bots. See <a href="${pollVs}">Telegram poll vs attendance</a> for when a weekly poll is enough.`,
+    howTitle: 'How do I run a meetup in Telegram?',
+    howHtml: `To run a meetup in Telegram, add <a href="${bot}">@ToGetheredBot</a> to the group you already have, bind that group to one <a href="${spots}">spot</a>, and type <code>/date</code> in the group. For a weekly meetup, <code>/date saturday</code> posts the attendance card for Saturday. Each person says how likely they are in a private chat with the bot. The card in the group shows who is coming. The steps below explain what <code>/date</code> accepts and what the card buttons do.`,
     stepsEyebrow: 'In the group',
     stepsTitle: 'The live path to a group attendance card.',
     steps: [
@@ -99,7 +105,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         name: 'Type /date in the group',
-        html: `<strong>Type <code>/date</code> in the group.</strong> That command posts the card, or refreshes it if it is already there. The day is resolved in UTC, not in local time. With no extra word, or with <code>today</code>, the day is today in UTC. <code>tomorrow</code> is the next UTC day. An English weekday, such as <code>saturday</code> or <code>sat</code>, is the next time that weekday falls in UTC, including today. A date written <code>YYYY-MM-DD</code>, such as <code>2026-12-06</code>, is that calendar day. Any other word is treated as today in UTC. The same command in a private chat does nothing. Typing <code>/date</code> again refreshes the same card. It does not create a new event.`,
+        html: `<strong>Type <code>/date</code> in the group.</strong> That command posts the card, or refreshes it if it is already there. The day is resolved in UTC (Coordinated Universal Time), not in local time. With no extra word, or with <code>today</code>, the day is today in UTC. <code>tomorrow</code> is the next UTC day. An English weekday, such as <code>saturday</code> or <code>sat</code>, is the next time that weekday falls in UTC, including today. A date written <code>YYYY-MM-DD</code>, such as <code>2026-12-06</code>, is that calendar day. Any other word is treated as today in UTC. The same command in a private chat does nothing. Typing <code>/date</code> again refreshes the same card. It does not create a new event.`,
       },
       {
         name: 'Confirm in a private chat',
@@ -149,12 +155,16 @@ const COPY: Record<LangCode, Copy> = {
         a: 'A Telegram meetup bot is a bot you add to a Telegram group so the people already in it can see who is coming to a recurring meetup. ToGethered’s bot is @ToGetheredBot. In a group that is bound to one spot, /date posts an attendance card for a day.',
       },
       {
+        q: 'How do I run a meetup in Telegram?',
+        a: 'Add @ToGetheredBot to the Telegram group you already have, bind that group to one spot, and type /date in the group. For a weekly meetup, /date saturday posts the attendance card for Saturday. Each person confirms how likely they are in a private chat with the bot. The card in the group shows who is coming.',
+      },
+      {
         q: 'How do I organise a pickup game in a Telegram group?',
         a: 'Add @ToGetheredBot to the group, bind that group to the usual pitch, and type /date with the day you play, such as /date saturday. Each person confirms how likely they are in a private chat with the bot. The card in the group shows the count. It does not pick teams or set a minimum.',
       },
       {
         q: 'What does /date do?',
-        a: 'In a bound Telegram group, /date posts or refreshes the attendance card. The day is resolved in UTC, not in local time. /date and /date today use today in UTC. /date tomorrow is the next UTC day. An English weekday such as saturday or sat is the next time that day falls in UTC, including today. A YYYY-MM-DD date is that calendar day. Any other word is treated as today in UTC. In a private chat the command does nothing.',
+        a: 'In a bound Telegram group, /date posts or refreshes the attendance card. The day is resolved in UTC (Coordinated Universal Time), not in local time. /date and /date today use today in UTC. /date tomorrow is the next UTC day. An English weekday such as saturday or sat is the next time that day falls in UTC, including today. A YYYY-MM-DD date is that calendar day. Any other word is treated as today in UTC. In a private chat the command does nothing.',
       },
       {
         q: 'Does tapping I’m going record my attendance in the group?',
@@ -177,14 +187,16 @@ const COPY: Record<LangCode, Copy> = {
     ctaCopy: 'Add @ToGetheredBot to the group you already use. The attendance card is /date, once the group is bound to one spot.',
   },
   ru: {
-    metaTitle: 'Как пользоваться ToGethered в группе Telegram',
+    metaTitle: 'Встречи в Telegram: бот для вашей группы',
     metaDescription:
-      'Бот ToGethered в группе Telegram показывает, кто придёт: карточка явки на привычное место. Так можно собрать дворовую игру, не заводя новое событие каждую неделю. WhatsApp пока не работает.',
+      'Как договориться о встрече в своей группе Telegram. Добавь бота и напиши /date — на карточке явки будет видно, кто придёт. WhatsApp пока не работает.',
     crumbParent: 'Чат-боты',
-    crumb: 'Бот в группе Telegram',
-    title: 'Как пользоваться ToGethered в группе Telegram',
+    crumb: 'Встреча в Telegram',
+    title: 'Как договориться о встрече в своей группе Telegram',
     lede: 'Добавь рабочего бота в группу, которая уже есть. Когда группа привязана к одному месту, команда /date публикует карточку: кто идёт.',
-    introHtml: `<strong>Бот в Telegram</strong> — это программа внутри Telegram, которая пишет в чат, куда её добавили. <strong>Бот для встреч в Telegram</strong> — такой бот, по которому группа видит, кто придёт на регулярную встречу. <strong>ToGethered</strong> — бесплатный бот для встреч в Telegram, <a href="${bot}">@ToGetheredBot</a>, для неформальных сборов, которые случаются снова. <strong>Группа в Telegram</strong> — это групповой чат, где эти люди уже общаются. <a href="${spots}">Место</a> — точка, куда компания возвращается снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день и насколько это вероятно. <strong>День на месте</strong> — все планы для одного места на одну дату. Подробнее — <a href="${howItWorks}">как устроены регулярные встречи</a>. <strong>Явка</strong> здесь — это такой план, а не перекличка на входе. <a href="${football}">Дворовая игра</a> — неформальная игра среди тех, кто пришёл, без постоянного состава. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — ответ, придёшь ты или нет. Бот так называет шаг в личном чате, где ты публикуешь план, и приглашений он не рассылает. Какие каналы уже работают, написано на странице <a href="${chatBots}">чат-ботов</a>.`,
+    introHtml: `Договориться о встрече можно прямо в группе Telegram, где вы уже общаетесь. <strong>Бот в Telegram</strong> — это программа внутри Telegram, которая пишет в чат, куда её добавили. <strong>Бот для встреч в Telegram</strong> — такой бот, по которому группа видит, кто придёт на регулярную встречу. Бот публикует в группе <strong>карточку явки</strong>: кто планирует прийти в определённое место в определённый день. Если одни и те же люди встречаются постоянно, не нужно каждую неделю создавать новое событие: читай, <a href="${howItWorks}">как устроены регулярные встречи</a>. <strong>ToGethered</strong> — бесплатный бот для встреч в Telegram, <a href="${bot}">@ToGetheredBot</a>, для неформальных сборов, которые случаются снова. <strong>Группа в Telegram</strong> — это групповой чат, где эти люди уже общаются. <a href="${spots}">Место</a> — точка, куда компания возвращается снова и снова. <strong>План</strong> — намерение одного человека быть на месте в определённый день и насколько это вероятно. <strong>День на месте</strong> — все планы для одного места на одну дату. <strong>Явка</strong> здесь — это такой план, а не перекличка на входе. <a href="${football}">Дворовая игра</a> — неформальная игра среди тех, кто пришёл, без постоянного состава. <strong>RSVP</strong> (répondez s'il vous plaît, «ответьте, пожалуйста») — ответ, придёшь ты или нет. Бот так называет шаг в личном чате, где ты публикуешь план, и приглашений он не рассылает. Какие каналы уже работают, написано на странице <a href="${chatBots}">чат-ботов</a>. Общий разбор ботов — <a href="${groupBots}">боты для групп в Telegram</a>. Когда хватает еженедельного опроса, смотри сравнение <a href="${pollVs}">опрос в Telegram и список участников</a>.`,
+    howTitle: 'Как провести встречу в Telegram?',
+    howHtml: `Чтобы договориться о встрече, добавь <a href="${bot}">@ToGetheredBot</a> в свою группу, привяжи группу к одному <a href="${spots}">месту</a> и напиши в группе <code>/date</code>. Для еженедельной встречи <code>/date saturday</code> публикует карточку явки на субботу. Каждый в личном чате с ботом говорит, насколько вероятно, что придёт. Карточка в группе показывает, кто идёт. Ниже описано, какие слова принимает <code>/date</code> и что делают кнопки на карточке.`,
     stepsEyebrow: 'В группе',
     stepsTitle: 'Как в группе появляется карточка явки.',
     steps: [
@@ -248,6 +260,10 @@ const COPY: Record<LangCode, Copy> = {
         a: 'Бот для встреч в Telegram — это бот, которого добавляют в группу, чтобы люди, которые уже там, видели, кто придёт на регулярную встречу. Бот ToGethered — это @ToGetheredBot. В группе, привязанной к одному месту, команда /date публикует карточку явки на день.',
       },
       {
+        q: 'Как провести встречу в Telegram?',
+        a: 'Добавь @ToGetheredBot в свою группу Telegram, привяжи её к одному месту и напиши в группе /date. Для еженедельной встречи /date saturday публикует карточку явки на субботу. Каждый подтверждает в личном чате с ботом, насколько вероятно, что придёт. Карточка в группе показывает, кто идёт.',
+      },
+      {
         q: 'Как собрать дворовую игру в группе Telegram?',
         a: 'Добавь @ToGetheredBot в группу, привяжи её к привычной площадке и напиши /date с днём игры, например /date saturday. Каждый подтверждает, насколько вероятно, что придёт, в личном чате с ботом. Карточка в группе показывает счёт. Составы она не делит и минимум игроков не задаёт.',
       },
@@ -278,6 +294,7 @@ const COPY: Record<LangCode, Copy> = {
   },
 };
 const c = COPY[locale];
+const guideDates = getGuideDates('/guides/telegram-meetup-bot/', locale);
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const homeUrl = new URL(localeHref(locale, '/'), Astro.site).href;
@@ -329,6 +346,15 @@ const jsonld = [
   description={c.metaDescription}
   transparentNav
   jsonld={jsonld}
+  article={
+    guideDates
+      ? {
+          datePublished: guideDates.datePublished,
+          dateModified: guideDates.dateModified,
+          headline: c.title,
+        }
+      : undefined
+  }
 >
   <PhotoHero title={c.title} lede={c.lede} photo={pagePhotos.telegram}>
     <Fragment slot="eyebrow">
@@ -343,6 +369,9 @@ const jsonld = [
   <section class="section">
     <div class="container-narrow prose">
       <p set:html={c.introHtml} />
+      {guideDates && <GuideUpdated locale={locale} dateModified={guideDates.dateModified} />}
+      <h2>{c.howTitle}</h2>
+      <p set:html={c.howHtml} />
     </div>
   </section>
 

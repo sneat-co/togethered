@@ -159,11 +159,11 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         h: 'Events and attendance',
-        html: `A bot can coordinate meetups. A checklist can track shared tasks, including event preparation. A poll can ask who is coming once. For a recurring meetup, ToGethered keeps a <a href="${spots}">spot</a> — a place the group returns to — and each person’s intent: how likely they are to be there on a date. After you bind the group to one spot, <code>/date</code> posts or refreshes the attendance card. ToGethered is free. The live steps are the <a href="${meetup}">Telegram meetup bot guide</a>. <a href="${meetups}">Coordinate meetups</a> · <a href="${checklistsDoc}">Checklists</a> · <a href="${howItWorks}">How recurring meetups work</a>.`,
+        html: `A bot can coordinate meetups. A checklist can track shared tasks, including event preparation. A poll can ask who is coming once. For a recurring meetup, ToGethered keeps a <a href="${spots}">spot</a> — a place the group returns to — and each person’s intent: how likely they are to be there on a date. After you bind the group to one spot, <code>/date</code> posts or refreshes the attendance card. ToGethered is free. The live group steps are in the <a href="${meetup}">group meetup guide</a>. <a href="${meetups}">Coordinate meetups</a> · <a href="${checklistsDoc}">Checklists</a> · <a href="${howItWorks}">How recurring meetups work</a>.`,
       },
     ],
     addTitle: 'How to add a bot to a Telegram group',
-    addHtml: `You add a bot the same way on a phone and on Telegram Desktop. After <a href="${bot}">@ToGetheredBot</a> is in the group, use the <a href="${meetup}">Telegram meetup bot guide</a>.`,
+    addHtml: `You add a bot the same way on a phone and on Telegram Desktop. After <a href="${bot}">@ToGetheredBot</a> is in the group, use the guide on <a href="${meetup}">how to run a meetup in your Telegram group</a>.`,
     steps: [
       {
         name: 'Find the bot',
@@ -196,14 +196,15 @@ const COPY: Record<LangCode, Copy> = {
       <p>Bots generally cannot see messages from other bots, with some exceptions when a bot's developer turns on Bot-to-Bot Communication Mode in @BotFather. <a href="${botToBot}">Bot-to-bot communication</a> · <a href="${otherBotsDoc}">Messages from other bots</a>.</p>
       <p>The developer turns privacy mode off with <code>/setprivacy</code> in @BotFather. The bot then has to be re-added to the group before the change applies. Telegram highlights commands, can suggest them when you type <code>/</code>, and can show them in a menu. An inline request is separate: you type the bot’s @username in any chat. <a href="${privacyMode}">Privacy mode</a> · <a href="${messagesDoc}">What messages a bot gets</a> · <a href="${editSettings}">/setprivacy</a> · <a href="${commandsDoc}">Commands</a> · <a href="${inlineDoc}">Inline requests</a> · <a href="${faqRead}">Member-list labels</a>.</p>`,
     inviteTitle: 'Invite links',
-    inviteHtml: `<p>To invite people, create a link from Group Info, then Add Member, then Invite to Group via Link. Anyone with Telegram can join by following it. You can name the link, set an expiry, limit how many people can use it, or require admin approval. If you revoke it, it stops working at once. You do not need a bot to invite someone. ToGethered does not send invitations. <a href="${faqMembers}">Invite links</a>.</p>`,
+    inviteHtml: `<p>To invite people, create a link from Group Info, then Add Member, then Invite to Group via Link. Anyone with Telegram can join by following it. You can name the link, set an expiry, limit how many people can use it, or require admin approval. If you revoke it, it stops working at once. You do not need a bot to invite someone. <a href="${faqMembers}">Invite links</a>.</p>
+      <p>Some groups use a separate bot to create or manage invite links, but an admin can create one in Telegram without a bot. ToGethered does not create Telegram group invite links or send invitations. The Invite button on its attendance card opens a private chat with the bot. The live group steps are in the <a href="${meetup}">group meetup guide</a>.</p>`,
     pollTitle: 'When a poll is not enough for a recurring meetup',
     pollHtml: `<p>A poll answers one question, with up to 12 options. Next week you post another poll. A location can sit on that poll, <a href="${faqPolls}">as Telegram describes</a>, but it is not a place the group keeps, and “likely, if I finish on time” has nowhere to sit except a new option. See <a href="${pollVs}">Telegram poll vs attendance</a>.</p>
       <p>ToGethered is a free Telegram bot for a recurring meetup at the same place. <a href="${bot}">@ToGetheredBot</a> is live. A spot stays. Each person posts an intent, and the group sees who is likely to come. In a group bound to one spot, <code>/date</code> posts the attendance card. It does not send invitations, keep a guest list, or take payment. It is not a moderation bot, a game, or a replacement for Telegram's poll. The <a href="${faq}">FAQ</a> is the short version of the product rules. WhatsApp is in plans, with no date.</p>`,
     nextTitle: 'Where to go next',
     nextHtml: `<ul>
       <li><a href="${pollVs}">Telegram poll vs attendance</a> — when a native poll is enough, and when a shared view helps.</li>
-      <li><a href="${meetup}">Telegram meetup bot</a> — the live steps for @ToGetheredBot in a group.</li>
+      <li><a href="${meetup}">How to run a meetup in your Telegram group</a> — the live steps for @ToGetheredBot.</li>
       <li><a href="${chatBots}">A group bot for recurring meetups</a> — ToGethered’s live Telegram bot.</li>
     </ul>`,
     relatedTitle: 'Related pages',
@@ -252,7 +253,7 @@ const COPY: Record<LangCode, Copy> = {
       },
     ],
     ctaHeading: 'For a recurring meetup, open the live bot',
-    ctaCopy: 'For a recurring meetup, add @ToGetheredBot to your group. The steps in the group are in the Telegram meetup bot guide.',
+    ctaCopy: 'For a recurring meetup, add @ToGetheredBot to your group. The steps in the group are in the group meetup guide.',
     howToName: 'How to add a bot to a Telegram group',
   },
   ru: {
@@ -342,14 +343,15 @@ const COPY: Record<LangCode, Copy> = {
       <p>Обычно боты не видят сообщения других ботов; есть исключения, если разработчик включил боту в @BotFather режим общения ботов друг с другом. <a href="${botToBot}">Общение ботов друг с другом</a> · <a href="${otherBotsDoc}">Сообщения других ботов</a>.</p>
       <p>Режим приватности выключает разработчик командой <code>/setprivacy</code> в @BotFather. После этого бота нужно снова добавить в группу. Telegram подсвечивает команды, может подсказывать их, когда ты набираешь <code>/</code>, и показывать их в меню. Инлайн-запрос — другое: ты набираешь @имя бота в любом чате. <a href="${privacyMode}">Режим приватности</a> · <a href="${messagesDoc}">Какие сообщения получает бот</a> · <a href="${editSettings}">/setprivacy</a> · <a href="${commandsDoc}">Команды</a> · <a href="${inlineDoc}">Инлайн-запросы</a> · <a href="${faqRead}">Подписи в списке участников</a>.</p>`,
     inviteTitle: 'Пригласительная ссылка',
-    inviteHtml: `<p>Чтобы пригласить людей, создай ссылку: информация о группе, затем «Добавить участников», затем «Пригласить в группу по ссылке». Кто установил Telegram, может войти по ней. Ссылке можно дать имя, срок, лимит и требование одобрения администратора. Если отозвать ссылку, она сразу перестаёт работать. Для этого бот не нужен. ToGethered приглашений не рассылает. <a href="${faqMembers}">Пригласительные ссылки</a>.</p>`,
+    inviteHtml: `<p>Чтобы пригласить людей, создай ссылку: информация о группе, затем «Добавить участников», затем «Пригласить в группу по ссылке». Кто установил Telegram, может войти по ней. Ссылке можно дать имя, срок, лимит и требование одобрения администратора. Если отозвать ссылку, она сразу перестаёт работать. Для этого бот не нужен. <a href="${faqMembers}">Пригласительные ссылки</a>.</p>
+      <p>В некоторых группах для создания пригласительных ссылок используют отдельного бота, но администратор может создать такую ссылку в Telegram и без него. ToGethered не создаёт пригласительные ссылки в группу Telegram и не рассылает приглашения. Кнопка Invite на карточке явки открывает личный чат с ботом. Как настроить бота, описано в <a href="${meetup}">гиде по боту для встреч</a>.</p>`,
     pollTitle: 'Когда опроса мало для регулярной встречи',
     pollHtml: `<p>Опрос отвечает на один вопрос, не больше двенадцати вариантов. На следующей неделе публикуют новый опрос. Геопозицию в опрос вписать можно, <a href="${faqPolls}">как сказано в справке Telegram</a>, но место, куда компания возвращается, он не хранит, а «скорее всего, если освобожусь» некуда положить, кроме ещё одного варианта. Сравнение — <a href="${pollVs}">опрос в Telegram и список участников</a>.</p>
       <p>ToGethered — бесплатный бот в Telegram для регулярной встречи в том же месте. <a href="${bot}">@ToGetheredBot</a> уже работает. Место остаётся. Каждый публикует план, и группа видит, кто скорее всего придёт. В группе, привязанной к одному месту, <code>/date</code> публикует карточку явки. Приглашений, списка гостей и оплаты здесь нет. Это не бот модерации, не игра и не замена опросу Telegram. Короткие правила продукта — в <a href="${faq}">вопросах</a>. WhatsApp в планах, без даты.</p>`,
     nextTitle: 'Куда дальше',
     nextHtml: `<ul>
       <li><a href="${pollVs}">Опрос в Telegram и список участников</a> — когда хватает встроенного опроса и когда помогает общий вид явки.</li>
-      <li><a href="${meetup}">Бот для встреч в Telegram</a> — живые шаги @ToGetheredBot в группе.</li>
+      <li><a href="${meetup}">Как провести встречу в группе Telegram</a> — живые шаги @ToGetheredBot.</li>
       <li><a href="${chatBots}">Бот для группового чата</a> — живой бот ToGethered в Telegram.</li>
     </ul>`,
     relatedTitle: 'Рядом по теме',
