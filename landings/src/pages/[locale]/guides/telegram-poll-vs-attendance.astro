@@ -163,7 +163,7 @@ const COPY: Record<LangCode, Copy> = {
       </div>`,
     handlesTitle: 'How ToGethered handles who’s coming',
     handlesHtml: `<p><a href="${bot}">@ToGetheredBot</a> is the live Telegram bot. A <a href="${spots}">spot</a> is saved once and stays. Each person posts an intent for a date: no, unlikely, maybe, likely or yes. Only maybe, likely and yes notify people who follow the spot. The <a href="${faq}">questions page</a> is the short version of that rule, and <a href="${howItWorks}">how it works</a> is the spot and the intent without the bot manual.</p>
-      <p>The attendance view in the group is a card. It is posted only after the group is bound to one spot. <code>/date</code> posts that card or refreshes the same card. Repeating it does not create a new event. The words the command accepts are the <a href="${meetup}">Telegram meetup</a> guide, not this page.</p>
+      <p>The attendance view in the group is a card. It is posted only after the group is bound to one spot. <code>/date</code> posts that card or refreshes the same card. Repeating it does not create a new event. The words the command accepts are in the <a href="${meetup}">group meetup guide</a>, not this page.</p>
       <p>On the card, going is yes and likely together, and the likely count sits inside that total rather than on top of it. Maybe is a separate count, and those names are not listed. People who are going can be named. Someone with no display name is shown as anonymous. No and unlikely can appear as “can’t make it”. The buttons are I’m going, Maybe, Change, Details, Invite and Mute. I’m going and Maybe do not save an answer. They open a private chat, and the intent is posted only if you then finish that step yourself with <code>/togethered</code> or <code>/menu</code>. A person who is not signed in can open the public page for that spot-day and see how many people are coming, not their names.</p>`,
     limitsTitle: 'What ToGethered does not do',
     limitsHtml: `<ul>
@@ -177,7 +177,7 @@ const COPY: Record<LangCode, Copy> = {
     nextTitle: 'Where to go next',
     nextHtml: `<ul>
         <li><a href="${groupBots}">Telegram bots for groups</a> — group management bots, engagement bots, and how to add a bot. Not the steps for this bot.</li>
-        <li><a href="${meetup}">Telegram meetup</a> — the live steps for @ToGetheredBot, including <code>/date</code>.</li>
+        <li><a href="${meetup}">How to run a meetup in your Telegram group</a> — the live steps for @ToGetheredBot, including <code>/date</code>.</li>
         <li><a href="${chatBots}">Chat bots</a> — Telegram is live; WhatsApp is in plans, with no date.</li>
       </ul>`,
     relatedTitle: 'Related pages',
@@ -203,7 +203,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'Does ToGethered replace a who’s coming poll in Telegram?',
-        a: 'No. Keep the poll for a one-off question. Use the bot when the meetup happens again and the group wants one view of the spot. The setup steps are the Telegram meetup guide. Telegram bots for groups is the general account of group bots. The chat bots page says Telegram is live and WhatsApp is in plans, with no date.',
+        a: 'No. Keep the poll for a one-off question. Use the bot when the meetup happens again and the group wants one view of the spot. The setup steps are in the group meetup guide. Telegram bots for groups is the general account of group bots. The chat bots page says Telegram is live and WhatsApp is in plans, with no date.',
       },
       {
         q: 'Does ToGethered read +1 messages?',
@@ -216,7 +216,7 @@ const COPY: Record<LangCode, Copy> = {
     ],
     ctaHeading: 'For the weekly meetup, open the live bot',
     ctaCopy:
-      'Add @ToGetheredBot when the group wants one attendance view of a spot it already uses. The group steps are the Telegram meetup guide. A one-off question can stay a Telegram poll.',
+      'Add @ToGetheredBot when the group wants one attendance view of a spot it already uses. The group steps are in the group meetup guide. A one-off question can stay a Telegram poll.',
   },
   ru: {
     metaTitle: 'Опрос в Telegram или список участников на неделю',
@@ -304,7 +304,7 @@ const COPY: Record<LangCode, Copy> = {
       </div>`,
     handlesTitle: 'Как ToGethered показывает, кто придёт',
     handlesHtml: `<p><a href="${bot}">@ToGetheredBot</a> — живой бот в Telegram. <a href="${spots}">Место</a> сохраняют один раз, и оно остаётся. Каждый публикует план на дату: нет, вряд ли, может быть, скорее всего или точно. Тех, кто следит за местом, оповещают только «может быть», «скорее всего» и «точно». Короткая версия правила — на странице <a href="${faq}">вопросов</a>, а место и план без инструкции к боту — в разделе <a href="${howItWorks}">как это работает</a>.</p>
-      <p>Вид явки в группе — это карточка. Она появляется только после того, как группа привязана к одному месту. Команда <code>/date</code> публикует карточку или обновляет ту же самую. Повтор не создаёт новое событие. Какие слова принимает команда, написано в гиде про <a href="${meetup}">встречу в Telegram</a>, не здесь. Подписи кнопок на карточке сейчас на английском — ниже они названы как в боте.</p>
+      <p>Вид явки в группе — это карточка. Она появляется только после того, как группа привязана к одному месту. Команда <code>/date</code> публикует карточку или обновляет ту же самую. Повтор не создаёт новое событие. Какие слова принимает команда, написано в <a href="${meetup}">гиде по боту для встреч</a>, не здесь. Подписи кнопок на карточке сейчас на английском — ниже они названы как в боте.</p>
       <p>На карточке going складывает «точно» и «скорее всего», а число «скорее всего» сидит внутри этого счёта, а не сверху. «Может быть» — отдельное число, и эти имена не перечислены. Тех, кто идёт, карточка может назвать. Если отображаемого имени нет, строка будет anonymous. «Нет» и «вряд ли» могут появиться как «can’t make it». Кнопки: I’m going, Maybe, Change, Details, Invite и Mute. I’m going и Maybe ответ не сохраняют. Они открывают личный чат, и план появится, только если ты сам дойдёшь до конца этого шага командой <code>/togethered</code> или <code>/menu</code>. Без входа можно открыть публичную страницу этого дня на месте и увидеть, сколько людей придёт, но не их имена.</p>`,
     limitsTitle: 'Чего ToGethered не делает',
     limitsHtml: `<ul>
@@ -318,7 +318,7 @@ const COPY: Record<LangCode, Copy> = {
     nextTitle: 'Куда дальше',
     nextHtml: `<ul>
         <li><a href="${groupBots}">Боты для групп в Telegram</a> — боты для управления группой, боты для вовлечения и как добавить бота. Это не шаги этого бота.</li>
-        <li><a href="${meetup}">Встреча в Telegram</a> — живые шаги @ToGetheredBot, включая <code>/date</code>.</li>
+        <li><a href="${meetup}">Как провести встречу в группе Telegram</a> — живые шаги @ToGetheredBot, включая <code>/date</code>.</li>
         <li><a href="${chatBots}">Чат-боты</a> — Telegram уже работает; WhatsApp в планах, без даты.</li>
       </ul>`,
     relatedTitle: 'Рядом по теме',
@@ -344,7 +344,7 @@ const COPY: Record<LangCode, Copy> = {
       },
       {
         q: 'ToGethered заменяет опрос «кто придёт» в Telegram?',
-        a: 'Нет. Опрос оставь для разового вопроса. Бота используй, когда встреча повторяется и группе нужен один вид места. Шаги настройки — в гиде про встречу в Telegram. Боты для групп в Telegram — общий рассказ про ботов для групп. На странице чат-ботов сказано, что Telegram уже работает, а WhatsApp в планах, без даты.',
+        a: 'Нет. Опрос оставь для разового вопроса. Бота используй, когда встреча повторяется и группе нужен один вид места. Шаги настройки — в гиде по боту для встреч. Боты для групп в Telegram — общий рассказ про ботов для групп. На странице чат-ботов сказано, что Telegram уже работает, а WhatsApp в планах, без даты.',
       },
       {
         q: 'ToGethered читает сообщения «+1»?',
@@ -357,7 +357,7 @@ const COPY: Record<LangCode, Copy> = {
     ],
     ctaHeading: 'Для еженедельной встречи открой живого бота',
     ctaCopy:
-      'Добавь @ToGetheredBot, если группе нужен один вид явки на место, которое уже есть. Шаги в группе — в гиде про встречу в Telegram. Разовый вопрос может остаться опросом в Telegram.',
+      'Добавь @ToGetheredBot, если группе нужен один вид явки на место, которое уже есть. Шаги в группе — в гиде по боту для встреч. Разовый вопрос может остаться опросом в Telegram.',
   },
 };
 const c = COPY[locale];

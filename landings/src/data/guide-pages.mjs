@@ -111,12 +111,10 @@
  *   Telegram poll vs attendance (/en/guides/telegram-poll-vs-attendance/ and
  *                                /ru/guides/telegram-poll-vs-attendance/)
  *     datePublished  2026-12-11T10:48:00Z  7cc1addf0fff282eb991dbb000ab173d5d0b6330
- *     dateModified   2027-01-01T10:34:10Z  469cb768d27e3cc060a0d49a099549ad3bd6945e
- *                    (committer 2027-01-01T10:34:10Z). Inbound links to the
- *                    meetup guide used “Telegram meetup”. Earlier
- *                    dateModified was 2026-12-11T10:48:00Z. If a squash onto
- *                    main changes the committer timestamp, move dateModified
- *                    to that instant.
+ *     dateModified   same instant. Both locales first ship together in
+ *                    that commit (committer 2026-12-11T10:48:00Z). If a
+ *                    squash onto main changes the committer timestamp,
+ *                    move both dates to that instant.
  *
  *   Gravel (/en/activities/gravel-cycling/ and /ru/activities/gravel-cycling/)
  *     datePublished  same July dates. The slug has been on the activities
@@ -224,7 +222,6 @@ const MODIFIED_MEETUP_BOT = '2027-01-01T10:34:10Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
 const MODIFIED_GROUP_BOTS = '2027-01-01T10:34:10Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
-const MODIFIED_POLL_ATTENDANCE = '2027-01-01T10:34:10Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
 const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
 const PUBLISHED_YOGA = '2026-12-22T10:34:26Z';
@@ -275,8 +272,8 @@ export const GUIDE_PAGES = {
     ru: localeDates(PUBLISHED_GROUP_BOTS, MODIFIED_GROUP_BOTS),
   },
   '/guides/telegram-poll-vs-attendance/': {
-    en: localeDates(PUBLISHED_POLL_ATTENDANCE, MODIFIED_POLL_ATTENDANCE),
-    ru: localeDates(PUBLISHED_POLL_ATTENDANCE, MODIFIED_POLL_ATTENDANCE),
+    en: localeDates(PUBLISHED_POLL_ATTENDANCE, PUBLISHED_POLL_ATTENDANCE),
+    ru: localeDates(PUBLISHED_POLL_ATTENDANCE, PUBLISHED_POLL_ATTENDANCE),
   },
   '/activities/gravel-cycling/': {
     en: localeDates(PUBLISHED_EN, MODIFIED_GRAVEL),
