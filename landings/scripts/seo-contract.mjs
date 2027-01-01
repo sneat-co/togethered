@@ -465,8 +465,15 @@ function assertTelegramMeetupGuide(pages) {
   if (enPage && !enPage.title.toLowerCase().startsWith('telegram meetup')) {
     fail(`telegram meetup guide title does not lead with the query: ${enPage.title}`);
   }
-  if (enPage && !descriptionOf(enPage.html).toLowerCase().includes('telegram meetup bot')) {
+  if (enPage && !descriptionOf(enPage.html).toLowerCase().includes('telegram meetup')) {
     fail('English telegram meetup guide meta description is missing the target keyword');
+  }
+  if (
+    enPage &&
+    descriptionOf(enPage.html) !==
+      'Organise a Telegram meetup in the group you already have. Add @ToGetheredBot, type /date, and see who is coming on a live attendance card.'
+  ) {
+    fail('English telegram meetup guide meta description changed');
   }
   if (enPage && !enPage.html.includes('<h1>Organise a Telegram meetup in the group you already have</h1>')) {
     fail('English telegram meetup guide H1 is missing or changed');
@@ -476,7 +483,7 @@ function assertTelegramMeetupGuide(pages) {
   }
   if (enPage && !enPage.html.includes('/date')) fail('English telegram meetup guide does not mention /date');
   const ruPage = pages.get(ru);
-  if (ruPage && !ruPage.html.includes('Как провести встречу в Telegram в группе, которая уже есть')) {
+  if (ruPage && !ruPage.html.includes('<h1>Как договориться о встрече в своей группе Telegram</h1>')) {
     fail('Russian telegram meetup guide is missing its heading');
   }
   const chatBots = pages.get(`${SITE}/en/chat-bots/`);

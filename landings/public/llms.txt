@@ -33,7 +33,7 @@
 - https://togethered.app/ru/tools/game-night-checklist/ — бесплатный чеклист вечера настолок
 - https://togethered.app/ru/spots/
 - https://togethered.app/ru/chat-bots/
-- https://togethered.app/ru/guides/telegram-meetup-bot/ — как провести встречу в Telegram в группе, которая уже есть
+- https://togethered.app/ru/guides/telegram-meetup-bot/ — как договориться о встрече в своей группе Telegram с помощью ToGethered
 - https://togethered.app/ru/guides/telegram-group-bots/ — боты для групп в Telegram: что умеют и как добавить
 - https://togethered.app/ru/guides/telegram-poll-vs-attendance/ — опрос в Telegram и общий список участников на регулярную встречу
 - https://togethered.app/ru/moments/
