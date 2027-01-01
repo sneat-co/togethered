@@ -91,29 +91,32 @@
  *                    (committer 2026-12-03T10:36:10Z). First ship of this URL.
  *                    Both locales land together. If a squash onto main changes
  *                    the committer timestamp, move both dates to that instant.
- *     dateModified   set from this pull request's committer timestamp after
- *                    the title, H1 and opening copy were rewritten around
- *                    “Telegram meetup”. If a squash onto main changes the
- *                    committer timestamp, move dateModified to that instant.
+ *     dateModified   2027-01-01T10:34:10Z  469cb768d27e3cc060a0d49a099549ad3bd6945e
+ *                    (committer 2027-01-01T10:34:10Z). The title, H1 and
+ *                    opening copy were rewritten around “Telegram meetup”.
+ *                    If a squash onto main changes the committer timestamp,
+ *                    move dateModified to that instant.
  *
  *   Telegram group bots (/en/guides/telegram-group-bots/ and
  *                        /ru/guides/telegram-group-bots/)
  *     datePublished  2026-12-09T10:43:48Z  73a395903188e09c4f08c52ab1b42c73088ed5b2
- *     dateModified   set from this pull request's committer timestamp after
- *                    the invite-links section gained a short note on invite
- *                    bots, and inbound links to the meetup guide used
- *                    “Telegram meetup”. Earlier dateModified was
- *                    2026-12-30T10:45:13Z. If a squash onto main changes the
- *                    committer timestamp, move dateModified to that instant.
+ *     dateModified   2027-01-01T10:34:10Z  469cb768d27e3cc060a0d49a099549ad3bd6945e
+ *                    (committer 2027-01-01T10:34:10Z). The invite-links
+ *                    section gained a short note on invite bots, and inbound
+ *                    links to the meetup guide used “Telegram meetup”.
+ *                    Earlier dateModified was 2026-12-30T10:45:13Z. If a
+ *                    squash onto main changes the committer timestamp, move
+ *                    dateModified to that instant.
  *
  *   Telegram poll vs attendance (/en/guides/telegram-poll-vs-attendance/ and
  *                                /ru/guides/telegram-poll-vs-attendance/)
  *     datePublished  2026-12-11T10:48:00Z  7cc1addf0fff282eb991dbb000ab173d5d0b6330
- *     dateModified   set from this pull request's committer timestamp after
- *                    inbound links to the meetup guide used “Telegram meetup”.
- *                    Earlier dateModified was 2026-12-11T10:48:00Z. If a
- *                    squash onto main changes the committer timestamp,
- *                    move dateModified to that instant.
+ *     dateModified   2027-01-01T10:34:10Z  469cb768d27e3cc060a0d49a099549ad3bd6945e
+ *                    (committer 2027-01-01T10:34:10Z). Inbound links to the
+ *                    meetup guide used “Telegram meetup”. Earlier
+ *                    dateModified was 2026-12-11T10:48:00Z. If a squash onto
+ *                    main changes the committer timestamp, move dateModified
+ *                    to that instant.
  *
  *   Gravel (/en/activities/gravel-cycling/ and /ru/activities/gravel-cycling/)
  *     datePublished  same July dates. The slug has been on the activities
@@ -217,11 +220,11 @@ const MODIFIED_ACTIVITY_GUIDES = '2026-11-30T10:48:39Z';
 const MODIFIED_DND_RU = '2026-12-02T10:45:07Z';
 const MODIFIED_BASKETBALL = '2026-12-28T10:45:49Z';
 const PUBLISHED_MEETUP_BOT = '2026-12-03T10:36:10Z';
-const MODIFIED_MEETUP_BOT = '2027-01-01T12:00:00Z';
+const MODIFIED_MEETUP_BOT = '2027-01-01T10:34:10Z';
 const PUBLISHED_GROUP_BOTS = '2026-12-09T10:43:48Z';
-const MODIFIED_GROUP_BOTS = '2027-01-01T12:00:00Z';
+const MODIFIED_GROUP_BOTS = '2027-01-01T10:34:10Z';
 const PUBLISHED_POLL_ATTENDANCE = '2026-12-11T10:48:00Z';
-const MODIFIED_POLL_ATTENDANCE = '2027-01-01T12:00:00Z';
+const MODIFIED_POLL_ATTENDANCE = '2027-01-01T10:34:10Z';
 const MODIFIED_GRAVEL = '2026-12-18T10:47:30Z';
 const PUBLISHED_VOLLEYBALL = '2026-12-21T10:37:50Z';
 const PUBLISHED_YOGA = '2026-12-22T10:34:26Z';
